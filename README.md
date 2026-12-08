@@ -2,6 +2,12 @@
 
 A compact BF16 Qwen3 decoder with continuous batching, packed prefill, reusable KV slots, and Triton kernels. The local harness accepts one plain-text prompt per line and submits them together. Model weights are downloaded from the pinned Qwen checkpoint on first use.
 
+## Research data and access requests
+
+Alongside this public engine and harness, we maintain a private research repository of inference traces, benchmarks, and evaluations from experiments on the RTX 3090, H200, and AMD MI300X. The collection includes per-token timestamps and output IDs, throughput, time to first token, inter-token gaps, and token-level correctness checks. Energy experiments also record GPU-board power in watts and energy in joules, including idle and active energy and joules per completed answer. Available measurements vary by experiment.
+
+To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough; keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/gpu-inference-engine/issues/new?title=Research%20data%20request)
+
 ## Run on an NVIDIA GPU
 
 Use Linux x86-64, Python 3.12, a CUDA 12.8 compatible driver, and an Ampere or newer GPU with enough memory for the model and KV slots. In a virtual environment run:
