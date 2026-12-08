@@ -1,6 +1,20 @@
-# GPU Inference Engine
+# AI Inference Energy Lab
 
-A compact BF16 Qwen3 decoder with continuous batching, packed prefill, reusable KV slots, and Triton kernels. The local harness accepts one plain-text prompt per line and submits them together. Model weights are downloaded from the pinned Qwen checkpoint on first use.
+How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.
+
+## Research mission
+
+An efficiency claim should identify the work delivered, the energy boundary, and the conditions under which the comparison holds. We study how batching, cache reuse and idle time affect those quantities. The public engine provides a runnable starting point. The research publications explain how to design controls, check outputs and interpret measurements across workloads.
+
+## Technical capabilities
+
+| Component | What you can do here |
+|---|---|
+| Inference engine | Run the compact BF16 Qwen3 decoder with continuous batching, packed prefill, reusable KV slots and Triton kernels. |
+| Local benchmark harness | Submit one prompt per line as a burst and measure aggregate output tokens/s, median time to first token and the p99 inter-token gap at the caller. |
+| Board telemetry | On a supported NVIDIA GPU, enable NVML counter reads around the burst to report GPU-board joules, mean watts and joules per completed answer. |
+| Research methods | Use the publications to design matched comparisons and assess output parity, energy attribution and useful-answer criteria. The CLI reports completion; a task-specific evaluator determines whether an answer qualifies. |
+
 
 ## Research publications
 
@@ -22,15 +36,24 @@ A warmed Qwen3-0.6B worker answered the same nine requests in each 18-second win
 
 In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 0.5B drafter. At code token 205 and prose token 133, two next-token scores were close enough that verifying several draft positions together reversed their ranking. Verifying one position at a time restored the target-only scores. Across CPU and GPU drafting, **all 12 patched answers matched all 512 target-only tokens**; default verification matched 0 of 12. The graph shows the code prompt with GPU drafting, using medians from three instrumented runs. The exactness result covers these two prompts.
 
+## Research roadmap
+
+1. **Make meter assumptions reproducible.** Develop a synthetic example that reconstructs joules from irregular power samples and shows how endpoint coverage changes the estimate.
+2. **Connect energy to service behavior.** Document an openly shareable arrival schedule with explicit queue, completion and idle-tail boundaries so readers can compare joules per answer at a stated latency target.
+3. **Test claim verification.** Build an example where the energy arithmetic is correct but an incomplete answer makes the efficiency comparison ineligible.
+4. **Connect workload evidence to accelerator design.** Explore how prefix reuse and memory capacity affect cache payback using illustrative inputs or separately approved measurements.
+
+The [publication backlog](docs/publications/README.md#editorial-backlog) ties these planned examples to existing public artifacts and identifies the evidence each needs.
+
 ## Private evidence and access requests
 
 The private collection spans RTX 3090, H200, MI300X, and MI350X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
 
-To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough; keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/gpu-inference-engine/issues/new?title=Research%20data%20request)
+To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough; keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20data%20request)
 
 ## Run on an NVIDIA GPU
 
-Use Linux x86-64, Python 3.12, a CUDA 12.8 compatible driver, and an Ampere or newer GPU with enough memory for the model and KV slots. In a virtual environment run:
+Model weights are downloaded from the pinned Qwen checkpoint on first use. Use Linux x86-64, Python 3.12, a CUDA 12.8 compatible driver, and an Ampere or newer GPU with enough memory for the model and KV slots. In a virtual environment run:
 
 ```sh
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
