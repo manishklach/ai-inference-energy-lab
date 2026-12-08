@@ -2,6 +2,10 @@
 
 A compact BF16 Qwen3 decoder with continuous batching, packed prefill, reusable KV slots, and Triton kernels. The local harness accepts one plain-text prompt per line and submits them together. Model weights are downloaded from the pinned Qwen checkpoint on first use.
 
+## Research publications
+
+The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
+
 ## Findings from GPU Inference Lab
 
 GPU Inference Lab is the private research project behind this engine. It also studies other inference runtimes. Two experiments illustrate why we measure energy, streaming latency, and output correctness together.
