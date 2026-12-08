@@ -1,0 +1,77 @@
+"""Measure one local burst using prompts supplied on stdin."""
+import argparse
+import json
+import math
+import statistics
+import sys
+import time
+
+from engine_types import QWEN_CHECKPOINTS, Request
+
+
+def measure(engine, requests, meter=None):
+    first = {}
+    last = {}
+    gaps = []
+    completed = tokens = 0
+    energy_start = meter.begin() if meter else None
+    start = time.perf_counter()
+    for request in requests:
+        engine.add_request(request)
+    while engine.has_unfinished():
+        events = engine.step()
+        now = time.perf_counter()
+        for event in events:
+            key = event.req_id
+            if event.token_id not in engine.eos:
+                first.setdefault(key, now - start)
+                if key in last:
+                    gaps.append(1000 * (now - last[key]))
+                last[key] = now
+                tokens += 1
+            completed += int(event.finished)
+    elapsed = time.perf_counter() - start
+    energy = meter.finish(energy_start) if meter else None
+    if completed != len(requests):
+        raise RuntimeError("Incomplete burst")
+    result = dict(completed=completed, emitted_tokens=tokens, seconds=elapsed,
+                  tokens_per_second=tokens / elapsed, answers_with_tokens=len(first),
+                  median_ttft_ms=1000 * statistics.median(first.values()) if first else None,
+                  p99_gap_ms=sorted(gaps)[math.ceil(.99 * len(gaps))-1] if gaps else None)
+    if energy:
+        result.update(board_joules=energy["joules"], average_board_watts=energy["average_watts"],
+                      board_joules_per_answer=energy["joules"] / completed)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-size", choices=QWEN_CHECKPOINTS, default="0.6B")
+    parser.add_argument("--max-tokens", type=int, default=64)
+    parser.add_argument("--capacity", type=int, default=4)
+    parser.add_argument("--board-energy", action="store_true")
+    args = parser.parse_args()
+    prompts = [line.strip() for line in sys.stdin if line.strip()]
+    if not prompts or min(args.max_tokens, args.capacity) < 1:
+        parser.error("Supply at least one prompt and positive token and capacity limits")
+    from transformers import AutoTokenizer
+    from qwen_compact import CompactQwen
+    checkpoint = QWEN_CHECKPOINTS[args.model_size]
+    tokenizer = AutoTokenizer.from_pretrained(checkpoint.model, revision=checkpoint.revision)
+    requests = []
+    for index, prompt in enumerate(prompts):
+        ids = tokenizer.apply_chat_template([dict(role="user", content=prompt)], tokenize=True,
+                                            add_generation_prompt=True, enable_thinking=False)
+        requests.append(Request(index, list(ids), args.max_tokens))
+    longest = max(len(r.prompt_ids) for r in requests)
+    engine = CompactQwen(capacity=min(args.capacity, len(requests)), context=longest+args.max_tokens,
+                         prefill_budget=longest, fused=True, model_size=args.model_size)
+    meter = None
+    if args.board_energy:
+        from board_energy import BoardEnergy
+        meter = BoardEnergy()
+    print(json.dumps(measure(engine, requests, meter), indent=2))
+
+
+if __name__ == "__main__":
+    main()
