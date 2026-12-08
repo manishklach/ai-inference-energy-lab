@@ -1,4 +1,4 @@
-# Inference energy research publications
+# AI Inference Energy Lab publications
 
 These engineering articles explain how to design and interpret inference energy experiments. The existing [public findings](../../README.md#findings-from-gpu-inference-lab) remain the source for the two published case studies. This series adds measurement methods, analytical examples and open research questions.
 
