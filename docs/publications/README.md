@@ -1,0 +1,26 @@
+# Inference energy research publications
+
+These engineering articles explain how to design and interpret inference energy experiments. The existing [public findings](../../README.md#findings-from-gpu-inference-lab) remain the source for the two published case studies. This series adds measurement methods, analytical examples and open research questions.
+
+| Article | Engineering decision |
+|---|---|
+| [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
+| [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
+| [Estimating prefill and decode energy from paired workloads](phase-energy.md) | Choose an estimand and distinguish it from directly metered energy. |
+| [Counting the quiet seconds in intermittent inference](intermittent.md) | Charge queueing and idle residency to a common observation horizon. |
+| [When does a prefix cache repay its energy cost?](prefix-caching.md) | Test whether reuse repays priming, misses and residency. |
+| [How to verify an inference energy claim independently](verification.md) | Separate successful replay from claim eligibility. |
+| [Designing inference datasets that accelerator teams can use](accelerator-data.md) | Build transferable window-level labels and test for leakage. |
+
+## Editorial backlog
+
+| Completed public milestone | Proposed follow-up | Evidence required for publication |
+|---|---|---|
+| Board meter and aggregate harness available | A worked replay of a power integral with irregular timestamps | Publishable synthetic fixture and independently checked arithmetic |
+| Fixed-horizon traffic example documented | Reconstruct the queueing and energy boundaries of a service window | Openly licensed arrival fixture with explicit drain rules |
+| Output-exactness example documented | A verifier exercise in which valid joule arithmetic accompanies an ineligible answer | Self-contained public fixture and reference decision |
+| Cache accounting fields available in code | A notebook estimating cache payback under different reuse distributions | Labeled illustrative inputs or separately approved public measurements |
+
+## Evidence access
+
+Detailed experimental evidence is maintained privately. Selected datasets may become available under separate research or commercial licensing arrangements. Eligibility, scope and permitted uses are reviewed per request. Describe the measurement domain and intended use without including confidential prompts or customer data. [Request research data](../../README.md#private-evidence-and-access-requests)
