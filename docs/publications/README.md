@@ -4,6 +4,7 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Measuring a first response across an agent workflow](cold-start-agent-replay.md) | Separate task, replica and inference boundaries and preserve replay dependencies. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
 | [Estimating prefill and decode energy from paired workloads](phase-energy.md) | Choose an estimand and distinguish it from directly metered energy. |
@@ -24,3 +25,4 @@ These engineering articles explain how to design and interpret inference energy 
 ## Evidence access
 
 Detailed experimental evidence is maintained privately. Selected datasets may become available under separate research or commercial licensing arrangements. Eligibility, scope and permitted uses are reviewed per request. Describe the measurement domain and intended use without including confidential prompts or customer data. [Request research data](../../README.md#private-evidence-and-access-requests)
+
