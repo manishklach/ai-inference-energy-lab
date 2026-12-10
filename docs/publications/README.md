@@ -4,6 +4,8 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Why AI inference evals need three layers of truth](three-layers-of-truth.md) | Decide whether software replay, physical measurement and study design support the requested claim. |
+| [Wrong answers, missing evidence and corrupted evidence](failure-or-missing-evidence.md) | Distinguish a service error from an unresolved outcome or an integrity failure. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
 | [Estimating prefill and decode energy from paired workloads](phase-energy.md) | Choose an estimand and distinguish it from directly metered energy. |

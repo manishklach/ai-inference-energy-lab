@@ -18,6 +18,8 @@ An efficiency claim should identify the work delivered, the energy boundary, and
 
 ## Research publications
 
+Start with [Why AI Inference Evals Need Three Layers of Truth](docs/publications/three-layers-of-truth.md) for the distinction between replay, physical measurement and scientific comparison. Its [companion on wrong answers, missing evidence and corrupted evidence](docs/publications/failure-or-missing-evidence.md) explains how those distinctions change an operational decision.
+
 The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
 
 ## Findings from GPU Inference Lab
@@ -42,6 +44,8 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 2. **Connect energy to service behavior.** Document an openly shareable arrival schedule with explicit queue, completion and idle-tail boundaries so readers can compare joules per answer at a stated latency target.
 3. **Test claim verification.** Build an example where the energy arithmetic is correct but an incomplete answer makes the efficiency comparison ineligible.
 4. **Connect workload evidence to accelerator design.** Explore how prefix reuse and memory capacity affect cache payback using illustrative inputs or separately approved measurements.
+
+Future methods articles will examine how client latency and failure analysis inform reproducible performance evaluations, how to compare electrical boundaries across emerging inference architectures, and how to test scheduling or memory-use optimizations against energy per useful answer.
 
 The [publication backlog](docs/publications/README.md#editorial-backlog) ties these planned examples to existing public artifacts and identifies the evidence each needs.
 
