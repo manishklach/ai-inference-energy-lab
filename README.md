@@ -16,6 +16,10 @@ An efficiency claim should identify the work delivered, the energy boundary, and
 | Research methods | Use the publications to design matched comparisons and assess output parity, energy attribution and useful-answer criteria. The CLI reports completion; a task-specific evaluator determines whether an answer qualifies. |
 
 
+## GPU Hardware Research Tools
+
+[GPU DVFS Observatory](docs/gpu-dvfs-observatory.md) records clocks, power, temperature and operating state through NVIDIA NVML and AMD SMI. Each value carries its native API status, unit and read interval. [CLI and synthetic example](tools/gpu-dvfs-observatory/README.md).
+
 ## Research publications
 
 The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
@@ -24,13 +28,13 @@ The [inference energy series](docs/publications/README.md) covers board telemetr
 
 GPU Inference Lab is the private research project behind this engine. It also studies other inference runtimes. Two experiments illustrate why we measure energy, streaming latency, and output correctness together.
 
-### RTX 3090 · What does idle time cost?
+### RTX 3090 Â· What does idle time cost?
 
 ![Median GPU-board joules per completed answer: 291.9 back-to-back, 318.4 evenly spaced, and 296.4 in bursts.](docs/traffic-energy.png)
 
 A warmed Qwen3-0.6B worker answered the same nine requests in each 18-second window. Every answer reached 128 tokens and matched its control. Sending one request every two seconds used **9.1% more board energy per answer** than sending them back-to-back, with the idle tail included. Grouping three requests every six seconds brought energy close to the back-to-back result, but queued followers waited a median **612 ms** for their first token. Each schedule ran three times on one board.
 
-### MI300X · When does speculative decoding change an answer?
+### MI300X Â· When does speculative decoding change an answer?
 
 ![Code throughput in the instrumented MI300X experiment: target only 222.1 tok/s, GPU drafting 151.7, and GPU drafting with serial verification 97.6.](docs/verification-speed.png)
 
@@ -42,6 +46,8 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 2. **Connect energy to service behavior.** Document an openly shareable arrival schedule with explicit queue, completion and idle-tail boundaries so readers can compare joules per answer at a stated latency target.
 3. **Test claim verification.** Build an example where the energy arithmetic is correct but an incomplete answer makes the efficiency comparison ineligible.
 4. **Connect workload evidence to accelerator design.** Explore how prefix reuse and memory capacity affect cache payback using illustrative inputs or separately approved measurements.
+
+5. **Validate DVFS telemetry across deployments.** Compare native readouts on an exclusive device and a partition, quantify collection overhead, and check output parity across matched workload runs.
 
 The [publication backlog](docs/publications/README.md#editorial-backlog) ties these planned examples to existing public artifacts and identifies the evidence each needs.
 
