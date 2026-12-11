@@ -1,0 +1,34 @@
+# Research progress
+
+**More Intelligence per Watt — measured, verified, and continuously improved.**
+
+The public project provides a runnable inference engine and tools for investigating the work a service delivers within a measurement window. A useful answer needs an output oracle and a deadline. Its energy cost needs a defined electrical boundary and a rule for failed or unfinished requests.
+
+| Research pillar | Available today | Current question |
+|---|---|---|
+| Measurement science | [Board-energy methods](publications/board-energy.md) and [independent verification](publications/verification.md) | How long must a window be to resolve the work? |
+| Hardware operating points | [Read-only GPU DVFS Observatory](../tools/gpu-dvfs-observatory/README.md) | Which clock and power changes are actually observable on a given board? |
+| Inference runtime | [Engine, harness and published case studies](../README.md#findings-from-gpu-inference-lab) | When does batching or cache reuse repay its startup and residency cost? |
+| Model efficiency | [Useful-answer qualification](publications/useful-answer.md) | Can a different model preserve task quality and deadlines? |
+| Agent efficiency | [Intermittent service accounting](publications/intermittent.md) | Which inference, waiting and tool intervals belong to a complete task? |
+| Decision intelligence | [Fixed policies and offline evaluation](publications/rl-inference-energy.md) | Which alternative actions have enough evidence for a comparison? |
+
+## Completed public milestones
+
+The repository includes a local burst harness, caller-side streaming latency, an optional NVIDIA board-energy measurement path and a read-only Observatory for hardware telemetry. The publications cover energy boundaries, verification, cache payback, intermittent traffic and accelerator datasets. Reproduce the public examples with the configuration and limitations in the [README](../README.md) and the [publications index](publications/README.md).
+
+## EnergyEval methodology
+
+Freeze the workload, arrivals, policy identity and qualification oracle. Record each scheduled request, attempt and terminal status, including errors. Compare baseline and candidate across independent windows using compatible measurement boundaries. Reproduce arithmetic and integrity checks before asking whether the scientific claim is eligible. A signed artifact authenticates a statement; a physical measurement also requires a suitable reference and documented uncertainty.
+
+## Dataset directions and next priorities
+
+The [research dataset guide](publications/accelerator-data.md) explains how to keep whole workload windows together, avoid using future events as prediction inputs and distinguish recorded counters from modeled traffic. Detailed evidence is maintained privately. Selected data may be available under separate research or commercial terms. [Evidence access](../README.md#private-evidence-and-access-requests)
+
+Priority questions are whether a policy still meets deadlines on held-out bursts, whether a proposed action was available at decision time, and whether the meter covers the same work in both arms. Read-only observations can motivate these experiments. Physical calibration, generalization to another device and policy improvement each require their own evidence.
+
+## What a qualified-efficiency report should let an operator reproduce
+
+Start with an arrival schedule, an output oracle and service deadlines. Keep failed requests in the service and energy window. Record the configuration decision separately from request outcomes so a future reviewer can tell which policy ran and which alternatives were actually available. A verifier needs the measurement domain, source hashes and a trusted signing identity to reproduce the verdict. The read-only GPU DVFS Observatory supplies device observations where supported. It cannot establish server-inlet joules or label a request as useful.
+
+For an example of throughput and qualified-task energy giving different policy orderings, see [Evaluating Useful Intelligence per Joule](publications/rl-inference-energy.md). The example uses synthetic requests and energy totals. Private archives include service traces, telemetry and unsuccessful trials. Selected access is reviewed for research scope and licensing.
