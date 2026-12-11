@@ -13,6 +13,13 @@ These engineering articles explain how to design and interpret inference energy 
 | [How to verify an inference energy claim independently](verification.md) | Separate successful replay from claim eligibility. |
 | [Designing inference datasets that accelerator teams can use](accelerator-data.md) | Build transferable window-level labels and test for leakage. |
 
+## Useful inference efficiency
+
+- [More Intelligence per Watt: Measuring Useful AI Efficiency](intelligence-per-watt.md)
+- [Low-Power and Low-Voltage AI Inference: Opportunities and Measurement Challenges](low-power-inference.md)
+- [Why Faster Inference Is Not Always More Energy Efficient](faster-and-energy.md)
+- [From GPU Power Telemetry to Qualified-Task Energy Evaluation](telemetry-to-task.md)
+
 ## Editorial backlog
 
 | Completed public milestone | Proposed follow-up | Evidence required for publication |

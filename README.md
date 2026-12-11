@@ -20,6 +20,8 @@ An efficiency claim should identify the work delivered, the energy boundary, and
 
 [GPU DVFS Observatory](docs/gpu-dvfs-observatory.md) records clocks, power, temperature and operating state through NVIDIA NVML and AMD SMI. Each value carries its native API status, unit and read interval. [CLI and synthetic example](tools/gpu-dvfs-observatory/README.md).
 
+[Research roadmap and six research pillars](docs/research-roadmap.md)
+
 ## Research publications
 
 The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
