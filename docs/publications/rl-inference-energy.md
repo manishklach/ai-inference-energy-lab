@@ -1,4 +1,4 @@
-# Reinforcement Learning for Energy-Efficient AI Inference: From Evaluation to Decision Intelligence
+# Evaluating Useful Intelligence per Joule: From GPU Inference to Policy Decisions
 
 A serving team can increase the batch limit, wait for another arrival, or dispatch immediately. Which choice produces more correct answers within the deadline for a given energy budget? A trace can show what the server did. Answering what another policy would have achieved requires a comparison with support for that alternative.
 
@@ -20,6 +20,18 @@ Consider an illustrative service receiving two requests at time zero. Serial dis
 | Batch | 2 | 2 | 2 | 7.5 | 55 ms |
 
 If the contract requires **every** request to finish within 60 ms, serial service is infeasible. If the requirement instead allows misses, retain the failed request in total energy and report its deadline violation. The choice of objective matters even with perfect meters. Energy times time-to-last-completion gives 0.96 and 0.825 J·s; using the fixed 100 ms observation horizon instead gives 1.2 and 1.5 J·s. Declare which delay measures the service objective.
+
+## Read throughput and energy together
+
+In the synthetic example, suppose both answers generate 30 output tokens. Across the fixed 100 ms horizon both policies deliver 600 tokens/s. Serial service consumes 0.20 J/token and batching consumes 0.25 J/token. Yet batching delivers 0.133 qualified tasks/J compared with 0.083 for serial service. Choosing a different denominator reverses the ordering because the second serial answer misses its deadline. Predeclare the oracle, service limits and denominator so this choice cannot be made after seeing the result.
+
+A counter on an accelerator board observes a different electrical boundary from a server inlet meter. Fix the start and end of the serving window, align the clocks, retain the raw samples, and compare a cumulative counter delta with a power integral when both are available. Agreement checks the internal consistency of the readings. Establish physical accuracy separately against an independent reference with a compatible domain. A missing endpoint, a counter reset or an unresolved short window can leave service throughput reportable while making J/task unavailable. Standardized inference workloads also specify scenarios and performance constraints. [MLCommons datacenter inference benchmarks](https://mlcommons.org/benchmarks/inference-datacenter/)
+
+A hardware operating point adds another experimental variable. If clock limits, thermal state or memory activity change between policy arms, measured differences can combine policy and hardware effects. Record the observed clocks, device identity, limits and temperature through the window. For a supported intervention, balance order and change one setting on exclusive hardware. A read-only observability study can characterize correlations without claiming that a setting caused them.
+
+## Independent reproduction
+
+Export a versioned workload, arrival timestamps, token and completion events, meter boundaries and one immutable manifest per run. A verifier on another machine checks the signature against an independently supplied key, reconstructs service grades from the events, recomputes the energy eligibility decision, and compares the derived report. Test that changing a token, truncating the meter trace or submitting a valid signature for another workload fails verification. Even perfect cryptographic verification leaves the sensor's calibration as a separate scientific question.
 
 ## Rewards that a reviewer can reconstruct
 
