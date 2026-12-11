@@ -4,6 +4,7 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Finding the Right AI Evaluation Metrics Through Real Execution Traces](finding-evaluation-metrics.md) | Turn an observed failure into a testable evaluator. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
 | [Estimating prefill and decode energy from paired workloads](phase-energy.md) | Choose an estimand and distinguish it from directly metered energy. |
@@ -15,7 +16,8 @@ These engineering articles explain how to design and interpret inference energy 
 ## Editorial backlog
 
 | Completed public milestone | Proposed follow-up | Evidence required for publication |
-|---|---|---|
+|---|---|
+| [Finding the Right AI Evaluation Metrics Through Real Execution Traces](finding-evaluation-metrics.md) | Turn an observed failure into a testable evaluator. |---|
 | Board meter and aggregate harness available | A worked replay of a power integral with irregular timestamps | Publishable synthetic fixture and independently checked arithmetic |
 | Fixed-horizon traffic example documented | Reconstruct the queueing and energy boundaries of a service window | Openly licensed arrival fixture with explicit drain rules |
 | Output-exactness example documented | A verifier exercise in which valid joule arithmetic accompanies an ineligible answer | Self-contained public fixture and reference decision |
