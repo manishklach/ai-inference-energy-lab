@@ -4,6 +4,7 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Reinforcement learning for energy-efficient inference](rl-inference-energy.md) | Check action support, qualification and shared energy before evaluating a policy. |
 | [Understanding GPU DVFS](understanding-gpu-dvfs.md) | Relate clock and power observations to inference behavior. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
