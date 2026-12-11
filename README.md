@@ -4,7 +4,7 @@ How many GPU-board joules does it take to deliver an answer that meets a quality
 
 ## Research Progress & Technical Publications
 
-[Research progress](docs/research-progress.md) · [Technical publications](docs/publications/README.md) · [GPU DVFS Observatory](tools/gpu-dvfs-observatory/README.md) · [Research dataset guide](docs/publications/accelerator-data.md) · [EnergyEval methodology](docs/research-progress.md#energyeval-methodology)
+[Research progress](docs/research-progress.md) | [Technical publications](docs/publications/README.md) | [GPU DVFS Observatory](tools/gpu-dvfs-observatory/README.md) | [Research dataset guide](docs/publications/accelerator-data.md) | [EnergyEval methodology](docs/research-progress.md#energyeval-methodology)
 
 ## Research mission
 
