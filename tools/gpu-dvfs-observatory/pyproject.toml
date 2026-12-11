@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-dvfs-observatory"
+version = "0.1.0"
+description = "Read-only GPU management telemetry with per-field status and native units"
+dependencies = ["jsonschema>=4.18"]
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+nvidia = ["nvidia-ml-py>=12"]
+test = ["jsonschema>=4.18"]
+
+[project.scripts]
+gpu-dvfs = "gpu_dvfs.cli:main"
+
+[tool.setuptools]
+packages = ["gpu_dvfs"]
+
+[tool.setuptools.package-data]
+gpu_dvfs = ["sample.schema.json"]

@@ -1,0 +1,200 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "gpu-dvfs/1"
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "vendor": {
+      "enum": [
+        "nvidia",
+        "amd"
+      ]
+    },
+    "device_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fields": {
+      "type": "object",
+      "required": [
+        "uuid",
+        "driver",
+        "library",
+        "name",
+        "power_limit",
+        "temperature",
+        "utilization",
+        "pstate",
+        "memory_mhz",
+        "memory_used",
+        "memory_total"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "api": {
+            "type": "string"
+          },
+          "value": {},
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "entry_ns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "exit_ns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "unsupported",
+              "permission_denied",
+              "device_unavailable",
+              "api_error",
+              "missing"
+            ]
+          },
+          "native_status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "api",
+          "value",
+          "unit",
+          "scope",
+          "entry_ns",
+          "exit_ns",
+          "detail",
+          "status",
+          "native_status"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ok"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "native_status": {
+                  "const": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "value": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "scheduled_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "boot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "utc",
+    "monotonic_ns",
+    "end_ns",
+    "vendor",
+    "device_index",
+    "fields"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "vendor": {
+            "const": "nvidia"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fields": {
+            "required": [
+              "sm_mhz",
+              "power",
+              "limiting_reasons"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "vendor": {
+            "const": "amd"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fields": {
+            "required": [
+              "graphics_mhz",
+              "current_socket_power",
+              "average_socket_power",
+              "virtualization_mode"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

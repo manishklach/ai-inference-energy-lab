@@ -7,3 +7,5 @@ __pycache__/
 traces/
 results/
 evals/
+!tools/gpu-dvfs-observatory/gpu_dvfs/sample.schema.json
+!tools/gpu-dvfs-observatory/synthetic.jsonl

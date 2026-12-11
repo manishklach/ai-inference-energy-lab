@@ -9,12 +9,14 @@ import time
 from engine_types import QWEN_CHECKPOINTS, Request
 
 
-def measure(engine, requests, meter=None):
+def measure(engine, requests, meter=None, *, capture_outputs=False):
+    outputs = {request.req_id: [] for request in requests} if capture_outputs else None
     first = {}
     last = {}
     gaps = []
     completed = tokens = 0
     energy_start = meter.begin() if meter else None
+    start_ns = time.monotonic_ns()
     start = time.perf_counter()
     for request in requests:
         engine.add_request(request)
@@ -23,6 +25,8 @@ def measure(engine, requests, meter=None):
         now = time.perf_counter()
         for event in events:
             key = event.req_id
+            if outputs is not None:
+                outputs[key].append([event.token_id, bool(event.finished)])
             if event.token_id not in engine.eos:
                 first.setdefault(key, now - start)
                 if key in last:
@@ -31,6 +35,7 @@ def measure(engine, requests, meter=None):
                 tokens += 1
             completed += int(event.finished)
     elapsed = time.perf_counter() - start
+    end_ns = time.monotonic_ns()
     energy = meter.finish(energy_start) if meter else None
     if completed != len(requests):
         raise RuntimeError("Incomplete burst")
@@ -41,6 +46,8 @@ def measure(engine, requests, meter=None):
     if energy:
         result.update(board_joules=energy["joules"], average_board_watts=energy["average_watts"],
                       board_joules_per_answer=energy["joules"] / completed)
+    if outputs is not None:
+        result.update(outputs=outputs, start_ns=start_ns, end_ns=end_ns)
     return result
 
 
@@ -50,6 +57,8 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=64)
     parser.add_argument("--capacity", type=int, default=4)
     parser.add_argument("--board-energy", action="store_true")
+    parser.add_argument("--capture-outputs", action="store_true",
+                        help="Include per-request tokens, completion flags and host monotonic bounds")
     args = parser.parse_args()
     prompts = [line.strip() for line in sys.stdin if line.strip()]
     if not prompts or min(args.max_tokens, args.capacity) < 1:
@@ -70,7 +79,16 @@ def main():
     if args.board_energy:
         from board_energy import BoardEnergy
         meter = BoardEnergy()
-    print(json.dumps(measure(engine, requests, meter), indent=2))
+    result = measure(engine, requests, meter, capture_outputs=args.capture_outputs)
+    if args.capture_outputs:
+        import hashlib
+        from pathlib import Path
+        boot_path = Path("/proc/sys/kernel/random/boot_id")
+        result["boot_id"] = boot_path.read_text().strip() if boot_path.is_file() else None
+        inputs = json.dumps([r.prompt_ids for r in requests]).encode()
+        result.update(checkpoint_revision=checkpoint.revision, input_sha256=hashlib.sha256(inputs).hexdigest(),
+                      capacity=args.capacity, max_tokens=args.max_tokens)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
