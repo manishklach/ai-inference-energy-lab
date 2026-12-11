@@ -2,6 +2,10 @@
 
 How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.
 
+## Research Datasets & Industry Applications
+
+AI Inference Energy Lab develops reproducible GPU inference and agent-workload evidence for infrastructure research. Explore the [dataset overview](docs/research-datasets.md), [guide for AI labs](docs/datasets-for-ai-labs.md), [semiconductor research guide](docs/datasets-for-semiconductor-research.md) and [collaboration process](docs/dataset-access.md). Dataset access is controlled and subject to authorization and rights review.
+
 ## Research mission
 
 An efficiency claim should identify the work delivered, the energy boundary, and the conditions under which the comparison holds. We study how batching, cache reuse and idle time affect those quantities. The public engine provides a runnable starting point. The research publications explain how to design controls, check outputs and interpret measurements across workloads.
