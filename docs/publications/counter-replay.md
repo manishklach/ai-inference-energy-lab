@@ -25,10 +25,11 @@ flowchart LR
 | Both sources use a shared filtered sensor | Agreement can coexist with common bias. |
 | The endpoint delivers zero qualified answers | Energy per qualified answer is undefined. Preserve the energy and failed work separately. |
 
-For an actual device, record native units, electrical domain, device UUID, call-entry and exit times, and the support or error status for every query. Repeated identical values may reflect update cadence. Treating them as independent measurements understates uncertainty. NVML documents device-specific power-query semantics. [NVIDIA device queries](https://docs.nvidia.com/deploy/nvml-api/group__nvmlDeviceQueries.html)
+For an actual device, record native units, electrical domain, device UUID, call-entry and exit times, and the support or error status for every query. Repeated identical values may reflect update cadence. Treating them as independent measurements understates uncertainty. NVML documents device-specific power-query semantics. [NVIDIA device queries](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html)
 
 ## Separate reproducibility from calibration
 
 Freeze the disagreement denominator and rules for missing endpoints before analysis. Repeat independent workload windows, randomize their order and compute uncertainty across those windows. Test acquisition overhead with sparse and dense polling. For a physical-accuracy claim, obtain an independently calibrated reference with a compatible electrical boundary, time base and uncertainty budget. Whole-server AC energy also includes losses and components beyond the GPU. A software reviewer who reproduces the 0.390 J integral has verified arithmetic.
 
 **Open question.** Does extending the window reduce boundary error for bursty workloads as well as for steady work? Compare both on held-out repeated windows and publish the unresolved cases alongside the eligible ones. [Defining useful work](useful-answer.md) · [Verification](verification.md)
+
