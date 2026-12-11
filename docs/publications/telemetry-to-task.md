@@ -7,7 +7,7 @@
     requests + frozen oracle → qualified terminal tasks
     window energy / qualified tasks → domain-specific average
 
-For sampled power, integrate consecutive readings using their actual time difference. Endpoint interpolation requires samples spanning both endpoints. Retain missing windows, resets and long gaps. For a cumulative counter use the endpoint difference only after validating units, continuity and visibility of updates. Counter/power agreement on one management stack provides a consistency test. Physical accuracy requires a synchronized reference with documented uncertainty on the same electrical boundary. [NVIDIA query reference](https://docs.nvidia.com/deploy/nvml-api/group__nvmlDeviceQueries.html)
+For sampled power, integrate consecutive readings using their actual time difference. Endpoint interpolation requires samples spanning both endpoints. Retain missing windows, resets and long gaps. For a cumulative counter use the endpoint difference only after validating units, continuity and visibility of updates. Counter/power agreement on one management stack provides a consistency test. Physical accuracy requires a synchronized reference with documented uncertainty on the same electrical boundary. [NVIDIA query reference](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html)
 
 ## A shared window with failures
 
