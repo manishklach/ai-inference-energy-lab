@@ -71,3 +71,5 @@ The harness prints aggregate JSON to stdout. Elapsed time starts at burst admiss
 With `--board-energy`, NVML measures cumulative GPU-board joules around the burst. The harness reports joules per completed answer and average board watts. Run on an otherwise idle device. Board telemetry excludes CPU and facility power. Redirect stdout outside the checkout to retain your results locally.
 
 The code is MIT licensed. Model weights and third-party packages carry their respective licenses.
+
+The publications series covers [agent trace replay](docs/publications/agent-trace-benchmarks.md) and [cross-accelerator measurement boundaries](docs/publications/comparing-accelerators.md).
