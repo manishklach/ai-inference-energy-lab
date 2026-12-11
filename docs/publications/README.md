@@ -11,6 +11,8 @@ These engineering articles explain how to design and interpret inference energy 
 | [When does a prefix cache repay its energy cost?](prefix-caching.md) | Test whether reuse repays priming, misses and residency. |
 | [How to verify an inference energy claim independently](verification.md) | Separate successful replay from claim eligibility. |
 | [Designing inference datasets that accelerator teams can use](accelerator-data.md) | Build transferable window-level labels and test for leakage. |
+| [Qualifying a Blackwell-class GPU for reproducible inference](blackwell-qualification.md) | Establish identity, compute and service admission independently. |
+| [From native GPU counters to an auditable energy result](counter-replay.md) | Recompute a synthetic irregular power window and assess its eligibility. |
 
 ## Editorial backlog
 
