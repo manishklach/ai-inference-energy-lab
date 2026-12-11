@@ -26,3 +26,9 @@ Freeze the workload, arrivals, policy identity and qualification oracle. Record 
 The [research dataset guide](publications/accelerator-data.md) explains how to keep whole workload windows together, avoid using future events as prediction inputs and distinguish recorded counters from modeled traffic. Detailed evidence is maintained privately. Selected data may be available under separate research or commercial terms. [Evidence access](../README.md#private-evidence-and-access-requests)
 
 Priority questions are whether a policy still meets deadlines on held-out bursts, whether a proposed action was available at decision time, and whether the meter covers the same work in both arms. Read-only observations can motivate these experiments. Physical calibration, generalization to another device and policy improvement each require their own evidence.
+
+## What a qualified-efficiency report should let an operator reproduce
+
+Start with an arrival schedule, an output oracle and service deadlines. Keep failed requests in the service and energy window. Record the configuration decision separately from request outcomes so a future reviewer can tell which policy ran and which alternatives were actually available. A verifier needs the measurement domain, source hashes and a trusted signing identity to reproduce the verdict. The read-only GPU DVFS Observatory supplies device observations where supported. It cannot establish server-inlet joules or label a request as useful.
+
+For an example of throughput and qualified-task energy giving different policy orderings, see [Evaluating Useful Intelligence per Joule](publications/rl-inference-energy.md). The example uses synthetic requests and energy totals. Private archives include service traces, telemetry and unsuccessful trials. Selected access is reviewed for research scope and licensing.
