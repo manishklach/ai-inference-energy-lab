@@ -12,6 +12,8 @@ These engineering articles explain how to design and interpret inference energy 
 | [How to verify an inference energy claim independently](verification.md) | Separate successful replay from claim eligibility. |
 | [Designing inference datasets that accelerator teams can use](accelerator-data.md) | Build transferable window-level labels and test for leakage. |
 
+[From inference evaluation to decision intelligence](decision-intelligence.md) examines when logged decisions can support a policy comparison.
+
 ## Editorial backlog
 
 | Completed public milestone | Proposed follow-up | Evidence required for publication |
