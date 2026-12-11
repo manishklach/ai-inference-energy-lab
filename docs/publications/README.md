@@ -4,7 +4,9 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Measuring a first response across an agent workflow](cold-start-agent-replay.md) | Separate task, replica and inference boundaries and preserve replay dependencies. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
+| [Accounting for failed and unfinished work](failed-work-accounting.md) | Preserve attempt costs and deadline failures across an arrival cohort. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
 | [Estimating prefill and decode energy from paired workloads](phase-energy.md) | Choose an estimand and distinguish it from directly metered energy. |
 | [Counting the quiet seconds in intermittent inference](intermittent.md) | Charge queueing and idle residency to a common observation horizon. |
