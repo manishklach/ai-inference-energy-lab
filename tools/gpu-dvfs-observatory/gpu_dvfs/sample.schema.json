@@ -136,6 +136,12 @@
     "scheduled_ns": {
       "type": "integer",
       "minimum": 0
+    },
+    "boot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "required": [
@@ -147,5 +153,48 @@
     "device_index",
     "fields"
   ],
-  "$schema": "https://json-schema.org/draft/2020-12/schema"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "vendor": {
+            "const": "nvidia"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fields": {
+            "required": [
+              "sm_mhz",
+              "power",
+              "limiting_reasons"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "vendor": {
+            "const": "amd"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fields": {
+            "required": [
+              "graphics_mhz",
+              "current_socket_power",
+              "average_socket_power",
+              "virtualization_mode"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

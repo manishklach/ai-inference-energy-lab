@@ -10,6 +10,8 @@ from gpu_dvfs.research import watts
 def arm(result_path,trace_path):
     result=json.loads(result_path.read_bytes())
     rows=[json.loads(line) for line in trace_path.read_bytes().splitlines()]
+    if not result.get("boot_id") or any(r.get("boot_id") != result["boot_id"] for r in rows):
+        raise ValueError("common host boot required for monotonic join")
     rows=[r for r in rows if result["start_ns"]<=r["monotonic_ns"]<=r["end_ns"]<=result["end_ns"]]
     if not rows:
         raise ValueError("no complete sensor snapshots inside inference interval")

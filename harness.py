@@ -82,6 +82,9 @@ def main():
     result = measure(engine, requests, meter, capture_outputs=args.capture_outputs)
     if args.capture_outputs:
         import hashlib
+        from pathlib import Path
+        boot_path = Path("/proc/sys/kernel/random/boot_id")
+        result["boot_id"] = boot_path.read_text().strip() if boot_path.is_file() else None
         inputs = json.dumps([r.prompt_ids for r in requests]).encode()
         result.update(checkpoint_revision=checkpoint.revision, input_sha256=hashlib.sha256(inputs).hexdigest(),
                       capacity=args.capacity, max_tokens=args.max_tokens)

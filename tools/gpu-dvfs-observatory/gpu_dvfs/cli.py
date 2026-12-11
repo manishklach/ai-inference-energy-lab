@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+from functools import lru_cache
 import importlib
 import json
 import math
@@ -12,12 +13,20 @@ import time
 from .adapters import Amd, Nvidia, native_error
 
 
+@lru_cache(maxsize=1)
+def boot_id():
+    try:
+        return Path("/proc/sys/kernel/random/boot_id").read_text(encoding="ascii").strip()
+    except OSError:
+        return None
+
+
 def snapshot(adapter,handle,index,capabilities):
     start=time.monotonic_ns()
     utc=datetime.now(timezone.utc).isoformat()
     fields=adapter.fields(handle,capabilities)
     return dict(schema="gpu-dvfs/1",utc=utc,monotonic_ns=start,end_ns=time.monotonic_ns(),
-                vendor=adapter.vendor,device_index=index,fields=fields)
+                vendor=adapter.vendor,device_index=index,boot_id=boot_id(),fields=fields)
 
 
 def samples(read,interval_ms,duration_s,clock=time.monotonic_ns,sleep=time.sleep):
