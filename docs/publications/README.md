@@ -4,6 +4,7 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Building a Verifiable Evaluation Harness for AI Agents and Inference Infrastructure](verifiable-evaluation-harness.md) | Verify a revision without losing the failed attempt or its cost. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
 | [Estimating prefill and decode energy from paired workloads](phase-energy.md) | Choose an estimand and distinguish it from directly metered energy. |
