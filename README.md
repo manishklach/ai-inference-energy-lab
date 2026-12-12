@@ -1,5 +1,11 @@
 # AI Inference Energy Lab
 
+## How We Evaluate Useful Intelligence
+
+Define success for the application, validate the evaluator against independent human judgments and keep uncertainty visible. Report task quality and service separately from energy. Each comparison should be reproducible from its contract and evidence.
+
+[Scientific principles](docs/evaluation-principles.md) | [Methodology and synthetic example](docs/evaluation-methodology.md)
+
 [Which inference traces belong in a training set?](docs/publications/scientific-training.md)
 
 [Execution assurance and synthetic CPU controls](docs/publications/execution-assurance.md)
