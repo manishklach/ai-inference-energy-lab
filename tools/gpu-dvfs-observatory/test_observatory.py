@@ -112,5 +112,33 @@ class Tests(unittest.TestCase):
             compare((r,"device",{}),(r,"other",{}))
 
 
+class CoverageTests(unittest.TestCase):
+    def test_capture(self):
+        from gpu_dvfs.cli import coverage
+        source = Path(__file__).with_name("synthetic.jsonl")
+        a = json.loads(source.read_bytes().splitlines()[0])
+        b = json.loads(json.dumps(a))
+        for obj in [b,*b["fields"].values()]:
+            for k in list(obj):
+                if k.endswith("_ns"):
+                    obj[k] += 100
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/"capture"
+            def write(second):
+                p.write_text(json.dumps(a)+"\n"+json.dumps(second))
+            write(b)
+            r=coverage(p)
+            self.assertEqual(r["max_start_gap_ns"],100)
+            self.assertEqual(r["field_status"]["sm_mhz"]["ok"],2)
+            self.assertIsNone(r["energy_eligible"])
+            write(a)
+            with self.assertRaises(ValueError):
+                coverage(p)
+            b["fields"]["uuid"]["value"]="other"
+            write(b)
+            with self.assertRaises(ValueError):
+                coverage(p)
+
+
 if __name__=="__main__":
     unittest.main()

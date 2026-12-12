@@ -10,3 +10,7 @@
 | Decision intelligence | Which decisions have comparative evidence? | Versioned trajectories with constraints, support and separate rewards |
 
 Progress through observation, matched interventions, offline evaluation, simulation, shadow recommendations and human-reviewed changes. The read-only Observatory supplies hardware evidence for these studies. Measured throughput, qualified completion and energy eligibility belong in the same report. Selected private data may be available under separate research or commercial terms.
+
+## From observations to decisions
+
+Record supported readings first. Freeze the task oracle, deadlines and assignment unit before comparing policies. Require repeated independent groups and overlap before estimating counterfactual performance. Test a simulator on unseen traces before using it for shadow recommendations. Any physical intervention requires separate authorization and restoration checks. The [Observatory](../tools/gpu-dvfs-observatory/README.md#offline-coverage) remains read-only.
