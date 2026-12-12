@@ -1,5 +1,7 @@
 # Research roadmap
 
+[Research release candidate and CPU walkthrough](research-release.md)
+
 ## From observation to controlled changes
 
 [Platform responsibilities](platform.md) connect EnergyEval service decisions, Memory Intelligence, Research Intelligence, Digital Twin research and EnergyPilot. The next public milestones are a synthetic evidence graph, a verifier that rejects broken provenance and a grouped forecasting exercise. Require a held-out comparison against fixed policies before considering any optimization. Hardware changes require separate permission.

@@ -1,5 +1,7 @@
 # AI Inference Energy Lab
 
+[Research release candidate and CPU walkthrough](docs/research-release.md)
+
 [Platform guide and CPU example](docs/platform.md) | [Memory traffic](docs/publications/memory-boundaries.md) | [When predictions should abstain](docs/publications/prediction-boundaries.md)
 
 [Choose an evaluation method](docs/publications/README.md#evaluation-workflows) · [Check a synthetic capture on CPU](tools/gpu-dvfs-observatory/README.md#offline-coverage)
