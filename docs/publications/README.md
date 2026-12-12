@@ -13,6 +13,42 @@ These engineering articles explain how to design and interpret inference energy 
 | [How to verify an inference energy claim independently](verification.md) | Separate successful replay from claim eligibility. |
 | [Designing inference datasets that accelerator teams can use](accelerator-data.md) | Build transferable window-level labels and test for leakage. |
 
+## Methods by research question
+
+Start with the first article in each group. The remaining articles work through specific failure modes and controls. Numerical examples in these drafts are illustrative unless linked to an existing public measurement.
+
+### Qualification and evidence
+
+- [Why AI Inference Evals Need Three Layers of Truth](three-layers-of-truth.md)
+- [Why Inference Evals Must Distinguish Wrong Answers, Missing Evidence, and Corrupted Evidence](failure-or-missing-evidence.md)
+- [Finding the Right AI Evaluation Metrics Through Real Execution Traces](finding-evaluation-metrics.md)
+- [Building a Verifiable Evaluation Harness for AI Agents and Inference Infrastructure](verifiable-evaluation-harness.md)
+- [Building a Reproducible Release Gate for AI Inference Infrastructure](release-gate.md)
+
+### Measurement and hardware
+
+- [From native GPU counters to an auditable energy result](counter-replay.md)
+- [Low-Power and Low-Voltage AI Inference: Opportunities and Measurement Challenges](low-power-inference.md)
+- [Qualifying a Blackwell-class GPU for reproducible inference](blackwell-qualification.md)
+- [Comparing inference efficiency across accelerator architectures](comparing-accelerators.md)
+
+### Useful work and deployment
+
+- [More Intelligence per Watt: Measuring Useful AI Efficiency](intelligence-per-watt.md)
+- [Accounting for failed and unfinished work in an energy benchmark](failed-work-accounting.md)
+- [From GPU Power Telemetry to Qualified-Task Energy Evaluation](telemetry-to-task.md)
+- [Why Faster Inference Is Not Always More Energy Efficient](faster-and-energy.md)
+- [Evaluating Hybrid AI Models for Energy-Efficient Inference](hybrid-inference.md)
+- [Measuring Intelligence Efficiency Across Open Models and AI Accelerators](open-model-frontiers.md)
+
+### Agent traces and policy evaluation
+
+- [Measuring a first response across an agent workflow](cold-start-agent-replay.md)
+- [From Real Agent Traces to Reproducible GPU Inference Benchmarks](agent-trace-benchmarks.md)
+- [From Inference Evaluation to Decision Intelligence: What Reinforcement Learning Can Teach Us](decision-intelligence.md)
+- [Evaluating Useful Intelligence per Joule: From GPU Inference to Policy Decisions](rl-inference-energy.md)
+- [From GPU Execution Traces to Research-Ready AI Infrastructure Datasets](research-ready-datasets.md)
+
 ## Editorial backlog
 
 | Completed public milestone | Proposed follow-up | Evidence required for publication |
