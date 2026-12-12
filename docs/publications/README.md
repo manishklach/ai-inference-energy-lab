@@ -41,6 +41,7 @@ Start with the first article in each group. The remaining articles work through 
 - [Why Faster Inference Is Not Always More Energy Efficient](faster-and-energy.md)
 - [Evaluating Hybrid AI Models for Energy-Efficient Inference](hybrid-inference.md)
 - [Measuring Intelligence Efficiency Across Open Models and AI Accelerators](open-model-frontiers.md)
+- [Architecture-Aware Intelligence Efficiency: Evaluating AI Models Beyond Token Throughput](architecture-aware-efficiency.md)
 
 ### Agent traces and policy evaluation
 
