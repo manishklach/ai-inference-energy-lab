@@ -4,6 +4,7 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Building a Reproducible Release Gate for AI Inference Infrastructure](release-gate.md) | Decide whether a serving change is safe to promote. |
 | [Understanding GPU DVFS](understanding-gpu-dvfs.md) | Relate clock and power observations to inference behavior. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
