@@ -1,5 +1,7 @@
 # AI Inference Energy Lab publications
 
+Read [The Energy Cost of Moving Intelligence](storage-to-silicon.md), a three-part series on storage, KV transfer and residency.
+
 Follow the [ten-part platform reading path](../platform.md) or start with [memory traffic](memory-boundaries.md) and [digital twin validation](prediction-boundaries.md).
 
 These engineering articles explain how to design and interpret inference energy experiments. The existing [public findings](../../README.md#findings-from-gpu-inference-lab) remain the source for the two published case studies. This series adds measurement methods, analytical examples and open research questions.
@@ -72,8 +74,8 @@ Detailed experimental evidence is maintained privately. Selected datasets may be
 
 | Decision | Read in order | Stop condition |
 |---|---|---|
-| Ship a model revision | [Release gate](release-gate.md) → [Frontiers](open-model-frontiers.md) → [Architecture](architecture-aware-efficiency.md) | Missing tasks, invalid baseline or untested placement |
-| Compare accelerators | [Comparison design](comparing-accelerators.md) → [Telemetry](telemetry-to-task.md) → [Verification](verification.md) | Incompatible measurement boundaries or incomplete windows |
-| Evaluate a new policy | [Trace quality](agent-trace-benchmarks.md) → [Decision intelligence](decision-intelligence.md) → [Offline evaluation](rl-inference-energy.md) | Missing alternative actions or assignment probabilities for propensity weighting |
+| Ship a model revision | [Release gate](release-gate.md) â†’ [Frontiers](open-model-frontiers.md) â†’ [Architecture](architecture-aware-efficiency.md) | Missing tasks, invalid baseline or untested placement |
+| Compare accelerators | [Comparison design](comparing-accelerators.md) â†’ [Telemetry](telemetry-to-task.md) â†’ [Verification](verification.md) | Incompatible measurement boundaries or incomplete windows |
+| Evaluate a new policy | [Trace quality](agent-trace-benchmarks.md) â†’ [Decision intelligence](decision-intelligence.md) â†’ [Offline evaluation](rl-inference-energy.md) | Missing alternative actions or assignment probabilities for propensity weighting |
 
 Keep separate records of source integrity, service qualification and measurement support. An authentic failed run can be useful evidence for a deployment decision.
