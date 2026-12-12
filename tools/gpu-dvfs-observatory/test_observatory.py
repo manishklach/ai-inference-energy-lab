@@ -131,6 +131,14 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(r["max_start_gap_ns"],100)
             self.assertEqual(r["field_status"]["sm_mhz"]["ok"],2)
             self.assertIsNone(r["energy_eligible"])
+            a["boot_id"]="11111111-1111-4111-8111-111111111111"
+            b["boot_id"]="22222222-2222-4222-8222-222222222222"
+            write(b)
+            with self.assertRaises(ValueError):
+                coverage(p)
+            b["boot_id"]=a["boot_id"]
+            write(b)
+            self.assertEqual(coverage(p)["samples"],2)
             write(a)
             with self.assertRaises(ValueError):
                 coverage(p)

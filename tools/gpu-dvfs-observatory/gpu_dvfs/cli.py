@@ -103,7 +103,7 @@ def coverage(source):
             for line in stream:
                 row = json.loads(line)
                 fields = row["fields"]
-                device = (row["vendor"], row["device_index"], fields.get("uuid", {}).get("value"))
+                device = (row.get("boot_id"), row["vendor"], row["device_index"], fields.get("uuid", {}).get("value"))
                 start = row["monotonic_ns"]
                 if first is None:
                     identity = device
