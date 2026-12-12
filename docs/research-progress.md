@@ -13,6 +13,12 @@ The public project provides a runnable inference engine and tools for investigat
 | Agent efficiency | [Intermittent service accounting](publications/intermittent.md) | Which inference, waiting and tool intervals belong to a complete task? |
 | Decision intelligence | [Fixed policies and offline evaluation](publications/rl-inference-energy.md) | Which alternative actions have enough evidence for a comparison? |
 
+## Open models and reproducible comparisons
+
+The [open-model research](publications/hybrid-inference.md) asks how service quality changes with context and concurrency. EnergyEval starts with the same input tokens, deadlines and grading rules on each accelerator. A separate verifier can then recompute the outcomes from recorded events. GPU discovery alone does not demonstrate inference. Board telemetry needs time-aligned coverage before it can support a joules-per-qualified-answer estimate.
+
+For [policy research](publications/rl-inference-energy.md), a useful trajectory connects the state visible at dispatch to the action, immediate result and eventual task outcome. Unknown assignment probabilities stay unknown. This limits conclusions about policies that were never tried. The [dataset methodology](publications/research-ready-datasets.md) keeps related runs together, preserves failures and distinguishes replay of saved evidence from fresh execution on another device.
+
 ## What can a reader verify?
 
 | Question | Starting point | Limit |
