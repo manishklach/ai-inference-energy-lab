@@ -2,6 +2,14 @@
 
 How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.
 
+[Research progress](docs/research-progress.md) | [Methods by question](docs/publications/README.md#methods-by-research-question) | [Dataset guides](docs/research-datasets.md) | [Roadmap](docs/research-roadmap.md)
+
+To assess a deployment, [define qualified work](docs/publications/intelligence-per-watt.md), [check the meter](docs/publications/counter-replay.md) and [compare the eligible trade-offs](docs/publications/open-model-frontiers.md). These articles use illustrative examples. The runnable harness and the methods have different evidence requirements.
+
+### How to interpret an incomplete benchmark
+
+[Identify the last verified execution stage](docs/publications/deployment-failure-boundaries.md) before comparing models or hardware. A worked example shows how deployment reliability, answer accuracy and on-time completion use different denominators. It also shows when missing startup energy prevents a whole-run comparison.
+
 ## Research mission
 
 An efficiency claim should identify the work delivered, the energy boundary, and the conditions under which the comparison holds. We study how batching, cache reuse and idle time affect those quantities. The public engine provides a runnable starting point. The research publications explain how to design controls, check outputs and interpret measurements across workloads.
