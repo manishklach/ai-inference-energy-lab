@@ -1,6 +1,6 @@
 # Research progress
 
-**More Intelligence per Watt — measured, verified, and continuously improved.**
+**More Intelligence per Watt â€” measured, verified, and continuously improved.**
 
 The public project provides a runnable inference engine and tools for investigating the work a service delivers within a measurement window. A useful answer needs an output oracle and a deadline. Its energy cost needs a defined electrical boundary and a rule for failed or unfinished requests.
 
@@ -65,3 +65,9 @@ Consider a synthetic open-model comparison. Two fixed scheduling policies each r
 | Which policy questions can we answer? | Reconstruct the dispatch state, constraint, action and subsequent outcome. Keep repeated tasks in the same dataset split. | A controlled comparison of two fixed policies cannot establish the value of an unobserved action. Missing selection probabilities stay unknown. |
 
 An independent reviewer should obtain the public key and expected manifest digest separately, verify the signature, then rebuild the scorecards from original events. A signature alone cannot establish a correct grade. Keep emitted explanations separate from engineering notes and observed actions. None of these provides a complete record of internal computation.
+
+## Reproduce a measurement check
+
+The [offline coverage example](../tools/gpu-dvfs-observatory/README.md#offline-coverage) validates a synthetic capture without a GPU. A successful clock read and an unsupported sensor can occur in the same sample. The output preserves both statuses. It leaves energy eligibility unknown because the file alone cannot establish a complete workload interval.
+
+Use the [evaluation workflows](publications/README.md#evaluation-workflows) to choose the next check. Matching two implementations can establish agreement even when both give a wrong answer. Check each against an independent task oracle.

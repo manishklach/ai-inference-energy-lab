@@ -88,6 +88,40 @@ def export(source,out):
     return dict(samples=count,sha256=checksum.hexdigest())
 
 
+def coverage(source):
+    """Summarize one offline capture without loading a vendor binding."""
+    import tempfile
+    from collections import Counter
+
+    counts = {}
+    first = previous = identity = None
+    longest = None
+    with tempfile.TemporaryDirectory() as name:
+        out = Path(name) / "validated.jsonl"
+        result = export(source, out)
+        with out.open("rb") as stream:
+            for line in stream:
+                row = json.loads(line)
+                fields = row["fields"]
+                device = (row["vendor"], row["device_index"], fields.get("uuid", {}).get("value"))
+                start = row["monotonic_ns"]
+                if first is None:
+                    identity = device
+                    first = start
+                else:
+                    if identity != device or start <= previous or start < end:
+                        raise ValueError("mixed identity or invalid sample sequence")
+                    longest = max(longest or 0, start - previous)
+                previous, end = start, row["end_ns"]
+                for field, reading in fields.items():
+                    counts.setdefault(field, Counter())[reading["status"]] += 1
+    for statuses in counts.values():
+        statuses["absent"] = result["samples"] - sum(statuses.values())
+    return dict(schema="gpu-dvfs-coverage/1", normalized_sha256=result["sha256"],
+                samples=result["samples"], span_ns=end-first, max_start_gap_ns=longest,
+                field_status=counts, energy_eligible=None)
+
+
 def display(row,fmt):
     if fmt!="text":
         print(json.dumps(row,allow_nan=False),flush=True)
@@ -109,12 +143,16 @@ def main(argv=None):
         if name=="monitor":
             q.add_argument("--interval-ms",type=int,default=100)
             q.add_argument("--duration-s",type=float,default=10)
+    commands.add_parser("coverage").add_argument("source",type=Path)
     q=commands.add_parser("export")
     q.add_argument("source",type=Path)
     q.add_argument("output",type=Path)
     q.add_argument("--format",choices=["jsonl"],default="jsonl")
     args=p.parse_args(argv)
     try:
+        if args.command=="coverage":
+            print(json.dumps(coverage(args.source),sort_keys=True))
+            return 0
         if args.command=="export":
             print(json.dumps(export(args.source,args.output)))
             return 0

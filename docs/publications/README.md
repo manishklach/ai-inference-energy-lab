@@ -63,3 +63,13 @@ Start with the first article in each group. The remaining articles work through 
 ## Evidence access
 
 Detailed experimental evidence is maintained privately. Selected datasets may become available under separate research or commercial licensing arrangements. Eligibility, scope and permitted uses are reviewed per request. Describe the measurement domain and intended use without including confidential prompts or customer data. [Request research data](../../README.md#private-evidence-and-access-requests)
+
+## Evaluation workflows
+
+| Decision | Read in order | Stop condition |
+|---|---|---|
+| Ship a model revision | [Release gate](release-gate.md) → [Frontiers](open-model-frontiers.md) → [Architecture](architecture-aware-efficiency.md) | Missing tasks, invalid baseline or untested placement |
+| Compare accelerators | [Comparison design](comparing-accelerators.md) → [Telemetry](telemetry-to-task.md) → [Verification](verification.md) | Incompatible measurement boundaries or incomplete windows |
+| Evaluate a new policy | [Trace quality](agent-trace-benchmarks.md) → [Decision intelligence](decision-intelligence.md) → [Offline evaluation](rl-inference-energy.md) | Missing alternative actions or assignment probabilities for propensity weighting |
+
+Keep separate records of source integrity, service qualification and measurement support. An authentic failed run can be useful evidence for a deployment decision.
