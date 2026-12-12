@@ -71,3 +71,11 @@ An independent reviewer should obtain the public key and expected manifest diges
 The [offline coverage example](../tools/gpu-dvfs-observatory/README.md#offline-coverage) validates a synthetic capture without a GPU. A successful clock read and an unsupported sensor can occur in the same sample. The output preserves both statuses. It leaves energy eligibility unknown because the file alone cannot establish a complete workload interval.
 
 Use the [evaluation workflows](publications/README.md#evaluation-workflows) to choose the next check. Matching two implementations can establish agreement even when both give a wrong answer. Check each against an independent task oracle.
+
+## From a measurement to a claim
+
+The [synthetic research walkthrough](publications/scientific-knowledge.md) connects replay, architecture compatibility, phase boundaries and policy choices. The engine, public methods series and read-only collector provide starting points for independent work. Priorities include distinguishing queue time from runtime execution, testing policy comparisons on independent groups and reporting when a phase is too short for the instrument. A successful replay cannot establish calibration or authorize deployment.
+
+### Publication review
+
+Classify each submission as a method, progress update, approved finding, limitation or open-source example. For a finding, require a scoped claim and reproducible analysis, complete evidence, a confidentiality and IP review, dataset and provider permission, and explicit owner approval for the exact text. Keep restricted material out of public diffs and discussions. A new measurement or changed claim reopens review.
