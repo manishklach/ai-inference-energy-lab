@@ -1,5 +1,7 @@
 # AI Inference Energy Lab
 
+[Execution assurance and synthetic CPU controls](docs/publications/execution-assurance.md)
+
 [Research release candidate and CPU walkthrough](docs/research-release.md)
 
 [Platform guide and CPU example](docs/platform.md) | [Memory traffic](docs/publications/memory-boundaries.md) | [When predictions should abstain](docs/publications/prediction-boundaries.md)
