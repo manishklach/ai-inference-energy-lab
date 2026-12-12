@@ -4,6 +4,7 @@ These engineering articles explain how to design and interpret inference energy 
 
 | Article | Engineering decision |
 |---|---|
+| [Evaluating Hybrid AI Models for Energy-Efficient Inference](hybrid-inference.md) | Test context and concurrency trade-offs with quality controls. |
 | [Understanding GPU DVFS](understanding-gpu-dvfs.md) | Relate clock and power observations to inference behavior. |
 | [How long does a GPU energy measurement need to be?](board-energy.md) | Select a window the telemetry can resolve. |
 | [Choosing a denominator for inference energy](useful-answer.md) | Define which delivered work counts. |
