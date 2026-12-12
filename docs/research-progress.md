@@ -49,3 +49,15 @@ Priority questions are whether a policy still meets deadlines on held-out bursts
 Start with an arrival schedule, an output oracle and service deadlines. Keep failed requests in the service and energy window. Record the configuration decision separately from request outcomes so a future reviewer can tell which policy ran and which alternatives were actually available. A verifier needs the measurement domain, source hashes and a trusted signing identity to reproduce the verdict. The read-only GPU DVFS Observatory supplies device observations where supported. It cannot establish server-inlet joules or label a request as useful.
 
 For an example of throughput and qualified-task energy giving different policy orderings, see [Evaluating Useful Intelligence per Joule](publications/rl-inference-energy.md). The example uses synthetic requests and energy totals. Private archives include service traces, telemetry and unsuccessful trials. Selected access is reviewed for research scope and licensing.
+
+## Reading three independent scorecards
+
+Consider a synthetic open-model comparison. Two fixed scheduling policies each receive ten identical tasks. Nine and eight answers respectively meet both the output rubric and the deadline. Each serving window reports 90 board joules. Dividing by qualified work gives 10 and 11.25 reported board joules per qualified answer. Keep all failed work in each numerator. One pair cannot establish a repeatable advantage.
+
+| Question | Evidence to reconstruct | When to withhold a conclusion |
+|---|---|---|
+| Is the trace complete? | Bind model and tokenizer revisions, arrivals, token IDs, stream timestamps, tool events and terminal outcomes to a signed manifest. | A collector error leaves a gap. An optional explanation channel may be absent without invalidating observed tokens. |
+| What is measured? | Regrade outputs, check coverage, compare integrated power with counter deltas and verify clock alignment. | Agreement between related sensors does not establish physical accuracy. With incomplete coverage, withhold the energy ratios even if service can be graded. |
+| Which policy questions can we answer? | Reconstruct the dispatch state, constraint, action and subsequent outcome. Keep repeated tasks in the same dataset split. | A controlled comparison of two fixed policies cannot establish the value of an unobserved action. Missing selection probabilities stay unknown. |
+
+An independent reviewer should obtain the public key and expected manifest digest separately, verify the signature, then rebuild the scorecards from original events. A signature alone cannot establish a correct grade. Keep emitted explanations separate from engineering notes and observed actions. None of these provides a complete record of internal computation.
