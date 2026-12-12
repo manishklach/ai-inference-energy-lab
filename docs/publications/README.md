@@ -23,6 +23,7 @@ Start with the first article in each group. The remaining articles work through 
 - [Why Inference Evals Must Distinguish Wrong Answers, Missing Evidence, and Corrupted Evidence](failure-or-missing-evidence.md)
 - [Finding the Right AI Evaluation Metrics Through Real Execution Traces](finding-evaluation-metrics.md)
 - [Building a Verifiable Evaluation Harness for AI Agents and Inference Infrastructure](verifiable-evaluation-harness.md)
+- [Where did an inference run fail?](deployment-failure-boundaries.md)
 - [Building a Reproducible Release Gate for AI Inference Infrastructure](release-gate.md)
 
 ### Measurement and hardware

@@ -50,6 +50,10 @@ Start with an arrival schedule, an output oracle and service deadlines. Keep fai
 
 For an example of throughput and qualified-task energy giving different policy orderings, see [Evaluating Useful Intelligence per Joule](publications/rl-inference-energy.md). The example uses synthetic requests and energy totals. Private archives include service traces, telemetry and unsuccessful trials. Selected access is reviewed for research scope and licensing.
 
+## Reliability across the deployment lifecycle
+
+The [deployment failure guide](publications/deployment-failure-boundaries.md) walks through a synthetic fleet example. It separates startup failures from request timeouts and shows how a change in measurement boundaries affects energy per qualified answer. Detailed operational traces remain private. See [evidence access](../README.md#private-evidence-and-access-requests) for research inquiries.
+
 ## Reading three independent scorecards
 
 Consider a synthetic open-model comparison. Two fixed scheduling policies each receive ten identical tasks. Nine and eight answers respectively meet both the output rubric and the deadline. Each serving window reports 90 board joules. Dividing by qualified work gives 10 and 11.25 reported board joules per qualified answer. Keep all failed work in each numerator. One pair cannot establish a repeatable advantage.
