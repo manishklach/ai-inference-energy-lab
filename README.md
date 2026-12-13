@@ -59,6 +59,12 @@ Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second
 
 [Prepare the RTX 3090 traffic study](docs/rtx-public-01.md) · Includes a CPU rehearsal and independent verifier. No physical trace bundle is distributed here.
 
+## Can we trust the power reading?
+
+Two signals from one GPU can agree and still leave a scheduling decision unresolved. We ask three separate questions. **Is the run valid? How accurate is the meter? Can it resolve the difference between policies?**
+
+[**Independent board-power validation · experiment and equipment shortlist**](docs/board-power-validation.md) describes a proposed comparison of GPU telemetry against electrical measurements at the slot and all auxiliary inputs. Candidates include Quarch, Powenetics, NVIDIA PCAT and Yokogawa. This work is unfunded. No external calibration result is claimed.
+
 ## Research at a Glance
 
 | Evidence | What it covers |

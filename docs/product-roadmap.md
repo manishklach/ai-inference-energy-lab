@@ -18,7 +18,7 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 
 ## From measurement to optimization
 
-1. **Measurement.** Reconstruct qualification with EnergyEval and check native sensor availability with GPU Observatory. Require device and window alignment.
+1. **Measurement.** Use [independent board validation](board-power-validation.md) to establish the accuracy and comparison limits of GPU telemetry before relying on close rankings. Reconstruct qualification with EnergyEval and check native sensor availability with GPU Observatory. Require device and window alignment.
 2. **Understanding.** Investigate kernel overlap, memory placement and failed attempts before assigning a cause. Measure instrumentation overhead.
 3. **Scientific evidence.** Preserve inputs, output criteria and rejected measurements. Add independent replay and human calibration for new task families.
 4. **Discovery.** Evaluate whether Research Intelligence can select a useful experiment on held-out cases. A deterministic suggestion is not evidence of learning.
