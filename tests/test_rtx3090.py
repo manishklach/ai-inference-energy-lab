@@ -26,7 +26,7 @@ class Replay(unittest.TestCase):
         schedule = AUDIT["SEQUENCE"][i]
         p = freeze(schedule, protocol)
         clock = Virtual()
-        clock.t = 10**9 + i * 20 * 10**9
+        clock.t = 10**9 + i * 24 * 10**9
         t = run(p, Fixture(clock, p), clock, SyntheticMeter(clock))
         t["inputs"] = [AUDIT["prompt"](n, protocol) for n in range(9)]
         t["runtime"] = dict(
@@ -72,6 +72,69 @@ class Replay(unittest.TestCase):
             b"GPU-private", (self.review / str(i) / "trace.json").read_bytes()
         )
         return public
+
+    def test_guard_replay(self):
+        from energybench.guard import analyze
+        from energybench.protocol import MS, encode
+        from tools.replay_guard import replay
+
+        version = "RTX-PUBLIC-02"
+        pins = [self.make(i, protocol=version) for i in range(9)]
+        pin = save(
+            self.review / "index.json",
+            dict(protocol=version, driver="555.1", source="a" * 40, windows=pins),
+        )
+        save(self.root / "audit.json", AUDIT["audit"](self.review, pin))
+        save(self.root / "environment.json", dict(board=dict(uuid="GPU-private")))
+        for i in range(9):
+            folder = self.root / str(i)
+            raw = folder / "raw"
+            raw.mkdir()
+            for f in folder.glob("*.json"):
+                f.rename(raw / f.name)
+            save(
+                folder / "receipt.json",
+                dict(
+                    original=sha((raw / "manifest.json").read_bytes()), review=pins[i]
+                ),
+            )
+            trace = json.loads((raw / "trace.json").read_bytes())
+            end = trace["meter"]["end_ns"]
+            samples = []
+            counters = []
+            for ms in range(20, 4001, 20):
+                t = end + ms * MS
+                samples.append(
+                    dict(
+                        entry_ns=t, exit_ns=t, monotonic_ns=t, status=0, power_mw=10000
+                    )
+                )
+                if ms in (500, 1000, 2000, 4000):
+                    counters.append(
+                        dict(offset_ms=ms, entry_ns=t, exit_ns=t, mj=180987 + 10 * ms)
+                    )
+            guard = dict(
+                protocol="RTX-PUBLIC-03",
+                samples=samples,
+                counters=counters,
+                error=None,
+                uuid="GPU-private",
+                trace_sha256=sha(encode(trace)),
+            )
+            save(raw / "guard.json", guard)
+            save(folder / "diagnostic.json", analyze(trace, guard))
+        inventory = save(
+            self.root / "inventory.json",
+            {
+                f.relative_to(self.root).as_posix(): sha(f.read_bytes())
+                for f in self.root.rglob("*")
+                if f.is_file()
+            },
+        )
+        self.assertAlmostEqual(replay(self.root, inventory)["even"]["median_j"], 0)
+        (raw / "guard.json").unlink()
+        with self.assertRaises(ValueError):
+            replay(self.root, inventory)
 
     def test_second_protocol(self):
         version = "RTX-PUBLIC-02"

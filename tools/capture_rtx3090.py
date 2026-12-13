@@ -77,7 +77,7 @@ def candidate(raw, out, pin, uuid, schedule, offset=0, protocol="RTX-PUBLIC-01")
     return public_pin
 
 
-def capture(root, protocol):
+def capture(root, protocol, guard=False):
     require(
         platform.system() == "Linux" and sys.version_info[:2] == (3, 12),
         "Linux CPython 3.12 required",
@@ -166,6 +166,7 @@ def capture(root, protocol):
                     "qwen-metered",
                     "--device",
                     "0",
+                    *(["--guard"] if guard else []),
                 ],
                 stdout=stdout,
                 stderr=stderr,
@@ -179,6 +180,14 @@ def capture(root, protocol):
                 first.get("meter") and first["meter"]["samples"], "missing first window"
             )
             offset = first["meter"]["samples"][0]["entry_ns"]
+        if guard:
+            from energybench.guard import analyze
+
+            extra = json.loads((raw / "guard.json").read_bytes())
+            save(
+                folder / "diagnostic.json",
+                analyze(json.loads((raw / "trace.json").read_bytes()), extra),
+            )
         pins.append(
             candidate(
                 raw, review / str(i), pin, board["uuid"], schedule, offset, protocol
@@ -205,12 +214,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("--protocol", choices=list(AUDIT["PINS"]), default="RTX-PUBLIC-01")
+    p.add_argument("--guard", action="store_true")
     args = p.parse_args()
+    require(not args.guard or args.protocol == "RTX-PUBLIC-02", "guard requires 02")
     os.umask(0o077)
     root = args.root.resolve()
     root.mkdir()
     try:
-        capture(root, args.protocol)
+        capture(root, args.protocol, args.guard)
     except Exception as exc:
         save(root / "stop.json", dict(error=type(exc).__name__, message=str(exc)))
         raise
