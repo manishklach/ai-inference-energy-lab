@@ -2,6 +2,14 @@
 
 **[Start with the executable benchmark](../traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
 
+## Three reading paths
+
+* **Model developers** — [Release gate](release-gate.md) joins [useful work](useful-answer.md) to [verification](verification.md). Proposed case study asks when faster decoding changes the answer.
+* **Operators** — [Failure replay](../gpu-failure-intelligence.md) is the worked example for [failed work](failed-work-accounting.md) and [startup boundaries](deployment-failure-boundaries.md). Proposed case study follows one failed request through a retry and an idle tail.
+* **Accelerator teams** — [Memory boundaries](memory-boundaries.md) and [storage paths](storage-to-silicon.md) support one proposed study separating KV transfers from kernel time.
+
+Use these as entry points. The linked essays retain their original citations. Each proposal needs releasable evidence before publication.
+
 [Evaluation principles](../evaluation-principles.md) | [From task contract to an efficiency claim](../evaluation-methodology.md)
 
 [Which inference traces belong in a training set?](scientific-training.md)

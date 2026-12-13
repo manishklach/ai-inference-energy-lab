@@ -6,6 +6,18 @@
 
 The 100× ambition concerns scientific reach, reproducibility, adoption and potential business value. It is not a measured speedup. Each row moves forward only when its evidence gate passes. The current column spans the research program. Consult the capability map for public distribution.
 
+## Decisions the roadmap should support
+
+| Audience | First decision | Evidence required before expanding |
+|---|---|---|
+| AI laboratories | Ship a new model revision? | Frozen tasks, human feedback on unseen families, adjudication, numerical comparisons and uncertainty on false accepts |
+| Inference providers | Change a scheduler or placement policy? | [Failure accounting](gpu-failure-intelligence.md), idle-inclusive energy, latency tails, thermal stability and matched reliability controls |
+| Accelerator designers | Invest in a different memory path? | Direct phase boundaries, kernel traces, cache counters, transfer controls and replicated hardware evidence |
+
+The same evidence gates apply to all three. Autonomous research starts with offline diagnosis and human review. A proposed experiment still requires authorization. A ranked list is not evidence of policy learning.
+
+## Implementation dependencies
+
 |Workstream|Current → next deliverable|Medium term → direction|Dependency and gate|Distribution|
 |---|---|---|---|---|
 |A EnergyEval|Task graders and qualified traffic → broader prompts and human calibration|Cross-runtime evaluation → shared standard|Held-out families, reviewer disagreement and false accept rates|Public examples, restricted labels|

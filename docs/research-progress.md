@@ -6,6 +6,31 @@
 
 [Methods and CPU walkthrough](research-release.md)
 
+## Counting the research subset
+
+Snapshot at research revision `f8b6270` on 13 December 2026. This is a restricted-source aggregate, not a public replication or the lifetime size of the lab. Selection was by evidence format. The training inventory includes memory-window records and a separate host-buffer restoration request series. Count distinct experiment keys and cross-check against distinct provider allocations. Retries and repeated samples do not create independent boards.
+
+| Unit | Included | Interpretation |
+|---|---:|---|
+| Experiment IDs / separate GPU leases | 6 / 6 | RTX 3090, H200 and MI300X. A later lease may reuse a board. Other research including B300 falls outside this selection |
+| Model IDs / workload labels | 2 / 7 | Qwen3-0.6B and Nemotron 3 Nano 4B. Labels distinguish burst, open, serial, staggered, smoke, padded sum and a 64-request workload |
+| Window verdicts | 70 | 6 pass, 56 fail, 8 matching warmups. A failed window is neither a failed allocation nor a count of incorrect answers |
+| Energy status of the same 70 | 37 consistent, 25 invalid, 8 unavailable | Internal meter checks do not establish calibration or task qualification |
+| Request rows | 100 | One separate experiment. Do not add windows to request counts |
+| Companion CPU trials | 72 | Six blocks of twelve processes on one EC2 host, outside the GPU totals |
+
+Independent recount requires access to the versioned research inventory. Its source matrix SHA-256 is `48a00422f14d036bfa1954085078449328d598794360ccb89c697e4dd83a4f4a`. The digest identifies bytes and conveys no permission to distribute them. See [access conditions](../README.md#private-evidence-and-access-requests).
+
+## Five research findings
+
+| Observation or inference | What it changes | Evidence boundary |
+|---|---|---|
+| A shared prefix alone cannot establish numerical equivalence | Compare every generated ID and finish reason with the uncached path. Keep priming separate from service | [Cache accounting](publications/prefix-caching.md). Methodological conclusion, no cross-runtime guarantee |
+| Spacing raised per-answer board energy by 9.1% in one fixed-window comparison | Include the idle tail and check follower TTFT before choosing bursts | [RTX 3090 summary](../README.md#findings-from-gpu-inference-lab). Three windows per schedule on one board, restricted originals |
+| KV restoration time alone cannot identify the bandwidth bottleneck | Separate allocation, host copies and device transfer. Measure actual traffic before assigning a cache cause | [Memory boundaries](publications/memory-boundaries.md). Analytical limit, no physical link-energy estimate |
+| First touch and reuse answer different readiness questions | Report initialization separately and amortize only across demonstrated reuse. Lower setup latency leaves CPU and system energy open | [Storage path](publications/storage-to-silicon.md). Experimental design implication, no general speedup claim |
+| A complete response can lack usable energy evidence | Retain the service result and abstain on joules if coverage fails | [Failure controls](gpu-failure-intelligence.md) and the aggregate above. Synthetic replay cannot validate a meter |
+
 ## Methods review, December 2026
 
 The [CPU example](platform.md) checks a synthetic telemetry capture, including clock continuity. The coverage checker includes a cross-boot rejection test. The [memory](publications/memory-boundaries.md) and [prediction](publications/prediction-boundaries.md) exercises show why traffic and generalization can remain unidentified. Neither establishes measured savings. For previously released findings see the [public summaries](../README.md#findings-from-gpu-inference-lab).
