@@ -26,6 +26,44 @@ flowchart TD
   R -.-> E
 ```
 
+## Human guidance and learning
+
+People define the task, unacceptable errors and scientific objective. Reviewers help establish a reference, independent checks establish which claims the evidence supports, and humans remain responsible for any intervention. This diagram shows the intended progression. Dashed paths need additional validation or implementation. See [readiness and controls](autonomous-research.md#learning-readiness).
+
+```mermaid
+flowchart TD
+  H[Human expertise] --> O[Task and scientific objective]
+  O --> L[Blinded feedback and reference labels]
+  L --> C[Evaluator calibration]
+  C --> E[EnergyEval and independent verification]
+  E --> V[Scoped scientific evidence]
+  V --> S[Scientific Data Platform]
+  S -.-> D[Digital Twin with abstention]
+  V --> R[Research Intelligence]
+  V --> P[EnergyPilot]
+  D -.-> R
+  D -.-> P
+  H --> Q[Expert priorities and preferences]
+  Q --> R
+  Q --> P
+  R --> X[Experiment selection]
+  P --> Y[Candidate optimization policy]
+  X --> A{Human authorization}
+  Y --> A
+  A -->|Granted| B[Controlled outcomes]
+  A -->|Denied| Z[Stop]
+  B --> I[Independent verification and human review]
+  I --> G{Rights and reward evidence sufficient}
+  G -->|No| N[Retain evidence and abstain]
+  G -.->|Yes| T[Eligible learning data]
+  T -.-> M[Active learning or Bayesian design]
+  M -.-> K[Bandits or constrained RL]
+  K -.-> U[Candidate policy update]
+  U -.-> I
+```
+
+A Digital Twin prediction can motivate a test. Only measured outcomes within a declared boundary can support a physical claim. Any learned candidate returns to review and needs new authorization before a controlled intervention.
+
 ## Scientific execution
 
 ```mermaid
