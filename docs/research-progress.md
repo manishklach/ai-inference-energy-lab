@@ -1,5 +1,7 @@
 # Research progress
 
+**[Start with the executable benchmark](traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
+
 **More Intelligence per Watt — measured, verified, and continuously improved.**
 
 The public project provides a runnable inference engine and tools for investigating the work a service delivers within a measurement window. A useful answer needs an output oracle and a deadline. Its energy cost needs a defined electrical boundary and a rule for failed or unfinished requests.

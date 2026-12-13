@@ -1,5 +1,7 @@
 # Research roadmap
 
+**[Start with the executable benchmark](traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
+
 | Pillar | Question | First reproducible artifact |
 |---|---|---|
 | Measurement science | What does an instrument resolve? | Clock-aligned window and independent replay |

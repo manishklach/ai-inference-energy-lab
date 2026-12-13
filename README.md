@@ -16,6 +16,19 @@ To assess a deployment, [define qualified work](docs/publications/intelligence-p
 
 An efficiency claim should identify the work delivered, the energy boundary, and the conditions under which the comparison holds. We study how batching, cache reuse and idle time affect those quantities. The public engine provides a runnable starting point. The research publications explain how to design controls, check outputs and interpret measurements across workloads.
 
+## Run the CPU benchmark
+
+With Python 3.10+ in a clean virtual environment, run these commands once from the repository root.
+
+~~~sh
+python -m pip install .
+energy-bench freeze bursts plan.json
+energy-bench run plan.json trial
+python -I tools/audit_traffic.py trial
+~~~
+
+Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release candidate and hardware limits](docs/RELEASE-0.2.0rc1.md).
+
 ## Technical capabilities
 
 | Component | What you can do here |
@@ -23,7 +36,7 @@ An efficiency claim should identify the work delivered, the energy boundary, and
 | Inference engine | Run the compact BF16 Qwen3 decoder with continuous batching, packed prefill, reusable KV slots and Triton kernels. |
 | Local benchmark harness | Submit one prompt per line as a burst and measure aggregate output tokens/s, median time to first token and the p99 inter-token gap at the caller. |
 | Board telemetry | On a supported NVIDIA GPU, enable NVML counter reads around the burst to report GPU-board joules, mean watts and joules per completed answer. |
-| Research methods | Use the publications to design matched comparisons and assess output parity, energy attribution and useful-answer criteria. The CLI reports completion; a task-specific evaluator determines whether an answer qualifies. |
+| Research methods | Use the publications to design matched comparisons and assess output parity, energy attribution and useful-answer criteria. The traffic CLI grades exact answers and service deadlines. The legacy burst CLI reports completion. |
 
 
 ## GPU Hardware Research Tools
@@ -35,6 +48,8 @@ An efficiency claim should identify the work delivered, the energy boundary, and
 The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
 
 ## Findings from GPU Inference Lab
+
+These are historical summaries. The open benchmark demonstrates the arrival patterns with a different workload. Its synthetic results cannot verify the historical measurements.
 
 GPU Inference Lab is the private research project behind this engine. It also studies other inference runtimes. Two experiments illustrate why we measure energy, streaming latency, and output correctness together.
 
@@ -52,14 +67,7 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 
 ## Research roadmap
 
-1. **Make meter assumptions reproducible.** Develop a synthetic example that reconstructs joules from irregular power samples and shows how endpoint coverage changes the estimate.
-2. **Connect energy to service behavior.** Document an openly shareable arrival schedule with explicit queue, completion and idle-tail boundaries so readers can compare joules per answer at a stated latency target.
-3. **Test claim verification.** Build an example where the energy arithmetic is correct but an incomplete answer makes the efficiency comparison ineligible.
-4. **Connect workload evidence to accelerator design.** Explore how prefix reuse and memory capacity affect cache payback using illustrative inputs or separately approved measurements.
-
-5. **Validate DVFS telemetry across deployments.** Compare native readouts on an exclusive device and a partition, quantify collection overhead, and check output parity across matched workload runs.
-
-The [publication backlog](docs/publications/README.md#editorial-backlog) ties these planned examples to existing public artifacts and identifies the evidence each needs.
+The [traffic benchmark](docs/traffic.md) and [independent example audit](tools/audit_traffic.py) are executable. Next steps are [vendor validation](tools/gpu-dvfs-observatory/VALIDATION.md), a rights-cleared physical evidence bundle, and independent replication. See the [roadmap](docs/research-roadmap.md) for open questions.
 
 ## Private evidence and access requests
 

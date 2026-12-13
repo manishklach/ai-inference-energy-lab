@@ -1,5 +1,7 @@
 # AI Inference Energy Lab publications
 
+**[Start with the executable benchmark](../traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
+
 These engineering articles explain how to design and interpret inference energy experiments. The existing [public findings](../../README.md#findings-from-gpu-inference-lab) remain the source for the two published case studies. This series adds measurement methods, analytical examples and open research questions.
 
 | Article | Engineering decision |
