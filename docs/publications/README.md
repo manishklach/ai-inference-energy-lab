@@ -1,5 +1,9 @@
 # AI Inference Energy Lab publications
 
+**Methods v1.0.0-rc.1** | [Discovery exercise](../publications/discovery.md) | [Release guide](../research-release.md)
+
+A worked example connecting task evidence, host initialization and deployment decisions.
+
 [Evaluation principles](../evaluation-principles.md) | [From task contract to an efficiency claim](../evaluation-methodology.md)
 
 [Which inference traces belong in a training set?](scientific-training.md)

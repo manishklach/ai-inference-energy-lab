@@ -1,5 +1,9 @@
 # From useful answers to energy decisions
 
+**Methods v1.0.0-rc.1** | [Discovery exercise](publications/discovery.md)
+
+Use a clean checkout of the candidate with Python 3.11. No installation or device is needed for this exercise. Run python tools/discovery_example.py from the root. Expect REJECT, ABSTAIN and REPLICATE. Run python -m unittest discover -s tools/gpu-dvfs-observatory for the adapter controls. The new exercise reuses the existing synthetic quality, meter and comparison examples. No data migration is required.
+
 Public methods release candidate · December 2026 · Pending owner review
 
 **More Intelligence per Watt — measured, verified, and continuously improved.** The 100× vision is a research target. A defensible multiplier requires matching task difficulty, quality, deadlines and energy boundaries across independently repeated workloads. We have no 100× result to announce.

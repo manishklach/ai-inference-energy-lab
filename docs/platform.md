@@ -1,5 +1,9 @@
 # From a benchmark to a deployment decision
 
+**Methods v1.0.0-rc.1** | [Discovery exercise](publications/discovery.md) | [Release guide](research-release.md)
+
+The Discovery Engine is a research prototype. EnergyEval checks the task, execution assurance checks coverage and a read-only EnergyPilot proposal names the next comparison. The public example simulates this decision without a controller.
+
 *Public methods map 1.0. The names below describe research responsibilities. The public checkout ships an inference harness and read-only Observatory. It does not ship a hosted decision service or an optimizer.*
 
 A faster batch is useful only if the right answers arrive on time. When a rollout fails, a reviewer needs to know which inputs were attempted, which answers qualified, which measurements were valid and which change to test next.

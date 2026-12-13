@@ -1,5 +1,9 @@
 # Research progress
 
+**Methods v1.0.0-rc.1** | [Discovery exercise](publications/discovery.md) | [Release guide](research-release.md)
+
+The synthetic exercise covers wrong answers, missing endpoints and replication decisions. Customer deployment and physical validation remain open.
+
 [Research release candidate and CPU walkthrough](research-release.md)
 
 ## Methods review, December 2026

@@ -1,5 +1,9 @@
 # Research roadmap
 
+**Methods v1.0.0-rc.1** | [Discovery exercise](publications/discovery.md) | [Release guide](research-release.md)
+
+Next, test prediction error across independent allocations and require a complete meter window before ranking fixed policies.
+
 [Research release candidate and CPU walkthrough](research-release.md)
 
 ## From observation to controlled changes

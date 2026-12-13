@@ -1,5 +1,9 @@
 # AI Inference Energy Lab
 
+**Methods v1.0.0-rc.1** | [Discovery exercise](docs/publications/discovery.md) | [Release guide](docs/research-release.md)
+
+Try the five-minute CPU exercise before evaluating a deployment.
+
 ## How We Evaluate Useful Intelligence
 
 Define success for the application, validate the evaluator against independent human judgments and keep uncertainty visible. Report task quality and service separately from energy. Each comparison should be reproducible from its contract and evidence.
