@@ -68,6 +68,17 @@ class Cases(unittest.TestCase):
         self.assertEqual(len(t["requests"][2]["tokens"]), 1)
         self.assertIsNone(r["eligible_j"])
 
+    def test_exact_agreement_boundary(self):
+        plan, trace = self.exercise()
+        meter = trace["meter"]
+        meter["end_mj"] = 162000
+        for sample in meter["samples"]:
+            sample["power_mw"] = 9900
+        # 9.9 W x 18 s = 178.2 J, exactly 110% of 162 J.
+        self.assertEqual(evaluate(plan, trace)["eligible_j"], 162)
+        meter["end_mj"] -= 1
+        self.assertIsNone(evaluate(plan, trace)["eligible_j"])
+
     def test_energy_controls(self):
         for mutation in [
             lambda m: m.update(end_mj=0),

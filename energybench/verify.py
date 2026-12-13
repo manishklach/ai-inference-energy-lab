@@ -1,6 +1,7 @@
 """Offline reconstruction from event evidence. No inference or device imports."""
 
 import argparse, json
+from fractions import Fraction
 from pathlib import Path
 from .protocol import MS, EOS, require, encode, sha, validate
 
@@ -59,18 +60,18 @@ def measurement(trace):
             require(0 < t - s <= 250 * MS, "cadence")
             lo, hi = max(start, s), min(end, t)
             if lo < hi:
-                avg = p + (q - p) * ((lo - s) + (hi - s)) / (2 * (t - s))
-                integral += avg * (hi - lo) / 1e12
+                avg = p + Fraction((q - p) * (lo + hi - 2 * s), 2 * (t - s))
+                integral += avg * (hi - lo) / 10**12
                 left, right = max(lo, tail_start), min(hi, tail_end)
                 if left < right:
                     avg = p + (q - p) * ((left - s) + (right - s)) / (2 * (t - s))
                     tail += avg * (right - left) / 1e12
-        counter = (b - a) / 1000
-        require(abs(integral - counter) <= 0.1 * counter, "disagreement")
+        counter = Fraction(b - a, 1000)
+        require(10 * abs(integral - counter) <= counter, "disagreement")
         return dict(
             status="CONSISTENT",
-            joules=counter,
-            integrated_j=round(integral, 9),
+            joules=float(counter),
+            integrated_j=round(float(integral), 9),
             tail_integral_j=round(tail, 9),
         )
     except (KeyError, TypeError, ValueError, OverflowError) as exc:
