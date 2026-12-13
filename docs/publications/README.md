@@ -1,5 +1,7 @@
 # AI Inference Energy Lab publications
 
+Read [The Energy Cost of Moving Intelligence](storage-to-silicon.md), a three-part series on storage, KV transfer and residency.
+
 Follow the [ten-part platform reading path](../platform.md) or start with [memory traffic](memory-boundaries.md) and [digital twin validation](prediction-boundaries.md).
 
 These engineering articles explain how to design and interpret inference energy experiments. The existing [public findings](../../README.md#findings-from-gpu-inference-lab) remain the source for the two published case studies. This series adds measurement methods, analytical examples and open research questions.
