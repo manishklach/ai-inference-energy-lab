@@ -1,5 +1,7 @@
 # GPU DVFS Observatory research guide
 
+[Electrical and thermal observability](../tools/gpu-dvfs-observatory/OPERATING.md) includes offline fixtures and read-only diagnostics. Next gate is matched hardware validation of sensor scope, cadence and overhead.
+
 [Install and run](../tools/gpu-dvfs-observatory/README.md). Select a vendor-visible device index and record its UUID. In shared or partitioned deployments, document which device, partition or socket a sensor covers.
 
 | Field | NVIDIA NVML | AMD SMI |

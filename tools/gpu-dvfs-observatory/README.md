@@ -1,5 +1,7 @@
 # GPU DVFS Observatory
 
+[Electrical and thermal observability](OPERATING.md) includes offline fixtures and read-only diagnostics. Next gate is matched hardware validation of sensor scope, cadence and overhead.
+
 Inspect clocks, operating state, power and sensor availability for a selected GPU. Python 3.10+, MIT license. From the repository root, install with `python -m pip install './tools/gpu-dvfs-observatory[nvidia]'` for NVIDIA. For AMD, install AMD SMI using the instructions for the installed ROCm release and install `./tools/gpu-dvfs-observatory` in the same Python environment. The supported research target is a Linux host with vendor drivers. CPU tests require neither binding.
 
     gpu-dvfs inspect --vendor nvidia --device 0

@@ -1,5 +1,7 @@
 # Product roadmap
 
+[Electrical and thermal observability](../tools/gpu-dvfs-observatory/OPERATING.md) includes offline fixtures and read-only diagnostics. Next gate is matched hardware validation of sensor scope, cadence and overhead.
+
 [Current evidence](product-capabilities.md) · [Scientific questions](research-roadmap.md) · [Product directions](product-strategy.md)
 
 The 100× ambition concerns scientific reach, reproducibility, adoption and potential business value. It is not a measured speedup. Each row moves forward only when its evidence gate passes. The current column spans the research program. Consult the capability map for public distribution.
