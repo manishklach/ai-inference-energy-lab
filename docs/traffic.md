@@ -35,6 +35,8 @@ For bursts, TTFTs are 300, 700 and 1100 ms within each group. Only the first qua
 
 ## Prospective NVIDIA protocol
 
+[RTX-PUBLIC-01](rtx-public-01.md) automates all nine windows with a separate CPU auditor. The command below runs one window only.
+
 Use the [pinned Linux GPU setup](../README.md#run-on-an-nvidia-gpu) after installing the root package. Choose an exclusive device. Tokenization, load, a greeting and two seconds of rest precede measurement. Run each schedule in a fresh process using the same visible ordinal. The capacity is one, with natural EOS and a maximum of 128 tokens.
 
 ~~~sh
