@@ -4,7 +4,7 @@
 
 An open-source research platform for measuring how models, inference systems and accelerators turn electricity into **correct answers delivered on time**. A faster run can miss deadlines or change an answer. We count the energy spent on failures and idle time, too.
 
-[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#findings-from-gpu-inference-lab) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
+[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#what-weve-discovered) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
 
 ## Who Is This Research For?
 
@@ -42,7 +42,25 @@ The full 18-second window includes idle time. Divide 180 simulated joules by the
 
 ## Research at a Glance
 
-An [audited subset](docs/research-progress.md#counting-the-research-subset) covers six GPU leases across three accelerator types. The [historical summaries](#findings-from-gpu-inference-lab) explain how scheduling and numerical correctness changed the result. The CPU example reproduces the accounting method with synthetic data.
+| Evidence | What it covers |
+|---|---|
+| Historical research | RTX 3090, H200, B300 and MI300X studies of startup, serving, memory and failures. There is no verified lifetime total here. |
+| [Audited selection](docs/research-progress.md#counting-the-research-subset) | **6 leases · 3 accelerator types · 2 checkpoints · 7 workload labels**. The inventory separates 70 window records from 100 request records and 72 CPU-only process trials. |
+| [Public replay](examples/traffic) | Anyone can check every deadline, the output oracle and simulated energy arithmetic above. The physical archives remain private. |
+
+## What We've Discovered
+
+We started by measuring electricity per answer. That measure rewards fast wrong answers unless we check the work. It also hides when a scheduler moves costs into a queue or when the meter misses part of a run.
+
+These are **historical summaries**. The [evidence guide](docs/research-progress.md#five-research-findings) separates each observation from the public checks you can run.
+
+| Question | Observation and decision |
+|---|---|
+| When does idle time matter? | [RTX 3090](#findings-from-gpu-inference-lab) spacing raised board energy per completed answer by 9.1% versus back-to-back arrivals. Bursts reduced that cost but followers waited. Compare the whole window and user latency together. |
+| Can faster verification change output? | On [two MI300X prompts](#findings-from-gpu-inference-lab), parallel draft verification changed a close token choice. Serial checks restored exact output at a throughput cost. Check token IDs before celebrating speed. |
+| What does a decode step cost? | [H200 ENERGY-07](docs/research-progress.md#phase-boundaries) separated full prompt processing from one fixed-depth decode step. Prompt energy exceeded single-step energy on that placement. Neither unit prices a complete answer. |
+| Does buffer reuse remove all setup cost? | [Host initialization](docs/research-progress.md#memory-placement) varied with CPU thread count in H200 tests. Time setup and restoration separately before attributing a delay to GPU memory. |
+| When should we withhold a comparison? | [H200 ENERGY-06](docs/research-progress.md#an-incomplete-comparison) lost required diagnostic coverage before completing both orders. Successful early windows could not rescue the comparison. |
 
 ## Platform examples and limits
 
@@ -99,7 +117,7 @@ The [inference energy series](docs/publications/README.md) covers board telemetr
 
 These are historical summaries. The open benchmark demonstrates the arrival patterns with a different workload. Its synthetic results cannot verify the historical measurements.
 
-GPU Inference Lab is the private research project behind this engine. It also studies other inference runtimes. Two experiments illustrate why we measure energy, streaming latency, and output correctness together.
+The figures below come from two studies in the private research program. The second uses a different runtime. Comparing their speeds would mix hardware, models and workloads.
 
 ### RTX 3090 · What does idle time cost?
 
@@ -111,7 +129,7 @@ A warmed Qwen3-0.6B worker answered the same nine requests in each 18-second win
 
 ![Code throughput in the instrumented MI300X experiment: target only 222.1 tok/s, GPU drafting 151.7, and GPU drafting with serial verification 97.6.](docs/verification-speed.png)
 
-In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 0.5B drafter. At code token 205 and prose token 133, two next-token scores were close enough that verifying several draft positions together reversed their ranking. Verifying one position at a time restored the target-only scores. Across CPU and GPU drafting, **all 12 patched answers matched all 512 target-only tokens**; default verification matched 0 of 12. The graph shows the code prompt with GPU drafting, using medians from three instrumented runs. The exactness result covers these two prompts.
+In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 0.5B drafter. At code token 205 and prose token 133, two next-token scores were close enough that verifying several draft positions together reversed their ranking. Verifying one position at a time restored the target-only scores. Across CPU and GPU drafting, **all 12 patched answers matched all 512 target-only tokens**. Default verification matched 0 of 12. The graph shows the code prompt with GPU drafting, using medians from three instrumented runs. The exactness result covers these two prompts.
 
 ## Research roadmap
 
