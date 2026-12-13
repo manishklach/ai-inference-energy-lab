@@ -2,34 +2,18 @@
 
 **AI Inference Power & Energy Lab** · [Capability evidence](product-capabilities.md) · [Product roadmap](product-roadmap.md) · [Strategy](product-strategy.md)
 
-Follow a proposed scheduler change. Would it use less energy by keeping the GPU busy, or simply make users wait longer? The first path tests the accounting on a CPU. The second shows what a physical comparison would need. Status labels refer to public capabilities.
+[Start with the platform diagram](../README.md#research-mission). For a scheduler comparison, trace one offered request from its scheduled arrival through queueing, the returned tokens and the deadline decision. Then widen the boundary to the entire meter window. A shared interval belongs in the numerator once, even if several requests were active.
 
-```mermaid
-flowchart TD
-  L["AI Inference Power & Energy Lab"] --> T["Model task + output oracle + deadlines"] --> E["EnergyEval • limited to tested tasks"]
-  E --> B["Scientific Data Platform<br/>experimental bundle format"]
-  B --> V["Independent replay<br/>verified on CPU fixture"]
-  V --> R["Research Intelligence<br/>experimental diagnosis"]
-  R -.-> H["Human review of next test"]
-  H -.-> D["Digital Twin<br/>blocked on validation"]
-  H -.-> P["EnergyPilot<br/>planned shadow comparison"]
-  D -.-> P
-```
+| Data path | Working boundary | Missing connection |
+|---|---|---|
+| Workload → execution → EnergyEval | The CPU fixture produces a task plan, trace and report. The Qwen path needs a compatible NVIDIA environment. | Additional quality oracles require validation against the intended consumer. |
+| GPU Observatory → physical context | Read-only native status, clocks, temperature and power where exposed | Establish board identity, clock alignment and overhead before joining an external capture. The metered traffic path uses its own NVML window. |
+| Kernel and Memory Intelligence → explanation | Synthetic overlapping intervals and a cache implementation | Require physical counters to distinguish queueing, occupancy, traffic and locality. |
+| Failure Intelligence → accounting | Separate synthetic attempt and partial-cost audit | No automatic join with traffic energy. Deduplicate attempts and overlapping boundaries first. |
+| Scientific Data Platform → replay | Pinned fixture and trace manifest | A pin cannot establish provenance without a trusted channel. Physical distribution needs rights review. |
+| Research Intelligence → optimization | Offline fixture diagnosis | Validate a Digital Twin on independent groups before using predictions. EnergyPilot recommendations require review and a reversible experiment. |
 
-```mermaid
-flowchart TD
-  G["GPU execution"] --> O["GPU Observatory<br/>limited sensor validation"]
-  G -.-> K["Kernel Intelligence<br/>verified interval math only"]
-  G -.-> M["Memory Intelligence<br/>experimental"]
-  F["Failed attempts"] --> I["Failure Intelligence<br/>verified synthetic audit"]
-  O -.-> J["Match clocks, workload and scope"]
-  K -.-> J
-  M -.-> J
-  I -.-> J
-  J -.-> Q["Review quality, latency,<br/>energy and reliability together"]
-```
-
-Solid arrows identify existing operations, including manual replay. Dotted arrows require new evidence or integration. The failure audit consumes a separate synthetic example. No automatic join combines its costs with traffic energy. The diagrams below describe proposed workflows, including the Evidence Graph and Research Findings Registry.
+Later workflow diagrams describe proposed integrations, including the Evidence Graph and Research Findings Registry.
 
 | Decision | What must survive review |
 |---|---|

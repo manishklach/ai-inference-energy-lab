@@ -16,6 +16,14 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 
 **Across all three paths**, retain rejected outcomes and human disagreement, check reliability after runtime changes and record operating state. Research Intelligence can suggest the next question from a synthetic fixture. An experiment still needs authorization. No public workflow learns a policy or sets power limits.
 
+## From measurement to optimization
+
+1. **Measurement.** Reconstruct qualification with EnergyEval and check native sensor availability with GPU Observatory. Require device and window alignment.
+2. **Understanding.** Investigate kernel overlap, memory placement and failed attempts before assigning a cause. Measure instrumentation overhead.
+3. **Scientific evidence.** Preserve inputs, output criteria and rejected measurements. Add independent replay and human calibration for new task families.
+4. **Discovery.** Evaluate whether Research Intelligence can select a useful experiment on held-out cases. A deterministic suggestion is not evidence of learning.
+5. **Optimization.** Validate predictive models before shadow recommendations. Require authorization and safe restoration for any physical intervention.
+
 ## Implementation dependencies
 
 |Workstream|Current → next deliverable|Medium term → direction|Dependency and gate|Distribution|

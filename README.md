@@ -89,18 +89,28 @@ We started by measuring electricity per answer. That measure rewards fast wrong 
 
 How much energy does a **useful** answer cost, and what would improve it? A task needs an oracle and a deadline. A joule needs a measurement boundary. To explain a change, we also need to know what happened in the queue, in memory and on the device.
 
-```mermaid
+~~~mermaid
 flowchart TD
-  A["Tasks + deadlines"] --> B["EnergyEval · CPU fixture"]
-  B --> C["Evidence bundle"]
-  C --> D["Independent CPU audit"]
-  O["GPU Observatory · read-only"] -.-> E["Explain changes"]
-  K["Kernel timing + memory studies"] -.-> E
-  D --> E
-  E -.-> F["EnergyPilot · future recommendations"]
-```
+  A["Frozen tasks · oracle · deadlines"] --> B["Inference execution · CPU fixture"]
+  B --> C["EnergyEval · quality and latency"]
+  C --> D["Gross energy and failed work"]
+  D --> E["Evidence bundle and independent replay"]
+  O["GPU Observatory · limited hardware validation"] -.-> D
+  K["Kernel and memory studies · experimental"] -.-> E
+  E --> R["Research Intelligence · offline diagnosis"]
+  R -.-> T["Digital Twin · blocked on validation"]
+  R -.-> P["EnergyPilot · planned recommendations"]
+~~~
 
-Solid arrows follow the runnable example through interpretation. Dotted arrows need additional evidence or future integration. See the [full architecture](docs/platform-architecture.md), [capability evidence](docs/product-capabilities.md) and [decision exercise](docs/research-release.md). The 100× goal is a research ambition. The software makes no autonomous hardware changes.
+Solid arrows show the CPU path, including a separate [diagnosis command](docs/autonomous-research.md). Dotted arrows require additional evidence or future integration. The [architecture guide](docs/platform-architecture.md) explains which data can be combined. The [capability map](docs/product-capabilities.md) lists limits. The 100× ambition is a research target. No autonomous device control runs here.
+
+## Research Applications
+
+| Audience | Potential use | Evidence needed before a decision |
+|---|---|---|
+| Model developers | Compare two revisions on useful answers per joule | Frozen task families, held-out quality checks and matched service constraints |
+| Infrastructure operators | Check a scheduler before rollout | Complete arrivals, failures, retries, idle periods and billing boundaries |
+| Accelerator designers | Investigate a memory bottleneck | Phase markers, supported traffic counters and measured profiler overhead |
 
 ## Technical capabilities
 
@@ -148,6 +158,10 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 
 The [traffic benchmark](docs/traffic.md) and [independent example audit](tools/audit_traffic.py) are executable. Next steps are [vendor validation](tools/gpu-dvfs-observatory/VALIDATION.md), a rights-cleared physical evidence bundle, and independent replication. See the [roadmap](docs/research-roadmap.md) for open questions.
 
+## Work With the Lab
+
+For an evaluation study, replication or cross-hardware collaboration, [open a research discussion as an issue](https://github.com/manishklach/ai-inference-energy-lab/issues/new). Describe the decision, workload, hardware and what result would change your mind. Use public examples only.
+
 ## Private evidence and access requests
 
 The private program includes RTX 3090, H200, B300 and MI300X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
@@ -173,6 +187,6 @@ The harness prints aggregate JSON to stdout. Elapsed time starts at burst admiss
 
 With `--board-energy`, NVML measures cumulative GPU-board joules around the burst. The harness reports joules per completed answer and average board watts. Run on an otherwise idle device. Board telemetry excludes CPU and facility power. Redirect stdout outside the checkout to retain your results locally.
 
-The code is MIT licensed. Model weights and third-party packages carry their respective licenses.
+The code is MIT licensed. Model weights and third-party packages carry their respective licenses. [How to cite a run](CONTRIBUTING.md#citing-a-result).
 
 [Replay overlapping GPU kernel events on CPU](docs/kernel.md) using a synthetic fixture.

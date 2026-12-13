@@ -26,6 +26,10 @@ Use a fresh output filename for export. Keep generated files out of commits. The
 - **Instrumentation** — extend [Observatory tests](tools/gpu-dvfs-observatory/test_observatory.py) with an injected sensor response. Distinguish a valid zero, unavailable data and errors. Preserve native status and units.
 - **Scientific review** — match one [capability](docs/product-capabilities.md) to an executable example. Document what evidence would disprove a claim.
 
+## Citing a result
+
+Cite *AI Inference Power & Energy Lab*, the [repository](https://github.com/manishklach/ai-inference-energy-lab), release tag or full commit, protocol, schedule and trusted manifest digest. Include the oracle, deadlines, denominator and sensor scope. Label the CPU fixture synthetic. For a historical summary cite the exact report revision and state whether you inspected the original evidence. Never attach credentials or customer traces.
+
 ## Submit a focused change
 
 [Open an issue](https://github.com/manishklach/ai-inference-energy-lab/issues) with the command, package and Python versions, expected result, observed result and a minimal synthetic input. Include a failing regression case for fixes. For a PR, report tests, skips, measurement scope and remaining uncertainty. Keep frozen evidence intact. Propose a separately versioned protocol for a changed oracle or scientific threshold.
