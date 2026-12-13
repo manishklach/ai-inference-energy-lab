@@ -13,6 +13,15 @@ How much energy does it take to deliver a **correct answer on time**? Run an ope
 | Audit evidence | [Dataset guides](docs/research-datasets.md) · [Execution assurance](docs/publications/execution-assurance.md) · [Training eligibility](docs/publications/scientific-training.md) · [Evidence lifecycle](docs/scientific-data-platform.md) |
 | Explore the research program | [Platform](docs/platform.md) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) |
 
+## Platform examples and limits
+
+| Question | Evidence or guide | Limit |
+|---|---|---|
+| Which requests qualified? | [Run the traffic benchmark](#run-the-cpu-benchmark) and [inspect the five outcome categories](docs/autonomous-research.md) | Synthetic timings and power |
+| How much time did overlapping GPU events occupy? | [Replay the pinned example](docs/kernel.md) | Interval union only. The v0.2.0 source archive omitted this fixture. |
+| How do the components fit together? | [Architecture](docs/platform-architecture.md) and [capability evidence](docs/product-capabilities.md) | Proposed interfaces are labeled separately |
+| What would justify learning from feedback? | [Human review gates](docs/product-roadmap.md#human-feedback--learning-promotion-gates) and [learning readiness](docs/autonomous-research.md#learning-readiness) | Rule-based diagnosis does not update a policy |
+
 ## Research mission
 
 We study how batching, memory reuse and idle time affect useful work per joule. EnergyEval defines the evaluation problem. EnergyPilot explores how a policy might use that evidence. The [decision exercise](docs/research-release.md) shows why a lower energy reading can still fail a service requirement. The 100× goal is a research ambition. This release makes no autonomous hardware changes.
