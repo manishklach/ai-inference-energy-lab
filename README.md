@@ -1,5 +1,7 @@
 # AI Inference Energy Lab
 
+[Choose an evaluation method](docs/publications/README.md#evaluation-workflows) · [Check a synthetic capture on CPU](tools/gpu-dvfs-observatory/README.md#offline-coverage)
+
 How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.
 
 [Research progress](docs/research-progress.md) | [Methods by question](docs/publications/README.md#methods-by-research-question) | [Dataset guides](docs/research-datasets.md) | [Roadmap](docs/research-roadmap.md)
@@ -36,13 +38,13 @@ The [inference energy series](docs/publications/README.md) covers board telemetr
 
 GPU Inference Lab is the private research project behind this engine. It also studies other inference runtimes. Two experiments illustrate why we measure energy, streaming latency, and output correctness together.
 
-### RTX 3090 Â· What does idle time cost?
+### RTX 3090 Ã‚Â· What does idle time cost?
 
 ![Median GPU-board joules per completed answer: 291.9 back-to-back, 318.4 evenly spaced, and 296.4 in bursts.](docs/traffic-energy.png)
 
 A warmed Qwen3-0.6B worker answered the same nine requests in each 18-second window. Every answer reached 128 tokens and matched its control. Sending one request every two seconds used **9.1% more board energy per answer** than sending them back-to-back, with the idle tail included. Grouping three requests every six seconds brought energy close to the back-to-back result, but queued followers waited a median **612 ms** for their first token. Each schedule ran three times on one board.
 
-### MI300X Â· When does speculative decoding change an answer?
+### MI300X Ã‚Â· When does speculative decoding change an answer?
 
 ![Code throughput in the instrumented MI300X experiment: target only 222.1 tok/s, GPU drafting 151.7, and GPU drafting with serial verification 97.6.](docs/verification-speed.png)
 
