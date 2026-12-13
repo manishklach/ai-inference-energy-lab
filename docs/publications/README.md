@@ -1,5 +1,7 @@
 # AI Inference Energy Lab publications
 
+[Evaluation principles](../evaluation-principles.md) | [From task contract to an efficiency claim](../evaluation-methodology.md)
+
 [Which inference traces belong in a training set?](scientific-training.md)
 
 [Execution assurance and synthetic CPU controls](execution-assurance.md)
