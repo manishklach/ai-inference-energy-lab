@@ -1,6 +1,6 @@
 # From useful answers to energy decisions
 
-Public methods release candidate · December 2026 · Pending owner review
+Public methods · December 2026
 
 **More Intelligence per Watt — measured, verified, and continuously improved.** The 100× vision is a research target. A defensible multiplier requires matching task difficulty, quality, deadlines and energy boundaries across independently repeated workloads. We have no 100× result to announce.
 

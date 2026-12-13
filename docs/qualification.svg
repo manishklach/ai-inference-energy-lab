@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 255" role="img" aria-labelledby="t d">
+<title id="t">Which requests qualified?</title><desc id="d">Synthetic burst fixture   /   nine completed requests   /   disjoint counts. Correct and timely 3, Correct but late 5, Incorrect and late 1</desc>
+<rect width="800" height="255" rx="16" fill="#102437"/>
+<g fill="#f6faff" font-family="Segoe UI, sans-serif">
+<text x="28" y="40" font-size="24" font-weight="bold">Which requests qualified?</text>
+<text x="28" y="70" font-size="16" fill="#bad1e1">Synthetic burst fixture   /   nine completed requests   /   disjoint counts</text>
+<g transform="translate(28 97)" font-size="18">
+<text y="17">Correct and timely</text><rect x="186" width="261.0" height="22" fill="#55e5c2" rx="3"/>
+<text x="735" y="17" text-anchor="end" font-weight="bold">3</text></g>
+<g transform="translate(28 140)" font-size="18">
+<text y="17">Correct but late</text><rect x="186" width="435.0" height="22" fill="#ffc374" rx="3"/>
+<text x="735" y="17" text-anchor="end" font-weight="bold">5</text></g>
+<g transform="translate(28 183)" font-size="18">
+<text y="17">Incorrect and late</text><rect x="186" width="87.0" height="22" fill="#ff8c90" rx="3"/>
+<text x="735" y="17" text-anchor="end" font-weight="bold">1</text></g>
+</g></svg>

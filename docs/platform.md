@@ -56,7 +56,7 @@ gpu-dvfs export tools/gpu-dvfs-observatory/synthetic.jsonl sample-copy.jsonl
 
 Use a new destination. Expect one observation, a 3 ns span, no measurable gap between starts and null energy eligibility. The hash identifies normalized rows. It cannot authenticate the source or calibrate a wattmeter.
 
-## Review notes for this draft
+## Coverage and licensing
 
 The coverage command rejects changes in reported boot identity even if the second timestamp appears larger. Missing identifiers still limit interpretation. The reading path adds memory and prediction methods. All worked examples here are synthetic. No customer datasets or accelerator measurements accompany the methods. The [MIT license](../LICENSE) covers this project's licensed code. Check the terms for each runtime, model and dataset separately.
 

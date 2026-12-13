@@ -2,7 +2,7 @@
 
 [Capability evidence](product-capabilities.md) · [Product roadmap](product-roadmap.md) · [Strategy](product-strategy.md)
 
-The public release candidate contains a benchmark, read-only tools and offline verifiers. The following is a logical architecture. Dotted arrows indicate research interfaces or proposed products. No hosted platform or production controller ships here.
+The public release contains a benchmark, read-only tools and offline verifiers. The following is a logical architecture. Dotted arrows indicate research interfaces or proposed products. No hosted platform or production controller ships here.
 
 ```mermaid
 flowchart TD

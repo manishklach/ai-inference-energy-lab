@@ -1,40 +1,21 @@
 # AI Inference Energy Lab
 
-We are building a scientific platform for measuring and improving useful intelligence per joule. This candidate verifies synthetic traffic, qualification and kernel interval accounting on CPU. Physical phase attribution and adaptive control remain research questions.
+How much energy does it take to deliver a **correct answer on time**? Run an open-loop traffic benchmark, inspect request-level evidence and independently recompute the result. The CPU example uses synthetic data. The GPU engine and read-only monitoring tools have separate hardware requirements.
 
-[Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) · [Diagnose the fixture](docs/autonomous-research.md) · [Evidence lifecycle](docs/scientific-data-platform.md)
+**[Start with the benchmark](#run-the-cpu-benchmark)** · [v0.2.0 release notes](docs/RELEASE-0.2.0.md) · [Research progress](docs/research-progress.md) · [Publication index](docs/publications/README.md)
 
-**[Run the public benchmark and independently verify its evidence](docs/traffic.md)** | [Inspect the CPU fixture](examples/traffic)
-
-## How We Evaluate Useful Intelligence
-
-Define success for the application, validate the evaluator against independent human judgments and keep uncertainty visible. Report task quality and service separately from energy. Each comparison should be reproducible from its contract and evidence.
-
-[Scientific principles](docs/evaluation-principles.md) | [Methodology and synthetic example](docs/evaluation-methodology.md)
-
-[Which inference traces belong in a training set?](docs/publications/scientific-training.md)
-
-[Execution assurance and synthetic CPU controls](docs/publications/execution-assurance.md)
-
-[Research release candidate and CPU walkthrough](docs/research-release.md)
-
-[Platform guide and CPU example](docs/platform.md) | [Memory traffic](docs/publications/memory-boundaries.md) | [When predictions should abstain](docs/publications/prediction-boundaries.md)
-
-[Choose an evaluation method](docs/publications/README.md#evaluation-workflows) · [Check a synthetic capture on CPU](tools/gpu-dvfs-observatory/README.md#offline-coverage)
-
-How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.
-
-[Research progress](docs/research-progress.md) | [Methods by question](docs/publications/README.md#methods-by-research-question) | [Dataset guides](docs/research-datasets.md) | [Research questions](docs/research-roadmap.md)
-
-To assess a deployment, [define qualified work](docs/publications/intelligence-per-watt.md), [check the meter](docs/publications/counter-replay.md) and [compare the eligible trade-offs](docs/publications/open-model-frontiers.md). These articles use illustrative examples. The runnable harness and the methods have different evidence requirements.
-
-### How to interpret an incomplete benchmark
-
-[Identify the last verified execution stage](docs/publications/deployment-failure-boundaries.md) before comparing models or hardware. A worked example shows how deployment reliability, answer accuracy and on-time completion use different denominators. It also shows when missing startup energy prevents a whole-run comparison.
+| Goal | Start here |
+|---|---|
+| Reproduce a result | [Traffic contract](docs/traffic.md) · [Frozen evidence](examples/traffic) · [Offline diagnosis](docs/autonomous-research.md) |
+| Define useful work | [Evaluation principles](docs/evaluation-principles.md) · [Grading example](docs/evaluation-methodology.md) · [Choose a method](docs/publications/README.md#evaluation-workflows) |
+| Inspect telemetry | [Observatory](tools/gpu-dvfs-observatory/README.md#offline-coverage) · [Counter replay](docs/publications/counter-replay.md) · [Kernel intervals](docs/kernel.md) |
+| Investigate performance | [Startup failures](docs/publications/deployment-failure-boundaries.md) · [Memory traffic](docs/publications/memory-boundaries.md) · [Trade-offs](docs/publications/open-model-frontiers.md) |
+| Audit evidence | [Dataset guides](docs/research-datasets.md) · [Execution assurance](docs/publications/execution-assurance.md) · [Training eligibility](docs/publications/scientific-training.md) · [Evidence lifecycle](docs/scientific-data-platform.md) |
+| Explore the research program | [Platform](docs/platform.md) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) |
 
 ## Research mission
 
-An efficiency claim should identify the work delivered, the energy boundary, and the conditions under which the comparison holds. We study how batching, cache reuse and idle time affect those quantities. The public engine provides a runnable starting point. The research publications explain how to design controls, check outputs and interpret measurements across workloads.
+We study how batching, memory reuse and idle time affect useful work per joule. EnergyEval defines the evaluation problem. EnergyPilot explores how a policy might use that evidence. The [decision exercise](docs/research-release.md) shows why a lower energy reading can still fail a service requirement. The 100× goal is a research ambition. This release makes no autonomous hardware changes.
 
 ## Run the CPU benchmark
 
@@ -47,7 +28,11 @@ energy-bench run plan.json trial
 python -I tools/audit_traffic.py trial
 ~~~
 
-Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release candidate and hardware limits](docs/RELEASE-0.2.0rc1.md).
+Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.0.md).
+
+![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
+
+The full 18-second window includes idle time. Divide 180 simulated joules by the three qualifying answers. The other six still contribute to the energy bill.
 
 ## Technical capabilities
 

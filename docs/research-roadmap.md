@@ -4,7 +4,7 @@
 
 **[Start with the executable benchmark](traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
 
-[Research release candidate and CPU walkthrough](research-release.md)
+[Methods and CPU walkthrough](research-release.md)
 
 ## From observation to controlled changes
 

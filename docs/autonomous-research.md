@@ -18,7 +18,7 @@ flowchart TD
 
 ### Reproduce a diagnostic
 
-From the candidate repository root with Python 3.10+:
+From the repository root with Python 3.10+:
 
 ```sh
 python -m energybench.diagnose examples/traffic --pin f64f0549d052f1355d1f03ddafc7af7a60beaccb9fbb4af9def6ba695c6ecd83

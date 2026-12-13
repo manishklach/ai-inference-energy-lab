@@ -8,7 +8,7 @@
 
 [Execution assurance and synthetic CPU controls](execution-assurance.md)
 
-[Research release candidate and CPU walkthrough](../research-release.md)
+[Methods and CPU walkthrough](../research-release.md)
 
 Read [The Energy Cost of Moving Intelligence](storage-to-silicon.md), a three-part series on storage, KV transfer and residency.
 
@@ -31,7 +31,7 @@ These engineering articles explain how to design and interpret inference energy 
 
 ## Methods by research question
 
-Start with the first article in each group. The remaining articles work through specific failure modes and controls. Numerical examples in these drafts are illustrative unless linked to an existing public measurement.
+Start with the first article in each group. The remaining articles work through specific failure modes and controls. Numerical examples in these articles are illustrative unless linked to an existing public measurement.
 
 ### Qualification and evidence
 

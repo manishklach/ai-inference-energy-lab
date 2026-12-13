@@ -2,7 +2,7 @@
 
 [Architecture](platform-architecture.md) · [Roadmap](product-roadmap.md)
 
-Statuses describe public evidence in this candidate. **Operational and verified** means the stated fixture was replayed. **Operational with limited validation** identifies working paths with narrower tests than their intended scope. **Experimental prototype** describes an early diagnostic. **Planned** and **Blocked** indicate missing implementation or prerequisite evidence. A methods article documents a question, never hardware validation. Unless stated otherwise, no model, physical device or public dataset has been qualified for that row.
+Statuses describe public evidence in this release. **Operational and verified** means the stated fixture was replayed. **Operational with limited validation** identifies working paths with narrower tests than their intended scope. **Experimental prototype** describes an early diagnostic. **Planned** and **Blocked** indicate missing implementation or prerequisite evidence. A methods article documents a question, never hardware validation. Unless stated otherwise, no model, physical device or public dataset has been qualified for that row.
 
 |Capability and intended use|Public status and evidence|Scope, dependency and next gate|
 |---|---|---|

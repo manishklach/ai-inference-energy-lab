@@ -4,11 +4,11 @@
 
 **[Start with the executable benchmark](traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
 
-[Research release candidate and CPU walkthrough](research-release.md)
+[Methods and CPU walkthrough](research-release.md)
 
 ## Methods review, December 2026
 
-The [CPU example](platform.md) checks a synthetic telemetry capture, including clock continuity. This draft adds a cross-boot rejection test. The [memory](publications/memory-boundaries.md) and [prediction](publications/prediction-boundaries.md) exercises show why traffic and generalization can remain unidentified. Neither establishes measured savings. For previously released findings see the [public summaries](../README.md#findings-from-gpu-inference-lab).
+The [CPU example](platform.md) checks a synthetic telemetry capture, including clock continuity. The coverage checker includes a cross-boot rejection test. The [memory](publications/memory-boundaries.md) and [prediction](publications/prediction-boundaries.md) exercises show why traffic and generalization can remain unidentified. Neither establishes measured savings. For previously released findings see the [public summaries](../README.md#findings-from-gpu-inference-lab).
 
 Update this page with each methods release. Record version, runnable command, reviewed evidence boundary, limitations and the next falsification test.
 
