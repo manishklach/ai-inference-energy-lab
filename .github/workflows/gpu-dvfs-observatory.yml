@@ -1,7 +1,6 @@
 name: GPU DVFS Observatory CPU
 on:
   pull_request:
-    paths: ['tools/gpu-dvfs-observatory/**', 'harness.py', '.github/workflows/gpu-dvfs-observatory.yml']
 permissions:
   contents: read
 jobs:

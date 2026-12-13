@@ -6,6 +6,7 @@ Statuses describe public evidence in this release. **Operational and verified** 
 
 |Capability and intended use|Public status and evidence|Scope, dependency and next gate|
 |---|---|---|
+|Failure accounting · operators|[Runnable synthetic replay](gpu-failure-intelligence.md)|Partial billing and missing energy controls only. Live prevention requires independent validation.|
 |Human Feedback & Learning · evaluator owners and scientific reviewers|Planned public workflow · [controls and readiness](autonomous-research.md#learning-readiness)|Development judgments and blinded packet tooling belong to the research program. No public panel dataset or hardware dependency. Require independent adjudication and held-out validation.|
 |EnergyEval · operators checking useful work|Operational with limited validation · [task oracle](../energybench/verify.py)|Synthetic CPU digit tasks, Qwen path requires compatible GPU. Broaden tasks and compare against blinded labels.|
 |GPU Observatory · engineers inspecting sensors|Operational with limited validation · [read-only adapters](gpu-dvfs-observatory.md)|NVIDIA and AMD adapter controls. Verify native status and measurement overhead per driver.|

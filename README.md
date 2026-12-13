@@ -1,8 +1,35 @@
 # AI Inference Energy Lab
 
-How much energy does it take to deliver a **correct answer on time**? Run an open-loop traffic benchmark, inspect request-level evidence and independently recompute the result. The CPU example uses synthetic data. The GPU engine and read-only monitoring tools have separate hardware requirements.
+**More intelligence per watt, measured in correct answers delivered on time per joule.** We build tools to measure inference, explain why a deployment changes and test whether an optimization helps. Start with [the CPU benchmark](#run-the-cpu-benchmark). It includes failed requests and idle time, then lets a second program check the result.
 
-**[Start with the benchmark](#run-the-cpu-benchmark)** · [v0.2.1 release notes](docs/RELEASE-0.2.1.md) · [Research progress](docs/research-progress.md) · [Publication index](docs/publications/README.md)
+| Who | Decision | Start here |
+|---|---|---|
+| AI labs and model developers | Did a model change preserve useful answers and deadlines? | [Qualification rules](docs/traffic.md) |
+| Inference providers and GPU operators | Did scheduling save board energy or move latency onto users? | [Scheduling evidence](#findings-from-gpu-inference-lab) · [Failure replay](docs/gpu-failure-intelligence.md) |
+| Semiconductor and accelerator designers | Can the evidence distinguish compute, data movement and time spent waiting? | [Kernel timing](docs/kernel.md) · [Memory evidence](docs/publications/memory-boundaries.md) |
+
+## Research at a glance
+
+One [audited research subset](docs/research-progress.md#counting-the-research-subset) covers **6 GPU allocations, 3 accelerator types, 2 models and 7 workload labels**. It includes 70 windows and a separate 100 request records. Of those windows, 56 carry a failure label. We retain unsuccessful observations because a faster response can still fail a task. The public CPU fixture below is synthetic. The original hardware captures remain restricted.
+
+[Five research findings](docs/research-progress.md#five-research-findings) · [Platform](#research-mission) · [Product roadmap](docs/product-roadmap.md) · [Technical reading](docs/publications/README.md) · [v0.2.1](docs/RELEASE-0.2.1.md)
+
+## Run the CPU benchmark
+
+With Python 3.10+ in a clean virtual environment, run these commands once from the repository root.
+
+~~~sh
+python -m pip install .
+energy-bench freeze bursts plan.json
+energy-bench run plan.json trial
+python -I tools/audit_traffic.py trial
+~~~
+
+Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.1.md).
+
+![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
+
+The full 18-second window includes idle time. Divide 180 simulated joules by the three qualifying answers. The other six still contribute to the energy bill.
 
 | Goal | Start here |
 |---|---|
@@ -26,22 +53,19 @@ How much energy does it take to deliver a **correct answer on time**? Run an ope
 
 We study how batching, memory reuse and idle time affect useful work per joule. EnergyEval defines the evaluation problem. EnergyPilot explores how a policy might use that evidence. The [decision exercise](docs/research-release.md) shows why a lower energy reading can still fail a service requirement. The 100× goal is a research ambition. This release makes no autonomous hardware changes.
 
-## Run the CPU benchmark
+```mermaid
+flowchart LR
+  G[GPU Observatory] --> E[EnergyEval]
+  K[Kernel intervals] --> E
+  E --> S[Scientific Data / replay bundles]
+  M[Memory Intelligence] -.-> E
+  S -.-> R[Research Intelligence]
+  S -.-> D[Digital Twin]
+  R -.-> P[EnergyPilot]
+  D -.-> P
+```
 
-With Python 3.10+ in a clean virtual environment, run these commands once from the repository root.
-
-~~~sh
-python -m pip install .
-energy-bench freeze bursts plan.json
-energy-bench run plan.json trial
-python -I tools/audit_traffic.py trial
-~~~
-
-Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.1.md).
-
-![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
-
-The full 18-second window includes idle time. Divide 180 simulated joules by the three qualifying answers. The other six still contribute to the energy bill.
+Solid lines show available building blocks. Connectors may require manual export. Dotted lines show research directions. [See implementation status](docs/product-capabilities.md). No autonomous production control ships here.
 
 ## Technical capabilities
 
