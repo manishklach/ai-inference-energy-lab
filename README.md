@@ -2,7 +2,7 @@
 
 How much energy does it take to deliver a **correct answer on time**? Run an open-loop traffic benchmark, inspect request-level evidence and independently recompute the result. The CPU example uses synthetic data. The GPU engine and read-only monitoring tools have separate hardware requirements.
 
-**[Start with the benchmark](#run-the-cpu-benchmark)** · [v0.2.0 release notes](docs/RELEASE-0.2.0.md) · [Research progress](docs/research-progress.md) · [Publication index](docs/publications/README.md)
+**[Start with the benchmark](#run-the-cpu-benchmark)** · [0.2.1rc1 review](docs/RELEASE-0.2.1.md) · [Research progress](docs/research-progress.md) · [Publication index](docs/publications/README.md)
 
 | Goal | Start here |
 |---|---|
@@ -37,7 +37,7 @@ energy-bench run plan.json trial
 python -I tools/audit_traffic.py trial
 ~~~
 
-Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.0.md).
+Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.1.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
