@@ -1,4 +1,4 @@
-"""RTX-PUBLIC-01 independent replay. Python standard library only."""
+"""RTX-PUBLIC-01 and RTX-PUBLIC-02 independent replay. Python standard library only."""
 
 import argparse
 import hashlib
@@ -12,6 +12,14 @@ PLANS = {
     "back-to-back": "35fe7229c4e8cf7a2e2fa9a5d953d0b45f3329d064f4d633795d0647e3e6f939",
     "even": "603620d6d68cae293cce788bf372d797db7d27e43352d7d3abe8f287fc70d563",
     "bursts": "a12b29784ddfca91c3ce66a6f1c0688926f3b54c82137fea197ab48f6b7735af",
+}
+PINS = {
+    "RTX-PUBLIC-01": PLANS,
+    "RTX-PUBLIC-02": {
+        "back-to-back": "860aca35f136dd684506d6cb772edb2bf86cbf3932acdb39c14a3abfbba4a7ec",
+        "even": "b9f9435abda08c6ad0d817dbdfa483a53ab65bcd9f23ed1f38242c83d631c9cf",
+        "bursts": "dc1a8bd25db5ee1b53bc3f5142fc457b3a55b71472c49d6cc39801ab276fb869",
+    },
 }
 ORDER = list(PLANS)
 SEQUENCE = [ORDER[(block + i) % 3] for block in range(3) for i in range(3)]
@@ -47,8 +55,33 @@ def natural(*args):
     check(all(type(x) is int and x >= 0 for x in args), "nonnegative integers")
 
 
-def prompt(i):
+def prompt(i, protocol="RTX-PUBLIC-01"):
     a, b = [(17, 18), (19, 19), (16, 21)][i % 3]
+    if protocol == "RTX-PUBLIC-02":
+        return [
+            151644,
+            872,
+            198,
+            47866,
+            220,
+            a,
+            10,
+            b,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271,
+            a,
+            10,
+            b,
+            28,
+        ]
     return [
         151644,
         872,
@@ -152,10 +185,11 @@ def meter(t):
     )
 
 
-def window(folder, pin, schedule):
+def window(folder, pin, schedule, protocol="RTX-PUBLIC-01"):
     files = read(folder / "manifest.json", pin)
     check(
-        set(files) == {"plan", "trace", "report"} and files["plan"] == PLANS[schedule],
+        set(files) == {"plan", "trace", "report"}
+        and files["plan"] == PINS[protocol][schedule],
         "schedule",
     )
     plan, t, report = [
@@ -180,7 +214,8 @@ def window(folder, pin, schedule):
     natural(start, end)
     check(end - start >= 18_000 * MS, "short")
     check(
-        canonical(t["inputs"]) == canonical([prompt(i) for i in range(9)]), "tokenizer"
+        canonical(t["inputs"]) == canonical([prompt(i, protocol) for i in range(9)]),
+        "tokenizer",
     )
     previous = arrival = start
     scores = []
@@ -294,7 +329,7 @@ def window(folder, pin, schedule):
 def audit(root, pin):
     index = read(root / "index.json", pin)
     check(
-        index["protocol"] == "RTX-PUBLIC-01"
+        index["protocol"] in PINS
         and re.fullmatch("[0-9a-f]{40}", index["source"])
         and re.fullmatch(r"[0-9.]+", index["driver"]),
         "provenance",
@@ -302,7 +337,7 @@ def audit(root, pin):
     rows = []
     last = -1
     for i, (schedule, h) in enumerate(zip(SEQUENCE, index["windows"], strict=True)):
-        row, start, end = window(root / str(i), h, schedule)
+        row, start, end = window(root / str(i), h, schedule, index["protocol"])
         check(last < start, "duplicate or overlapping windows")
         last = end
         rows.append(row)

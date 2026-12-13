@@ -1,9 +1,21 @@
 """Freeze or execute a public workload. Each execution gets a fresh directory."""
 
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
 from contextlib import nullcontext
-from .protocol import OFFSETS, freeze, encode, sha, validate, require, EOS
+from .protocol import (
+    chat_ids,
+    PROTOCOLS,
+    OFFSETS,
+    freeze,
+    encode,
+    sha,
+    validate,
+    require,
+    EOS,
+)
 from .traffic import Clock, Virtual, Fixture, SyntheticMeter, run
 from .verify import evaluate
 
@@ -17,7 +29,8 @@ def cuda_uuid(torch, index):
 
 
 def qwen(plan, index):
-    import torch, transformers
+    import torch
+    import transformers
     from qwen_compact import CompactQwen
     from engine_types import Request
 
@@ -31,18 +44,8 @@ def qwen(plan, index):
             "digit mapping",
         )
 
-    def tokens(prompt):
-        return list(
-            tok.apply_chat_template(
-                [dict(role="user", content=prompt)],
-                tokenize=True,
-                add_generation_prompt=True,
-                enable_thinking=False,
-            )
-        )
-
-    inputs = [tokens(t["prompt"]) for t in plan["requests"]]
-    warm = tokens("Hello")
+    inputs = [chat_ids(tok, t["prompt"], t.get("prefix", "")) for t in plan["requests"]]
+    warm = chat_ids(tok, "Hello")
     longest = max(map(len, inputs + [warm]))
     worker = CompactQwen(
         capacity=1,
@@ -72,8 +75,13 @@ def qwen(plan, index):
     return worker
 
 
-def execute(plan, folder, backend, device=0):
+def execute(plan, folder, backend, device=0, *, guard=False):
     validate(plan)
+    if guard:
+        require(
+            backend == "qwen-metered" and plan.get("protocol") == "RTX-PUBLIC-02",
+            "guard requires metered 02",
+        )
     folder.mkdir()
     files = {}
 
@@ -102,7 +110,14 @@ def execute(plan, folder, backend, device=0):
                     worker.runtime["meter_init_error"] = str(exc)
         with context as meter:
             trace = run(plan, worker, clock, meter)
+            if guard:
+                from .guard import capture
+
+                extra = capture(meter, trace)
             put("trace", trace)
+            if guard:
+                with (folder / "guard.json").open("xb") as f:
+                    f.write(encode(extra))
         result = evaluate(plan, trace)
         put("report", result)
     except Exception as exc:
@@ -126,6 +141,7 @@ def main():
     f = sub.add_parser("freeze")
     f.add_argument("schedule", choices=OFFSETS)
     f.add_argument("path", type=Path)
+    f.add_argument("--protocol", choices=PROTOCOLS, default=PROTOCOLS[0])
     r = sub.add_parser("run")
     r.add_argument("path", type=Path)
     r.add_argument("folder", type=Path)
@@ -133,9 +149,10 @@ def main():
         "--backend", choices=["fixture", "qwen", "qwen-metered"], default="fixture"
     )
     r.add_argument("--device", type=int, default=0)
+    r.add_argument("--guard", action="store_true")
     a = p.parse_args()
     if a.command == "freeze":
-        raw = encode(freeze(a.schedule))
+        raw = encode(freeze(a.schedule, a.protocol))
         with a.path.open("xb") as file:
             file.write(raw)
         print(sha(raw))
@@ -144,7 +161,7 @@ def main():
         raw = a.path.read_bytes()
         plan = json.loads(raw)
         require(encode(plan) == raw, "changed plan encoding")
-        pin, result = execute(plan, a.folder, a.backend, a.device)
+        pin, result = execute(plan, a.folder, a.backend, a.device, guard=a.guard)
         print(pin)
         if result["counts"]["failed"]:
             sys.exit(2)
