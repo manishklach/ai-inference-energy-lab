@@ -2,6 +2,10 @@
 
 These are commercial hypotheses. No demand, pricing or customer savings are established by the demonstrations. [Evidence status](product-capabilities.md) · [Roadmap](product-roadmap.md)
 
+## Human guidance across products
+
+A benchmark owner defines useful work and publishes the evaluator version. A customer pilot needs a reviewer process for disputed outcomes. A semiconductor study needs independent scrutiny of sensor boundaries and competing explanations. In each setting, record expert priorities separately from technical results and preserve dissent. Test whether customers can reproduce a rejection and understand its limits before offering automated recommendations. Review rights do not confer training rights.
+
 ## Intelligence Efficiency Benchmark
 
 Labs, providers and researchers need comparable answers when faster generation changes quality. Freeze arrivals, grade task outcomes and deadlines, replay the bundle and compare eligible energy per qualified answer. The CPU candidate exposes failures and distinguishes simulated energy. Next require independent reproduction on real hardware and blinded grader controls. Test whether an open benchmark drives adoption of paid verification support by asking teams to reproduce one release decision unaided. A shared conformance suite would follow successful replication.
