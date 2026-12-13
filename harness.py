@@ -44,7 +44,7 @@ def measure(engine, requests, meter=None, *, capture_outputs=False):
                   median_ttft_ms=1000 * statistics.median(first.values()) if first else None,
                   p99_gap_ms=sorted(gaps)[math.ceil(.99 * len(gaps))-1] if gaps else None)
     if energy:
-        result.update(board_joules=energy["joules"], average_board_watts=energy["average_watts"],
+        result.update(board_observation=energy,board_joules=energy["joules"], average_board_watts=energy["average_watts"],
                       board_joules_per_answer=energy["joules"] / completed)
     if outputs is not None:
         result.update(outputs=outputs, start_ns=start_ns, end_ns=end_ns)
@@ -59,10 +59,17 @@ def main():
     parser.add_argument("--board-energy", action="store_true")
     parser.add_argument("--capture-outputs", action="store_true",
                         help="Include per-request tokens, completion flags and host monotonic bounds")
+    parser.add_argument("--device", type=int, default=0, help="CUDA visible ordinal")
+    parser.add_argument("--prefix-length", type=int, default=0, help="Opt in to fixed-length KV prefix reuse")
+    parser.add_argument("--prefix-capacity", type=int, default=4)
     args = parser.parse_args()
+    if min(args.device,args.prefix_length)<0 or args.prefix_capacity<1:
+        parser.error("invalid device or cache parameters")
     prompts = [line.strip() for line in sys.stdin if line.strip()]
     if not prompts or min(args.max_tokens, args.capacity) < 1:
         parser.error("Supply at least one prompt and positive token and capacity limits")
+    import torch
+    torch.cuda.set_device(args.device)
     from transformers import AutoTokenizer
     from qwen_compact import CompactQwen
     checkpoint = QWEN_CHECKPOINTS[args.model_size]
@@ -75,11 +82,20 @@ def main():
     longest = max(len(r.prompt_ids) for r in requests)
     engine = CompactQwen(capacity=min(args.capacity, len(requests)), context=longest+args.max_tokens,
                          prefill_budget=longest, fused=True, model_size=args.model_size)
-    meter = None
+    if args.prefix_length:
+        from prefix_cache import PrefixCache
+        engine.prefix_cache=PrefixCache(args.prefix_length,args.prefix_capacity)
+    from contextlib import nullcontext
     if args.board_energy:
         from board_energy import BoardEnergy
-        meter = BoardEnergy()
-    result = measure(engine, requests, meter, capture_outputs=args.capture_outputs)
+        from energybench.cli import cuda_uuid
+        context=BoardEnergy(uuid=cuda_uuid(torch,args.device))
+    else:
+        context=nullcontext()
+    with context as meter:
+        result = measure(engine, requests, meter, capture_outputs=args.capture_outputs)
+    if engine.prefix_cache is not None:
+        result["prefix_cache"]=engine.prefix_cache.stats()
     if args.capture_outputs:
         import hashlib
         from pathlib import Path
