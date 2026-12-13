@@ -1,5 +1,7 @@
 # AI Inference Energy Lab publications
 
+[Execution assurance and synthetic CPU controls](execution-assurance.md)
+
 [Research release candidate and CPU walkthrough](../research-release.md)
 
 Read [The Energy Cost of Moving Intelligence](storage-to-silicon.md), a three-part series on storage, KV transfer and residency.
