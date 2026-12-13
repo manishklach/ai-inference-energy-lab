@@ -1,0 +1,32 @@
+[
+  {
+    "attempt": "A",
+    "retry_of": null,
+    "seconds": 30,
+    "usd_per_hour": 6,
+    "usage_usd": null,
+    "outcome": "loader_error",
+    "board_j": null,
+    "coverage": false
+  },
+  {
+    "attempt": "B",
+    "retry_of": "A",
+    "seconds": 40,
+    "usd_per_hour": 6,
+    "usage_usd": 0.07,
+    "outcome": "late",
+    "board_j": 400,
+    "coverage": true
+  },
+  {
+    "attempt": "C",
+    "retry_of": null,
+    "seconds": 20,
+    "usd_per_hour": 6,
+    "usage_usd": null,
+    "outcome": "qualified",
+    "board_j": 200,
+    "coverage": true
+  }
+]
