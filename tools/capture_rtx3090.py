@@ -1,4 +1,4 @@
-"""Local worker for a separately authorized RTX-PUBLIC-01 allocation. No cloud API."""
+"""Local worker for a separately authorized RTX-PUBLIC allocation. No cloud API."""
 
 import argparse
 import json
@@ -42,7 +42,7 @@ def identity():
     return dict(name=name, uuid=uuid, driver=driver)
 
 
-def candidate(raw, out, pin, uuid, schedule, offset=0):
+def candidate(raw, out, pin, uuid, schedule, offset=0, protocol="RTX-PUBLIC-01"):
     result = verify(raw, pin)
     require(result["scientific"] == "BOARD_OBSERVATION_ONLY", "ineligible window")
     trace = json.loads((raw / "trace.json").read_bytes())
@@ -68,14 +68,16 @@ def candidate(raw, out, pin, uuid, schedule, offset=0):
     out.mkdir()
     hashes = {
         k: save(out / (k + ".json"), v)
-        for k, v in dict(plan=freeze(schedule), report=result, trace=trace).items()
+        for k, v in dict(
+            plan=freeze(schedule, protocol), report=result, trace=trace
+        ).items()
     }
     public_pin = save(out / "manifest.json", hashes)
-    AUDIT["window"](out, public_pin, schedule)
+    AUDIT["window"](out, public_pin, schedule, protocol)
     return public_pin
 
 
-def capture(root):
+def capture(root, protocol):
     require(
         platform.system() == "Linux" and sys.version_info[:2] == (3, 12),
         "Linux CPython 3.12 required",
@@ -143,7 +145,8 @@ def capture(root):
         folder.mkdir()
         path = folder / "plan.json"
         require(
-            save(path, freeze(schedule)) == AUDIT["PLANS"][schedule], "protocol drift"
+            save(path, freeze(schedule, protocol)) == AUDIT["PINS"][protocol][schedule],
+            "protocol drift",
         )
         raw = folder / "raw"
         with (
@@ -177,7 +180,9 @@ def capture(root):
             )
             offset = first["meter"]["samples"][0]["entry_ns"]
         pins.append(
-            candidate(raw, review / str(i), pin, board["uuid"], schedule, offset)
+            candidate(
+                raw, review / str(i), pin, board["uuid"], schedule, offset, protocol
+            )
         )
         save(
             folder / "receipt.json",
@@ -186,7 +191,7 @@ def capture(root):
     pin = save(
         review / "index.json",
         dict(
-            protocol="RTX-PUBLIC-01",
+            protocol=protocol,
             source=source,
             driver=board["driver"],
             windows=pins,
@@ -199,12 +204,13 @@ def capture(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
+    p.add_argument("--protocol", choices=list(AUDIT["PINS"]), default="RTX-PUBLIC-01")
     args = p.parse_args()
     os.umask(0o077)
     root = args.root.resolve()
     root.mkdir()
     try:
-        capture(root)
+        capture(root, args.protocol)
     except Exception as exc:
         save(root / "stop.json", dict(error=type(exc).__name__, message=str(exc)))
         raise

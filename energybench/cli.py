@@ -1,9 +1,21 @@
 """Freeze or execute a public workload. Each execution gets a fresh directory."""
 
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
 from contextlib import nullcontext
-from .protocol import OFFSETS, freeze, encode, sha, validate, require, EOS
+from .protocol import (
+    chat_ids,
+    PROTOCOLS,
+    OFFSETS,
+    freeze,
+    encode,
+    sha,
+    validate,
+    require,
+    EOS,
+)
 from .traffic import Clock, Virtual, Fixture, SyntheticMeter, run
 from .verify import evaluate
 
@@ -17,7 +29,8 @@ def cuda_uuid(torch, index):
 
 
 def qwen(plan, index):
-    import torch, transformers
+    import torch
+    import transformers
     from qwen_compact import CompactQwen
     from engine_types import Request
 
@@ -31,18 +44,8 @@ def qwen(plan, index):
             "digit mapping",
         )
 
-    def tokens(prompt):
-        return list(
-            tok.apply_chat_template(
-                [dict(role="user", content=prompt)],
-                tokenize=True,
-                add_generation_prompt=True,
-                enable_thinking=False,
-            )
-        )
-
-    inputs = [tokens(t["prompt"]) for t in plan["requests"]]
-    warm = tokens("Hello")
+    inputs = [chat_ids(tok, t["prompt"], t.get("prefix", "")) for t in plan["requests"]]
+    warm = chat_ids(tok, "Hello")
     longest = max(map(len, inputs + [warm]))
     worker = CompactQwen(
         capacity=1,
@@ -126,6 +129,7 @@ def main():
     f = sub.add_parser("freeze")
     f.add_argument("schedule", choices=OFFSETS)
     f.add_argument("path", type=Path)
+    f.add_argument("--protocol", choices=PROTOCOLS, default=PROTOCOLS[0])
     r = sub.add_parser("run")
     r.add_argument("path", type=Path)
     r.add_argument("folder", type=Path)
@@ -135,7 +139,7 @@ def main():
     r.add_argument("--device", type=int, default=0)
     a = p.parse_args()
     if a.command == "freeze":
-        raw = encode(freeze(a.schedule))
+        raw = encode(freeze(a.schedule, a.protocol))
         with a.path.open("xb") as file:
             file.write(raw)
         print(sha(raw))
