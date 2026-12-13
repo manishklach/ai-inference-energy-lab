@@ -1,5 +1,7 @@
 # AI Inference Energy Lab
 
+[Platform guide and CPU example](docs/platform.md) | [Memory traffic](docs/publications/memory-boundaries.md) | [When predictions should abstain](docs/publications/prediction-boundaries.md)
+
 [Choose an evaluation method](docs/publications/README.md#evaluation-workflows) · [Check a synthetic capture on CPU](tools/gpu-dvfs-observatory/README.md#offline-coverage)
 
 How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.

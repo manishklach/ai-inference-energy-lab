@@ -1,5 +1,11 @@
 # Research progress
 
+## Methods review, December 2026
+
+The [CPU example](platform.md) checks a synthetic telemetry capture, including clock continuity. This draft adds a cross-boot rejection test. The [memory](publications/memory-boundaries.md) and [prediction](publications/prediction-boundaries.md) exercises show why traffic and generalization can remain unidentified. Neither establishes measured savings. For previously released findings see the [public summaries](../README.md#findings-from-gpu-inference-lab).
+
+Update this page with each methods release. Record version, runnable command, reviewed evidence boundary, limitations and the next falsification test.
+
 **More Intelligence per Watt â€” measured, verified, and continuously improved.**
 
 The public project provides a runnable inference engine and tools for investigating the work a service delivers within a measurement window. A useful answer needs an output oracle and a deadline. Its energy cost needs a defined electrical boundary and a rule for failed or unfinished requests.
