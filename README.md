@@ -26,7 +26,7 @@ energy-verify trial --pin f64f0549d052f1355d1f03ddafc7af7a60beaccb9fbb4af9def6ba
 python -I tools/audit_traffic.py trial
 ~~~
 
-Use new output paths each time. The verifier checks the published digest and the separate audit reconstructs the result. Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.1.md).
+Use new output paths each time. The verifier checks the published digest and the separate audit reconstructs the result. Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.2.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
