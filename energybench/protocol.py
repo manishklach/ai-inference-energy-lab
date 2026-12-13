@@ -1,6 +1,7 @@
 """A small closed task. One immutable contract per schedule."""
 
-import hashlib, json
+import hashlib
+import json
 from engine_types import QWEN_CHECKPOINTS
 
 MS = 1_000_000
@@ -28,7 +29,13 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def freeze(schedule):
+PROTOCOLS = ("RTX-PUBLIC-01", "RTX-PUBLIC-02")
+
+
+def freeze(schedule, protocol=PROTOCOLS[0]):
+    require(protocol in PROTOCOLS, "unknown protocol")
+    if protocol == PROTOCOLS[1]:
+        require(schedule in ("back-to-back", "even", "bursts"), "study schedule")
     checkpoint = QWEN_CHECKPOINTS["0.6B"]
     requests = []
     for i, arrival in enumerate(OFFSETS[schedule]):
@@ -41,7 +48,9 @@ def freeze(schedule):
                 expected=a + b,
             )
         )
-    return dict(
+        if protocol == PROTOCOLS[1]:
+            requests[-1].update(prompt=f"Calculate {a}+{b}.", prefix=f"{a}+{b}=")
+    plan = dict(
         schema="traffic/1",
         task="one-digit-sum/1",
         schedule=schedule,
@@ -55,11 +64,29 @@ def freeze(schedule):
         model=checkpoint.model,
         revision=checkpoint.revision,
     )
+    if protocol == PROTOCOLS[1]:
+        plan["protocol"] = protocol
+    return plan
 
 
 def validate(plan):
     require(
         plan["schedule"] in OFFSETS
-        and encode(plan) == encode(freeze(plan["schedule"])),
+        and encode(plan)
+        == encode(freeze(plan["schedule"], plan.get("protocol", PROTOCOLS[0]))),
         "unrecognized or changed workload",
     )
+
+
+def chat_ids(tokenizer, text, prefix=""):
+    ids = list(
+        tokenizer.apply_chat_template(
+            [dict(role="user", content=text)],
+            tokenize=True,
+            add_generation_prompt=True,
+            enable_thinking=False,
+        )
+    )
+    if prefix:
+        ids.extend(tokenizer.encode(prefix, add_special_tokens=False))
+    return ids

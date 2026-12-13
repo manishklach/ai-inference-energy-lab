@@ -2,9 +2,13 @@
 
 **More Intelligence per Watt**
 
-An open-source research platform for measuring how models, inference systems and accelerators turn electricity into **correct answers delivered on time**. A faster run can miss deadlines or change an answer. We count the energy spent on failures and idle time, too.
+We build open-source tools to measure how models, inference systems and accelerator hardware turn electricity into useful answers.
 
-[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#what-weve-discovered) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
+**How many joules does it take to deliver one correct answer on time?** A faster decoder can change a token. A queue can push an accurate answer past its deadline. In both cases the meter keeps running.
+
+Start with a CPU benchmark you can challenge in minutes. Explore read-only GPU telemetry, failure accounting and kernel timing when you need to explain a change.
+
+[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#research-findings) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
 
 ## Who Is This Research For?
 
@@ -16,21 +20,33 @@ An open-source research platform for measuring how models, inference systems and
 
 ## Run the CPU benchmark
 
-**No GPU, credentials or model download required.** From the repository root in a fresh Python 3.10+ virtual environment, replay a synthetic burst and check it with a second implementation.
+**Python 3.10+ · synthetic workload · no GPU, credentials or model weights.** In an activated virtual environment:
 
 ~~~sh
+git clone https://github.com/manishklach/ai-inference-energy-lab.git
+cd ai-inference-energy-lab
 python -m pip install .
-energy-bench freeze bursts plan.json
-energy-bench run plan.json trial
-energy-verify trial --pin f64f0549d052f1355d1f03ddafc7af7a60beaccb9fbb4af9def6ba695c6ecd83
-python -I tools/audit_traffic.py trial
+python -I tools/demo.py trial
 ~~~
 
-Use new output paths each time. The verifier checks the published digest and the separate audit reconstructs the result. Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.2.md).
+Use a new directory each run. The demo freezes three bursts of three requests, verifies the result against a published digest and changes a temporary copy. Both verifiers must reject the edit.
+
+| What to look for | Expected result |
+|---|---|
+| Task and service | Both **FAIL** by design. Five answers are correct but late. One is wrong and late. |
+| Qualified work | 3 of 9 deliver the exact digit and end token within the 500 ms first-token and 1,000 ms completion deadlines. |
+| Energy | 180 simulated J ÷ 3 = **60 simulated J per qualified answer**. The 48 J idle tail is already included. |
+| Evidence | Independent replay succeeds even though the service fails. The original files remain in `trial/`. |
+
+Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [Unreleased changes](docs/UNRELEASED.md) · [Latest released baseline](docs/RELEASE-0.2.2.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
-The full 18-second window includes idle time. Divide 180 simulated joules by the three qualifying answers. The other six still contribute to the energy bill.
+## What Makes This Research Different?
+
+- **Count useful work.** Divide gross eligible window energy by qualified answers. Keep failed work, waiting and any retries inside the boundary. With zero qualifying answers or invalid measurements, withhold the ratio.
+- **Check the evidence separately.** The standalone fixture audit reconstructs arrivals, tokens, deadlines and energy arithmetic without importing the engine. A digest checks integrity against a trusted pin. It cannot calibrate a sensor.
+- **Explain before optimizing.** Read-only telemetry and timing controls test possible explanations. Cross-device conclusions require matched work and replication. Policy recommendations remain research.
 
 | Goal | Start here |
 |---|---|
@@ -41,7 +57,13 @@ The full 18-second window includes idle time. Divide 180 simulated joules by the
 | Audit evidence | [Dataset guides](docs/research-datasets.md) · [Execution assurance](docs/publications/execution-assurance.md) · [Training eligibility](docs/publications/scientific-training.md) · [Evidence lifecycle](docs/scientific-data-platform.md) |
 | Explore the research program | [Platform](docs/platform.md) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) |
 
-[Prepare the RTX 3090 traffic study](docs/rtx-public-01.md) · Includes a CPU rehearsal and independent verifier. Physical results are pending.
+[Prepare the RTX 3090 traffic study](docs/rtx-public-01.md) · Includes a CPU rehearsal and independent verifier. No physical trace bundle is distributed here.
+
+## Can we trust the power reading?
+
+Two signals from one GPU can agree and still leave a scheduling decision unresolved. We ask three separate questions. **Is the run valid? How accurate is the meter? Can it resolve the difference between policies?**
+
+[**Independent board-power validation · experiment and equipment shortlist**](docs/board-power-validation.md) describes a proposed comparison of GPU telemetry against electrical measurements at the slot and all auxiliary inputs. Candidates include Quarch, Powenetics, NVIDIA PCAT and Yokogawa. This work is unfunded. No external calibration result is claimed.
 
 ## Research at a Glance
 
@@ -49,13 +71,17 @@ The full 18-second window includes idle time. Divide 180 simulated joules by the
 |---|---|
 | Historical research | RTX 3090, H200, B300 and MI300X studies of startup, serving, memory and failures. There is no verified lifetime total here. |
 | [Audited selection](docs/research-progress.md#counting-the-research-subset) | **6 leases · 3 accelerator types · 2 checkpoints · 7 workload labels**. The inventory separates 70 window records from 100 request records and 72 CPU-only process trials. |
-| [Public replay](examples/traffic) | Anyone can check every deadline, the output oracle and simulated energy arithmetic above. The physical archives remain private. |
+| [Public replay](examples/traffic) | One pinned synthetic burst fixture. Additional [failure](docs/gpu-failure-intelligence.md), [kernel](docs/kernel.md) and [sensor](docs/gpu-dvfs-observatory.md) examples have distinct boundaries. None certifies a physical measurement. |
 
-## What We've Discovered
+Of the 70 audited windows, **37 had internally consistent energy observations, 25 were invalid and 8 unavailable**. Consistency alone says nothing about answer quality. The [counting rules](docs/research-progress.md#counting-the-research-subset) separate these statuses from execution verdicts.
+
+<a id="what-weve-discovered"></a>
+
+## Research Findings
 
 We started by measuring electricity per answer. That measure rewards fast wrong answers unless we check the work. It also hides when a scheduler moves costs into a queue or when the meter misses part of a run.
 
-These are **historical summaries**. The [evidence guide](docs/research-progress.md#five-research-findings) separates each observation from the public checks you can run.
+**Historical observations · restricted evidence.** Each row answers a different question. Do not rank devices across these studies. The [evidence guide](docs/research-progress.md#five-research-findings) separates each observation from the public checks you can run.
 
 | Question | Observation and decision |
 |---|---|
@@ -69,18 +95,28 @@ These are **historical summaries**. The [evidence guide](docs/research-progress.
 
 How much energy does a **useful** answer cost, and what would improve it? A task needs an oracle and a deadline. A joule needs a measurement boundary. To explain a change, we also need to know what happened in the queue, in memory and on the device.
 
-```mermaid
+~~~mermaid
 flowchart TD
-  A["Tasks + deadlines"] --> B["EnergyEval · CPU fixture"]
-  B --> C["Evidence bundle"]
-  C --> D["Independent CPU audit"]
-  O["GPU Observatory · read-only"] -.-> E["Explain changes"]
-  K["Kernel timing + memory studies"] -.-> E
-  D --> E
-  E -.-> F["EnergyPilot · future recommendations"]
-```
+  A["Frozen tasks · oracle · deadlines"] --> B["Inference execution · CPU fixture"]
+  B --> C["EnergyEval · quality and latency"]
+  C --> D["Gross energy and failed work"]
+  D --> E["Evidence bundle and independent replay"]
+  O["GPU Observatory · limited hardware validation"] -.-> D
+  K["Kernel and memory studies · experimental"] -.-> E
+  E --> R["Research Intelligence · offline diagnosis"]
+  R -.-> T["Digital Twin · blocked on validation"]
+  R -.-> P["EnergyPilot · planned recommendations"]
+~~~
 
-Solid arrows follow the runnable example through interpretation. Dotted arrows need additional evidence or future integration. See the [full architecture](docs/platform-architecture.md), [capability evidence](docs/product-capabilities.md) and [decision exercise](docs/research-release.md). The 100× goal is a research ambition. The software makes no autonomous hardware changes.
+Solid arrows show the CPU path, including a separate [diagnosis command](docs/autonomous-research.md). Dotted arrows require additional evidence or future integration. The [architecture guide](docs/platform-architecture.md) explains which data can be combined. The [capability map](docs/product-capabilities.md) lists limits. The 100× ambition is a research target. No autonomous device control runs here.
+
+## Research Applications
+
+| Audience | Potential use | Evidence needed before a decision |
+|---|---|---|
+| Model developers | Compare two revisions on useful answers per joule | Frozen task families, held-out quality checks and matched service constraints |
+| Infrastructure operators | Check a scheduler before rollout | Complete arrivals, failures, retries, idle periods and billing boundaries |
+| Accelerator designers | Investigate a memory bottleneck | Phase markers, supported traffic counters and measured profiler overhead |
 
 ## Technical capabilities
 
@@ -128,9 +164,13 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 
 The [traffic benchmark](docs/traffic.md) and [independent example audit](tools/audit_traffic.py) are executable. Next steps are [vendor validation](tools/gpu-dvfs-observatory/VALIDATION.md), a rights-cleared physical evidence bundle, and independent replication. See the [roadmap](docs/research-roadmap.md) for open questions.
 
+## Work With the Lab
+
+For an evaluation study, replication or cross-hardware collaboration, [open a research discussion as an issue](https://github.com/manishklach/ai-inference-energy-lab/issues/new). Describe the decision, workload, hardware and what result would change your mind. Use public examples only.
+
 ## Private evidence and access requests
 
-The private collection spans RTX 3090, H200, MI300X, and MI350X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
+The private program includes RTX 3090, H200, B300 and MI300X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
 
 To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough. Keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20data%20request)
 
@@ -153,6 +193,6 @@ The harness prints aggregate JSON to stdout. Elapsed time starts at burst admiss
 
 With `--board-energy`, NVML measures cumulative GPU-board joules around the burst. The harness reports joules per completed answer and average board watts. Run on an otherwise idle device. Board telemetry excludes CPU and facility power. Redirect stdout outside the checkout to retain your results locally.
 
-The code is MIT licensed. Model weights and third-party packages carry their respective licenses.
+The code is MIT licensed. Model weights and third-party packages carry their respective licenses. [How to cite a run](CONTRIBUTING.md#citing-a-result).
 
 [Replay overlapping GPU kernel events on CPU](docs/kernel.md) using a synthetic fixture.

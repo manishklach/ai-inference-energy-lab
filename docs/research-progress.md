@@ -27,6 +27,16 @@ Independent recount requires access to the versioned research inventory. Its sou
 
 Each source below is a restricted historical study. The public links explain the method or reproduce a **different synthetic control**. None reconstructs the original physical run.
 
+| Source series | Unit and scope | What an external reviewer can check |
+|---|---|---|
+| RTX 3090 traffic | One board, three windows per schedule, Qwen3-0.6B, 128 output tokens per answer | Arrival and idle accounting on a different, synthetic workload. Historical denominator is completed answers. |
+| MI300X speculation | Qwen2.5-7B target and 0.5B drafter, two prompts, 12 patched answers | The published comparison and its limits. Repeated answers do not expand prompt coverage. |
+| H200 ENERGY-07 | One placement, Qwen operations in both orders | The distinction between a full prefill and a fixed-depth step. No independent sensor reference. |
+| H200 host preparation | Matched thread configurations in the host-buffer series | The separate roles of initialization and transfer. The comparison leaves CPU and system energy unresolved. |
+| H200 ENERGY-06 | Incomplete crossover | Why a missing order prevents comparison. A passing early window cannot fill the gap. |
+
+Where a series lacks a published independent allocation count, leave it unknown. The inventory above cannot supply it. These five cases are selected illustrations, not a census or a validation set.
+
 ### Traffic and queues
 
 Would spacing identical work cost less? In the [RTX 3090 traffic series](../README.md#findings-from-gpu-inference-lab), three 18-second windows per schedule included the idle tail. Spacing increased median board joules per completed answer by 9.1% over back-to-back work. Burst followers waited a median 612 ms to first token. Compare nine requests within each window, then compare windows. One board cannot establish a fleet policy. [Replay the schedules](traffic.md) with simulated work.
