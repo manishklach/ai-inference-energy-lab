@@ -2,7 +2,7 @@
 
 How much energy does it take to deliver a **correct answer on time**? Run an open-loop traffic benchmark, inspect request-level evidence and independently recompute the result. The CPU example uses synthetic data. The GPU engine and read-only monitoring tools have separate hardware requirements.
 
-**[Start with the benchmark](#run-the-cpu-benchmark)** · [v0.2.0 release notes](docs/RELEASE-0.2.0.md) · [Research progress](docs/research-progress.md) · [Publication index](docs/publications/README.md)
+**[Start with the benchmark](#run-the-cpu-benchmark)** · [0.2.1rc1 review](docs/RELEASE-0.2.1.md) · [Research progress](docs/research-progress.md) · [Publication index](docs/publications/README.md)
 
 | Goal | Start here |
 |---|---|
@@ -12,6 +12,15 @@ How much energy does it take to deliver a **correct answer on time**? Run an ope
 | Investigate performance | [Startup failures](docs/publications/deployment-failure-boundaries.md) · [Memory traffic](docs/publications/memory-boundaries.md) · [Trade-offs](docs/publications/open-model-frontiers.md) |
 | Audit evidence | [Dataset guides](docs/research-datasets.md) · [Execution assurance](docs/publications/execution-assurance.md) · [Training eligibility](docs/publications/scientific-training.md) · [Evidence lifecycle](docs/scientific-data-platform.md) |
 | Explore the research program | [Platform](docs/platform.md) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) |
+
+## Platform examples and limits
+
+| Question | Evidence or guide | Limit |
+|---|---|---|
+| Which requests qualified? | [Run the traffic benchmark](#run-the-cpu-benchmark) and [inspect the five outcome categories](docs/autonomous-research.md) | Synthetic timings and power |
+| How much time did overlapping GPU events occupy? | [Replay the pinned example](docs/kernel.md) | Interval union only. The v0.2.0 source archive omitted this fixture. |
+| How do the components fit together? | [Architecture](docs/platform-architecture.md) and [capability evidence](docs/product-capabilities.md) | Proposed interfaces are labeled separately |
+| What would justify learning from feedback? | [Human review gates](docs/product-roadmap.md#human-feedback--learning-promotion-gates) and [learning readiness](docs/autonomous-research.md#learning-readiness) | Rule-based diagnosis does not update a policy |
 
 ## Research mission
 
@@ -28,7 +37,7 @@ energy-bench run plan.json trial
 python -I tools/audit_traffic.py trial
 ~~~
 
-Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.0.md).
+Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.1.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 

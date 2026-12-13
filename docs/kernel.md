@@ -1,5 +1,7 @@
 # GPU event replay
 
+The v0.2.0 source archive omitted the synthetic JSON file. Use a checkout containing [the pinned fixture](../examples/kernel/synthetic.json). Only the synthetic example is affected by this omission.
+
 Run from the source root with Python 3.10+.
 
 ```sh

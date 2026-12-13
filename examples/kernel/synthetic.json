@@ -1,0 +1,6 @@
+{"traceEvents":[
+{"cat":"cpu_op","name":"unrelated","ts":0,"dur":100},
+{"cat":"kernel","ph":"X","name":"toy_A","ts":1.25,"dur":5,"args":{"stream":1,"device":0}},
+{"cat":"kernel","ph":"X","name":"toy_B","ts":3.25,"dur":4,"args":{"stream":2,"device":0}},
+{"cat":"kernel","ph":"X","name":"toy_C","ts":9.25,"dur":2,"args":{"stream":1,"device":0}}
+]}
