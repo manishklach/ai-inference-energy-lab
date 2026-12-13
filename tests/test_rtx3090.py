@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from energybench.protocol import freeze, sha
+from energybench.protocol import freeze, sha, validate
 from energybench.traffic import run, Fixture, SyntheticMeter, Virtual
 from energybench.verify import evaluate
 from tools.capture_rtx3090 import AUDIT, candidate, save, identity
@@ -22,13 +22,13 @@ class Replay(unittest.TestCase):
         self.review = self.root / "review"
         self.review.mkdir()
 
-    def make(self, i, wrong=False):
+    def make(self, i, wrong=False, protocol="RTX-PUBLIC-01"):
         schedule = AUDIT["SEQUENCE"][i]
-        p = freeze(schedule)
+        p = freeze(schedule, protocol)
         clock = Virtual()
         clock.t = 10**9 + i * 20 * 10**9
         t = run(p, Fixture(clock, p), clock, SyntheticMeter(clock))
-        t["inputs"] = [AUDIT["prompt"](n) for n in range(9)]
+        t["inputs"] = [AUDIT["prompt"](n, protocol) for n in range(9)]
         t["runtime"] = dict(
             kind="qwen",
             model=p["model"],
@@ -65,13 +65,52 @@ class Replay(unittest.TestCase):
             },
         )
         public = candidate(
-            raw, self.review / str(i), pin, "GPU-private", schedule, 10**9 - 2
+            raw, self.review / str(i), pin, "GPU-private", schedule, 10**9 - 2, protocol
         )
         self.assertIn(b"GPU-private", (raw / "trace.json").read_bytes())
         self.assertNotIn(
             b"GPU-private", (self.review / str(i) / "trace.json").read_bytes()
         )
         return public
+
+    def test_second_protocol(self):
+        version = "RTX-PUBLIC-02"
+        for schedule in AUDIT["PLANS"]:
+            old = freeze(schedule)
+            new = freeze(schedule, version)
+            self.assertEqual(new.pop("protocol"), version)
+            for a, b in zip(old["requests"], new["requests"], strict=True):
+                self.assertNotEqual(a.pop("prompt"), b.pop("prompt"))
+                b.pop("prefix", None)
+            self.assertEqual(old, new)
+        pins = [self.make(i, protocol=version) for i in range(9)]
+        index = dict(protocol=version, driver="555.1", source="a" * 40, windows=pins)
+        pin = save(self.review / "index.json", index)
+        result = AUDIT["audit"](self.review, pin)
+        self.assertEqual(result["summary"]["bursts"]["median_j_per_qualified"], 60)
+        with self.assertRaises(ValueError):
+            AUDIT["window"](self.review / "0", pins[0], "back-to-back")
+        with self.assertRaises(ValueError):
+            freeze("even", "unknown")
+        with self.assertRaises(ValueError):
+            freeze("burst", version)
+
+    def test_completion_boundary(self):
+        plan = freeze("back-to-back", "RTX-PUBLIC-02")
+        clock = Virtual()
+        trace = run(plan, Fixture(clock, plan), clock, SyntheticMeter(clock))
+        r = trace["requests"][0]
+        before = r["tokens"][0][0]
+        self.assertTrue(evaluate(plan, trace)["requests"][0]["correct"])
+        # Returning the equation, a suffix or a wrong digit remains wrong.
+        for ids in ([17, 10, 18, 28, 20], [20, 13], [21]):
+            r["tokens"] = [[before, k, False] for k in ids] + [
+                [r["end_ns"], 151645, True]
+            ]
+            self.assertFalse(evaluate(plan, trace)["requests"][0]["correct"])
+        plan["requests"][0]["prefix"] += "5"
+        with self.assertRaises(ValueError):
+            validate(plan)
 
     def test_standalone(self):
         pins = [self.make(i) for i in range(9)]
