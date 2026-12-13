@@ -1,5 +1,9 @@
 # AI Inference Energy Lab
 
+We are building a scientific platform for measuring and improving useful intelligence per joule. This candidate verifies synthetic traffic, qualification and kernel interval accounting on CPU. Physical phase attribution and adaptive control remain research questions.
+
+[Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) · [Diagnose the fixture](docs/autonomous-research.md) · [Evidence lifecycle](docs/scientific-data-platform.md)
+
 **[Run the public benchmark and independently verify its evidence](docs/traffic.md)** | [Inspect the CPU fixture](examples/traffic)
 
 ## How We Evaluate Useful Intelligence
@@ -20,7 +24,7 @@ Define success for the application, validate the evaluator against independent h
 
 How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.
 
-[Research progress](docs/research-progress.md) | [Methods by question](docs/publications/README.md#methods-by-research-question) | [Dataset guides](docs/research-datasets.md) | [Roadmap](docs/research-roadmap.md)
+[Research progress](docs/research-progress.md) | [Methods by question](docs/publications/README.md#methods-by-research-question) | [Dataset guides](docs/research-datasets.md) | [Research questions](docs/research-roadmap.md)
 
 To assess a deployment, [define qualified work](docs/publications/intelligence-per-watt.md), [check the meter](docs/publications/counter-replay.md) and [compare the eligible trade-offs](docs/publications/open-model-frontiers.md). These articles use illustrative examples. The runnable harness and the methods have different evidence requirements.
 

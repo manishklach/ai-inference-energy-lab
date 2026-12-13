@@ -1,0 +1,24 @@
+# Capability map
+
+[Architecture](platform-architecture.md) · [Roadmap](product-roadmap.md)
+
+Statuses describe public evidence in this candidate. **Operational and verified** means the stated fixture was replayed. **Operational with limited validation** identifies working paths with narrower tests than their intended scope. **Experimental prototype** describes an early diagnostic. **Planned** and **Blocked** indicate missing implementation or prerequisite evidence. A methods article documents a question, never hardware validation. Unless stated otherwise, no model, physical device or public dataset has been qualified for that row.
+
+|Capability and intended use|Public status and evidence|Scope, dependency and next gate|
+|---|---|---|
+|EnergyEval · operators checking useful work|Operational with limited validation · [task oracle](../energybench/verify.py)|Synthetic CPU digit tasks, Qwen path requires compatible GPU. Broaden tasks and compare against blinded labels.|
+|GPU Observatory · engineers inspecting sensors|Operational with limited validation · [read-only adapters](gpu-dvfs-observatory.md)|NVIDIA and AMD adapter controls. Verify native status and measurement overhead per driver.|
+|Scientific Execution Assurance · operators retaining failures|Experimental prototype · [failure audit](publications/deployment-failure-boundaries.md)|Traffic traces preserve failed requests. Provider receipts and runtime authentication require additional integration.|
+|Evidence Graph · investigators tracing claims|Planned · [lifecycle](scientific-data-platform.md)|Manifest links exist in the CPU fixture. Add typed event relationships and orphan tests.|
+|Research Findings Registry · scientists tracking scope|Planned · [data model](scientific-data-platform.md)|Requires stable protocol IDs and review history before promotion.|
+|Scientific Data Platform · labs assessing reuse|Experimental prototype · [traffic bundle](../examples/traffic)|Synthetic CPU data only for this example. Require rights checks and grouped evaluation before reuse.|
+|Memory Intelligence · serving engineers sizing KV|Experimental prototype · [engine](../qwen_compact.py)|Qwen GPU code. Validate resident bytes and transfers separately with counters.|
+|Kernel Execution Intelligence · profiler users|Operational and verified · [synthetic replay](kernel.md)|CPU interval union only. Require loss and correlation checks for real GPU capture.|
+|Storage-to-Silicon Intelligence · infrastructure operators|Planned · [research questions](research-roadmap.md)|Need physical NVMe, host and link observations with aligned clocks.|
+|Digital Twin · capacity planners|Blocked · [prediction gates](product-roadmap.md)|No transferable public prediction model. Require independent host holdouts and abstention tests.|
+|EnergyPilot · operators testing policies|Planned · [shadow path](platform-architecture.md)|Require matched controls and intervention approval. No deployment agent.|
+|Research Intelligence · scientists selecting tests|Experimental prototype · [diagnosis](autonomous-research.md)|CPU fixture generates follow-up questions. Persistent coordinator outside public distribution.|
+|Agent Evaluation · application teams|Planned · [trace requirements](publications/agent-trace-benchmarks.md)|Needs authorized tool and outcome traces. Request replay cannot reproduce a whole agent.|
+|Customer Research Reports · release owners|Experimental prototype · [JSON diagnosis](../energybench/diagnose.py)|Synthetic report. Validate interpretation with a customer-owned workload.|
+|Public Benchmark · researchers comparing schedules|Operational and verified · [CPU instructions](traffic.md)|Virtual traffic and synthetic energy. Hardware comparisons await controlled replication.|
+|Independent Verification · auditors recomputing metrics|Operational and verified · [standalone auditor](../tools/audit_traffic.py)|CPU fixture arithmetic. Require trusted pin and independent meter before stronger claims.|

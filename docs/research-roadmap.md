@@ -1,5 +1,7 @@
 # Research roadmap
 
+[Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)
+
 **[Start with the executable benchmark](traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
 
 [Research release candidate and CPU walkthrough](research-release.md)
