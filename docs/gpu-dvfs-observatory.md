@@ -10,7 +10,7 @@
 | Power | Device power and configured cap in mW; cap range | Current and average socket W separately; cap unit from reported mode (bare metal uW, virtualization host W, otherwise unknown) |
 | Temperature, load and memory | GPU degC, utilization %, VRAM bytes | Edge degC, graphics activity %, VRAM in vendor MB |
 
-A successful call records native status 0. A vendor N/A or absent response field can leave the sensor missing despite native success. A missing binding entry has null native status. Permission and hardware errors preserve available numeric codes and diagnostics. Advertised clock ranges describe capability. Checking access for a setting requires separate authorization and device validation. VM guests can lack clock queries available to a host. [AMD SMI Python reference](https://rocm.docs.amd.com/projects/amdsmi/en/latest/reference/amdsmi-py-api.html) Â· [NVML device queries](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html)
+A successful call records native status 0. A vendor N/A or absent response field can leave the sensor missing despite native success. A missing binding entry has null native status. Permission and hardware errors preserve available numeric codes and diagnostics. Advertised clock ranges describe capability. Checking access for a setting requires separate authorization and device validation. VM guests can lack clock queries available to a host. [AMD SMI Python reference](https://rocm.docs.amd.com/projects/amdsmi/en/latest/reference/amdsmi-py-api.html) · [NVML device queries](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html)
 
 ## Cadence and overhead
 

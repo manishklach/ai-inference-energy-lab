@@ -1,5 +1,7 @@
 # AI Inference Energy Lab publications
 
+[Research release candidate and CPU walkthrough](../research-release.md)
+
 Read [The Energy Cost of Moving Intelligence](storage-to-silicon.md), a three-part series on storage, KV transfer and residency.
 
 Follow the [ten-part platform reading path](../platform.md) or start with [memory traffic](memory-boundaries.md) and [digital twin validation](prediction-boundaries.md).
