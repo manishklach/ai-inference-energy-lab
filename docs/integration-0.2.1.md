@@ -60,4 +60,4 @@ Read each row across both file columns. Paths are repository-relative. **Already
 | Valuable and missing | `docs/kernel.md`, `tools/gpu-dvfs-observatory/VALIDATION.md` | Document the fixture gap and repair the vendor reference. |
 | Valuable and missing | `README.md`, `docs/integration-0.2.1.md`, `docs/RELEASE-0.2.1.md`, `pyproject.toml` | Connect public evidence, limitations, provenance and candidate packaging. |
 
-See [release checks and rollback](RELEASE-0.2.1.md). Owner approval and post-merge replay remain pending.
+See [release checks and rollback](RELEASE-0.2.1.md). This matrix records the pre-merge snapshot. The owner approved [#35](https://github.com/manishklach/ai-inference-energy-lab/pull/35), merged at `91155bc`.

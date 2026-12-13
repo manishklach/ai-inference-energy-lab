@@ -1,14 +1,14 @@
-# 0.2.1rc1 public replay candidate
+# v0.2.1 · Reproducible traffic and kernel replay
 
-Proposed source release. Owner approval, merged-tree verification and publication are pending. See the [file decisions](integration-0.2.1.md) and [previous release](RELEASE-0.2.0.md).
+Source release for Python 3.10+. [PR #35](https://github.com/manishklach/ai-inference-energy-lab/pull/35) restores the example required to run the full CPU suite from a clean checkout. See the [file decisions](integration-0.2.1.md) and [previous release](RELEASE-0.2.0.md).
 
 ## What changes
 
-A clean 0.2.0 source archive lacked the synthetic kernel input. This candidate restores the pinned bytes, narrows the ignore exception to that file and exercises the installed diagnostics in the traffic workflow. A new isolated audit test requires rejection of altered and missing traffic evidence. The Observatory validation guide now links to the current device query reference. No task, arrival, timing, hardware or measurement threshold changes.
+A clean 0.2.0 source archive lacked the synthetic kernel input. This release restores the pinned bytes, narrows the ignore exception to that file and exercises the installed diagnostics in the traffic workflow. A new isolated audit test requires rejection of altered and missing traffic evidence. The Observatory validation guide now links to the current device query reference. No task, arrival, timing, hardware or measurement threshold changes.
 
 ## Reproduce from a clean source checkout
 
-Use Python 3.10+ in a fresh virtual environment at the candidate revision. The examples and standalone auditor live in the source tree. Run the following once in an empty working copy from its root. The wall-clock control takes about 54 seconds.
+Use Python 3.10+ in a fresh virtual environment at tag `v0.2.1`. The examples and standalone auditor live in the source tree. Run the following once in an empty working copy from its root. The wall-clock control takes about 54 seconds.
 
 ~~~sh
 python -m pip install . ./tools/gpu-dvfs-observatory
@@ -34,4 +34,4 @@ The [kernel example](kernel.md) has 11 µs summed event time, 8 µs occupied tim
 
 ## Rollback
 
-Before merge, retain main and close the draft if declined. After a merge commit, run `git revert -m 1 <merge-sha>` on a review branch, or revert the single squash commit without `-m`. Rerun both suites and compare with the recorded base. A full revert restores the missing fixture defect. Prefer a targeted revert retaining the pinned example when possible. Keep historical tags and evidence intact.
+For an application rollback, reinstall from the previous trusted source tag in a clean environment. To back out this integration in Git, revert the release metadata commit first, then run `git revert -m 1 91155bc` on a review branch. Rerun both suites and compare with the recorded base. A full revert restores the missing fixture defect. Prefer a targeted revert retaining the pinned example when possible. Keep historical tags and evidence intact.
