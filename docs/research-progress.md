@@ -2,13 +2,15 @@
 
 [Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)
 
-**[Start with the executable benchmark](traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
+## What can you verify?
 
-[Methods and CPU walkthrough](research-release.md)
+- **Public software.** [Run the CPU example](../README.md#run-the-cpu-benchmark). Three requests met both requirements, five were late only and one was late and wrong. Count all nine once. Verify the [fixture](../examples/traffic) with `python -I tools/audit_traffic.py examples/traffic`. The 180 simulated joules include 48 during the idle tail. There is no physical meter in this replay.
+- **Historical program.** The private archive spans RTX 3090, H200, B300 and MI300X work, including model startup, execution and failed measurements. The case studies below and the counted subset overlap in subject matter. Never add them together.
+- **Audited selection.** The table counts records under one inclusion rule. It cannot supply program-wide counts of protocols, distinct physical boards, qualified answers, failed requests, calibrated measurements or independently replicated findings. A CPU replay adds no hardware observations.
 
 ## Counting the research subset
 
-Snapshot at research revision `f8b6270` on 13 December 2026. This is a restricted-source aggregate, not a public replication or the lifetime size of the lab. Selection was by evidence format. The training inventory includes memory-window records and a separate host-buffer restoration request series. Count distinct experiment keys and cross-check against distinct provider allocations. Retries and repeated samples do not create independent boards.
+Snapshot at research revision `f8b6270` on 13 December 2026. This is a restricted-source aggregate, not a public replication or the lifetime size of the lab. Select rows referencing the memory-window collection or belonging to the host-buffer restoration series. Reject duplicate record IDs and check referenced source digests. Group by experiment prefix and allocation separately. Use distinct recorded model, hardware and workload labels. Retries and repeated samples do not create independent boards.
 
 | Unit | Included | Interpretation |
 |---|---:|---|
@@ -23,13 +25,27 @@ Independent recount requires access to the versioned research inventory. Its sou
 
 ## Five research findings
 
-| Observation or inference | What it changes | Evidence boundary |
-|---|---|---|
-| A shared prefix alone cannot establish numerical equivalence | Compare every generated ID and finish reason with the uncached path. Keep priming separate from service | [Cache accounting](publications/prefix-caching.md). Methodological conclusion, no cross-runtime guarantee |
-| Spacing raised per-answer board energy by 9.1% in one fixed-window comparison | Include the idle tail and check follower TTFT before choosing bursts | [RTX 3090 summary](../README.md#findings-from-gpu-inference-lab). Three windows per schedule on one board, restricted originals |
-| KV restoration time alone cannot identify the bandwidth bottleneck | Separate allocation, host copies and device transfer. Measure actual traffic before assigning a cache cause | [Memory boundaries](publications/memory-boundaries.md). Analytical limit, no physical link-energy estimate |
-| First touch and reuse answer different readiness questions | Report initialization separately and amortize only across demonstrated reuse. Lower setup latency leaves CPU and system energy open | [Storage path](publications/storage-to-silicon.md). Experimental design implication, no general speedup claim |
-| A complete response can lack usable energy evidence | Retain the service result and abstain on joules if coverage fails | [Failure controls](gpu-failure-intelligence.md) and the aggregate above. Synthetic replay cannot validate a meter |
+Each source below is a restricted historical study. The public links explain the method or reproduce a **different synthetic control**. None reconstructs the original physical run.
+
+### Traffic and queues
+
+Would spacing identical work cost less? In the [RTX 3090 traffic series](../README.md#findings-from-gpu-inference-lab), three 18-second windows per schedule included the idle tail. Spacing increased median board joules per completed answer by 9.1% over back-to-back work. Burst followers waited a median 612 ms to first token. Compare nine requests within each window, then compare windows. One board cannot establish a fleet policy. [Replay the schedules](traffic.md) with simulated work.
+
+### Token equivalence
+
+Does parallel verification preserve greedy decoding? In the [MI300X code and prose series](../README.md#findings-from-gpu-inference-lab), closely ranked alternatives changed order. Checking positions serially restored all target tokens on those prompts. Repeating two prompts tests repeatability, not broad model quality. A [prefix cache](publications/prefix-caching.md) needs its own exactness test against an uncached control including finish reasons. Prime separately.
+
+### Phase boundaries
+
+**ENERGY-07.** Can we isolate prompt and decode work? On one H200, repeated Qwen prefills processed the entire prompt. Each repeated decode rewrote the same next cache position. Separate gross board-counter windows and sampled-power checks covered ordinary and instrumented runs in both orders. The prompt required more board joules per operation than a single step. Report the two denominators separately. A growing context changes the work, and board sensors share a measurement domain. This descriptive comparison supplies neither whole-system energy nor independent calibration. [Board measurement guide](publications/board-energy.md).
+
+### Memory placement
+
+**H200 host-buffer series.** Does a restore benchmark measure only the link? Changing initialization threads reduced preparation time in matched comparisons that restored the serving thread setting. The board-energy result remained inconclusive. Measure first touch, reuse and transfer separately, including CPU costs where available. The [public cache implementation](../prefix_cache.py) shows how even an exact hit can require a copy. Timing alone cannot apportion traffic among HBM, L2 and SRAM. [Memory evidence](publications/memory-boundaries.md) · [Storage path](publications/storage-to-silicon.md).
+
+### An incomplete comparison
+
+**ENERGY-06.** Could we estimate instrumentation overhead after a diagnostic stall? A gap during quiet admission left a prefill arm unpaired. The power stream alone could not establish operating-state coverage. The archive retains the failed admission, partial windows, raw call timings and signed receipts. Offline analysis can reconstruct the stop but cannot establish its hardware cause. ENERGY-07 used a separate prospective protocol with shorter arms and separate monitoring. Completion does not isolate which change mattered. The original verdict stays **incomplete**. [Run the synthetic failure audit](gpu-failure-intelligence.md) to see why unknown energy must remain unknown.
 
 ## Methods review, December 2026
 
