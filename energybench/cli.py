@@ -75,8 +75,13 @@ def qwen(plan, index):
     return worker
 
 
-def execute(plan, folder, backend, device=0):
+def execute(plan, folder, backend, device=0, *, guard=False):
     validate(plan)
+    if guard:
+        require(
+            backend == "qwen-metered" and plan.get("protocol") == "RTX-PUBLIC-02",
+            "guard requires metered 02",
+        )
     folder.mkdir()
     files = {}
 
@@ -105,7 +110,14 @@ def execute(plan, folder, backend, device=0):
                     worker.runtime["meter_init_error"] = str(exc)
         with context as meter:
             trace = run(plan, worker, clock, meter)
+            if guard:
+                from .guard import capture
+
+                extra = capture(meter, trace)
             put("trace", trace)
+            if guard:
+                with (folder / "guard.json").open("xb") as f:
+                    f.write(encode(extra))
         result = evaluate(plan, trace)
         put("report", result)
     except Exception as exc:
@@ -137,6 +149,7 @@ def main():
         "--backend", choices=["fixture", "qwen", "qwen-metered"], default="fixture"
     )
     r.add_argument("--device", type=int, default=0)
+    r.add_argument("--guard", action="store_true")
     a = p.parse_args()
     if a.command == "freeze":
         raw = encode(freeze(a.schedule, a.protocol))
@@ -148,7 +161,7 @@ def main():
         raw = a.path.read_bytes()
         plan = json.loads(raw)
         require(encode(plan) == raw, "changed plan encoding")
-        pin, result = execute(plan, a.folder, a.backend, a.device)
+        pin, result = execute(plan, a.folder, a.backend, a.device, guard=a.guard)
         print(pin)
         if result["counts"]["failed"]:
             sys.exit(2)
