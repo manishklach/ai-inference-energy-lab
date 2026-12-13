@@ -15,7 +15,9 @@ def delta(a, b):
     def field(r, key, unit):
         v = r["fields"][key]
         check(
-            v["status"] == "ok" and v["native_status"] == 0 and v["unit"] == unit,
+            v["status"] == "ok"
+            and type(v["native_status"]) is int
+            and v["native_status"] == 0 and v["unit"] == unit,
             "unavailable " + key,
         )
         value = v["value"]

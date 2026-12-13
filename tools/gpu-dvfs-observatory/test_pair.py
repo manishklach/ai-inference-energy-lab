@@ -50,6 +50,15 @@ class Control(unittest.TestCase):
                     b["fields"][field]["status"] = "unsupported"
                     self.assertIn("unavailable", audit(a, [r], b)["counter_error"])
 
+    def test_native_status_requires_integer(self):
+        from audit_pair import delta
+        def point(code, value):
+            return dict(vendor="nvidia", fields={"energy_mj": dict(
+                status="ok", native_status=code, value=value, unit="mJ")})
+        for code in (False, 0.0, None):
+            with self.assertRaises(ValueError):
+                delta(point(0, 100), point(code, 200))
+
     def test_overhead(self):
         from overhead import compare
 
