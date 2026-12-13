@@ -54,3 +54,5 @@ For GPU installation keep the pinned FlashAttention wheel matched to Python, PyT
 Review the public-only diff, reinstall from a fresh checkout and reproduce the published pin. Review CI and resolve any failed checks before tagging. Archive the approved commit, Python version, build logs and artifact hashes. Run a separately authorized physical pilot before making any GPU compatibility or efficiency claims about the new path. Keep runs private until distribution rights, provenance, prompts, outputs, machine identifiers and research IP have been reviewed. The earlier traffic case study remains a summary without a public raw bundle.
 
 The digital twin, EnergyPilot, memory and storage methods are research directions. This package neither learns a policy nor changes hardware settings. Prioritize a reproducible measured bundle before expanding the publication catalog.
+
+Optional [offline kernel census](kernel.md) with source pinning and overlap accounting. No GPU validation or phase attribution is implied.
