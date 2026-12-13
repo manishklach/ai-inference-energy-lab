@@ -41,6 +41,8 @@ The full 18-second window includes idle time. Divide 180 simulated joules by the
 | Audit evidence | [Dataset guides](docs/research-datasets.md) · [Execution assurance](docs/publications/execution-assurance.md) · [Training eligibility](docs/publications/scientific-training.md) · [Evidence lifecycle](docs/scientific-data-platform.md) |
 | Explore the research program | [Platform](docs/platform.md) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) |
 
+[Prepare the RTX 3090 traffic study](docs/rtx-public-01.md) · Includes a CPU rehearsal and independent verifier. Physical results are pending.
+
 ## Research at a Glance
 
 | Evidence | What it covers |
