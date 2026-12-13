@@ -21,10 +21,10 @@ def boot_id():
         return None
 
 
-def snapshot(adapter,handle,index,capabilities):
+def snapshot(adapter,handle,index,capabilities,diagnostic=False):
     start=time.monotonic_ns()
     utc=datetime.now(timezone.utc).isoformat()
-    fields=adapter.fields(handle,capabilities)
+    fields=adapter.fields(handle,capabilities,diagnostic=True) if diagnostic else adapter.fields(handle,capabilities)
     return dict(schema="gpu-dvfs/1",utc=utc,monotonic_ns=start,end_ns=time.monotonic_ns(),
                 vendor=adapter.vendor,device_index=index,boot_id=boot_id(),fields=fields)
 
@@ -141,8 +141,13 @@ def main(argv=None):
         q.add_argument("--format",choices=["jsonl","text"] if name=="monitor" else ["json","text"],
                        default="jsonl" if name=="monitor" else "text")
         if name=="monitor":
+            q.add_argument("--diagnostic", action="store_true",
+                           help="extra read-only calls including counters, use outside scored windows")
             q.add_argument("--interval-ms",type=int,default=100)
             q.add_argument("--duration-s",type=float,default=10)
+    op = commands.add_parser("operating")
+    op.add_argument("source",type=Path)
+    op.add_argument("--probe",type=Path)
     commands.add_parser("coverage").add_argument("source",type=Path)
     q=commands.add_parser("export")
     q.add_argument("source",type=Path)
@@ -150,6 +155,10 @@ def main(argv=None):
     q.add_argument("--format",choices=["jsonl"],default="jsonl")
     args=p.parse_args(argv)
     try:
+        if args.command=="operating":
+            from .operating import inspect_state
+            print(json.dumps(inspect_state(args.source, args.probe),sort_keys=True))
+            return 0
         if args.command=="coverage":
             print(json.dumps(coverage(args.source),sort_keys=True))
             return 0
@@ -161,7 +170,7 @@ def main(argv=None):
         try:
             h=select(adapter.handles(),args.device)
             def read():
-                return snapshot(adapter,h,args.device,args.command=="capabilities")
+                return snapshot(adapter,h,args.device,args.command=="capabilities",getattr(args,"diagnostic",False))
             for row in samples(read,args.interval_ms,args.duration_s) if args.command=="monitor" else [read()]:
                 display(row,args.format)
         finally:
