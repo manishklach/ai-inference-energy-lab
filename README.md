@@ -22,10 +22,11 @@ An open-source research platform for measuring how models, inference systems and
 python -m pip install .
 energy-bench freeze bursts plan.json
 energy-bench run plan.json trial
+energy-verify trial --pin f64f0549d052f1355d1f03ddafc7af7a60beaccb9fbb4af9def6ba695c6ecd83
 python -I tools/audit_traffic.py trial
 ~~~
 
-Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.1.md).
+Use new output paths each time. The verifier checks the published digest and the separate audit reconstructs the result. Expect **3 of 9 qualified** and **60 simulated joules per qualified answer**. This tests the evidence pipeline using invented timings and power. [Release notes and hardware limits](docs/RELEASE-0.2.1.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
@@ -62,32 +63,22 @@ These are **historical summaries**. The [evidence guide](docs/research-progress.
 | Does buffer reuse remove all setup cost? | [Host initialization](docs/research-progress.md#memory-placement) varied with CPU thread count in H200 tests. Time setup and restoration separately before attributing a delay to GPU memory. |
 | When should we withhold a comparison? | [H200 ENERGY-06](docs/research-progress.md#an-incomplete-comparison) lost required diagnostic coverage before completing both orders. Successful early windows could not rescue the comparison. |
 
-## Platform examples and limits
-
-| Question | Evidence or guide | Limit |
-|---|---|---|
-| Which requests qualified? | [Run the traffic benchmark](#run-the-cpu-benchmark) and [inspect the five outcome categories](docs/autonomous-research.md) | Synthetic timings and power |
-| How much time did overlapping GPU events occupy? | [Replay the pinned example](docs/kernel.md) | Interval union only. The v0.2.0 source archive omitted this fixture. |
-| How do the components fit together? | [Architecture](docs/platform-architecture.md) and [capability evidence](docs/product-capabilities.md) | Proposed interfaces are labeled separately |
-| What would justify learning from feedback? | [Human review gates](docs/product-roadmap.md#human-feedback--learning-promotion-gates) and [learning readiness](docs/autonomous-research.md#learning-readiness) | Rule-based diagnosis does not update a policy |
-
 ## Research mission
 
-We study how batching, memory reuse and idle time affect useful work per joule. EnergyEval defines the evaluation problem. EnergyPilot explores how a policy might use that evidence. The [decision exercise](docs/research-release.md) shows why a lower energy reading can still fail a service requirement. The 100× goal is a research ambition. This release makes no autonomous hardware changes.
+How much energy does a **useful** answer cost, and what would improve it? A task needs an oracle and a deadline. A joule needs a measurement boundary. To explain a change, we also need to know what happened in the queue, in memory and on the device.
 
 ```mermaid
-flowchart LR
-  G[GPU Observatory] --> E[EnergyEval]
-  K[Kernel intervals] --> E
-  E --> S[Scientific Data / replay bundles]
-  M[Memory Intelligence] -.-> E
-  S -.-> R[Research Intelligence]
-  S -.-> D[Digital Twin]
-  R -.-> P[EnergyPilot]
-  D -.-> P
+flowchart TD
+  A["Tasks + deadlines"] --> B["EnergyEval · CPU fixture"]
+  B --> C["Evidence bundle"]
+  C --> D["Independent CPU audit"]
+  O["GPU Observatory · read-only"] -.-> E["Explain changes"]
+  K["Kernel timing + memory studies"] -.-> E
+  D --> E
+  E -.-> F["EnergyPilot · future recommendations"]
 ```
 
-Solid lines show available building blocks. Connectors may require manual export. Dotted lines show research directions. [See implementation status](docs/product-capabilities.md). No autonomous production control ships here.
+Solid arrows follow the runnable example through interpretation. Dotted arrows need additional evidence or future integration. See the [full architecture](docs/platform-architecture.md), [capability evidence](docs/product-capabilities.md) and [decision exercise](docs/research-release.md). The 100× goal is a research ambition. The software makes no autonomous hardware changes.
 
 ## Technical capabilities
 
@@ -101,17 +92,17 @@ Solid lines show available building blocks. Connectors may require manual export
 
 ## GPU Hardware Research Tools
 
-[GPU DVFS Observatory](docs/gpu-dvfs-observatory.md) records clocks, power, temperature and operating state through NVIDIA NVML and AMD SMI. Each value carries its native API status, unit and read interval. [CLI and synthetic example](tools/gpu-dvfs-observatory/README.md).
+[GPU DVFS Observatory](docs/gpu-dvfs-observatory.md) records clocks, power, temperature and operating state through NVIDIA NVML and AMD SMI. Sensor availability depends on the device and driver. Each value carries its native API status, unit and read interval. [CLI and synthetic example](tools/gpu-dvfs-observatory/README.md).
 
 ## Contribute
 
-Start with the [traffic tests](tests) or [Observatory adapter tests](tools/gpu-dvfs-observatory/README.md). A small synthetic example that exposes a missed deadline or an unavailable sensor makes a useful regression test. Include the expected result and remove identifying data. See the [MIT license](LICENSE).
+See [installation, test commands and review guidance](CONTRIBUTING.md). Start with the [traffic tests](tests) or [Observatory adapter tests](tools/gpu-dvfs-observatory/README.md). A small synthetic example that exposes a missed deadline or an unavailable sensor makes a useful regression test. Include the expected result and remove identifying data. See the [MIT license](LICENSE).
 
 Memory and HBM manufacturers, GPU clouds, server builders, infrastructure software teams and academic groups can help test which observations transfer across systems.
 
 ## Research publications
 
-The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
+For a first review, try [the five outcome categories](docs/autonomous-research.md), [overlapping events](docs/kernel.md) or [the limits of learning from human feedback](docs/autonomous-research.md#learning-readiness). The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
 
 ## Findings from GPU Inference Lab
 
@@ -139,7 +130,7 @@ The [traffic benchmark](docs/traffic.md) and [independent example audit](tools/a
 
 The private collection spans RTX 3090, H200, MI300X, and MI350X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
 
-To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough; keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20data%20request)
+To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough. Keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20data%20request)
 
 ## Run on an NVIDIA GPU
 

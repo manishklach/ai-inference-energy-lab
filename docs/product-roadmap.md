@@ -8,13 +8,13 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 
 ## Decisions the roadmap should support
 
-| Audience | First decision | Evidence required before expanding |
+| Who decides | Runnable starting point | Next decision and evidence gate |
 |---|---|---|
-| AI laboratories | Ship a new model revision? | Frozen tasks, human feedback on unseen families, adjudication, numerical comparisons and uncertainty on false accepts |
-| Inference providers | Change a scheduler or placement policy? | [Failure accounting](gpu-failure-intelligence.md), idle-inclusive energy, latency tails, thermal stability and matched reliability controls |
-| Accelerator designers | Invest in a different memory path? | Direct phase boundaries, kernel traces, cache counters, transfer controls and replicated hardware evidence |
+| AI laboratories and model developers | [Replay exact answers and deadlines](traffic.md) | Promote a model only after comparing frozen tasks, numerical changes and false accepts on held-out families with independent human adjudication. |
+| Inference providers and GPU operators | [Inspect idle tails](../examples/traffic) and [account for failed attempts](gpu-failure-intelligence.md) | Compare schedulers on matched arrivals. Require board coverage, latency tails, thermal stability and retry accounting before an EnergyPilot shadow trial. |
+| Semiconductor and accelerator designers | [Check kernel overlap](kernel.md) and [inspect sensor availability](gpu-dvfs-observatory.md) | Test a memory-path hypothesis using direct phase boundaries, cache counters, transfer controls, profiler overhead and independent devices before modeling a new architecture. |
 
-The same evidence gates apply to all three. Autonomous research starts with offline diagnosis and human review. A proposed experiment still requires authorization. A ranked list is not evidence of policy learning.
+**Across all three paths**, retain rejected outcomes and human disagreement, check reliability after runtime changes and record operating state. Research Intelligence can suggest the next question from a synthetic fixture. An experiment still needs authorization. No public workflow learns a policy or sets power limits.
 
 ## Implementation dependencies
 
