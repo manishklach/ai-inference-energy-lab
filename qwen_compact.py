@@ -89,7 +89,7 @@ class CompactQwen:
         self.standard_buckets = sorted(buckets)
         if fine_buckets:
             buckets.update(range(4, capacity, 4))
-        self.fine_buckets = False
+        self.fine_buckets = fine_buckets
         self.graphs = self._capture_graphs(buckets)
         self.decode_fusion = False
         self.fused_graphs = {}
@@ -97,6 +97,7 @@ class CompactQwen:
             self.fuse_updates = True
             self.fused_graphs = self._capture_graphs(buckets)
             self.fuse_updates = False
+            self.decode_fusion = True
 
     def _capture_graphs(self, buckets):
         graphs = {}

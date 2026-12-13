@@ -1,0 +1,28 @@
+name: Public traffic replay
+on:
+  push:
+    branches: [main]
+    paths: ['energybench/**', '*.py', 'tests/**', 'examples/traffic/**', 'pyproject.toml', 'tools/audit_traffic.py', '.github/workflows/traffic.yml']
+  pull_request:
+    paths: ['energybench/**', '*.py', 'tests/**', 'examples/traffic/**', 'pyproject.toml', 'tools/audit_traffic.py', '.github/workflows/traffic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          python -I tools/audit_traffic.py examples/traffic
+          cd "$RUNNER_TEMP"
+          energy-bench freeze bursts plan.json
+          pin=$(energy-bench run plan.json bundle)
+          energy-verify bundle --pin "$pin"
+          python -I "$GITHUB_WORKSPACE/tools/audit_traffic.py" bundle

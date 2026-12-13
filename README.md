@@ -1,5 +1,7 @@
 # AI Inference Energy Lab
 
+**[Run the public benchmark and independently verify its evidence](docs/traffic.md)** | [Inspect the CPU fixture](examples/traffic)
+
 ## How We Evaluate Useful Intelligence
 
 Define success for the application, validate the evaluator against independent human judgments and keep uncertainty visible. Report task quality and service separately from energy. Each comparison should be reproducible from its contract and evidence.
