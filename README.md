@@ -1,5 +1,7 @@
 # AI Inference Energy Lab
 
+[Which inference traces belong in a training set?](docs/publications/scientific-training.md)
+
 [Execution assurance and synthetic CPU controls](docs/publications/execution-assurance.md)
 
 [Research release candidate and CPU walkthrough](docs/research-release.md)
