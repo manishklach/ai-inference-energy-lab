@@ -1,5 +1,7 @@
 # AI Inference Energy Lab
 
+**[Run the public benchmark and independently verify its evidence](docs/traffic.md)** | [Inspect the CPU fixture](examples/traffic)
+
 How many GPU-board joules does it take to deliver an answer that meets a quality and latency target? This public research program studies that question through real-GPU inference benchmarks, power measurement, independent verification, and hardware-aware optimization.
 
 [Research progress](docs/research-progress.md) | [Methods by question](docs/publications/README.md#methods-by-research-question) | [Dataset guides](docs/research-datasets.md) | [Roadmap](docs/research-roadmap.md)
