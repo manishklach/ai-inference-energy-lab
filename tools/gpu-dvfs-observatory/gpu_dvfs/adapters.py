@@ -25,6 +25,12 @@ class Fields:
         self.cache = {}
         self.fields = {}
 
+    def unavailable(self, field, unit, scope):
+        now = time.monotonic_ns()
+        self.fields[field] = dict(api="not_probed", native_status=None, status="missing",
+                                  detail="no portable query in this adapter", value=None,
+                                  unit=unit, scope=scope, entry_ns=now, exit_ns=now)
+
     def read(self, field, api, args=(), *, unit=None, scope="device", select=None):
         key = (api, tuple(id(a) if not isinstance(a,(int,str)) else a for a in args))
         if key not in self.cache:
@@ -68,7 +74,7 @@ class Nvidia:
     def handles(self):
         return [self.lib.nvmlDeviceGetHandleByIndex(i) for i in range(self.lib.nvmlDeviceGetCount())]
 
-    def fields(self,h,capabilities=False):
+    def fields(self,h,capabilities=False,*,diagnostic=False):
         lib=self.lib
         f=Fields(lib)
         def read(name,method,*args,**kw):
@@ -88,10 +94,36 @@ class Nvidia:
         method = "CurrentClocksEventReasons" if hasattr(lib,"nvmlDeviceGetCurrentClocksEventReasons") else "CurrentClocksThrottleReasons"
         read("limiting_reasons",method,unit="NVML bitmask")
         read("power_limit","PowerManagementLimit",unit="mW")
-        if capabilities:
+        if capabilities or diagnostic:
+            f.unavailable("current", "A", "unidentified rail")
+            f.unavailable("voltage", "mV", "unidentified rail")
+            read("firmware", "VbiosVersion")
+            field_id = getattr(lib, "NVML_FI_DEV_MEMORY_TEMP", None)
+            values = read("memory_temperature", "FieldValues",
+                          [field_id] if field_id is not None else None,
+                          unit="degC", scope="GPU memory")
+            item = f.fields["memory_temperature"]
+            if values is not None:
+                item["value"] = None
+                try:
+                    field = values[0]
+                    code = int(field.nvmlReturn)
+                    item["native_status"] = code
+                    if code:
+                        status = {getattr(lib, "NVML_ERROR_NOT_SUPPORTED", 3): "unsupported",
+                                  getattr(lib, "NVML_ERROR_NO_PERMISSION", 4): "permission_denied"}
+                        item.update(status=status.get(code, "api_error"), detail="NVML field status")
+                    elif (field.fieldId == field_id and
+                          field.valueType == getattr(lib, "NVML_VALUE_TYPE_UNSIGNED_INT", 1)):
+                        item["value"] = int(field.value.uiVal)
+                    else:
+                        item.update(status="missing", detail="unexpected field ID or type")
+                except (IndexError, TypeError, AttributeError, ValueError):
+                    item.update(status="missing", detail="invalid NVML response")
             read("energy_mj","TotalEnergyConsumption",unit="mJ",scope="NVML device counter")
 
             read("graphics_mhz","ClockInfo",getattr(lib,"NVML_CLOCK_GRAPHICS",None),unit="MHz")
+        if capabilities:
             mem=read("supported_memory","SupportedMemoryClocks",unit="MHz")
             for clock in mem or []:
                 read(f"graphics_at_memory_{clock}","SupportedGraphicsClocks",clock,unit="MHz")
@@ -114,7 +146,7 @@ class Amd:
     def handles(self):
         return self.lib.amdsmi_get_processor_handles()
 
-    def fields(self,h,capabilities=False):
+    def fields(self,h,capabilities=False,*,diagnostic=False):
         f=Fields(self.lib)
         def enum(group,name):
             return getattr(getattr(self.lib,group,None),name,None)
@@ -142,7 +174,14 @@ class Amd:
                     select=lambda v:v["mode"].name)
         cap_unit={"BAREMETAL":"uW","HOST":"W"}.get(mode)
         read("power_limit","power_cap_info",key="power_cap",unit=cap_unit)
-        if capabilities:
+        if capabilities or diagnostic:
+            f.unavailable("current", "A", "unidentified rail")
+            read("firmware", "gpu_vbios_info", key="version")
+            for field, domain in (("hotspot", "HOTSPOT"), ("memory_temperature", "MEMORY")):
+                read(field, "temp_metric", enum("AmdSmiTemperatureType", domain),
+                     enum("AmdSmiTemperatureMetric", "CURRENT"), unit="degC", scope=domain)
+            read("limiting_reasons", "gpu_metrics_info", key="throttle_status",
+                 unit="native bitmask", scope="GPU metrics")
             for field,key,unit in (("energy_accumulator","energy_accumulator","count"),
                                    ("energy_counter_resolution","counter_resolution","uJ/count"),
                                    ("energy_timestamp","timestamp","native")):
@@ -151,6 +190,7 @@ class Amd:
             for rail in ("VDDGFX", "VDDBOARD"):
                 read(rail.lower()+"_voltage", "gpu_volt_metric", enum("AmdSmiVoltageType",rail),
                      enum("AmdSmiVoltageMetric","CURRENT"), unit="mV", scope=rail)
+        if capabilities:
             for field in ("min_power_cap","max_power_cap"):
                 read(field,"power_cap_info",key=field,unit=cap_unit)
         return f.fields
