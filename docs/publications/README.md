@@ -1,5 +1,7 @@
 # AI Inference Energy Lab publications
 
+**[Start with the executable benchmark](../traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
+
 [Evaluation principles](../evaluation-principles.md) | [From task contract to an efficiency claim](../evaluation-methodology.md)
 
 [Which inference traces belong in a training set?](scientific-training.md)
