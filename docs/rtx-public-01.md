@@ -57,3 +57,18 @@ python -I tools/audit_rtx3090.py "$REVIEW" --pin "$PIN"
 ~~~
 
 The standard-library audit checks the nine ordered manifests, frozen inputs, token continuity, deadlines, meter arithmetic, reported results and non-overlapping windows. It outputs per-window evidence and schedule summaries. An exception or nonzero exit means withhold the comparison. An audit can confirm internal consistency against a trusted pin. It cannot authenticate the physical device, establish sensor calibration or prove the data came from hardware. Independent physical replication requires a new authorized allocation.
+
+## RTX-PUBLIC-02 · Prospective completion variant
+
+The original protocol remains the default. The new plan changes the prompt format alone. For 2 and 3 the user text is `Calculate 2+3.` and the input continues after the non-thinking chat template with `2+3=`. The API consumer requests the missing digit. That prefix contains no answer. Count only generated tokens. An emitted equation, whitespace, Markdown or punctuation still fails. Never trim generated text or force EOS. This is conditional completion, a different task presentation from free-form instruction following. Do not pool the two versions or attribute an energy difference to scheduling across protocols.
+
+**CPU prerequisite.** Install the package from this checkout. Use a separate CPU environment with PyTorch 2.9.1 CPU, Transformers 4.57.6 and tokenizers 0.22.2. Set MODEL to the local snapshot of the pinned Qwen revision above. The script checks the seven file hashes and independent token pins. From the root use fresh paths.
+
+~~~sh
+python -I tools/check_rtx_prompt.py "$MODEL" /private/cpu.jsonl
+energy-bench freeze back-to-back /private/plan.json --protocol RTX-PUBLIC-02
+~~~
+
+Require 9/9 exact completions including EOS on one sequential CPU pass. Three arithmetic inputs repeat three times. These are development cases, not a generalization test. CPU timing never substitutes for the GPU service or energy gates. Preserve rejected development prompts separately.
+
+**GPU procedure after separate approval.** Use the same Linux GPU environment, nine windows, ordering, strict grader, deadlines, counter and power gates, failure rules and private export procedure above. The CPU and GPU runtimes differ. GPU parity is an open question. The capture command is `python -I tools/capture_rtx3090.py /private/rtx-public-02 --protocol RTX-PUBLIC-02`. Use an absolute controller exit-marker path outside the checkout. Verify the review bundle with the same standalone command above and its own trusted pin. The index selects the protocol and all nine plans must match that version. Retain zero denominators as undefined.
