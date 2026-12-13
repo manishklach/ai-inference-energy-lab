@@ -19,6 +19,20 @@ python -I tools/audit_traffic.py trial
 
 On Windows use the virtual environment's Scripts directory. No GPU packages are imported for these commands. TRAFFIC_WALL=1 enables an additional 54-second wall-clock integration test. The [protocol](traffic.md) defines all deadlines, arrival rules and measurement exclusions. Outputs require fresh paths. Preserve the reported pin separately.
 
+## Review the combined candidate
+
+Review the traffic harness (#28), Observatory controls (#29), then the combined tree (#30). The final branch contains all three. Retarget each child to main after its parent lands and rerun the checks on the new base. No tag or upload is authorized by these instructions.
+
+The inclusive 10% agreement check now uses rational arithmetic before rounding the displayed integral. A 162 J counter and 178.2 J integral pass at the limit. Reducing the counter by 1 mJ must fail. The Observatory checker requires an integer native success code. Boolean false and floating zero cannot establish a valid reading.
+
+Run the optional integration check and the separate Observatory suite from the same checkout. Install both distributions into a fresh environment and run the console tools outside the source directory as a packaging check.
+
+~~~sh
+TRAFFIC_WALL=1 python -m unittest discover -s tests -v
+python -m pip install ./tools/gpu-dvfs-observatory
+python -m unittest discover -s tools/gpu-dvfs-observatory -v
+~~~
+
 ## Changes and compatibility
 
 * EnergyEval has an executable one-digit task with a frozen input order, token oracle and service rules. Inspect each request in the report. A correct but late result does not qualify. Worker failure cancels the remaining queue, retains partial outputs and invalidates efficiency.
