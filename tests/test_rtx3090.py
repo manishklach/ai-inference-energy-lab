@@ -1,0 +1,151 @@
+"""Fabricated NVML-shaped boundary controls only. Never export as observations."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from energybench.protocol import freeze, sha
+from energybench.traffic import run, Fixture, SyntheticMeter, Virtual
+from energybench.verify import evaluate
+from tools.capture_rtx3090 import AUDIT, candidate, save, identity
+
+
+class Replay(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.review = self.root / "review"
+        self.review.mkdir()
+
+    def make(self, i, wrong=False):
+        schedule = AUDIT["SEQUENCE"][i]
+        p = freeze(schedule)
+        clock = Virtual()
+        clock.t = 10**9 + i * 20 * 10**9
+        t = run(p, Fixture(clock, p), clock, SyntheticMeter(clock))
+        t["inputs"] = [AUDIT["prompt"](n) for n in range(9)]
+        t["runtime"] = dict(
+            kind="qwen",
+            model=p["model"],
+            revision=p["revision"],
+            name=AUDIT["GPU"],
+            uuid="GPU-private",
+            device=0,
+            torch="2.8.0+cu128",
+            transformers="4.57.6",
+        )
+        if wrong:
+            for row in t["requests"]:
+                row["tokens"][0][1] = 15
+        m = t["meter"]
+        m.update(
+            uuid="GPU-private",
+            seconds=18.0,
+            joules=180.0,
+            average_watts=10.0,
+            counter_resolved=True,
+            requested_poll_ms=20,
+            start_mj=987,
+            end_mj=180987,
+        )
+        for r in m["samples"]:
+            r.update(entry_ns=r["monotonic_ns"] - 2, exit_ns=r["monotonic_ns"] + 2)
+        raw = self.root / str(i)
+        raw.mkdir()
+        pin = save(
+            raw / "manifest.json",
+            {
+                k: save(raw / (k + ".json"), v)
+                for k, v in dict(plan=p, trace=t, report=evaluate(p, t)).items()
+            },
+        )
+        public = candidate(
+            raw, self.review / str(i), pin, "GPU-private", schedule, 10**9 - 2
+        )
+        self.assertIn(b"GPU-private", (raw / "trace.json").read_bytes())
+        self.assertNotIn(
+            b"GPU-private", (self.review / str(i) / "trace.json").read_bytes()
+        )
+        return public
+
+    def test_standalone(self):
+        pins = [self.make(i) for i in range(9)]
+        index = dict(
+            protocol="RTX-PUBLIC-01", driver="555.1", source="a" * 40, windows=pins
+        )
+        pin = save(self.review / "index.json", index)
+        cmd = [
+            sys.executable,
+            "-I",
+            str(Path(__file__).resolve().parents[1] / "tools/audit_rtx3090.py"),
+            str(self.review),
+            "--pin",
+            pin,
+        ]
+        result = json.loads(subprocess.check_output(cmd, cwd=self.root))
+        self.assertEqual(result["summary"]["bursts"]["median_j_per_qualified"], 60)
+        self.assertEqual(len(result["windows"]), 9)
+        for key in ("trace", "report"):
+            path = self.review / "0" / (key + ".json")
+            original = path.read_bytes()
+            path.write_bytes(original + b" ")
+            with self.assertRaises(ValueError):
+                AUDIT["audit"](self.review, pin)
+            path.write_bytes(original)
+        index["windows"][4] = pins[1]
+        (self.review / "index.json").unlink()
+        bad = save(self.review / "index.json", index)
+        with self.assertRaises(ValueError):
+            AUDIT["audit"](self.review, bad)
+        (self.review / "1" / "trace.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            AUDIT["window"](self.review / "1", pins[1], "even")
+
+    def test_rehashed_mutations(self):
+        pin = self.make(0)
+        folder = self.review / "0"
+        replay = AUDIT["window"]
+        with self.assertRaises(ValueError):
+            replay(folder, pin, "even")
+        with self.assertRaises(ValueError):
+            replay(folder, "0" * 64, "back-to-back")
+        manifest = json.loads((folder / "manifest.json").read_bytes())
+        original = (folder / "trace.json").read_bytes()
+        for mutate in (
+            lambda t: t["inputs"][0].clear(),
+            lambda t: t["runtime"].update(name="RTX 4090"),
+            lambda t: t["meter"].update(uuid="other"),
+            lambda t: t["meter"]["samples"][0].update(status=1),
+            lambda t: t["meter"]["samples"].__delitem__(slice(3, 7)),
+            lambda t: t["meter"].update(end_mj=90000, average_watts=5.0, joules=90.0),
+            lambda t: t["requests"][0].update(tokens=[]),
+            lambda t: t["requests"][0]["tokens"][0].__setitem__(1, 16),
+            lambda t: t["requests"][0].update(due_ns=33),
+            lambda t: t["requests"].pop(),
+            lambda t: t.update(end_ns=5),
+        ):
+            trace = json.loads(original)
+            mutate(trace)
+            raw = AUDIT["canonical"](trace)
+            (folder / "trace.json").write_bytes(raw)
+            manifest["trace"] = sha(raw)
+            data = AUDIT["canonical"](manifest)
+            (folder / "manifest.json").write_bytes(data)
+            with self.assertRaises(ValueError):
+                replay(folder, sha(data), "back-to-back")
+
+    def test_no_qualified_denominator(self):
+        pin = self.make(0, wrong=True)
+        row, _, _ = AUDIT["window"](self.review / "0", pin, "back-to-back")
+        self.assertEqual(row["qualified"], 0)
+        self.assertIsNone(row["j_per_qualified"])
+
+    def test_wrong_device(self):
+        with patch("subprocess.check_output", return_value="NVIDIA A100, GPU-xyz, 555"):
+            with self.assertRaises(ValueError):
+                identity()
