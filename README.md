@@ -8,7 +8,7 @@ We build open-source tools to measure how models, inference systems and accelera
 
 Start with a CPU benchmark you can challenge in minutes. Explore read-only GPU telemetry, failure accounting and kernel timing when you need to explain a change.
 
-[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#what-weve-discovered) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
+[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#research-findings) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
 
 ## Who Is This Research For?
 
@@ -65,13 +65,17 @@ Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second
 |---|---|
 | Historical research | RTX 3090, H200, B300 and MI300X studies of startup, serving, memory and failures. There is no verified lifetime total here. |
 | [Audited selection](docs/research-progress.md#counting-the-research-subset) | **6 leases · 3 accelerator types · 2 checkpoints · 7 workload labels**. The inventory separates 70 window records from 100 request records and 72 CPU-only process trials. |
-| [Public replay](examples/traffic) | Anyone can check every deadline, the output oracle and simulated energy arithmetic above. The physical archives remain private. |
+| [Public replay](examples/traffic) | One pinned synthetic burst fixture. Additional [failure](docs/gpu-failure-intelligence.md), [kernel](docs/kernel.md) and [sensor](docs/gpu-dvfs-observatory.md) examples have distinct boundaries. None certifies a physical measurement. |
 
-## What We've Discovered
+Of the 70 audited windows, **37 had internally consistent energy observations, 25 were invalid and 8 unavailable**. Consistency alone says nothing about answer quality. The [counting rules](docs/research-progress.md#counting-the-research-subset) separate these statuses from execution verdicts.
+
+<a id="what-weve-discovered"></a>
+
+## Research Findings
 
 We started by measuring electricity per answer. That measure rewards fast wrong answers unless we check the work. It also hides when a scheduler moves costs into a queue or when the meter misses part of a run.
 
-These are **historical summaries**. The [evidence guide](docs/research-progress.md#five-research-findings) separates each observation from the public checks you can run.
+**Historical observations · restricted evidence.** Each row answers a different question. Do not rank devices across these studies. The [evidence guide](docs/research-progress.md#five-research-findings) separates each observation from the public checks you can run.
 
 | Question | Observation and decision |
 |---|---|
@@ -146,7 +150,7 @@ The [traffic benchmark](docs/traffic.md) and [independent example audit](tools/a
 
 ## Private evidence and access requests
 
-The private collection spans RTX 3090, H200, MI300X, and MI350X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
+The private program includes RTX 3090, H200, B300 and MI300X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
 
 To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough. Keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20data%20request)
 
