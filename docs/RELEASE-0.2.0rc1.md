@@ -4,7 +4,7 @@
 
 ## Install and inspect
 
-Use a fresh Python 3.10+ virtual environment from a trusted checkout containing the three candidate changes. POSIX example from the repository root.
+Use a fresh Python 3.10+ virtual environment from a trusted checkout containing the complete candidate stack. POSIX example from the repository root.
 
 ~~~sh
 python -m venv .venv
@@ -56,3 +56,7 @@ Review the public-only diff, reinstall from a fresh checkout and reproduce the p
 The digital twin, EnergyPilot, memory and storage methods are research directions. This package neither learns a policy nor changes hardware settings. Prioritize a reproducible measured bundle before expanding the publication catalog.
 
 Optional [offline kernel census](kernel.md) with source pinning and overlap accounting. No GPU validation or phase attribution is implied.
+
+## Candidate update
+
+[Diagnose the bundled example](autonomous-research.md) with a trusted manifest pin. This optional offline command returns traffic-diagnosis/1 with disjoint failure counts and follow-up questions. It makes no hardware changes. The [architecture](platform-architecture.md) and [workstream review](product-roadmap.md) distinguish public tools from research directions. No hosted coordinator, production recommendations or hardware measurements are included.

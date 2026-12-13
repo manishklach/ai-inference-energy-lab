@@ -1,0 +1,23 @@
+# Product roadmap
+
+[Current evidence](product-capabilities.md) · [Scientific questions](research-roadmap.md) · [Product directions](product-strategy.md)
+
+The 100× ambition concerns scientific reach, reproducibility, adoption and potential business value. It is not a measured speedup. Each row moves forward only when its evidence gate passes. The current column spans the research program. Consult the capability map for public distribution.
+
+|Workstream|Current → next deliverable|Medium term → direction|Dependency and gate|Distribution|
+|---|---|---|---|---|
+|A EnergyEval|Task graders and qualified traffic → broader prompts and human calibration|Cross-runtime evaluation → shared standard|Held-out families, reviewer disagreement and false accept rates|Public examples, restricted labels|
+|B GPU Observatory|Read-only adapters → validate NVIDIA and AMD clocks and profiler overhead|Correlated device events → cross-architecture observation|Native status, reference windows and perturbation bounds|Public adapters, restricted captures|
+|C Memory Intelligence|KV and host-transfer studies → validate HBM, SRAM, L2 and locality|PCIe, NVLink and NVMe contrasts → placement advice|Counter access, peer topology and exact output controls|Public methods, restricted traces|
+|D Scientific Data Platform|Provenance, replay and eligibility designs → reviewed evidence bundle|Independent datasets → licensed research access|Rights, signatures, grouped splits and replication|Synthetic public fixtures, originals restricted|
+|E Digital Twin|Narrow research estimates → independent host validation|Uncertainty-aware interpolation → hardware simulation|Out-of-domain abstention and holdout error|Public assumptions, restricted fits|
+|F EnergyPilot|Offline and shadow research → isolated policy comparisons|Reviewed recommendations → constrained optimization|Quality parity, cost accounting and safe restoration|Public model of controls, private policy trials|
+|G Research Intelligence|Evidence review and candidate ranking → resumable offline cycles|Calibrated experiment selection → sequential research|Independent replay, action support and authorization|Public diagnostic, restricted coordinator|
+|H Customer products|Report examples → reproducible pilot|Customer-specific gates → analysis platform|Tenant isolation, buyer validation and actionable failures|Public examples, confidential pilot reports|
+|I Open-source standard|Runnable candidate → verified installation and release|Cross-lab reproduction → shared benchmark ecosystem|Independent clean run, compatible versions and owner approval|Public code and expressly cleared evidence|
+
+## Milestone review
+
+For each milestone the maintainer records workstream, prior and proposed status, runnable command, versioned evidence link, limitations, dependencies, disclosure boundary and next deliverable. A second reviewer checks reproducibility and scope before promotion. Record the delta in release notes. Leave unsupported items unchanged or downgrade when evidence fails. A merge alone cannot promote a capability.
+
+Current delta: the synthetic diagnostic explains missed qualification after replay. Hardware energy, physical calibration and production policy control remain outside this demonstration.
