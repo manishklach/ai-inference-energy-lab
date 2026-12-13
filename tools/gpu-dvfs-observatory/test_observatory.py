@@ -44,6 +44,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(f["current_socket_power"]["status"],"missing")
         self.assertEqual(f["average_socket_power"]["value"],12)
 
+    def test_voltage_scope_and_missing_rail(self):
+        def voltage(handle, rail, kind):
+            if rail == 2:
+                raise Fault("NOT_SUPPORTED")
+            return 710
+        module = NS(AmdSmiVoltageMetric=NS(CURRENT=0),
+                    AmdSmiVoltageType=NS(VDDGFX=1, VDDBOARD=2),
+                    amdsmi_get_gpu_volt_metric=voltage)
+        adapter = Amd(module)
+        fields = adapter.fields(0, True)
+        reading = fields["vddgfx_voltage"]
+        self.assertEqual((reading["value"], reading["unit"], reading["scope"]), (710, "mV", "VDDGFX"))
+        missing = fields["vddboard_voltage"]
+        self.assertEqual((missing["value"], missing["status"], missing["native_status"]), (None, "unsupported", 37))
+        self.assertNotIn("vddgfx_voltage", adapter.fields(0))
+
     def test_native_failures(self):
         for msg,expected in [("NO_PERMISSION","permission_denied"),("GPU_IS_LOST","device_unavailable"),
                              ("NOT_SUPPORTED","unsupported"),("unexpected","api_error")]:
