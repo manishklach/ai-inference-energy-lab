@@ -6,7 +6,7 @@ Statuses describe public evidence in this release. **Operational and verified** 
 
 |Capability and intended use|Public status and evidence|Scope, dependency and next gate|
 |---|---|---|
-|Failure accounting · operators|[Runnable synthetic replay](gpu-failure-intelligence.md)|Partial billing and missing energy controls only. Live prevention requires independent validation.|
+|Failure Intelligence · operators|Operational and verified · [synthetic failure accounting](gpu-failure-intelligence.md)|Partial billing and missing energy controls only. Live prevention requires independent validation.|
 |Human Feedback & Learning · evaluator owners and scientific reviewers|Planned public workflow · [controls and readiness](autonomous-research.md#learning-readiness)|Development judgments and blinded packet tooling belong to the research program. No public panel dataset or hardware dependency. Require independent adjudication and held-out validation.|
 |EnergyEval · operators checking useful work|Operational with limited validation · [task oracle](../energybench/verify.py)|Synthetic CPU digit tasks, Qwen path requires compatible GPU. Broaden tasks and compare against blinded labels.|
 |GPU Observatory · engineers inspecting sensors|Operational with limited validation · [read-only adapters](gpu-dvfs-observatory.md)|NVIDIA and AMD adapter controls. Verify native status and measurement overhead per driver.|
@@ -15,7 +15,7 @@ Statuses describe public evidence in this release. **Operational and verified** 
 |Research Findings Registry · scientists tracking scope|Planned · [data model](scientific-data-platform.md)|Requires stable protocol IDs and review history before promotion.|
 |Scientific Data Platform · labs assessing reuse|Experimental prototype · [traffic bundle](../examples/traffic)|Synthetic CPU data only for this example. Require rights checks and grouped evaluation before reuse.|
 |Memory Intelligence · serving engineers sizing KV|Experimental prototype · [engine](../qwen_compact.py)|Qwen GPU code. Validate resident bytes and transfers separately with counters.|
-|Kernel Execution Intelligence · profiler users|Operational and verified · [synthetic replay](kernel.md)|CPU interval union only. Require loss and correlation checks for real GPU capture.|
+|Kernel Intelligence · profiler users|Operational and verified · [synthetic replay](kernel.md)|CPU interval union only. Require loss and correlation checks for real GPU capture.|
 |Storage-to-Silicon Intelligence · infrastructure operators|Planned · [research questions](research-roadmap.md)|Need physical NVMe, host and link observations with aligned clocks.|
 |Digital Twin · capacity planners|Blocked · [prediction gates](product-roadmap.md)|No transferable public prediction model. Require independent host holdouts and abstention tests.|
 |EnergyPilot · operators testing policies|Planned · [shadow path](platform-architecture.md)|Require matched controls and intervention approval. No deployment agent.|

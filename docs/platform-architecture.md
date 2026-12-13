@@ -1,30 +1,42 @@
 # Platform architecture
 
-[Capability evidence](product-capabilities.md) · [Product roadmap](product-roadmap.md) · [Strategy](product-strategy.md)
+**AI Inference Power & Energy Lab** · [Capability evidence](product-capabilities.md) · [Product roadmap](product-roadmap.md) · [Strategy](product-strategy.md)
 
-The public release contains a benchmark, read-only tools and offline verifiers. The following is a logical architecture. Dotted arrows indicate research interfaces or proposed products. No hosted platform or production controller ships here.
+Follow a proposed scheduler change. Would it use less energy by keeping the GPU busy, or simply make users wait longer? The first path tests the accounting on a CPU. The second shows what a physical comparison would need. Status labels refer to public capabilities.
 
 ```mermaid
 flowchart TD
-  L[AI Inference Energy Lab] --> E[EnergyEval]
-  L -.-> R[Research Intelligence]
-  L -.-> P[EnergyPilot]
-  E --> A[Execution and measurement]
-  A --> H[GPU and CPU]
-  A --> M[Memory and IO]
-  A --> T[Models and tasks]
-  H --> B[Evidence bundle]
-  M --> B
-  T --> B
-  B --> V[Independent replay]
-  V -.-> G[Evidence Graph]
-  G -.-> F[Research Findings Registry]
-  F -.-> D[Scientific Data Platform]
-  D -.-> W[Digital Twin]
-  W -.-> P
-  F -.-> R
-  R -.-> E
+  L["AI Inference Power & Energy Lab"] --> T["Model task + output oracle + deadlines"] --> E["EnergyEval • limited to tested tasks"]
+  E --> B["Scientific Data Platform<br/>experimental bundle format"]
+  B --> V["Independent replay<br/>verified on CPU fixture"]
+  V --> R["Research Intelligence<br/>experimental diagnosis"]
+  R -.-> H["Human review of next test"]
+  H -.-> D["Digital Twin<br/>blocked on validation"]
+  H -.-> P["EnergyPilot<br/>planned shadow comparison"]
+  D -.-> P
 ```
+
+```mermaid
+flowchart TD
+  G["GPU execution"] --> O["GPU Observatory<br/>limited sensor validation"]
+  G -.-> K["Kernel Intelligence<br/>verified interval math only"]
+  G -.-> M["Memory Intelligence<br/>experimental"]
+  F["Failed attempts"] --> I["Failure Intelligence<br/>verified synthetic audit"]
+  O -.-> J["Match clocks, workload and scope"]
+  K -.-> J
+  M -.-> J
+  I -.-> J
+  J -.-> Q["Review quality, latency,<br/>energy and reliability together"]
+```
+
+Solid arrows identify existing operations, including manual replay. Dotted arrows require new evidence or integration. The failure audit consumes a separate synthetic example. No automatic join combines its costs with traffic energy. The diagrams below describe proposed workflows, including the Evidence Graph and Research Findings Registry.
+
+| Decision | What must survive review |
+|---|---|
+| More useful answers per joule | Recompute the [oracle, deadline and full energy denominator](traffic.md) under identical arrivals. Reject unsupported energy even when service passes. |
+| Faster, reliable inference | Keep queue time and failure history. [Audit retries](gpu-failure-intelligence.md) before recommending rollout. |
+| Better hardware understanding | Inspect [interval overlap](kernel.md), thermal state and actual memory counters. Timing cannot establish cache misses. |
+| Evidence-supported optimization | Authorize a controlled intervention separately, preserve negative outcomes and replicate before deployment. |
 
 ## Human guidance and learning
 

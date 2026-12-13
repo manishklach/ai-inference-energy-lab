@@ -1,5 +1,11 @@
 # Product directions
 
+The open-source contribution is a small, inspectable decision. An engineer can reproduce why a correct but late response failed and why a missing reading prevents an energy claim. A future product must help a team make the same decision on its own workloads.
+
+**EnergyEval** grades useful work. **GPU Observatory** collects device signals. **Execution Intelligence** connects scheduling, Kernel Intelligence and Memory Intelligence to candidate explanations. **Failure Intelligence** keeps failed attempts in scope. Today these have separate [validation boundaries](product-capabilities.md).
+
+The **Scientific Data Platform** starts with replayable evidence. **Research Intelligence** proposes questions for review. A future **Digital Twin** would need held-out prediction tests. **EnergyPilot** would compare recommendations in shadow mode before any authorized intervention. See the [decision path](platform-architecture.md).
+
 These are commercial hypotheses. No demand, pricing or customer savings are established by the demonstrations. [Evidence status](product-capabilities.md) · [Roadmap](product-roadmap.md)
 
 ## Human guidance across products
