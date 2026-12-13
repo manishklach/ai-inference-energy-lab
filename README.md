@@ -1,22 +1,22 @@
-# AI Inference Energy Lab
+# AI Inference Power & Energy Lab
 
-**More intelligence per watt, measured in correct answers delivered on time per joule.** We build tools to measure inference, explain why a deployment changes and test whether an optimization helps. Start with [the CPU benchmark](#run-the-cpu-benchmark). It includes failed requests and idle time, then lets a second program check the result.
+**More Intelligence per Watt**
 
-| Who | Decision | Start here |
+An open-source research platform for measuring how models, inference systems and accelerators turn electricity into **correct answers delivered on time**. A faster run can miss deadlines or change an answer. We count the energy spent on failures and idle time, too.
+
+[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#findings-from-gpu-inference-lab) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
+
+## Who Is This Research For?
+
+| Audience | Decision | Where to start |
 |---|---|---|
-| AI labs and model developers | Did a model change preserve useful answers and deadlines? | [Qualification rules](docs/traffic.md) |
-| Inference providers and GPU operators | Did scheduling save board energy or move latency onto users? | [Scheduling evidence](#findings-from-gpu-inference-lab) · [Failure replay](docs/gpu-failure-intelligence.md) |
-| Semiconductor and accelerator designers | Can the evidence distinguish compute, data movement and time spent waiting? | [Kernel timing](docs/kernel.md) · [Memory evidence](docs/publications/memory-boundaries.md) |
-
-## Research at a glance
-
-One [audited research subset](docs/research-progress.md#counting-the-research-subset) covers **6 GPU allocations, 3 accelerator types, 2 models and 7 workload labels**. It includes 70 windows and a separate 100 request records. Of those windows, 56 carry a failure label. We retain unsuccessful observations because a faster response can still fail a task. The public CPU fixture below is synthetic. The original hardware captures remain restricted.
-
-[Five research findings](docs/research-progress.md#five-research-findings) · [Platform](#research-mission) · [Product roadmap](docs/product-roadmap.md) · [Technical reading](docs/publications/README.md) · [v0.2.1](docs/RELEASE-0.2.1.md)
+| AI labs and model developers | Does a model change preserve quality at the same deadline? | [EnergyEval qualification](docs/traffic.md) · [Human review](docs/product-roadmap.md#human-feedback--learning-promotion-gates) |
+| Inference providers and GPU operators | Does batching save energy once idle time, queues and retries count? | [Scheduling](#findings-from-gpu-inference-lab) · [Failure replay](docs/gpu-failure-intelligence.md) |
+| Semiconductor and accelerator designers | Can timing distinguish kernel overlap from time waiting for memory? | [Kernel replay](docs/kernel.md) · [Memory evidence](docs/publications/memory-boundaries.md) |
 
 ## Run the CPU benchmark
 
-With Python 3.10+ in a clean virtual environment, run these commands once from the repository root.
+**No GPU, credentials or model download required.** From the repository root in a fresh Python 3.10+ virtual environment, replay a synthetic burst and check it with a second implementation.
 
 ~~~sh
 python -m pip install .
@@ -39,6 +39,10 @@ The full 18-second window includes idle time. Divide 180 simulated joules by the
 | Investigate performance | [Startup failures](docs/publications/deployment-failure-boundaries.md) · [Memory traffic](docs/publications/memory-boundaries.md) · [Trade-offs](docs/publications/open-model-frontiers.md) |
 | Audit evidence | [Dataset guides](docs/research-datasets.md) · [Execution assurance](docs/publications/execution-assurance.md) · [Training eligibility](docs/publications/scientific-training.md) · [Evidence lifecycle](docs/scientific-data-platform.md) |
 | Explore the research program | [Platform](docs/platform.md) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Strategy](docs/product-strategy.md) |
+
+## Research at a Glance
+
+An [audited subset](docs/research-progress.md#counting-the-research-subset) covers six GPU leases across three accelerator types. The [historical summaries](#findings-from-gpu-inference-lab) explain how scheduling and numerical correctness changed the result. The CPU example reproduces the accounting method with synthetic data.
 
 ## Platform examples and limits
 
@@ -80,6 +84,12 @@ Solid lines show available building blocks. Connectors may require manual export
 ## GPU Hardware Research Tools
 
 [GPU DVFS Observatory](docs/gpu-dvfs-observatory.md) records clocks, power, temperature and operating state through NVIDIA NVML and AMD SMI. Each value carries its native API status, unit and read interval. [CLI and synthetic example](tools/gpu-dvfs-observatory/README.md).
+
+## Contribute
+
+Start with the [traffic tests](tests) or [Observatory adapter tests](tools/gpu-dvfs-observatory/README.md). A small synthetic example that exposes a missed deadline or an unavailable sensor makes a useful regression test. Include the expected result and remove identifying data. See the [MIT license](LICENSE).
+
+Memory and HBM manufacturers, GPU clouds, server builders, infrastructure software teams and academic groups can help test which observations transfer across systems.
 
 ## Research publications
 

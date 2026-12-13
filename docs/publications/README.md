@@ -1,4 +1,4 @@
-# AI Inference Energy Lab publications
+# AI Inference Power & Energy Lab publications
 
 **[Start with the executable benchmark](../traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
 
