@@ -15,6 +15,11 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 |G Research Intelligence|Evidence review and candidate ranking → resumable offline cycles|Calibrated experiment selection → sequential research|Independent replay, action support and authorization|Public diagnostic, restricted coordinator|
 |H Customer products|Report examples → reproducible pilot|Customer-specific gates → analysis platform|Tenant isolation, buyer validation and actionable failures|Public examples, confidential pilot reports|
 |I Open-source standard|Runnable candidate → verified installation and release|Cross-lab reproduction → shared benchmark ecosystem|Independent clean run, compatible versions and owner approval|Public code and expressly cleared evidence|
+|J Human Feedback & Learning|Development judgments, evaluator contracts and blinded-review infrastructure → independent calibration, adjudication and provenance|Human-calibrated automation and active selection → constrained RL with continuing human oversight|Held-out calibration, independent verification and validated offline policy evaluation|Public methods, restricted reviewer evidence and research tooling|
+
+### Human Feedback & Learning promotion gates
+
+The current stage describes research infrastructure. Public availability is tracked [separately](product-capabilities.md). Next, lock independent votes before adjudication and retain original disagreements. Intermediate automation requires held-out error bounds and drift checks. Advanced contextual bandits require documented action support and validated offline policy evaluation. Long-term constrained RL additionally requires reliable transitions, safety review and ongoing human oversight. No promotion on the strength of a demonstration alone.
 
 ## Milestone review
 
