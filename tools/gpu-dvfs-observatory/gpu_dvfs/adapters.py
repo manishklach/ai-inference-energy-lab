@@ -89,6 +89,8 @@ class Nvidia:
         read("limiting_reasons",method,unit="NVML bitmask")
         read("power_limit","PowerManagementLimit",unit="mW")
         if capabilities:
+            read("energy_mj","TotalEnergyConsumption",unit="mJ",scope="NVML device counter")
+
             read("graphics_mhz","ClockInfo",getattr(lib,"NVML_CLOCK_GRAPHICS",None),unit="MHz")
             mem=read("supported_memory","SupportedMemoryClocks",unit="MHz")
             for clock in mem or []:
@@ -141,6 +143,11 @@ class Amd:
         cap_unit={"BAREMETAL":"uW","HOST":"W"}.get(mode)
         read("power_limit","power_cap_info",key="power_cap",unit=cap_unit)
         if capabilities:
+            for field,key,unit in (("energy_accumulator","energy_accumulator","count"),
+                                   ("energy_counter_resolution","counter_resolution","uJ/count"),
+                                   ("energy_timestamp","timestamp","native")):
+                read(field,"energy_count",key=key,unit=unit,scope="AMD SMI device counter")
+
             for rail in ("VDDGFX", "VDDBOARD"):
                 read(rail.lower()+"_voltage", "gpu_volt_metric", enum("AmdSmiVoltageType",rail),
                      enum("AmdSmiVoltageMetric","CURRENT"), unit="mV", scope=rail)

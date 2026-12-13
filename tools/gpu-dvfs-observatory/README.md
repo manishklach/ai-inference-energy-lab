@@ -11,6 +11,8 @@ Run a smoke test on any CPU using `gpu-dvfs export tools/gpu-dvfs-observatory/sy
 
 For contributors, run `python -m unittest discover -s tools/gpu-dvfs-observatory -v` from the root. Add a native call, documented unit and scope, then test success, zero and a vendor error using an injected binding. Keep exports compatible or introduce a new schema version. Submit hardware validation with driver, library and device scope, after redacting identifying data.
 
+[Bounded validation, endpoint counters and polling overhead](VALIDATION.md)
+
 ## Offline coverage
 
 From this directory with the package installed, run
