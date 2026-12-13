@@ -8,7 +8,7 @@ We build open-source tools to measure how models, inference systems and accelera
 
 Start with a CPU benchmark you can challenge in minutes. Explore read-only GPU telemetry, failure accounting and kernel timing when you need to explain a change.
 
-[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#research-findings) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
+[Run the benchmark](#run-the-cpu-benchmark) · [Findings](#research-findings) · [Architecture](docs/platform-architecture.md) · [Tools](#technical-capabilities) · [Board-power experiment and equipment](docs/board-power-validation.md) · [Roadmap](docs/product-roadmap.md) · [Contribute](#contribute)
 
 ## Who Is This Research For?
 
@@ -38,7 +38,7 @@ Use a new directory each run. The demo freezes three bursts of three requests, v
 | Energy | 180 simulated J ÷ 3 = **60 simulated J per qualified answer**. The 48 J idle tail is already included. |
 | Evidence | Independent replay succeeds even though the service fails. The original files remain in `trial/`. |
 
-Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [Unreleased changes](docs/UNRELEASED.md) · [Latest released baseline](docs/RELEASE-0.2.2.md).
+Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.3.0 release notes](docs/RELEASE-0.3.0.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
