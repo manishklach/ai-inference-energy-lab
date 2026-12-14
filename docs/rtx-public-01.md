@@ -1,6 +1,6 @@
 # RTX-PUBLIC-01 · What does request spacing cost?
 
-**Prospective. No physical results are included.** This experiment asks whether batching arrivals reduces gross board joules per qualified answer relative to even spacing, and what happens to time to first token (TTFT). It uses the public [traffic contract](traffic.md). It cannot reproduce historical measurements made with different prompts or generation rules.
+**Public protocols and software.** Physical evidence for these two protocols is unavailable for [public verification](physical-review.md). This experiment asks whether batching arrivals reduces gross board joules per qualified answer relative to even spacing, and what happens to time to first token (TTFT). It uses the public [traffic contract](traffic.md). It cannot reproduce historical measurements made with different prompts or generation rules.
 
 ## Frozen comparison
 
@@ -58,7 +58,7 @@ python -I tools/audit_rtx3090.py "$REVIEW" --pin "$PIN"
 
 The standard-library audit checks the nine ordered manifests, frozen inputs, token continuity, deadlines, meter arithmetic, reported results and non-overlapping windows. It outputs per-window evidence and schedule summaries. An exception or nonzero exit means withhold the comparison. An audit can confirm internal consistency against a trusted pin. It cannot authenticate the physical device, establish sensor calibration or prove the data came from hardware. Independent physical replication requires a new authorized allocation.
 
-## RTX-PUBLIC-02 · Prospective completion variant
+## RTX-PUBLIC-02 · Conditional completion variant
 
 The original protocol remains the default. The new plan changes the prompt format alone. For 2 and 3 the user text is `Calculate 2+3.` and the input continues after the non-thinking chat template with `2+3=`. The API consumer requests the missing digit. That prefix contains no answer. Count only generated tokens. An emitted equation, whitespace, Markdown or punctuation still fails. Never trim generated text or force EOS. This is conditional completion, a different task presentation from free-form instruction following. Do not pool the two versions or attribute an energy difference to scheduling across protocols.
 
