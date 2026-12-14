@@ -20,7 +20,7 @@ Statuses describe public evidence in this release. **Operational and verified** 
 |Digital Twin · capacity planners|Blocked · [prediction gates](product-roadmap.md)|No transferable public prediction model. Require independent host holdouts and abstention tests.|
 |EnergyPilot · operators testing policies|Planned · [shadow path](platform-architecture.md)|Require matched controls and intervention approval. No deployment agent.|
 |Research Intelligence · scientists selecting tests|Experimental prototype · [diagnosis](autonomous-research.md)|CPU fixture generates follow-up questions. Persistent coordinator outside public distribution.|
-|Agent Evaluation · application teams|Planned · [trace requirements](publications/agent-trace-benchmarks.md)|Needs authorized tool and outcome traces. Request replay cannot reproduce a whole agent.|
+|Agent Evaluation · application teams|[Public methods only](research-progress.md#agent-tasks) · [trace requirements](publications/agent-trace-benchmarks.md)|Needs authorized tool and outcome traces. Request replay cannot reproduce a whole agent.|
 |Customer Research Reports · release owners|Experimental prototype · [JSON diagnosis](../energybench/diagnose.py)|Synthetic report. Validate interpretation with a customer-owned workload.|
 |Public Benchmark · researchers comparing schedules|Operational and verified · [CPU instructions](traffic.md)|Virtual traffic and synthetic energy. Hardware comparisons await controlled replication.|
 |Independent Verification · auditors recomputing metrics|Operational and verified · [standalone auditor](../tools/audit_traffic.py)|CPU fixture arithmetic. Require trusted pin and independent meter before stronger claims.|

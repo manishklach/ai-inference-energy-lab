@@ -1,6 +1,6 @@
 # Physical evidence selection · disclosure review
 
-**Decision pending.** This review uses published protocols and summaries. It includes no physical bundle, rights grant or new result. The inventory below is a checklist for custodians. File existence, eligibility and redistribution rights require separate inspection.
+**Disclosure status as of 14 December 2026.** No physical bundle for the three protocols below is cleared here for public replay. [Claim ledger](research-progress.md#public-claim-ledger). This review uses published protocols and summaries. It includes no physical bundle, rights grant or new result. The inventory below is a checklist for custodians. File existence, eligibility and redistribution rights require separate inspection.
 
 | Candidate | What can be tested | What prevents a stronger claim |
 |---|---|---|

@@ -8,6 +8,35 @@
 - **Historical program.** The private archive spans RTX 3090, H200, B300 and MI300X work, including model startup, execution and failed measurements. The case studies below and the counted subset overlap in subject matter. Never add them together.
 - **Audited selection.** The table counts records under one inclusion rule. It cannot supply program-wide counts of protocols, distinct physical boards, qualified answers, failed requests, calibrated measurements or independently replicated findings. A CPU replay adds no hardware observations.
 
+## Public claim ledger
+
+Reviewed **14 December 2026** against the linked public sources. The date applies to every row. Public summaries retain their original scopes. This ledger covers the headline measurements, inventory counts and runnable example. Version numbers, protocol thresholds and illustrative numbers in tutorials are not measured outcomes.
+
+| Claim and study | Public source and verification | Boundary and limit | Disclosure |
+|---|---|---|---|
+| CPU burst fixture · 3 of 9 qualify, 5 late only, 1 wrong and late. 180 / 3 = 60 simulated J per qualified answer | [Replay inputs](../examples/traffic) and [independent checker](../tools/audit_traffic.py) | One simulated window including 48 J of idle tail. Service fails even when replay passes. | Public synthetic files |
+| Scheduled RTX protocols · 500 ms first token, 1,000 ms completion, nine 18 s windows, 10% internal agreement gate. Optional 4 s guard outside scoring. | [Frozen plan](rtx-public-01.md) and [guard](rtx-public-03.md). Inspect the rules and code. | Design constants only. The guard cannot rescue a failed window. | Public protocols only |
+| Inventory · 6 leases, 3 GPU types, 2 checkpoints, 7 workload labels, 100 request rows and 72 CPU trials | [Snapshot and counting rules](#counting-the-research-subset). Recount requires the inventory. | Selected records only. A lease can reuse hardware. CPU trials share a host. | Summary only |
+| Inventory · 70 windows. 6 pass, 56 fail, 8 warmups. Energy separately 37 consistent, 25 invalid, 8 unavailable | [Two classifications](#counting-the-research-subset). Both sum to 70. | Two classifications of the same rows. No inference about their joint distribution. | Summary only |
+| RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only |
+| MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only |
+| MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only |
+| H200 · full prompt above one fixed-depth step, variable host preparation time, incomplete earlier comparison | [Phase](#phase-boundaries), [host](#memory-placement) and [coverage](#an-incomplete-comparison) summaries. No public raw replay. | Different operations and studies. No complete-answer or host-energy comparison. | Summary only |
+
+### Reading a protocol
+
+A protocol specifies what to test. An execution record shows what ran. Internal replay checks saved observations, while measurement eligibility depends on coverage and the declared boundary. Even eligible observations can give an inconclusive comparison. Distribution permission is a separate decision. Public replay requires accessible inputs, a trusted pin and a verifier. Repeating the experiment requires new observations.
+
+- **Scheduled traffic.** [Free-form and conditional prompts](rtx-public-01.md) use different tasks. The [delayed-reading diagnostic](rtx-public-03.md) cannot extend a scored window. [Public evidence status](physical-review.md) describes access only. The older traffic chart above cannot validate any of these protocols.
+- **Measurement and execution.** [Sensor discovery](gpu-dvfs-observatory.md) can report available operating states. [Kernel replay](kernel.md) uses synthetic events. Neither supplies physical phase energy, measured memory traffic or a causal explanation. A phase comparison needs explicit boundaries, adequate resolution and observer controls.
+- **Next measurement priority.** [Board reference](board-power-validation.md) is an unfunded proposal. Compare an independent electrical reference with both GPU signals on the same interval before using small differences to select a policy.
+
+### Agent tasks
+
+Can a tool-using service deliver a correct result on time after waiting or resuming? Review the [agent trace requirements](publications/agent-trace-benchmarks.md) alongside the [evaluation principles](evaluation-principles.md). A plausible final answer can hide an omitted lookup. A valid tool sequence can still miss a deadline. Preserve the requested action, returned value, failures, waits and final outcome separately. Check whether the prompt gives away the answer before interpreting success as useful reasoning.
+
+Public coverage is methodological. The traffic fixture does not replay an agent. A GPU window cannot account for external tools or host energy, and visible actions do not reveal hidden reasoning.
+
 ## Counting the research subset
 
 Snapshot at research revision `f8b6270` on 13 December 2026. This is a restricted-source aggregate, not a public replication or the lifetime size of the lab. Select rows referencing the memory-window collection or belonging to the host-buffer restoration series. Reject duplicate record IDs and check referenced source digests. Group by experiment prefix and allocation separately. Use distinct recorded model, hardware and workload labels. Retries and repeated samples do not create independent boards.

@@ -1,6 +1,6 @@
 # RTX-PUBLIC-03 · Does the meter catch up?
 
-Prospective, CPU controls only. No physical data or calibration claim. Can delayed reporting explain a difference between integrated board power and counter deltas after requests stop? Operators need to know when a schedule ranking is below meter resolution.
+**Public protocol and CPU controls.** Physical evidence is unavailable for [public verification](physical-review.md). The guard tests reporting delay. It cannot calibrate the meter. Can delayed reporting explain a difference between integrated board power and counter deltas after requests stop? Operators need to know when a schedule ranking is below meter resolution.
 
 ## Freeze before allocation
 

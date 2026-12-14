@@ -10,7 +10,9 @@
 
 [Run in minutes](#run-the-cpu-benchmark) · [Five findings](#what-weve-discovered) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md)
 
-**Reviewing the lab?** [Start with the evidence checklist](docs/research-progress.md#independent-review-checklist). The runnable example below tests qualification, energy arithmetic and tamper detection using synthetic data. The research inventory counts a selected set of private records. It is not a public hardware leaderboard.
+[EnergyEval methodology](docs/evaluation-methodology.md) · [Claim ledger](docs/research-progress.md#public-claim-ledger) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Agent tasks](docs/research-progress.md#agent-tasks) · [Board accuracy and limits](docs/board-power-validation.md) · [Collaborate](#work-with-the-lab)
+
+**Reviewing the lab?** [Start with independent verification](docs/research-progress.md#independent-review-checklist). The runnable example below tests qualification, energy arithmetic and tamper detection using synthetic data. The research inventory counts a selected set of private records. It is not a public hardware leaderboard.
 
 ## Run the CPU benchmark
 
@@ -47,7 +49,7 @@ A valid record can document a failing service. The independent checker can recon
 | Evidence | What it covers |
 |---|---|
 | Historical research | RTX 3090, H200, B300 and MI300X studies of startup, serving, memory and failures. There is no verified lifetime total here. |
-| [Audited selection](docs/research-progress.md#counting-the-research-subset) | **6 leases · 3 accelerator types · 2 checkpoints · 7 workload labels**. The inventory separates 70 window records from 100 request records and 72 CPU-only process trials. |
+| [Audited selection, 13 December 2026](docs/research-progress.md#counting-the-research-subset) | **6 leases · 3 accelerator types · 2 checkpoints · 7 workload labels**. The inventory separates 70 window records from 100 request records and 72 CPU-only process trials. |
 | [Public replay](examples/traffic) | One pinned synthetic burst fixture. Additional [failure](docs/gpu-failure-intelligence.md), [kernel](docs/kernel.md) and [sensor](docs/gpu-dvfs-observatory.md) examples have distinct boundaries. None certifies a physical measurement. |
 
 Of the 70 audited windows, **37 had internally consistent energy observations, 25 were invalid and 8 unavailable**. Consistency alone says nothing about answer quality. The [counting rules](docs/research-progress.md#counting-the-research-subset) separate these statuses from execution verdicts.
