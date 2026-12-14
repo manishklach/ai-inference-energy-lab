@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -24,6 +27,7 @@ jobs:
           python -I -m energybench.kernel_trace examples/kernel/synthetic.json ef10bbf1004b52eafc6b1f8baa72c101f139830525c8bbd7ea6036bedb2648e8
           python -I -m energybench.diagnose examples/traffic --pin f64f0549d052f1355d1f03ddafc7af7a60beaccb9fbb4af9def6ba695c6ecd83
           cd "$RUNNER_TEMP"
+          python -I "$GITHUB_WORKSPACE/tools/demo.py" trial
           energy-bench freeze bursts plan.json
           pin=$(energy-bench run plan.json bundle)
           energy-verify bundle --pin "$pin"
