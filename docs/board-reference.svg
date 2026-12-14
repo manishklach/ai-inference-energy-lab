@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 356" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-size="17" fill="#f4f8fc">
+<title id="title">Synthetic board energy comparison</title>
+<desc id="desc">Bursts versus even spacing. Only the simulated external reference has an uncertainty interval. It crosses the decision threshold and zero.</desc>
+<rect width="900" height="356" rx="16" fill="#102437"/>
+<text x="28" y="40" font-weight="bold" font-size="23">Change in joules per qualified answer</text>
+<rect x="738" y="16" width="134" height="32" rx="6" fill="#25455a"/>
+<text x="805" y="38" text-anchor="middle" font-size="15" font-weight="bold" letter-spacing="1.6" fill="#a7eada">SYNTHETIC</text>
+<text x="28" y="70" fill="#b9d0e3">Bursts versus even spacing  ·  12 pairs of windows  ·  Median change</text>
+<rect x="236" y="112" width="180" height="151" fill="#17403f"/>
+<text x="236" y="102" fill="#91e3d0" font-size="16">Over 3% savings</text>
+<text x="596" y="102" text-anchor="middle" fill="#d7e5ef" font-size="16">No change</text>
+<path d="M236 112v151" stroke="#345163" stroke-width="1"/>
+<text x="236" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">−6%</text>
+<path d="M296 112v151" stroke="#345163" stroke-width="1"/>
+<text x="296" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">−5%</text>
+<path d="M356 112v151" stroke="#345163" stroke-width="1"/>
+<text x="356" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">−4%</text>
+<path d="M416 112v151" stroke="#87dcca" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="416" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">−3%</text>
+<path d="M476 112v151" stroke="#345163" stroke-width="1"/>
+<text x="476" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">−2%</text>
+<path d="M536 112v151" stroke="#345163" stroke-width="1"/>
+<text x="536" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">−1%</text>
+<path d="M596 112v151" stroke="#bad2e2" stroke-width="2"/>
+<text x="596" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">0%</text>
+<path d="M656 112v151" stroke="#345163" stroke-width="1"/>
+<text x="656" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">1%</text>
+<path d="M716 112v151" stroke="#345163" stroke-width="1"/>
+<text x="716" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">2%</text>
+<path d="M776 112v151" stroke="#345163" stroke-width="1"/>
+<text x="776" y="286" text-anchor="middle" fill="#c0d4e4" font-size="16">3%</text>
+<text x="28" y="143" font-weight="bold">External reference</text>
+<path d="M308.92 137H660.85 M308.92 129v16 M660.85 129v16" stroke="#91c9ff" stroke-width="3"/>
+<circle cx="482.23" cy="137" r="8" fill="#91c9ff" stroke="#102437" stroke-width="2"/>
+<text x="870" y="143" text-anchor="end" font-size="19" font-weight="bold" fill="#91c9ff">−1.90%</text>
+<text x="28" y="193" font-weight="bold">GPU counter</text>
+<circle cx="311.58" cy="187" r="8" fill="#6de2c3" stroke="#102437" stroke-width="2"/>
+<text x="870" y="193" text-anchor="end" font-size="19" font-weight="bold" fill="#6de2c3">−4.74%</text>
+<text x="28" y="243" font-weight="bold">Sampled power</text>
+<circle cx="709.77" cy="237" r="8" fill="#ffbe82" stroke="#102437" stroke-width="2"/>
+<text x="870" y="243" text-anchor="end" font-size="19" font-weight="bold" fill="#ffbe82">+1.90%</text>
+<path d="M28 305H872" stroke="#365367"/>
+<path d="M30 330h36 M30 323v14 M66 323v14" stroke="#91c9ff" stroke-width="3"/>
+<text x="80" y="336" fill="#d9e9f5">Simulated reference interval: −4.78% to +1.08%. It includes both savings and an increase.</text>
+</svg>

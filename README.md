@@ -8,7 +8,7 @@
 - **Inference providers** can count waiting, failed work and idle time when comparing schedules.
 - **Accelerator designers** can examine which explanations need direct kernel, memory or power measurements.
 
-[Run in minutes](#run-the-cpu-benchmark) · [Five findings](#what-weve-discovered) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md)
+[Run in minutes](#run-the-cpu-benchmark) · [BOARD-REF-01 simulation](#board-ref-01-synthetic-board-power-demo) · [Five findings](#what-weve-discovered) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md)
 
 [EnergyEval methodology](docs/evaluation-methodology.md) · [Claim ledger](docs/research-progress.md#public-claim-ledger) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Agent tasks](docs/research-progress.md#agent-tasks) · [Board accuracy and limits](docs/board-power-validation.md) · [Collaborate](#work-with-the-lab)
 
@@ -37,6 +37,53 @@ Use a new directory each run. The demo freezes three bursts of three requests, v
 Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.3.0 release notes](docs/RELEASE-0.3.0.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
+
+## BOARD-REF-01 synthetic board-power demo
+
+**Would sending requests in bursts save energy?** In this simulation the GPU counter favors bursts, but sampled power favors evenly spaced requests. Both pass the internal agreement check. An independent reference would help determine whether the difference is large enough to act on.
+
+> **All readings and qualifications in this demo are synthetic.** This CPU example uses no GPU, model or physical instrument. The proposed RTX 3090 setup has not been calibrated.
+
+![Synthetic median changes in joules per qualified answer. External reference −1.90%, counter −4.74%, sampled power +1.90%. The external interval crosses zero.](docs/board-reference.svg)
+
+Each of 12 pairs compares bursts with evenly spaced arrivals. Each 18-second window assumes nine qualified answers and includes idle time. Negative values favor bursts.
+
+| Simulated signal | Median change in joules per qualified answer |
+|---|---:|
+| External reference, summed across board inputs | −1.90% |
+| GPU cumulative energy counter | −4.74% |
+| Integrated GPU power samples | +1.90% |
+
+**Verdict — `IMPROVEMENT_NOT_ESTABLISHED`.** To support a saving greater than 3%, the entire reference interval must fall below −3%. The interval runs from **−4.78% to +1.08%**, so even a small increase remains plausible.
+
+### Run the board simulation
+
+From the repository root with Python 3.10+ in a virtual environment, choose a fresh export filename.
+
+~~~sh
+python -m pip install .
+python -I tools/board_reference.py --export synthetic-board.json
+python -m unittest discover -s tests -p test_board_reference.py
+~~~
+
+The [demo](tools/board_reference.py) prints the first pair and the overall decision. Open `synthetic-board.json` to inspect all 24 windows, including rail voltages and currents, clock markers, counter readings and power samples.
+
+### Proposed measurement architecture
+
+~~~mermaid
+flowchart LR
+  S["PCIe slot rails"] --> M["External instrument"]
+  A["Both auxiliary feeds"] --> M
+  M --> E["Sum input power<br/>and integrate"]
+  G["GPU telemetry"] --> C["Counter difference"]
+  G --> P["Integrate power samples"]
+  R["Runtime events<br/>and clock markers"] --> V["Align windows and verify<br/>joules per qualified answer"]
+  E --> V
+  C --> V
+  P --> V
+~~~
+
+The external reference must cover every energized input exactly once. Missing a feed makes the board measurement incomplete. [See the proposed RTX 3090 apparatus](docs/board-power-validation.md#measurement-architecture) · [Review the uncertainty and decision rule](docs/board-power-validation.md#decision-rule)
 
 ## Why This Research Matters
 
@@ -104,7 +151,7 @@ The optional [Qwen burst harness](docs/gpu-quickstart.md) reports caller latency
 
 Two signals from one GPU can agree and still leave a scheduling decision unresolved. We ask three separate questions. **Is the run valid? How accurate is the meter? Can it resolve the difference between policies?**
 
-[**BOARD-REF-01 · Independent Physical Validation of AI Inference Energy**](docs/board-power-validation.md) proposes measuring the PCIe slot and every auxiliary feed. Compare NVIDIA PCAT and Yokogawa WT5000, [run the synthetic decision example](docs/board-power-validation.md#synthetic-demonstration) or [explore shared laboratory access](docs/board-power-validation.md#funding-options). The study is unfunded. No physical calibration result is claimed.
+[BOARD-REF-01](#board-ref-01-synthetic-board-power-demo) shows how those decisions can differ. The [instrument comparison](docs/board-power-validation.md#instrument-comparison) covers NVIDIA PCAT and Yokogawa WT5000. [Shared laboratory access](docs/board-power-validation.md#funding-options) is the proposed first step. The physical study remains unfunded.
 
 ## Findings from GPU Inference Lab
 
