@@ -13,7 +13,8 @@ from energybench.verify import verify
 
 def demonstrate(folder):
     standalone = runpy.run_path(str(Path(__file__).with_name("audit_traffic.py")))
-    pin, _ = execute(freeze("bursts"), folder, "fixture")
+    plan = freeze("bursts")
+    pin, _ = execute(plan, folder, "fixture")
     require(pin == standalone["PIN"], "fixture changed")
     report = verify(folder, standalone["PIN"])
     independent = standalone["audit"](folder)
@@ -40,12 +41,21 @@ def demonstrate(folder):
     rows = report["requests"]
     return dict(
         scope=report["scientific"],
+        workload=dict(
+            task=plan["task"],
+            oracle="Expected digit token followed by EOS",
+            arrivals_ms=[r["arrival_ms"] for r in plan["requests"]],
+            first_token_ms=plan["ttft_ms"],
+            completion_ms=plan["deadline_ms"],
+            window_ms=plan["window_ms"],
+        ),
         task=report["correctness"],
         service=report["service"],
         offered=len(rows),
         qualified=independent["qualified"],
         late_only=sum(r["correct"] and not r["on_time"] for r in rows),
         wrong_and_late=sum(not r["correct"] and not r["on_time"] for r in rows),
+        accounting="Simulated window includes late and wrong answers and idle time",
         gross_j=report["eligible_j"],
         idle_tail_j=report["measurement"]["tail_integral_j"],
         j_per_qualified=independent["j_per_qualified"],

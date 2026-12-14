@@ -30,7 +30,12 @@ def audit(root):
         and plan["deadline_ms"] == 1000
         and len(plan["requests"]) == 9
     )
-    qualified = 0
+    return check_fixture(plan, trace, report)
+
+
+def check_fixture(plan, trace, report):
+    """Recompute the burst fixture after audit() checks the public pin."""
+    qualified = correct_count = timely_count = 0
     previous = 0
     for i, (task, row, score) in enumerate(
         zip(plan["requests"], trace["requests"], report["requests"], strict=True)
@@ -50,8 +55,19 @@ def audit(root):
         correct = digit[1] == 15 + (5, 8, 7)[i % 3]
         timely = digit[0] - due <= 500_000_000 and eos[0] - due <= 1_000_000_000
         check(score["correct"] == correct and score["on_time"] == timely)
+        check(score["id"] == i and score["qualified"] is (correct and timely))
+        check(score["ttft_ns"] == digit[0] - due and score["latency_ns"] == eos[0] - due)
+        correct_count += correct
+        timely_count += timely
         qualified += int(correct and timely)
         previous = eos[0]
+    check(report["attempted"] == 9 and report["counts"] == {
+        "complete": 9, "failed": 0, "cancelled": 0
+    })
+    check(report["correctness"] == ("PASS" if correct_count == 9 else "FAIL"))
+    check(report["service"] == ("PASS" if timely_count == 9 else "FAIL"))
+    check(report["domain"] == "simulation" and report["scientific"] == "SYNTHETIC")
+    check(report["calibrated"] is False)
     m = trace["meter"]
     samples = m["samples"]
     check(
@@ -59,10 +75,18 @@ def audit(root):
         == list(range(0, 18_000_000_001, 100_000_000))
     )
     check(all(r["status"] == 0 for r in samples))
-    total = sum(
+    # The fixture's last completion is on a sample edge. Never round it.
+    check(previous in {r["monotonic_ns"] for r in samples})
+    intervals = [
         Fraction(a["power_mw"] + b["power_mw"], 20000)
         for a, b in zip(samples, samples[1:])
-    )
+    ]
+    total = sum(intervals)
+    tail = sum(intervals[previous // 100_000_000:])
+    check(report["measurement"] == {
+        "status": "CONSISTENT", "integrated_j": total,
+        "joules": total, "tail_integral_j": tail,
+    })
     check(total == Fraction(m["end_mj"] - m["start_mj"], 1000) == report["eligible_j"])
     check(
         qualified == report["qualified"]
