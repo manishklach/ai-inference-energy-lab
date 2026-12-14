@@ -104,7 +104,7 @@ The optional [Qwen burst harness](docs/gpu-quickstart.md) reports caller latency
 
 Two signals from one GPU can agree and still leave a scheduling decision unresolved. We ask three separate questions. **Is the run valid? How accurate is the meter? Can it resolve the difference between policies?**
 
-[**Independent board-power validation · experiment and equipment shortlist**](docs/board-power-validation.md) describes a proposed comparison of GPU telemetry against electrical measurements at the slot and all auxiliary inputs. Candidates include Quarch, Powenetics, NVIDIA PCAT and Yokogawa. This work is unfunded. No external calibration result is claimed.
+[**BOARD-REF-01 · Independent Physical Validation of AI Inference Energy**](docs/board-power-validation.md) proposes measuring the PCIe slot and every auxiliary feed. Compare NVIDIA PCAT and Yokogawa WT5000, [run the synthetic decision example](docs/board-power-validation.md#synthetic-demonstration) or [explore shared laboratory access](docs/board-power-validation.md#funding-options). The study is unfunded. No physical calibration result is claimed.
 
 ## Findings from GPU Inference Lab
 
