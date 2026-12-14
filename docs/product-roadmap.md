@@ -18,11 +18,15 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 
 ## From measurement to optimization
 
-1. **Measurement.** Use [independent board validation](board-power-validation.md) to establish the accuracy and comparison limits of GPU telemetry before relying on close rankings. Reconstruct qualification with EnergyEval and check native sensor availability with GPU Observatory. Require device and window alignment.
-2. **Understanding.** Investigate kernel overlap, memory placement and failed attempts before assigning a cause. Measure instrumentation overhead.
-3. **Scientific evidence.** Preserve inputs, output criteria and rejected measurements. Add independent replay and human calibration for new task families.
-4. **Discovery.** Evaluate whether Research Intelligence can select a useful experiment on held-out cases. A deterministic suggestion is not evidence of learning.
-5. **Optimization.** Validate predictive models before shadow recommendations. Require authorization and safe restoration for any physical intervention.
+| Stage | Model developers | Inference operators | Accelerator designers |
+|---|---|---|---|
+| Measure | Freeze answers and deadlines | Include retries and idle tails | Check scope and alignment of sensor windows |
+| Explain | Locate the first divergent token | Separate queue, initialization and service time | Compare kernel intervals with direct traffic counters |
+| Verify | Validate graders on blinded holdouts | Replay all attempts and replicate on another host | [Validate board accuracy](board-power-validation.md) and measure profiler overhead |
+| Discover | Test which task families regress | Prioritize controlled scheduling experiments | Challenge memory-locality predictions out of sample |
+| Optimize | Propose changes that preserve quality | Compare a shadow recommendation with a fixed policy | Test only authorized, reversible operating points |
+
+These are decisions to support. The first three stages have runnable examples within the [capability limits](product-capabilities.md). Discovery currently offers deterministic follow-up questions. Optimization needs a separate human decision and a measured intervention.
 
 ## Implementation dependencies
 
