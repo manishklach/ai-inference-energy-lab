@@ -1,5 +1,7 @@
 # Reproduce the public traffic benchmark
 
+**After v0.3.0, in review.** The [walkthrough](../tools/demo.py) displays the frozen arrivals, expected token format and both deadlines. Run `python -I tools/demo.py trial` after installation. The independent audit now checks service and correctness verdicts, accounting, simulation scope and the idle integral. Its JSON output and the published pin are unchanged. A passing audit means the record describes the fixture faithfully, even when the service failed. For physical evidence see the [disclosure review](physical-review.md).
+
 Use the repository root on Python 3.10 or later. The fixture requires no model download, vendor library, GPU or network after installation. Choose new paths on every run. The CLI writes the SHA-256 of the workload and then the manifest to stdout.
 
 ~~~sh
