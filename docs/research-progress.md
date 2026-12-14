@@ -25,7 +25,7 @@ Independent recount requires access to the versioned research inventory. Its sou
 
 ## Five research findings
 
-Each source below is a restricted historical study. The public links explain the method or reproduce a **different synthetic control**. None reconstructs the original physical run.
+[Scheduling and token comparison charts](../README.md#findings-from-gpu-inference-lab) accompany the first two rows. Each source below is a restricted historical study. The public links explain the method or reproduce a **different synthetic control**. None reconstructs the original physical run.
 
 | Source series | Unit and scope | What an external reviewer can check |
 |---|---|---|
@@ -35,7 +35,7 @@ Each source below is a restricted historical study. The public links explain the
 | H200 host preparation | Matched thread configurations in the host-buffer series | The separate roles of initialization and transfer. The comparison leaves CPU and system energy unresolved. |
 | H200 ENERGY-06 | Incomplete crossover | Why a missing order prevents comparison. A passing early window cannot fill the gap. |
 
-Where a series lacks a published independent allocation count, leave it unknown. The inventory above cannot supply it. These five cases are selected illustrations, not a census or a validation set.
+The summaries for the H200 series do not enumerate independent replicate counts, and the host series does not identify a model revision here. Leave those fields unknown. The inventory above cannot supply it. These five cases are selected illustrations, not a census or a validation set.
 
 ### Traffic and queues
 
