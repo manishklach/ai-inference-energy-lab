@@ -10,6 +10,8 @@
 
 [Run in minutes](#run-the-cpu-benchmark) · [Five findings](#what-weve-discovered) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md)
 
+**Reviewing the lab?** [Start with the evidence checklist](docs/research-progress.md#independent-review-checklist). The runnable example below tests qualification, energy arithmetic and tamper detection using synthetic data. The research inventory counts a selected set of private records. It is not a public hardware leaderboard.
+
 ## Run the CPU benchmark
 
 **Python 3.10+ · synthetic workload · no GPU, credentials or model weights.** In an activated virtual environment:

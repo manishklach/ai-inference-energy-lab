@@ -142,3 +142,22 @@ The [synthetic research walkthrough](publications/scientific-knowledge.md) conne
 ### Publication review
 
 Classify each submission as a method, progress update, approved finding, limitation or open-source example. For a finding, require a scoped claim and reproducible analysis, complete evidence, a confidentiality and IP review, dataset and provider permission, and explicit owner approval for the exact text. Keep restricted material out of public diffs and discussions. A new measurement or changed claim reopens review.
+
+## Independent review checklist
+
+Use a fresh checkout and record the commit with `git rev-parse HEAD`. From the repository root, after installation, run the following with an unused output path.
+
+~~~sh
+python -I tools/demo.py reviewer-trial
+python -I tools/audit_traffic.py reviewer-trial
+python -I tools/audit_failure.py
+~~~
+
+| Review question | Evidence to inspect | Limit |
+|---|---|---|
+| Did useful work finish on time? | Compare all nine scheduled requests to the token and latency verdicts. Three qualify. | Exact arithmetic is a narrow oracle. |
+| Is energy counted once? | Divide 180 simulated joules by three qualified answers. The 48 simulated tail joules are included. | Neither a physical GPU reading nor whole-system energy. |
+| Would editing a trace be detected? | The demo mutates a temporary copy and exercises rejection. Keep the original digest separately. | A digest cannot identify who operated the instrument. |
+| Would this justify a deployment change? | Require paired runs, declared boundaries and uncertainty. Check whether changing meter or aggregation changes the recommendation. | A passing replay alone cannot establish an improvement. |
+
+The [traffic guide](traffic.md) explains the files and replay options. [The roadmap](product-roadmap.md) separates available tooling from prospective work. For physical claims, review sensor coverage, independent calibration and repeatability separately. Ask for the relevant evidence scope and access terms before relying on a private observation.
