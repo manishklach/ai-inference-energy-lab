@@ -18,7 +18,7 @@ For phases shorter than a sensor update, repeat one defined operation in an isol
 
 ## Choose an arrival experiment
 
-- **Back-to-back.** A serial client submits after completion. This probes a busy sequence but slows the arrival stream when the server slows. Use an explicit timestamped replay for demand-matched comparisons.
+- **Back-to-back.** In the [public fixture](../traffic.md), a serial client submits after completion. This probes a busy sequence but slows the arrival stream when the server slows. For a demand-matched comparison, freeze arrival timestamps independently of each candidate. Keep the original serial test as a separate control.
 - **Evenly spaced.** Pin timestamps independently of completion. Intermittent gaps may invite lower-power states, or keep clocks elevated. Measure both the wait and the next wake.
 - **Bursts.** Preserve group boundaries and follower deadlines. A queue may improve batch utilization while pushing later requests past their budget.
 

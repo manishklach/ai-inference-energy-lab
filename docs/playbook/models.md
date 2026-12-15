@@ -10,12 +10,9 @@ Parameter count helps estimate storage. Multiply each tensor’s element count b
 
 For a uniform decoder with full retained context, no sharing or padding and equal key and value precision, a logical capacity estimate is
 
-~~~text
-KV bytes = 2 × layers × KV heads × head width × bytes per element
-             × sum of retained token counts across sequences
-~~~
+**Logical KV bytes** = 2 × layers × KV heads × head width × bytes per element × sum of retained token counts across sequences.
 
-The factor two counts keys and values. Multi-head attention typically uses one KV head per query head. Grouped-query attention (GQA) shares each KV head across a group. Multi-query attention (MQA) shares one across all queries. In heterogeneous layers, sum the per-layer terms.
+The factor two counts keys and values. Multi-head attention typically uses one KV head per query head. Grouped-query attention (GQA) shares each KV head across a group. Multi-query attention (MQA) shares one across all queries. For heterogeneous layers, sum the per-layer terms.
 
 **Illustrative calculation.** With 32 layers, 8 KV heads, width 128 and two bytes per element, one sequence adds 128 KiB per retained token, or 1 GiB at 8,192 tokens. Halving KV heads halves this logical term. It does not establish half the traffic or energy. Allocator pages, shared prefixes, sliding windows and quantization metadata change resident bytes. Record allocated bytes and measured memory traffic separately.
 

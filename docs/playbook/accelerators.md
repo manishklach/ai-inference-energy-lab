@@ -8,10 +8,8 @@
 
 Use arithmetic intensity at a named memory boundary. A useful upper-bound model for a conventional compute and bandwidth comparison is
 
-~~~text
-intensity = useful operations / bytes crossing the chosen interface
-rate ceiling = min(compute ceiling, sustainable bandwidth × intensity)
-~~~
+- **Intensity** = useful operations divided by bytes crossing the chosen interface.
+- **Rate ceiling** = the smaller of the compute ceiling and sustainable bandwidth times intensity.
 
 Use consistent operation counts and precision. The [Roofline model](evidence.md#execution-research) gives an optimistic bound. A point below both ceilings can reflect dependencies, small grids, stalls or submission gaps. Neither ceiling predicts joules. More tensor throughput may leave arrivals, link waits and memory time unchanged while drawing more power.
 
@@ -25,9 +23,15 @@ Use consistent operation counts and precision. The [Roofline model](evidence.md#
 ### Follow one tensor through the hierarchy
 
 ~~~text
-host DRAM or peer memory
-          ↕ PCIe or device fabric
-   GDDR or HBM ↔ L2 ↔ local caches / software-managed SRAM ↔ registers ↔ compute
+Host DRAM or peer memory
+   ↕ PCIe or device fabric
+GDDR or HBM
+   ↕
+L2 cache
+   ↕
+Local caches or shared SRAM
+   ↕
+Registers and compute units
 ~~~
 
 Conceptual data path. Actual cache routing and SRAM organization depend on the device. Registers keep short-lived values close to execution, but pressure can cause spills. Shared memory can stage reused tiles, but a large tile can limit resident workgroups. L1 and L2 reuse depends on locality and competing work. External capacity sets which model and KV sets fit. Sustained bandwidth sets a separate constraint once working sets stream.

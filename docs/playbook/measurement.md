@@ -31,11 +31,9 @@ For a frozen interval [a, b], use compatible cumulative endpoints converted to j
 
 For a second estimate, use watts and actual timestamps in seconds. Require increasing times, bracketing samples, declared maximum gaps and valid readings. If linear interpolation is appropriate, interpolate at a and b, include interior points and integrate adjacent intervals only.
 
-~~~text
-counter J = (end count − start count) × joules per count
-sampled J = Σ (P[i] + P[i+1]) × (t[i+1] − t[i]) / 2
-signed discrepancy = (sampled J − counter J) / counter J    for positive counter J
-~~~
+- **Counter joules** = (end count − start count) × joules per count, after any valid rollover correction.
+- **Sampled joules** = sum of each interval’s duration in seconds multiplied by the mean of its two endpoint powers in watts.
+- **Signed discrepancy** = (sampled joules − counter joules) / counter joules. Multiply by 100 for percent. Withhold this ratio when counter joules are zero or invalid.
 
 Averaged power may represent a preceding interval. Test justified timing offsets and integration conventions as sensitivity analyses. Faster polling need not increase sensor bandwidth. Never shift timestamps until agreement improves. Keep post-window guard energy separate. See [board energy](../publications/board-energy.md) and the [scheduled protocol](../rtx-public-01.md).
 
@@ -44,7 +42,7 @@ Averaged power may represent a preceding interval. Test justified timing offsets
 1. **Observer effects.** Include uninstrumented or endpoint-only controls and repeat unchanged controls. Randomize which arm goes first. Measure latency and energy overhead. Preserve thermal state, actual clocks, competing load and recovery history.
 2. **Repeatability.** Match inputs within blocks and rotate order. Compute candidate minus baseline with a declared sign. For a pooled ratio, resample whole independent paired blocks and recompute both ratios together. Report individual pairs and ranges if too few independent blocks justify an interval. Tokens and sensor samples do not create replicates.
 3. **Resolution.** Compare the signed change under both methods. Small within-arm discrepancies can still reverse a small between-arm difference. Evaluate clock alignment, integration, tails and instrument uncertainty separately from sampling variation. A shared source of bias can survive perfect agreement.
-4. **Decision.** Require quality and service floors first. For a claimed saving, require the supported range of candidate minus baseline to lie below the negative minimum useful effect under the declared decision rule. If endpoints disagree on the winner, calibration is insufficient for the claim, or an admissible uncertainty range crosses the threshold, report **scientific abstention**. A supported service regression remains a failure.
+4. **Decision.** Require quality and service floors first. For a claimed saving, require the supported range of candidate minus baseline to lie below the negative minimum useful effect under the declared decision rule. If energy estimators disagree on the winner, calibration is insufficient for the claim, or an admissible uncertainty range crosses the threshold, report **scientific abstention**. A supported service regression remains a failure.
 
 ## External reference
 

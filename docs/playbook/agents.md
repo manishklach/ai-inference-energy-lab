@@ -6,14 +6,13 @@
 
 ## Follow the task across calls
 
-~~~text
-task arrives → inference → tool request → wait → result → resume → validate
-  success     → one qualified task if the contract and deadlines hold
-  recoverable → retry within the original task budget and revalidate
-  terminal    → one failed task, all attempts retained
-~~~
+A task arrives. The model requests a tool, waits for the result and resumes inference. Validate the outcome before deciding what happens next.
 
-Conceptual lifecycle. A timeout may end the task immediately. Retain one task ID across attempts and record parent call, policy version, model input length, generated IDs where permitted, tool arguments and result references, timestamps, retry reason and terminal status. Protect sensitive payloads. Record unavailable events explicitly.
+- **Success.** Count one qualified task if all required actions and deadlines hold.
+- **Recoverable error.** Retry within the original task budget and revalidate.
+- **Terminal failure.** Count one failed task and retain all attempts.
+
+A timeout may end the task immediately. Retain one task ID across attempts and record parent call, policy version, model input length, generated IDs where permitted, tool arguments and result references, timestamps, retry reason and terminal status. Protect sensitive payloads. Record unavailable events explicitly.
 
 At resumption compare expected and actual context length. A tool result can enlarge the prompt enough to change the batch or force eviction. Record new input, reused prefix and recomputed tokens separately. A pause in model output alone cannot prove the GPU was idle or the prefix stayed resident.
 
