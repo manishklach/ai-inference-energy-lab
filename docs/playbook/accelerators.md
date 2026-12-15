@@ -1,0 +1,70 @@
+# 2 · Energy-efficient accelerator architecture
+
+[Playbook](README.md) / Silicon and systems · [Evidence and definitions](evidence.md)
+
+**Which resource limits qualified work per joule at the intended operating point?** Compare one phase and shape at a time. Keep a separate end-to-end test so that a local improvement must survive integration.
+
+## Diagnose before allocating silicon
+
+Use arithmetic intensity at a named memory boundary. A useful upper-bound model for a conventional compute and bandwidth comparison is
+
+- **Intensity** = useful operations divided by bytes crossing the chosen interface.
+- **Rate ceiling** = the smaller of the compute ceiling and sustainable bandwidth times intensity.
+
+Use consistent operation counts and precision. The [Roofline model](evidence.md#execution-research) gives an optimistic bound. A point below both ceilings can reflect dependencies, small grids, stalls or submission gaps. Neither ceiling predicts joules. More tensor throughput may leave arrivals, link waits and memory time unchanged while drawing more power.
+
+| Symptom | Candidate mechanism | Discriminating test |
+|---|---|---|
+| Long, busy prefill | Matrix tiles use tensor units well, or attention repeatedly moves intermediates | Hold math fixed, compare instruction mix, useful operations, device time and external bytes as tile size changes. |
+| Decode slows as context grows | More KV traffic or poorer locality | Hold batch fixed, sweep retained length, then rotate addresses at equal logical size. Compare cache sectors, misses and measured DRAM bytes. |
+| Gaps between short kernels | Launch cost, dependencies or an empty queue | Align host submission, ready work and device intervals. Compare replay of the same graph with eager submission. |
+| Faster isolated kernels, unchanged service | Another stage dominates or the optimization reduces concurrency | Recheck per-request waiting and qualified throughput under the original arrivals. |
+
+### Follow one tensor through the hierarchy
+
+~~~text
+Host DRAM or peer memory
+   ↕ PCIe or device fabric
+GDDR or HBM
+   ↕
+L2 cache
+   ↕
+Local caches or shared SRAM
+   ↕
+Registers and compute units
+~~~
+
+Conceptual data path. Actual cache routing and SRAM organization depend on the device. Registers keep short-lived values close to execution, but pressure can cause spills. Shared memory can stage reused tiles, but a large tile can limit resident workgroups. L1 and L2 reuse depends on locality and competing work. External capacity sets which model and KV sets fit. Sustained bandwidth sets a separate constraint once working sets stream.
+
+Do not rank HBM against GDDR by comparing different boards alone. Clocks, controllers, caches, kernels and board limits change together. Use a matched traffic study or label a modeled substitution explicitly. [Memory measurement boundaries](../publications/memory-boundaries.md) distinguish allocation from movement.
+
+Fusion can remove intermediate writes. Persistent execution can reuse workers across arrivals. A megakernel can schedule multiple operations on device. Each may increase register pressure, synchronization, idle polling or unfairness. Compare launch count, spills, traffic and co-tenant latency separately. Reject a proposed mechanism when its predicted counter change is absent or unobservable.
+
+## Include links and transitions
+
+**Interconnect.** For pooled memory or disaggregated prefill and decode, track bytes per handoff, source and destination occupancy, serialization, queueing, overlap and synchronization. Compare resident, host over PCIe and peer-link paths at equal context. A fast GPU-to-GPU path can still stall behind other transfers. Count both endpoints and the fabric if claiming system savings. If only board meters exist, disclose the missing domain. [DistServe](evidence.md#execution-research) motivates a placement experiment without settling its energy outcome.
+
+**Power management.** Track compute and memory clock domains separately. A lower dynamic voltage and frequency scaling (DVFS) point may extend active time. Power gating can reduce idle draw but adds entry, wake and state-restoration costs. Under a simple constant-power approximation, a deeper state breaks even only when the power difference times usable dwell exceeds the additional transition energy relative to staying awake. Require a separate wake-latency check. Compare identical gap distributions with temperature history, throttle reasons and actual clocks. Requested limits alone do not establish a state. Use [read-only monitoring](../gpu-dvfs-observatory.md) unless exclusive access, supported controls and restoration are explicitly authorized.
+
+## Proposed observability interface
+
+The [published phase and coverage observations](../research-progress.md#phase-boundaries) motivate making temporal boundaries inspectable. The following are **design proposals**. No specific implementation has been validated by the lab.
+
+| Expose | Acceptance test for a prototype |
+|---|---|
+| Cumulative energy with units, scope, width, rollover, reset epoch, resolution and update semantics | Replay known load steps and distinguish unchanged values, stale readings and resets. |
+| Timestamped power with integration aperture, filtering, sample age and native status | Vary read cadence and recover the original sensor update timeline. |
+| Actual clock and power-state transition events, throttle cause and sensor location | Align a wake transition with the first deadline after idle. |
+| Directional memory and link traffic, kernel start/end, copy intervals and drop counts | Check a known transfer and report multiplexing, missing intervals and collection overhead. |
+| Device/host synchronization anchors, drift bounds, calibration metadata and applicable operating range | Align an external reference, propagate uncertainty and flag expired or out-of-range calibration. |
+
+### Architecture review checklist
+
+- Which workload and boundary does the bottleneck prediction cover?
+- Can a competing explanation produce the same trace? Which counter distinguishes it?
+- Does the unprofiled candidate improve qualified work without a new tail-latency or thermal failure?
+- Can an independent reviewer separate observed values from modeled substitutions?
+
+**Open question.** What timestamp precision and counter update interval resolve a deployment-relevant energy difference without perturbing the workload? Test against [independent instrumentation](measurement.md#external-reference) before specifying a universal target.
+
+Next · [Design the runtime comparison](systems.md)
