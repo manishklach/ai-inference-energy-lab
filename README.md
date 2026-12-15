@@ -10,7 +10,7 @@
 
 [Run in minutes](#run-the-cpu-benchmark) · [BOARD-REF-01 simulation](#board-ref-01-synthetic-board-power-demo) · [Five findings](#what-weve-discovered) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md)
 
-[EnergyEval methodology](docs/evaluation-methodology.md) · [Claim ledger](docs/research-progress.md#public-claim-ledger) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Agent tasks](docs/research-progress.md#agent-tasks) · [Board accuracy and limits](docs/board-power-validation.md) · [Collaborate](#work-with-the-lab)
+[Intelligence Efficiency Playbook](docs/playbook/README.md) · [EnergyEval methodology](docs/evaluation-methodology.md) · [Claim ledger](docs/research-progress.md#public-claim-ledger) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Agent tasks](docs/research-progress.md#agent-tasks) · [Board accuracy and limits](docs/board-power-validation.md) · [Collaborate](#work-with-the-lab)
 
 **Reviewing the lab?** [Start with independent verification](docs/research-progress.md#independent-review-checklist). The runnable example below tests qualification, energy arithmetic and tamper detection using synthetic data. The research inventory counts a selected set of private records. It is not a public hardware leaderboard.
 

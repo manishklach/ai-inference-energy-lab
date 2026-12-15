@@ -2,6 +2,8 @@
 
 **[Start with the executable benchmark](../traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
 
+[Intelligence Efficiency Playbook](../playbook/README.md) · Choose a design decision, check the evidence and test the trade-offs.
+
 ## Three reading paths
 
 * **Model developers** — [Release gate](release-gate.md) joins [useful work](useful-answer.md) to [verification](verification.md). Proposed case study asks when faster decoding changes the answer.
