@@ -2,17 +2,15 @@
 
 ## More Intelligence per Watt
 
-**How much energy does it take to deliver one correct answer on time?** We build open-source tools to measure useful inference, explain where time and energy go, and verify whether a proposed improvement holds up.
+### The Science of Designing More Energy-Efficient Intelligence
 
-- **AI labs** can check whether a faster model still solves the task.
-- **Inference providers** can count waiting, failed work and idle time when comparing schedules.
-- **Accelerator designers** can examine which explanations need direct kernel, memory or power measurements.
+**How much energy does it take to deliver one correct answer on time?**
 
-[Run in minutes](#run-the-cpu-benchmark) · [BOARD-REF-01 simulation](#board-ref-01-synthetic-board-power-demo) · [Five findings](#what-weve-discovered) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md)
+- **Tools** · [Run the benchmark](#run-the-cpu-benchmark) and independently verify the result.
+- **Evidence** · [Inspect the findings](#what-weve-discovered) and see [which claims you can reproduce](docs/research-progress.md#public-claim-ledger).
+- **Guidance** · Use the [Intelligence Efficiency Playbook](#the-intelligence-efficiency-playbook) to test a design change.
 
-[Intelligence Efficiency Playbook](docs/playbook/README.md) · [EnergyEval methodology](docs/evaluation-methodology.md) · [Claim ledger](docs/research-progress.md#public-claim-ledger) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Agent tasks](docs/research-progress.md#agent-tasks) · [Board accuracy and limits](docs/board-power-validation.md) · [Collaborate](#work-with-the-lab)
-
-**Reviewing the lab?** [Start with independent verification](docs/research-progress.md#independent-review-checklist). The runnable example below tests qualification, energy arithmetic and tamper detection using synthetic data. The research inventory counts a selected set of private records. It is not a public hardware leaderboard.
+[Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Collaborate](#work-with-the-lab)
 
 ## Run the CPU benchmark
 
@@ -37,6 +35,17 @@ Use a new directory each run. The demo freezes three bursts of three requests, v
 Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.3.1 release notes](docs/RELEASE-0.3.1.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
+
+## The Intelligence Efficiency Playbook
+
+[Start with a design decision](docs/playbook/README.md) or read the [ten guiding principles](docs/playbook/manifesto.md).
+
+- **AI labs** · [Model design](docs/playbook/models.md) — when do smaller weights or faster decoding change the answer?
+- **Chip designers** · [Accelerator architecture](docs/playbook/accelerators.md) — which bottleneck should the next design address?
+- **Operators** · [Inference systems](docs/playbook/systems.md) and [agentic AI](docs/playbook/agents.md) — when does batching or retaining state help users?
+- **Reviewers** · [Measurement and verification](docs/playbook/measurement.md) — could uncertainty reverse the decision?
+
+The [evidence index](docs/playbook/evidence.md) separates runnable demonstrations from restricted hardware findings and proposed tests.
 
 ## BOARD-REF-01 synthetic board-power demo
 

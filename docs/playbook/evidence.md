@@ -2,17 +2,28 @@
 
 [Playbook](README.md) · [Public claim ledger](../research-progress.md#public-claim-ledger) · [Capability map](../product-capabilities.md)
 
-Use this index to decide which claim a source can support. The public ledger owns the historical summaries. No new physical dataset accompanies these guides.
+The [public claim ledger](../research-progress.md#public-claim-ledger) gives the study scope and disclosure limits. Start with the recommendation, then check which part of the comparison you can reproduce. The [ten principles](manifesto.md) are design guidance.
 
 ## Lab observations
 
-| Guide and decision | Public evidence | What remains unverified publicly |
-|---|---|---|
-| [Models](models.md) · check output fidelity under drafting | [MI300X summary and chart](../../README.md#findings-from-gpu-inference-lab) and [scope](../research-progress.md#public-claim-ledger) | Two prompts with repeated CPU and GPU drafting. No public token-level archive or population quality estimate. |
-| [Accelerators](accelerators.md) · define the operation | [H200 phase summary](../research-progress.md#phase-boundaries) and [incomplete comparison](../research-progress.md#an-incomplete-comparison) | Repeated prompt versus fixed step on one placement. No kernel attribution or chip ranking. |
-| [Systems](systems.md) · compare traffic and preparation | [RTX traffic and H200 host observations](../research-progress.md#five-research-findings) | Separate studies. Traffic uses completions. Host timing cannot establish system energy. |
-| [Agents](agents.md) · verify the task before policy choice | [Agent evaluation requirements](../research-progress.md#agent-tasks) and [trace design](../publications/agent-trace-benchmarks.md) | Method and proposed tests only. No production policy recommendation. |
-| [Measurement](measurement.md) · challenge the verdict | [Benchmark](../traffic.md) and [BOARD-REF-01](../board-power-validation.md) | Runnable synthetic checks. Neither is an independently calibrated physical measurement. |
+### Public synthetic checks
+
+- **[Count qualified work](measurement.md#specify-what-can-win).** The [burst fixture](../traffic.md) charges one simulated window, including its idle tail, to three qualified answers. [Run the benchmark](../../README.md#run-the-cpu-benchmark) to verify the 60 simulated J per qualified answer and reject a changed copy. This tests accounting and replay only.
+- **[Challenge a ranking](measurement.md#external-reference).** In [BOARD-REF-01](../board-power-validation.md), two synthetic board signals pass the internal check but favor opposite schedules. [Export the 24 simulated windows](../../README.md#run-the-board-simulation) and inspect the paired differences. Physical calibration is prospective.
+
+### Historical hardware summaries
+
+These observations have published summaries. Raw hardware traces are restricted and cannot be replayed from this repository.
+
+- **[Check output fidelity](models.md#count-rejected-proposals).** The [MI300X drafting comparison](../research-progress.md#public-claim-ledger) compared 512-token outputs with target-only generation. Serial verification restored exact matches in this two-prompt study. Repeats do not measure population quality.
+- **[Separate phase costs](accelerators.md#diagnose-before-allocating-silicon).** In the [H200 study](../research-progress.md#phase-boundaries) one full prompt consumed more gross board energy than one fixed-position step. These operations have different denominators. See also the [incomplete comparison](../research-progress.md#an-incomplete-comparison). Neither establishes kernel-level energy.
+- **[Keep the idle tail](systems.md#charge-the-quiet-intervals).** The [RTX 3090 traffic summary](../research-progress.md#five-research-findings) reports higher median board energy per completed answer with spaced arrivals than back-to-back traffic. Recalculate the rounded contrast from the published table. One board and three windows per schedule cannot establish a qualified-work winner.
+- **[Separate host setup from service](systems.md#separate-startup-prefill-and-decode).** The [H200 host study](../research-progress.md#memory-placement) found a preparation-time difference. The board-energy comparison was inconclusive, and the board excludes host energy.
+
+### Proposed tests
+
+- **[Evaluate whole agent tasks](agents.md).** The [agent requirements](../research-progress.md#agent-tasks) and [trace design](../publications/agent-trace-benchmarks.md) specify what to preserve from arrival to terminal outcome. A reproducible production comparison of retention policies remains open.
+- **[Expose measurement timing](accelerators.md#proposed-observability-interface).** The [board reference proposal](../board-power-validation.md) explains why scope and synchronization matter. The proposed sensor interface has no validated hardware implementation here.
 
 ## Model research
 
