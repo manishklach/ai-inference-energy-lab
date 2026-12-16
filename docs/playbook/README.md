@@ -6,6 +6,8 @@ Five engineering guides for choosing between two designs when speed, quality and
 
 [Ten guiding principles](manifesto.md) · [Evidence index](evidence.md) · [Glossary](evidence.md#shared-glossary)
 
+**Runnable guide** · [Keep the cache or free a slot?](agents.md#cache-lab) Change the available slots, tool pause and deadline in a synthetic service. Inspect which request missed its budget and why the efficiency ranking changed.
+
 ## Choose your decision
 
 1. **Model developers** · [Model design](models.md)

@@ -22,6 +22,27 @@ Later workflow diagrams describe proposed integrations, including the Evidence G
 | Better hardware understanding | Inspect [interval overlap](kernel.md), thermal state and actual memory counters. Timing cannot establish cache misses. |
 | Evidence-supported optimization | Authorize a controlled intervention separately, preserve negative outcomes and replicate before deployment. |
 
+## Six layers from a request to a decision
+
+~~~mermaid
+flowchart TD
+  A["1 · Workload and qualification contract"] --> B["2 · Execution and queue events"]
+  B --> C["3 · Device, kernel and memory observations"]
+  C --> D["4 · Energy window and uncertainty"]
+  D --> E["5 · EnergyEval and independent replay"]
+  B --> E
+  E --> F["6 · Research Intelligence and proposed EnergyPilot advice"]
+  G["GPU Observatory"] --> C
+  H["Scientific Data · preserved evidence"] --> E
+  I["Synthetic cache lab"] -.-> J["Hypotheses for the next controlled test"]
+  J -.-> A
+  F -.-> J
+~~~
+
+Read this as a design map. The public traffic fixture exercises the workload, execution, accounting and replay paths with simulated data. The direct path from execution to evaluation preserves service verdicts when a meter is missing. The Observatory has a separate read-only interface. Hardware event alignment and recommendations still require validation. Dotted lines carry proposed tests only.
+
+The [memory lab](playbook/agents.md#cache-lab) emits `memory-lab/1` with `physical_energy_eligible=false`. Its timing constants and capacity assumptions describe a thought experiment. Keep those records outside physical meter datasets and the traffic verifier. A Digital Twin would additionally require predictive validation against unseen devices and workloads.
+
 ## Human guidance and learning
 
 People define the task, unacceptable errors and scientific objective. Reviewers help establish a reference, independent checks establish which claims the evidence supports, and humans remain responsible for any intervention. This diagram shows the intended progression. Dashed paths need additional validation or implementation. See [readiness and controls](autonomous-research.md#learning-readiness).

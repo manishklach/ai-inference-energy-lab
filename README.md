@@ -2,7 +2,9 @@
 
 ## More Intelligence per Watt
 
-### The Science of Designing More Energy-Efficient Intelligence
+**Memory Intelligence · v0.4.0 preview** · [Try the interactive cache lab](#memory-intelligence) · [Explore the architecture](docs/platform-architecture.md)
+
+We build tools for AI labs testing model quality, inference providers managing queues and chip designers investigating memory pressure. The common test is whether a change delivers more useful work within the same energy budget.
 
 **How much energy does it take to deliver one correct answer on time?**
 
@@ -33,9 +35,25 @@ Use a new directory each run. The demo freezes three bursts of three requests, v
 | Energy | 180 simulated J ÷ 3 = **60 simulated J per qualified answer**. The 48 J idle tail is already included. |
 | Evidence | Independent replay succeeds even though the service fails. The original files remain in `trial/`. |
 
-Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.3.2 release notes](docs/RELEASE-0.3.2.md).
+Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.4.0 release candidate](docs/RELEASE-0.4.0.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
+
+## Memory Intelligence
+
+**Can saving energy make a service less efficient?** In this synthetic example an agent waits for a tool. Keeping its key/value (KV) cache avoids recomputation but ties up one of three slots. A peer misses its deadline.
+
+~~~sh
+python -m energybench.memory --sweep --export memory-run
+~~~
+
+After installation, choose a fresh output directory for each run and open `memory-run/index.html` offline. The explorer uses invented timings and energy costs. It needs no GPU or model.
+
+![Synthetic example. Retain uses 22 J for three qualified tasks. Rebuild uses 26 J for four.](docs/memory-comparison.svg)
+
+**Try one change.** Increase capacity from three slots to four. All four tasks now qualify under both policies. Retaining the cache costs 5.50 simulated J per qualified task and rebuilding costs 6.50. The [Playbook walkthrough](docs/playbook/agents.md#cache-lab) explains the assumptions and how to challenge them.
+
+![Synthetic last peer completion. The delay from retention disappears at four slots for this workload.](docs/memory-capacity.svg)
 
 ## RTX execution profiling
 
@@ -151,6 +169,8 @@ flowchart TD
   O["GPU Observatory<br/>Read-only telemetry"] -.-> J
   J --> V["Scientific Data Platform<br/>Evidence and separate replay"]
   K["Kernel and Memory Intelligence<br/>Experimental diagnostics"] -.-> V
+  M["Memory lab<br/>Synthetic slot and deadline sweep"] --> S["Scenario comparison only"]
+  S -.-> R
   V --> R["Research Intelligence<br/>Offline diagnosis"]
   R -.-> P["EnergyPilot<br/>Proposed actions for review"]
   T["Digital Twin<br/>Needs validation"] -.-> P

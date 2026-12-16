@@ -4,6 +4,8 @@
 
 ## What can you verify?
 
+**v0.4.0 candidate** · [Reproduce a synthetic ranking reversal](playbook/agents.md#cache-lab). A change in the number of timely answers can reverse a comparison based on gross energy. The 540 scenarios are arithmetic controls and add zero physical experiments to the inventory.
+
 - **Public software.** [Run the CPU example](../README.md#run-the-cpu-benchmark). Three requests met both requirements, five were late only and one was late and wrong. Count all nine once. Verify the [fixture](../examples/traffic) with `python -I tools/audit_traffic.py examples/traffic`. The 180 simulated joules include 48 during the idle tail. There is no physical meter in this replay.
 - **Historical program.** The private archive spans RTX 3090, H200, B300 and MI300X work, including model startup, execution and failed measurements. The case studies below and the counted subset overlap in subject matter. Never add them together.
 - **Audited selection.** The table counts records under one inclusion rule. It cannot supply program-wide counts of protocols, distinct physical boards, qualified answers, failed requests, calibrated measurements or independently replicated findings. A CPU replay adds no hardware observations.
