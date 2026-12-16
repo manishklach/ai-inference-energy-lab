@@ -11,6 +11,20 @@ python -m unittest discover -s tests -p test_kernel_trace.py
 
 Three synthetic complete events occupy 8 μs of a 10 μs span. Their durations sum to 11 μs because two streams overlap. Compare the printed nanoseconds with the tests. The digest checks bytes against a trusted pin. It cannot authenticate the producer.
 
+## Energy-aware profiling
+
+**Working today.** The synthetic replay above measures event overlap in a trace. The [Observatory](gpu-dvfs-observatory.md) can separately report supported device sensors. Running both commands does not synchronize them.
+
+**Research direction.** Consider a long pause in a CUDA timeline. A missing kernel could reflect a host wait, a memory transfer on another stream or a dropped record. Compare the request and tool timeline with launch, execution, copy and synchronization intervals. Keep native timestamps, show the alignment uncertainty and check for lost events. Compare like arrivals with and without detailed tracing before interpreting a change in latency.
+
+| Evidence | Question it can answer | Open question |
+|---|---|---|
+| Complete execution trace | Which recorded intervals overlap? | Why did a gap occur? |
+| Aligned board power, clocks and temperature | Did a state change coincide with work? | Which component consumed the energy? |
+| Repeated controlled change with verified outputs | Did the service use fewer gross joules per qualified answer under these conditions? | Will it generalize to other workloads? |
+
+Count shared board energy once. A timeline cannot divide it into measured kernel joules. [Independent board validation](board-power-validation.md) addresses a separate accuracy question. EnergyPilot recommendations remain a future goal subject to [review gates](product-roadmap.md#implementation-dependencies).
+
 ## How to collect a compatible trace
 
 On approved hardware, use [PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html) with GPU activity enabled around a warmed, synchronized workload. Export Chrome JSON. Retain the raw file under access control and record its SHA-256 separately. Inspect events for arguments containing sensitive inputs before sharing. Require complete X events with category kernel, numeric microsecond timestamps and durations and integer device and stream IDs. Other formats need explicit conversion. Use one process and clock per file. The parser ignores other categories and rejects empty censuses.

@@ -2,7 +2,9 @@
 
 ## More Intelligence per Watt
 
-**Memory Intelligence · v0.4.0 preview** · [Try the interactive cache lab](#memory-intelligence) · [Explore the architecture](docs/platform-architecture.md)
+**The Science of Designing More Energy-Efficient Intelligence**
+
+[Memory Intelligence · v0.4.0](https://github.com/manishklach/ai-inference-energy-lab/releases/tag/v0.4.0) · [Try the interactive cache lab](#memory-intelligence) · [Explore the architecture](docs/platform-architecture.md)
 
 We build tools for AI labs testing model quality, inference providers managing queues and chip designers investigating memory pressure. The common test is whether a change delivers more useful work within the same energy budget.
 
@@ -35,7 +37,7 @@ Use a new directory each run. The demo freezes three bursts of three requests, v
 | Energy | 180 simulated J ÷ 3 = **60 simulated J per qualified answer**. The 48 J idle tail is already included. |
 | Evidence | Independent replay succeeds even though the service fails. The original files remain in `trial/`. |
 
-Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.4.0 release candidate](docs/RELEASE-0.4.0.md).
+Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.4.0 release notes](docs/RELEASE-0.4.0.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
@@ -158,6 +160,14 @@ Of the 70 audited windows, **37 had internally consistent energy observations, 2
 | When should we withhold a comparison? | [H200 ENERGY-06](docs/research-progress.md#an-incomplete-comparison) lost required diagnostic coverage before completing both orders. Keep the incomplete verdict. Under the [RTX traffic rules](docs/rtx-public-01.md), even a complete run with zero qualified answers has no ratio. |
 
 ## Research mission
+
+**Workload Intelligence → Execution Intelligence → Semiconductor Intelligence → Energy Measurement → Verification → Optimization**
+
+Start with a user task. Trace the work it triggers, ask where the hardware spends time and compare the energy of a complete service window against the number of useful answers. A recommendation needs a controlled comparison and an uncertainty bound.
+
+[Workload Atlas](docs/research-roadmap.md#workload-atlas) · [Energy-aware profiling](docs/kernel.md#energy-aware-profiling) · [What reviewers can verify](docs/research-progress.md#public-claim-ledger)
+
+## Platform relationships
 
 ~~~mermaid
 flowchart TD

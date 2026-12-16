@@ -8,6 +8,8 @@ Five engineering guides for choosing between two designs when speed, quality and
 
 **Runnable guide** · [Keep the cache or free a slot?](agents.md#cache-lab) Change the available slots, tool pause and deadline in a synthetic service. Inspect which request missed its budget and why the efficiency ranking changed.
 
+**Reading the evidence** · Use [the public ledger](../research-progress.md#public-claim-ledger) to separate physical summaries from synthetic controls. The [Atlas questions for each guide](../research-roadmap.md#questions-behind-the-playbook) are proposals. The [profiling guide](../kernel.md#energy-aware-profiling) explains what a recorded event can establish.
+
 ## Choose your decision
 
 1. **Model developers** · [Model design](models.md)
