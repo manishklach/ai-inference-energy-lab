@@ -24,6 +24,8 @@ Five engineering guides for choosing between two designs when speed, quality and
 
    Could timing error, measurement scope or trial variation reverse the decision?
 
+[See the proposed experiment behind each guide](../research-roadmap.md#questions-behind-the-playbook).
+
 ## Start with a failure you can reproduce
 
 Run the [CPU benchmark](../../README.md#run-the-cpu-benchmark). **Synthetic example.** Three of nine requests qualify. The window uses 180 simulated joules, including 48 in the idle tail. Dividing by all nine completions gives 20 J per completion. Dividing by the three correct, timely answers gives 60 J per qualified answer. The same trace answers two different questions.

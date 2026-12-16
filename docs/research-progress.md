@@ -8,6 +8,8 @@
 - **Historical program.** The private archive spans RTX 3090, H200, B300 and MI300X work, including model startup, execution and failed measurements. The case studies below and the counted subset overlap in subject matter. Never add them together.
 - **Audited selection.** The table counts records under one inclusion rule. It cannot supply program-wide counts of protocols, distinct physical boards, qualified answers, failed requests, calibrated measurements or independently replicated findings. A CPU replay adds no hardware observations.
 
+For planned coverage, see the [Workload Atlas](research-roadmap.md#workload-atlas). Its scenarios add no observations to the counts below.
+
 ## Public claim ledger
 
 Reviewed **14 December 2026** against the linked public sources. The date applies to every row. Public summaries retain their original scopes. This ledger covers the headline measurements, inventory counts and runnable example. Version numbers, protocol thresholds and illustrative numbers in tutorials are not measured outcomes.

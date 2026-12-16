@@ -8,10 +8,10 @@
 
 - **Tools** · [Run the benchmark](#run-the-cpu-benchmark) and independently verify the result.
 - **Evidence** · [Inspect the findings](#what-weve-discovered) and see [which claims you can reproduce](docs/research-progress.md#public-claim-ledger).
-- **RTX execution profiling** · [Connect GPU activity to correct, on-time answers](#rtx-execution-profiling) in the lab’s private research.
 - **Guidance** · Use the [Intelligence Efficiency Playbook](#the-intelligence-efficiency-playbook) to test a design change.
+- **Research questions** · [Explore the planned Workload Atlas](docs/research-roadmap.md#workload-atlas). When should an agent keep its cache while waiting for a tool?
 
-[Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Collaborate](#work-with-the-lab)
+[RTX execution profiling](#rtx-execution-profiling) · [Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Collaborate](#work-with-the-lab)
 
 ## Run the CPU benchmark
 
@@ -197,7 +197,7 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 
 ## Research roadmap
 
-**Measure → Explain → Verify → Discover → Optimize.** [Research questions](docs/research-roadmap.md) guide the [product roadmap](docs/product-roadmap.md). The 100× vision is an aspiration. The public tools do not learn policies or control production GPUs.
+**Observe → Measure → Explain → Verify → Learn → Optimize.** [Research questions](docs/research-roadmap.md) guide the [product roadmap](docs/product-roadmap.md). The 100× vision is an aspiration. The public tools do not learn policies or control production GPUs.
 
 ## Work With the Lab
 
