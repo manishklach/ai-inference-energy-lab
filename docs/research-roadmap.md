@@ -1,10 +1,60 @@
 # Research roadmap
 
-[Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)
+[Methods and CPU walkthrough](research-release.md) · [Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)
 
-**[Start with the executable benchmark](traffic.md)**. Reproduce the CPU fixture first. The next evidence milestone is a reviewed physical run. The articles below provide interpretation and context.
+**Observe → Measure → Explain → Verify → Learn → Optimize**
 
-[Methods and CPU walkthrough](research-release.md)
+A faster request can leave a server waiting longer between bursts. To tell whether a change saves energy, hold arrivals fixed, count correct answers delivered on time and include the quiet intervals in the energy window.
+
+| Evidence today | What a reader can check |
+|---|---|
+| Implemented tools | [Scheduled traffic and replay](traffic.md) exercise request accounting. The [Observatory](../tools/gpu-dvfs-observatory/README.md) reads supported telemetry. |
+| CPU-only demonstration | [Replay the burst fixture](../README.md#run-the-cpu-benchmark). Its energy is simulated. A successful replay can confirm a failed service verdict. |
+| Physical observations | The [claim ledger](research-progress.md#public-claim-ledger) summarizes historical GPU traffic and model studies. The summaries support limited comparisons. Independent hardware replication remains open. |
+| Proposed experiments | Test the workload questions below. A public physical evidence package still needs review. |
+| Long-term objective | Use verified comparisons to inform EnergyPilot recommendations. Production learning and autonomous control remain outside the public tools. |
+
+## Industry workloads
+
+Imagine two agents waiting on a tool. Keeping both caches could shorten their next turn while delaying a third agent that needs memory. Three complementary scenarios let us test that trade-off.
+
+| Scenario | What changes | What we learn |
+|---|---|---|
+| Industry reference | Reproduce documented patterns of pauses, shared prefixes and bursts | Whether a serving test resembles the traffic of interest |
+| Scientific diagnostic | Keep the same arrivals and requests, vary only whether waiting agents retain their caches | Whether the intervention changes memory pressure, queue time or board energy |
+| Qualified application | Require an independently checked tool result and a deadline for each task, including the third agent | Whether more useful work finishes within the energy budget |
+
+Traffic realism alone cannot establish correctness. A diagnostic isolates a mechanism, while an application test shows whether it matters to users.
+
+### Industry context
+
+- [SemiAnalysis describes AgentX](https://inferencex.semianalysis.com/blog/agentic-benchmark-agent-benchmark-guide) using dependent turns, parallel branches and joins. These are design references. We claim no AgentX compatibility.
+- [MLPerf Inference Datacenter](https://mlcommons.org/benchmarks/inference-datacenter/) uses whole-system AC power for its power metrics. Board readings alone cannot establish whole-system performance per watt.
+- [vLLM Ascend documents disaggregated prefill](https://docs.vllm.ai/projects/ascend/en/latest/developer_guide/Design_Documents/disaggregated_prefill.html). Compare serving both phases together with separating them, including KV transfer time and energy across participating devices.
+- [OpenAI describes distillation from stored completions](https://openai.com/index/api-model-distillation/). For trace-driven specialization, use authorized input-output pairs and evaluate on held-out task families.
+- [NVIDIA CUPTI](https://docs.nvidia.com/cupti/index.html) documents kernel and memory activity tracing. Measure tracing overhead separately before interpreting launch gaps.
+
+These sources describe their authors’ tools or methods. They establish neither independent performance gains nor endorsement of this lab.
+
+## Workload Atlas
+
+**Scenario × Model × Hardware × Configuration × Evidence**
+
+The planned Atlas will separate two questions. The **Captured Evidence Matrix** asks what ran and what verification supports. A failed trial can have verified records and still supply no usable energy estimate. The **Pending Scenario Matrix** asks which comparison to run next, which controls it needs and what would invalidate it. The goal is physical GPU measurement with auditable task outcomes. The following families describe proposed coverage.
+
+- **Agentic inference.** Grow context over multiple turns with high prefix reuse. Vary tool pauses, sub-agent bursts and concurrent sessions. Compare KV retention, recomputation and memory offloading.
+- **GPU execution.** Compare kernel launches, fusion and persistent execution. Investigate SRAM locality, L1/L2 reuse, memory bandwidth, PCIe transfers and idle gaps with supported counters. Allocation size alone cannot establish traffic.
+- **Inference efficiency.** Separate prefill and decode. Vary scheduling, batching, quantization or speculative decoding one at a time. Record thermal behavior, power-state transitions and dynamic voltage and frequency scaling (DVFS).
+
+### Questions behind the Playbook
+
+| Guide | Proposed test that could change the guidance |
+|---|---|
+| [Model design](playbook/models.md) | Does quantization reduce energy per qualified answer after counting accuracy failures? |
+| [Accelerator architecture](playbook/accelerators.md) | Does an SRAM reuse change reduce measured external traffic at equal output quality? |
+| [Inference systems](playbook/systems.md) | Does kernel fusion reduce launch gaps and deadline misses under fixed arrivals? |
+| [Agentic AI](playbook/agents.md) | At what tool pause does keeping KV hurt other sessions more than it helps the returning agent? |
+| [Measurement](playbook/measurement.md) | Can an independent reference resolve a ranking when onboard meters disagree? |
 
 ## Priority experiment · independent board power
 
