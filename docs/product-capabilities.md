@@ -6,6 +6,7 @@ Statuses describe public evidence in this release. **Operational and verified** 
 
 |Capability and intended use|Public status and evidence|Scope, dependency and next gate|
 |---|---|---|
+|RTX execution profiling · model and infrastructure teams|[Private research workflow](../README.md#rtx-execution-profiling) · public [synthetic example](../examples/kernel/synthetic.json)|PyTorch provides profiler events. The lab evaluates observer effects and useful work. Physical evidence and collection code are outside the public release.|
 |Failure Intelligence · operators|Operational and verified · [synthetic failure accounting](gpu-failure-intelligence.md)|Partial billing and missing energy controls only. Live prevention requires independent validation.|
 |Human Feedback & Learning · evaluator owners and scientific reviewers|Planned public workflow · [controls and readiness](autonomous-research.md#learning-readiness)|Development judgments and blinded packet tooling belong to the research program. No public panel dataset or hardware dependency. Require independent adjudication and held-out validation.|
 |EnergyEval · operators checking useful work|Operational with limited validation · [task oracle](../energybench/verify.py)|Synthetic CPU digit tasks, Qwen path requires compatible GPU. Broaden tasks and compare against blinded labels.|

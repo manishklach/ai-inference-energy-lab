@@ -8,6 +8,7 @@
 
 - **Tools** · [Run the benchmark](#run-the-cpu-benchmark) and independently verify the result.
 - **Evidence** · [Inspect the findings](#what-weve-discovered) and see [which claims you can reproduce](docs/research-progress.md#public-claim-ledger).
+- **RTX execution profiling** · [Connect GPU activity to correct, on-time answers](#rtx-execution-profiling) in the lab’s private research.
 - **Guidance** · Use the [Intelligence Efficiency Playbook](#the-intelligence-efficiency-playbook) to test a design change.
 
 [Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Collaborate](#work-with-the-lab)
@@ -35,6 +36,20 @@ Use a new directory each run. The demo freezes three bursts of three requests, v
 Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.3.2 release notes](docs/RELEASE-0.3.2.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
+
+## RTX execution profiling
+
+**Does a faster GPU trace mean more useful answers per joule?** A request can finish sooner while the board spends longer waiting for the next arrival. Our experimental RTX workflow checks both effects.
+
+| Question | What the lab checks |
+|---|---|
+| Where did time go? | Separate queueing, prompt processing, cached token steps and tool waits. Inspect kernel launches and memory copies in a separate diagnostic pass. |
+| Did observation change the result? | Compare matched runs with and without timing instrumentation. Keep the detailed profiler pass outside scored energy windows. |
+| Did useful work improve? | Verify exact outputs and deadlines, count late and failed requests, and compare eligible board energy across complete traffic windows. |
+
+[PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html) records execution events. The lab built the workflow that links those diagnostics to workload controls, qualification decisions and signed evidence replay. A gap in recorded GPU activity alone cannot identify its cause. Board readings cannot assign joules to individual kernels.
+
+**Public starting point** · [Inspect a synthetic kernel trace](examples/kernel/synthetic.json) with the [trace analyzer](energybench/kernel_trace.py). The RTX collector, experimental traces and physical results remain private. The synthetic example demonstrates analysis only.
 
 ## The Intelligence Efficiency Playbook
 
