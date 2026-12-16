@@ -40,11 +40,19 @@ These sources describe their authors’ tools or methods. They establish neither
 
 **Scenario × Model × Hardware × Configuration × Evidence**
 
-The planned Atlas will separate two questions. The **Captured Evidence Matrix** asks what ran and what verification supports. A failed trial can have verified records and still supply no usable energy estimate. The **Pending Scenario Matrix** asks which comparison to run next, which controls it needs and what would invalidate it. The goal is physical GPU measurement with auditable task outcomes. The following families describe proposed coverage.
+The public Atlas is a research design. A scenario can be an observed workload, a pending comparison or a future hypothesis. Only a scoped physical record can populate a physical result. The [claim ledger](research-progress.md#public-claim-ledger) identifies what visitors can actually reproduce. Agent-style tasks imply no official AgentX compatibility.
+
+The Atlas separates two questions. The **Captured Evidence Matrix** asks what ran and what verification supports. A failed trial can have verified records and still supply no usable energy estimate. The **Pending Scenario Matrix** asks which comparison to run next, which controls it needs and what would invalidate it. The goal is physical GPU measurement with auditable task outcomes. The following families describe proposed coverage.
 
 - **Agentic inference.** Grow context over multiple turns with high prefix reuse. Vary tool pauses, sub-agent bursts and concurrent sessions. Compare KV retention, recomputation and memory offloading.
 - **GPU execution.** Compare kernel launches, fusion and persistent execution. Investigate SRAM locality, L1/L2 reuse, memory bandwidth, PCIe transfers and idle gaps with supported counters. Allocation size alone cannot establish traffic.
 - **Inference efficiency.** Separate prefill and decode. Vary scheduling, batching, quantization or speculative decoding one at a time. Record thermal behavior, power-state transitions and dynamic voltage and frequency scaling (DVFS).
+
+### From embedded systems to accelerators
+
+An older embedded power-management question still applies. Does a lower-power state save enough during an idle interval to justify its transition time and wake-up cost? For inference, test that question against deadlines and the next arrival. Read clocks and supported state indicators before proposing any DVFS intervention.
+
+For chip designers, compare working-set changes against supported cache and GDDR or HBM traffic counters. Separate PCIe copies from device-local reuse. A simulation can explore a future SRAM size or interconnect. Neither a modeled access count nor a cache hit is an electrical measurement. See [execution profiling](kernel.md#energy-aware-profiling) and [memory boundaries](publications/memory-boundaries.md).
 
 ### From the cache lab to a physical test
 

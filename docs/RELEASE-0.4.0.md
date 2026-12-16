@@ -1,10 +1,10 @@
-# v0.4.0 candidate · Memory Intelligence
+# v0.4.0 · Memory Intelligence
 
-**For review.** The new CPU example asks whether saving recomputation helps when other requests need the same capacity. All cache results use synthetic costs. No hardware evidence accompanies this example.
+[Published release](https://github.com/manishklach/ai-inference-energy-lab/releases/tag/v0.4.0) · The new CPU example asks whether saving recomputation helps when other requests need the same capacity. All cache results use synthetic costs. No hardware evidence accompanies this example.
 
 ## Try it
 
-From a clean checkout of this candidate with Python 3.10 or newer in a fresh virtual environment, use new output directories.
+From a clean checkout of the v0.4.0 tag with Python 3.10 or newer in a fresh virtual environment, use new output directories.
 
 ~~~sh
 python -m pip install .
