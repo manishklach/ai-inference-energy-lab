@@ -16,6 +16,12 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 
 **Across all three paths**, retain rejected outcomes and human disagreement, check reliability after runtime changes and record operating state. Research Intelligence can suggest the next question from a synthetic fixture. An experiment still needs authorization. No public workflow learns a policy or sets power limits.
 
+## Memory Intelligence milestones
+
+1. **Available on CPU.** [Explore cache admission](playbook/agents.md#cache-lab) and inspect each request. AI labs can change the service budget while holding the assumed answer quality fixed. Testing real answer equivalence needs held-out tasks and independent human adjudication where the oracle cannot decide.
+2. **Proposed for providers.** Replay identical arrival and tool traces with retention and reconstruction. Require late peers, failed tasks and idle periods in the report. An EnergyPilot shadow recommendation must beat fixed policies on unseen workloads within declared service constraints before any controlled intervention.
+3. **Proposed for accelerator teams.** Extend CUDA profiling with energy-window alignment, timestamp error bounds and paired profiler-off controls. Compare supported memory counters with cache allocations and queue stalls. Report unsupported events and abstain from per-kernel energy claims.
+
 ## From measurement to optimization
 
 | Stage | Model developers | Inference operators | Accelerator designers |

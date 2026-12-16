@@ -46,6 +46,12 @@ The planned Atlas will separate two questions. The **Captured Evidence Matrix** 
 - **GPU execution.** Compare kernel launches, fusion and persistent execution. Investigate SRAM locality, L1/L2 reuse, memory bandwidth, PCIe transfers and idle gaps with supported counters. Allocation size alone cannot establish traffic.
 - **Inference efficiency.** Separate prefill and decode. Vary scheduling, batching, quantization or speculative decoding one at a time. Record thermal behavior, power-state transitions and dynamic voltage and frequency scaling (DVFS).
 
+### From the cache lab to a physical test
+
+The [synthetic sweep](playbook/agents.md#cache-lab) isolates one possible mechanism for peer delay. A real service might instead be limited by compute contention or the scheduler. Vary available capacity first, holding the arrival replay, tool pause, model, batch policy and outputs fixed. Record queue admission, live KV bytes and independent execution timing. A delay that persists after the queue clears warrants a separate compute test.
+
+For an energy comparison, synchronize counter endpoints and sampled power to complete windows. Monitor operating-state changes, use matched profiler-off windows, and withhold a ranking if either meter coverage or decision precision fails. Allocation size alone cannot establish physical memory traffic.
+
 ### Questions behind the Playbook
 
 | Guide | Proposed test that could change the guidance |
