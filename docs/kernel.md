@@ -25,6 +25,20 @@ Three synthetic complete events occupy 8 μs of a 10 μs span. Their durations s
 
 Count shared board energy once. A timeline cannot divide it into measured kernel joules. [Independent board validation](board-power-validation.md) addresses a separate accuracy question. EnergyPilot recommendations remain a future goal subject to [review gates](product-roadmap.md#implementation-dependencies).
 
+## Reading a CUDA timeline
+
+![Illustrative prefill and decode intervals with host waits, kernels, a copy and sparse power observations](cuda-timeline.svg)
+
+*Illustration only. Horizontal position shows order. The power markers indicate observation times, with no numerical values.* The copy overlaps computation. The host can wait while the device is busy. A sensor sample can reflect several activities, including work before the displayed interval. The executable fixture above checks overlap only.
+
+### Which overhead would a change remove?
+
+- **CUDA Graphs** replay a recorded sequence. Compare host submission gaps and end-to-end latency, including capture and changes in shape.
+- **Fusion** combines operations. A fused kernel might avoid writing and rereading an intermediate. Check supported memory counters alongside register use and occupancy.
+- **Persistent execution and megakernels** can move scheduling inside a long-lived kernel. Fewer launches can coexist with longer waits for peers. Test fairness, synchronization costs, numerical accuracy and deadline misses under mixed arrivals.
+
+These are research comparisons. A launch count alone cannot establish a speedup or energy saving. For a serving decision, use [matched service windows](playbook/systems.md) and [declare the measurement boundary](research-progress.md#reading-a-measurement).
+
 ## How to collect a compatible trace
 
 On approved hardware, use [PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html) with GPU activity enabled around a warmed, synchronized workload. Export Chrome JSON. Retain the raw file under access control and record its SHA-256 separately. Inspect events for arguments containing sensitive inputs before sharing. Require complete X events with category kernel, numeric microsecond timestamps and durations and integer device and stream IDs. Other formats need explicit conversion. Use one process and clock per file. The parser ignores other categories and rejects empty censuses.

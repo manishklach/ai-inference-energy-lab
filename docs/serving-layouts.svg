@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-labelledby="title desc">
+<title id="title">Where does the KV cache travel?</title>
+<desc id="desc">Shared workers each handle both phases. Split workers exchange key and value state.</desc>
+<rect width="1000" height="480" fill="#f4f7fb" rx="18"/>
+<g font-family="Arial, sans-serif" fill="#102945">
+<text x="36" y="48" font-size="28" font-weight="700" fill="#102945" text-anchor="start">Where does the KV cache travel?</text>
+
+<text x="962" y="46" font-size="16" font-weight="700" fill="#993e1c" text-anchor="end">ILLUSTRATIVE</text>
+
+<text x="36" y="87" font-size="20" font-weight="400" fill="#102945" text-anchor="start">Same arrivals, two workers, one deadline policy and one drain rule.</text>
+<path d="M500 110 L500 381" stroke="#a5b6c8" stroke-width="2"/>
+<text x="36" y="140" font-size="23" font-weight="700" fill="#102945" text-anchor="start">Shared pool</text>
+<text x="531" y="140" font-size="23" font-weight="700" fill="#102945" text-anchor="start">Split pool</text>
+<text x="36" y="192" font-size="20" font-weight="700" fill="#102945" text-anchor="start">A</text>
+<rect x="68" y="163" width="174" height="44" rx="7" fill="#245da0"/>
+<text x="155.0" y="192" font-size="18" font-weight="600" fill="white" text-anchor="middle">Prefill</text>
+<rect x="249" y="163" width="210" height="44" rx="7" fill="#086459"/>
+<text x="354.0" y="192" font-size="18" font-weight="600" fill="white" text-anchor="middle">Decode</text>
+<text x="36" y="333" font-size="20" font-weight="700" fill="#102945" text-anchor="start">B</text>
+<rect x="68" y="304" width="174" height="44" rx="7" fill="#245da0"/>
+<text x="155.0" y="333" font-size="18" font-weight="600" fill="white" text-anchor="middle">Prefill</text>
+<rect x="249" y="304" width="210" height="44" rx="7" fill="#086459"/>
+<text x="354.0" y="333" font-size="18" font-weight="600" fill="white" text-anchor="middle">Decode</text>
+<text x="68" y="261" font-size="19" font-weight="400" fill="#102945" text-anchor="start">KV state stays on the worker.</text>
+<text x="531" y="192" font-size="20" font-weight="700" fill="#102945" text-anchor="start">A</text>
+<rect x="562" y="163" width="393" height="44" rx="7" fill="#245da0"/>
+<text x="758.5" y="192" font-size="18" font-weight="600" fill="white" text-anchor="middle">Prefill</text>
+<path d="M585 207 L585 300" stroke="#a5b6c8" stroke-width="2"/>
+<path d="M576 292 L585 304 L594 292" fill="#476584"/><text x="610" y="261" font-size="19" font-weight="700" fill="#993e1c" text-anchor="start">KV state crosses the link</text>
+<text x="531" y="333" font-size="20" font-weight="700" fill="#102945" text-anchor="start">B</text>
+<rect x="562" y="304" width="393" height="44" rx="7" fill="#086459"/>
+<text x="758.5" y="333" font-size="18" font-weight="600" fill="white" text-anchor="middle">Decode</text>
+<path d="M36 392 L960 392" stroke="#a5b6c8" stroke-width="2"/>
+<text x="36" y="427" font-size="19" font-weight="700" fill="#102945" text-anchor="start">System boundary</text>
+<text x="36" y="456" font-size="19" font-weight="400" fill="#102945" text-anchor="start">Cover both workers, host, transport and idle time. Count each energy domain once.</text>
+
+</g>
+</svg>

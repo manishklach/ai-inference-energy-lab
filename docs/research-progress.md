@@ -44,6 +44,8 @@ Public coverage is methodological. The traffic fixture does not replay an agent.
 
 ## Counting the research subset
 
+**Historical scoped snapshot.** See the [dataset access policy](dataset-access.md) for review requirements.
+
 Snapshot at research revision `f8b6270` on 13 December 2026. This is a restricted-source aggregate, not a public replication or the lifetime size of the lab. Select rows referencing the memory-window collection or belonging to the host-buffer restoration series. Reject duplicate record IDs and check referenced source digests. Group by experiment prefix and allocation separately. Use distinct recorded model, hardware and workload labels. Retries and repeated samples do not create independent boards.
 
 | Unit | Included | Interpretation |
@@ -116,7 +118,20 @@ The [open-model research](publications/hybrid-inference.md) asks how service qua
 
 For [policy research](publications/rl-inference-energy.md), a useful trajectory connects the state visible at dispatch to the action, immediate result and eventual task outcome. Unknown assignment probabilities stay unknown. This limits conclusions about policies that were never tried. The [dataset methodology](publications/research-ready-datasets.md) keeps related runs together, preserves failures and distinguishes replay of saved evidence from fresh execution on another device.
 
-## What can a reader verify?
+## Reading a measurement
+
+A short burst at higher power can finish sooner. For illustration, 200 W for 1 s and 100 W for 2 s each use 200 J. Compare the rest of the same arrival window, including idle time and failures, before calling either burst wasteful. If two services also generate the same token count but only one returns correct answers on time, equal joules per token hide a service failure. With no qualified answers, joules per qualified answer is undefined.
+
+| Evidence | A defensible reading |
+|---|---|
+| Simulation | Change an assumption in the [cache lab](playbook/agents.md#cache-lab) and reproduce the arithmetic. The energy inputs are illustrative. |
+| Device sensor | Board counters and integrated power samples can disagree. Compare coverage and time boundaries before interpreting a difference. Shared hardware can create shared error. |
+| Hardware activity counter | A supported cache or memory event describes activity within its documented scope. Allocation size cannot establish bytes moved. |
+| Controlled comparison | Repeat in both orders and include identical controls. If the control moves as much as the proposed improvement, withhold the recommendation. |
+| Direct electrical measurement | An independent reference must cover the same power inputs and time span with documented uncertainty. [BOARD-REF-01](board-power-validation.md) demonstrates the method with synthetic signals. |
+| Unsupported attribution | A kernel overlapping a power sample does not establish its share of board energy. [See the timeline](kernel.md#reading-a-cuda-timeline). |
+
+## Which examples answer each question?
 
 | Question | Starting point | Limit |
 |---|---|---|
@@ -172,6 +187,14 @@ Use the [evaluation workflows](publications/README.md#evaluation-workflows) to c
 ## From a measurement to a claim
 
 The [synthetic research walkthrough](publications/scientific-knowledge.md) connects replay, architecture compatibility, phase boundaries and policy choices. The engine, public methods series and read-only collector provide starting points for independent work. Priorities include distinguishing queue time from runtime execution, testing policy comparisons on independent groups and reporting when a phase is too short for the instrument. A successful replay cannot establish calibration or authorize deployment.
+
+### Documentation freshness checklist
+
+- Match the README version, release notes and runnable commands to the release tag. Preserve earlier snapshot dates and counting rules.
+- Follow each changed claim to a public source. Mark whether a reader can replay the evidence, inspect a summary or only review a proposed method.
+- Check that the roadmap and Playbook agree about what is implemented, simulated, proposed or blocked. Recheck every changed figure caption and alternative description.
+- Run `python -I tools/draw_execution.py` twice from the repository root. The editable [CUDA timeline](cuda-timeline.svg) and [serving layouts](serving-layouts.svg) use hand-specified geometry and no measurement inputs. Review the rendered labels and confirm a second run leaves identical bytes.
+- Stage new documents locally before running `python -I tools/check_docs.py`. Check external references separately. Inspect every proposed file, including SVG metadata, for disclosure risk before making a branch visible.
 
 ### Publication review
 

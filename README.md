@@ -17,6 +17,8 @@ We build tools for AI labs testing model quality, inference providers managing q
 
 [RTX execution profiling](#rtx-execution-profiling) · [Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Collaborate](#work-with-the-lab)
 
+[What can a measurement establish?](docs/research-progress.md#reading-a-measurement) · [CUDA timeline](docs/kernel.md#reading-a-cuda-timeline) · [Serving architectures](docs/research-roadmap.md#where-to-run-prefill)
+
 ## Run the CPU benchmark
 
 **Python 3.10+ · synthetic workload · no GPU, credentials or model weights.** In an activated virtual environment:
