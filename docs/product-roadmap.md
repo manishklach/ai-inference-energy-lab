@@ -36,6 +36,8 @@ These are decisions to support. The first three stages have runnable examples wi
 
 ## Implementation dependencies
 
+[Research comparisons](research-roadmap.md#open-questions-by-research-area) describe the tests behind future capabilities. A timeline, a simulator and a validated deployment recommendation each require different evidence.
+
 |Workstream|Current → next deliverable|Medium term → direction|Dependency and gate|Distribution|
 |---|---|---|---|---|
 |A EnergyEval|Task graders and qualified traffic → broader prompts and human calibration|Cross-runtime evaluation → shared standard|Held-out families, reviewer disagreement and false accept rates|Public examples, restricted labels|

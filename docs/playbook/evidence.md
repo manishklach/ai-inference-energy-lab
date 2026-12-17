@@ -36,6 +36,8 @@ External sources motivate comparisons. Their workloads, hardware and outcomes do
 
 ## Execution research
 
+[Reading a measurement](../research-progress.md#reading-a-measurement) separates sensor observations, activity counters and controlled comparisons. The [illustrated CUDA timeline](../kernel.md#reading-a-cuda-timeline) shows why those boundaries matter.
+
 - [Williams, Waterman and Patterson, Roofline](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html) relates operation rate to memory traffic. [Dao et al., FlashAttention](https://arxiv.org/abs/2205.14135) examines attention IO. Neither is a board-power model.
 - [Yu et al., OSDI 2022, Orca](https://www.usenix.org/conference/osdi22/presentation/yu), [Kwon et al., PagedAttention](https://arxiv.org/abs/2309.06180) and [Zhong et al., OSDI 2024, DistServe](https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin) motivate tests of iteration scheduling, page allocation and phase placement respectively.
 - [NVIDIA, Getting Started with CUDA Graphs](https://developer.nvidia.com/blog/cuda-graphs/) is vendor guidance on submission overhead. Measure actual execution and energy on the deployment stack.

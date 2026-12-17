@@ -14,6 +14,8 @@ Test solvability and information sufficiency with people using the same inputs. 
 
 ## Draw the boundary first
 
+[Match the claim to the evidence](../research-progress.md#reading-a-measurement). If the only observation is a board counter, leave CPU, network and individual kernel energy unknown.
+
 | Claim | Include | Typical omission |
 |---|---|---|
 | GPU board | Defined board inputs or a documented board sensor | Host work and remote tools |

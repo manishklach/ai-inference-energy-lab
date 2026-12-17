@@ -32,6 +32,8 @@ Freeze window start, last arrival, drain cutoff and idle tail. Specify what happ
 
 ## Locate the intervention
 
+Before separating prompt processing from generation, [draw both workers and the handoff](../research-roadmap.md#where-to-run-prefill). For a change within one worker, [compare submission, transfer and device activity](../kernel.md#reading-a-cuda-timeline).
+
 **KV and prefix reuse.** Compare cache disabled, enabled with forced misses and enabled at the expected hit mix. Include priming, lookup, eviction, recomputation, retries and idle retention. Charge the shared prefix once. Compare token identities under an exact contract and task outcomes under a semantic one. A useful payback point requires stable cumulative savings with acceptable quality over the intended reuse horizon. For offload, trace both directions and the first gap after restore. [Prefix guidance](../publications/prefix-caching.md) and [agent waits](agents.md) cover different reuse patterns.
 
 **Kernel execution.** Count actual launches and device idle spans on a diagnostic copy of the workload. If host submission dominates, test [CUDA Graphs](evidence.md#execution-research) with stable shapes, charge capture and record fallback frequency. If intermediate traffic dominates, test fusion before a persistent kernel or megakernel. Check spills, occupancy, escape paths and co-tenant latency. Graph capture may increase memory use. Long-lived workers may waste idle power. Rerun without the profiler and compare against the [hardware hypothesis](accelerators.md).
