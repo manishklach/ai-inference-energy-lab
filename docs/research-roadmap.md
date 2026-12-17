@@ -14,6 +14,27 @@ A faster request can leave a server waiting longer between bursts. To tell wheth
 | Proposed experiments | Test the workload questions below. A public physical evidence package still needs review. |
 | Long-term objective | Use verified comparisons to inform EnergyPilot recommendations. Production learning and autonomous control remain outside the public tools. |
 
+## Open questions by research area
+
+These are proposed studies. The [claim ledger](research-progress.md#public-claim-ledger) identifies the observations already released.
+
+| Area | Next comparison | Evidence needed for a decision |
+|---|---|---|
+| Workload intelligence | Long contexts, shared prefixes, tool pauses and bursty agent fan-out | Freeze inputs, arrivals and deadlines. Include peer delays and failed tasks. |
+| Execution intelligence | Separate launches, CUDA Graph replay, fusion and persistent execution | [Match outputs and trace coverage](kernel.md#reading-a-cuda-timeline) and quantify profiling overhead. |
+| Semiconductor intelligence | Vary working-set size and locality across idle and active states | Capture supported L1/L2, GDDR/HBM and PCIe activity alongside DVFS. Keep SRAM design models separate from physical observations. |
+| Measurement science | Counter versus sampled power with the observer on and off | Report spread across repeated windows, then compare with an independent electrical reference. |
+| Disaggregated inference | Shared workers versus a KV handoff | Count both workers and account for transport and idle costs. |
+| Research intelligence | Predict workload outcomes on held-out devices | Verify provenance, preserve failures and abstain outside coverage. Future EnergyPilot recommendations require human review. |
+
+## Where to run prefill
+
+![Two ways to serve the same arrivals on two workers, with the KV handoff inside the system boundary](serving-layouts.svg)
+
+*Illustrative design, no measured speeds or energy.* In a shared pool each worker can process a prompt and generate its answer. In a split pool a decode worker needs the prompt's key and value state before continuing. Moving a queue can reduce interference or create a new bottleneck.
+
+Keep two equivalent workers in each arm. Replay identical requests with the same deadlines and quality checks. Record transfer bytes, queue time, time to first token, streaming gaps and gross energy over the same arrivals and drain rule. Include both workers even while idle. For system claims include host and transport once. If only board sensors exist, report that narrower scope. Never add board readings to an inclusive system meter.
+
 ## Industry workloads
 
 Imagine two agents waiting on a tool. Keeping both caches could shorten their next turn while delaying a third agent that needs memory. Three complementary scenarios let us test that trade-off.
