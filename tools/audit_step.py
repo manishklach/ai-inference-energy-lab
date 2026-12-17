@@ -98,6 +98,7 @@ def audit(r):
     joules = sum(p["power_mw"] for p in points[:-1]) / 10000
     check(
         meter["joules"] == r["board_joules"] == r["eligible_j"] == joules
+        and meter["average_watts"] == r["average_board_watts"] == joules / 2
         and r["measurement"]
         == dict(
             status="CONSISTENT", joules=joules, integrated_j=joules, tail_integral_j=7

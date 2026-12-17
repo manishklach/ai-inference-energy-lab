@@ -2,9 +2,9 @@
 
 **More Intelligence per Watt — Measured, Verified, and Eventually Learned.**
 
-**How much energy and compute does it take to deliver a correct, useful answer on time?**
+**How much gross energy buys a correct answer delivered on time?**
 
-We start with the workload and its deadlines. We connect agent evaluations, inference traces and GPU telemetry to investigate **joules per qualified answer (JQA)** and **joules per qualified agent task (JQT)**. Scientific verification checks whether the hardware measurements support the claim.
+Freeze the workload and deadlines. Record the execution trace alongside board telemetry. Independently replay correctness, timing and the meter checks before deciding whether to report **joules per qualified answer (JQA)** or withhold the comparison. For a whole agent task, count the energy of every attempt within its declared boundary.
 
 [Run the CPU benchmark](#run-the-cpu-benchmark) · [Verify a result](docs/traffic.md) · [Try Memory Intelligence v0.4.0](#memory-intelligence) · [Where we fit](#where-we-fit-in-the-ai-benchmark-ecosystem) · [Public claim ledger](docs/research-progress.md#public-claim-ledger)
 
@@ -12,7 +12,13 @@ We start with the workload and its deadlines. We connect agent evaluations, infe
 
 ## Run the CPU benchmark
 
-**Try two synthetic controls after installation.** [Scheduled stepping](docs/traffic.md#scheduled-stepping) counts all board energy through the idle tail. Only correct, timely answers qualify. [Coding task replay](examples/coding) includes a failed edit and repair in the whole-task budget. Learning from eligible traces remains future work.
+The [v0.5.0 candidate](docs/RELEASE-0.5.0.md) includes three separate **synthetic controls**. Their workloads and energy boundaries differ. These numbers cannot rank hardware.
+
+| Runnable example | Verified outcome | Simulated energy |
+|---|---|---|
+| [Serial traffic](docs/traffic.md) | 3/9 qualified | 180 J ÷ 3 = **60 JQA** |
+| [Scheduled stepping](docs/traffic.md#scheduled-stepping) | 2/4 qualified | 20 J ÷ 2 = **10 JQA** |
+| [Coding task](examples/coding) | 1 verified task after repair | **8 JQT** including 5 board J counted once |
 
 **Python 3.10+ · synthetic workload · no GPU, credentials or model weights.** In an activated virtual environment:
 
@@ -21,9 +27,12 @@ git clone https://github.com/manishklach/ai-inference-energy-lab.git
 cd ai-inference-energy-lab
 python -m pip install .
 python -I tools/demo.py trial
+python -I tools/step_demo.py steps.json
+python -I tools/audit_step.py steps.json
+python -I tools/audit_coding.py examples/coding/task.json
 ~~~
 
-Use a new directory each run. The demo freezes three bursts of three requests, verifies the result against a published digest and changes a temporary copy. Both verifiers must reject the edit.
+Use fresh output paths each run. The serial demo freezes three bursts of three requests, verifies the result against a published digest and changes a temporary copy. Both verifiers must reject the edit.
 
 | What to look for | Expected result |
 |---|---|

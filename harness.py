@@ -220,13 +220,6 @@ def measure(
         timely=None,
         qualified=None,
     )
-    if energy:
-        result.update(
-            board_observation=energy,
-            board_joules=energy["joules"],
-            average_board_watts=energy["average_watts"],
-            board_joules_per_answer=energy["joules"] / completed if completed else None,
-        )
     if capture_outputs:
         result.update(outputs={k: r["tokens"] for k, r in rows.items()})
     if scheduled or capture_outputs or report_errors or oracle is not None:
@@ -248,7 +241,22 @@ def measure(
             r.update(correct=correct, timely=timely, qualified=correct and timely)
         for key in ("correct", "timely", "qualified"):
             result[key] = sum(r[key] for r in rows.values())
-    screen = screen_window(energy, device_uuid, start_ns, end_ns, drained)
+    screen = screen_window(energy, device_uuid, start_ns, end_ns, drained, stepped=True)
+    if meter is not None:
+        observed = screen["joules"]
+        watts = None
+        if observed is not None:
+            watts = observed / ((energy["end_ns"] - energy["start_ns"]) / 1e9)
+            if watts.is_integer():
+                watts = int(watts)  # Preserve the stepping/1 fixture encoding.
+        result.update(
+            board_observation=energy,
+            board_joules=observed,
+            average_board_watts=watts,
+            board_joules_per_answer=(
+                observed / completed if observed is not None and completed else None
+            ),
+        )
     j = screen["joules"] if not overrun and not error else None
     q = result["qualified"]
     reason = (

@@ -23,10 +23,10 @@ def measurement(trace):
     )
 
 
-def screen_window(m, device_uuid, origin, stop, tail_start, *, hardware=True):
+def screen_window(m, device_uuid, origin, stop, tail_start, *, hardware=True, stepped=False):
     """Common energy screen for serial evidence and concurrent service windows."""
 
-    if not m:
+    if m is None:
         return dict(status="UNAVAILABLE", joules=None)
     try:
         start, end = m["start_ns"], m["end_ns"]
@@ -80,6 +80,20 @@ def screen_window(m, device_uuid, origin, stop, tail_start, *, hardware=True):
                     tail += avg * (right - left) / 1e12
         counter = Fraction(b - a, 1000)
         require(10 * abs(integral - counter) <= counter, "disagreement")
+        if stepped:
+            # Only stepping/1 requires adapter display summaries. Serial
+            # evidence can consist solely of counters and samples.
+            for key, expected in (
+                ("joules", counter),
+                ("average_watts", counter * 10**9 / (end - start)),
+            ):
+                value = m[key]
+                require(
+                    type(value) in (int, float)
+                    and value > 0
+                    and abs(value - float(expected)) <= 0.0000005,
+                    f"invalid or inconsistent summary {key}",
+                )
         return dict(
             status="CONSISTENT",
             joules=float(counter),
