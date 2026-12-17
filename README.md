@@ -1,23 +1,18 @@
 # AI Inference Power & Energy Lab
 
-## More Intelligence per Watt
+**More Intelligence per Watt.**
 
-**The Science of Designing More Energy-Efficient Intelligence**
+**The Science of Designing More Energy-Efficient Intelligence.**
 
-[Memory Intelligence · v0.4.0](https://github.com/manishklach/ai-inference-energy-lab/releases/tag/v0.4.0) · [Try the interactive cache lab](#memory-intelligence) · [Explore the architecture](docs/platform-architecture.md)
+An open research initiative for benchmarking the energy efficiency of AI inference and agentic workloads.
 
-We build tools for AI labs testing model quality, inference providers managing queues and chip designers investigating memory pressure. The common test is whether a change delivers more useful work within the same energy budget.
+**How much energy and compute does it take to deliver a correct, useful answer on time?**
 
-**How much energy does it take to deliver one correct answer on time?**
+We start with the workload and its deadlines. We connect agent evaluations, inference traces and GPU telemetry to investigate **joules per qualified answer (JQA)** and **joules per qualified agent task (JQT)**. Scientific verification checks whether the hardware measurements support the claim.
 
-- **Tools** · [Run the benchmark](#run-the-cpu-benchmark) and independently verify the result.
-- **Evidence** · [Inspect the findings](#what-weve-discovered) and see [which claims you can reproduce](docs/research-progress.md#public-claim-ledger).
-- **Guidance** · Use the [Intelligence Efficiency Playbook](#the-intelligence-efficiency-playbook) to test a design change.
-- **Research questions** · [Explore the planned Workload Atlas](docs/research-roadmap.md#workload-atlas). When should an agent keep its cache while waiting for a tool?
+[Run the CPU benchmark](#run-the-cpu-benchmark) · [Verify a result](docs/traffic.md) · [Try Memory Intelligence v0.4.0](#memory-intelligence) · [Where we fit](#where-we-fit-in-the-ai-benchmark-ecosystem) · [Public claim ledger](docs/research-progress.md#public-claim-ledger)
 
-[RTX execution profiling](#rtx-execution-profiling) · [Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Architecture](#research-mission) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [GPU Observatory](docs/gpu-dvfs-observatory.md) · [Collaborate](#work-with-the-lab)
-
-[What can a measurement establish?](docs/research-progress.md#reading-a-measurement) · [CUDA timeline](docs/kernel.md#reading-a-cuda-timeline) · [Serving architectures](docs/research-roadmap.md#where-to-run-prefill)
+![Four layers from task definition through inference traces to EnergyEval qualification and verification. Benchmark adapters are proposed and EnergyPilot optimization is future work.](docs/figures/benchmark-energy-stack.svg)
 
 ## Run the CPU benchmark
 
@@ -42,6 +37,28 @@ Use a new directory each run. The demo freezes three bursts of three requests, v
 Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.4.0 release notes](docs/RELEASE-0.4.0.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
+
+## Where We Fit in the AI Benchmark Ecosystem
+
+| Perspective | Question |
+|---|---|
+| Inference performance | How fast did the model generate tokens? |
+| Agent evaluation | Did the agent complete the task correctly? |
+| Our research | How much energy and compute did the complete system consume to deliver a qualified outcome? |
+
+**A qualified answer passes both the task check and the deadline.** Failed attempts, retries and idle intervals can consume energy without adding a single success. We count energy once across the declared window. With no qualified outcomes or insufficient measurement evidence, we withhold the efficiency result.
+
+- **AI labs** can [replay a synthetic example](#run-the-cpu-benchmark) of JQA. We also study JQT across model calls and tools.
+- **Inference providers** can explore how scheduling and [KV-cache retention](#memory-intelligence) affect latency, throughput and deadlines in inference serving.
+- **Chip designers** can use [GPU observability](docs/gpu-dvfs-observatory.md) and [kernel timelines](docs/kernel.md#reading-a-cuda-timeline) for workload characterization. A board reading alone cannot establish whole-system energy or the cost of one kernel.
+
+In eval-driven development, the benchmark lifecycle covers versioned tasks, reproducible environments, agent trajectories and verifiers. [Harbor](https://docs.harborframework.com/) provides a framework for agent evaluations. [Terminal-Bench](https://www.tbench.ai/) tests agents on terminal tasks. [MLPerf Inference](https://github.com/mlcommons/inference) measures system performance under defined scenarios. These are reference points only. We claim no integration, compatibility, affiliation or endorsement.
+
+Our [Playbook](#the-intelligence-efficiency-playbook) asks whether a performance-per-watt improvement survives a controlled comparison with fixed quality requirements and explicit measurement uncertainty.
+
+[Findings](#what-weve-discovered) · [Research mission](#research-mission) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [Workload Atlas proposal](docs/research-roadmap.md#workload-atlas) · [v0.4.0 release](https://github.com/manishklach/ai-inference-energy-lab/releases/tag/v0.4.0)
+
+[RTX profiling](#rtx-execution-profiling) · [Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Measurement limits](docs/research-progress.md#reading-a-measurement) · [Serving architectures](docs/research-roadmap.md#where-to-run-prefill) · [Collaborate](#work-with-the-lab)
 
 ## Memory Intelligence
 
