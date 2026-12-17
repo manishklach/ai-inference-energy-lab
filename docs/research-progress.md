@@ -4,6 +4,17 @@
 
 ## What can you verify?
 
+### Evidence status · 17 December 2026
+
+| Evidence | What it supports |
+|---|---|
+| CPU replay | [Three synthetic controls](../README.md#run-the-cpu-benchmark) test service deadlines, energy accounting and task repair in the [v0.5.0 candidate](RELEASE-0.5.0.md). |
+| Historical hardware summaries | The [dated ledger](#public-claim-ledger) describes scoped observations. Replaying the examples adds no physical trials. |
+| Pending physical validation | Do the same quality and timing rules hold across accelerator backends under [scheduled traffic](traffic.md#scheduled-stepping)? |
+| Withheld claims | Internal meter agreement alone establishes neither physical accuracy nor an accelerator ranking. |
+
+Polling can compete with request handling for CPU time. Repeating an unchanged control at both positions of a pair shows how much timing moves even without an instrumentation change. Compare that variation with randomized polling-on and polling-off pairs before attributing a delay to the observer.
+
 **v0.4.0** · [Reproduce a synthetic ranking reversal](playbook/agents.md#cache-lab). A change in the number of timely answers can reverse a comparison based on gross energy. The 540 scenarios are arithmetic controls and add zero physical experiments to the inventory.
 
 - **Public software.** [Run the CPU example](../README.md#run-the-cpu-benchmark). Three requests met both requirements, five were late only and one was late and wrong. Count all nine once. Verify the [fixture](../examples/traffic) with `python -I tools/audit_traffic.py examples/traffic`. The 180 simulated joules include 48 during the idle tail. There is no physical meter in this replay.
