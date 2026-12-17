@@ -1,10 +1,6 @@
 # AI Inference Power & Energy Lab
 
-**More Intelligence per Watt.**
-
-**The Science of Designing More Energy-Efficient Intelligence.**
-
-An open research initiative for benchmarking the energy efficiency of AI inference and agentic workloads.
+**More Intelligence per Watt — Measured, Verified, and Eventually Learned.**
 
 **How much energy and compute does it take to deliver a correct, useful answer on time?**
 
@@ -15,6 +11,8 @@ We start with the workload and its deadlines. We connect agent evaluations, infe
 ![Four layers from task definition through inference traces to EnergyEval qualification and verification. Benchmark adapters are proposed and EnergyPilot optimization is future work.](docs/figures/benchmark-energy-stack.svg)
 
 ## Run the CPU benchmark
+
+**Try two synthetic controls after installation.** [Scheduled stepping](docs/traffic.md#scheduled-stepping) counts all board energy through the idle tail. Only correct, timely answers qualify. [Coding task replay](examples/coding) includes a failed edit and repair in the whole-task budget. Learning from eligible traces remains future work.
 
 **Python 3.10+ · synthetic workload · no GPU, credentials or model weights.** In an activated virtual environment:
 

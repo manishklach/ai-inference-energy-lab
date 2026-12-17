@@ -1,5 +1,7 @@
 # From task contract to a verifiable efficiency claim
 
+After installation run `python -I tools/step_demo.py steps.json` and `python -I tools/audit_step.py steps.json`. Follow [scheduled stepping](traffic.md#scheduled-stepping) for schema, controls and the separate task-level boundary.
+
 Start with the [evaluation principles](evaluation-principles.md). This example follows a structured-output consumer. All numbers and outputs are invented.
 
 ### 1. Freeze the contract

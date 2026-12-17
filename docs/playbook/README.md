@@ -1,5 +1,7 @@
 # The Intelligence Efficiency Playbook
 
+Run `python tools/audit_coding.py examples/coding/task.json` from the checkout. Count the failed edit and repair in the [whole task](../../examples/coding). Compare with [scheduled answering](../traffic.md#scheduled-stepping), where an incorrect answer consumes energy but cannot qualify. Both examples use simulated inputs.
+
 **The Science of Designing More Energy-Efficient Intelligence**
 
 Five engineering guides for choosing between two designs when speed, quality and electricity use point in different directions. Each guide connects a decision to a mechanism, a test and a reason the recommendation might fail.

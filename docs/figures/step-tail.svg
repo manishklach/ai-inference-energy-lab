@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 383" font-family="Arial, sans-serif" role="img">
+<title>All four attempts and both idle intervals consume energy</title>
+<rect x="0" y="0" width="1100" height="383" fill="#f6f9fd" rx="4"/>
+<text x="32" y="36" fill="#006e68" font-size="15" text-anchor="start">AI INFERENCE POWER &amp; ENERGY LAB    /    SYNTHETIC CONTROL    /    NO PHYSICAL READINGS</text>
+<text x="32" y="80" fill="#142845" font-size="30" text-anchor="start">All four attempts and both idle intervals consume energy</text>
+<rect x="35" y="142" width="300" height="86" fill="#006e68" rx="4"/>
+<text x="185.0" y="193" fill="white" font-size="21" text-anchor="middle">6 J</text>
+<text x="185.0" y="260" fill="#142845" font-size="17" text-anchor="middle">Qualified</text>
+<rect x="335" y="142" width="300" height="86" fill="#ab422e" rx="4"/>
+<text x="485.0" y="193" fill="white" font-size="21" text-anchor="middle">6 J</text>
+<text x="485.0" y="260" fill="#142845" font-size="17" text-anchor="middle">Late or wrong</text>
+<rect x="635" y="142" width="50" height="86" fill="#142845" rx="4"/>
+<text x="660.0" y="193" fill="white" font-size="21" text-anchor="middle">1 J</text>
+<text x="660.0" y="260" fill="#142845" font-size="17" text-anchor="middle">Gap</text>
+<rect x="685" y="142" width="350" height="86" fill="#3158b4" rx="4"/>
+<text x="860.0" y="193" fill="white" font-size="21" text-anchor="middle">7 J</text>
+<text x="860.0" y="260" fill="#142845" font-size="17" text-anchor="middle">Tail</text>
+<text x="35" y="118" fill="#142845" font-size="18" text-anchor="start">10 W constant across 2 seconds, each request uses 300 ms of scripted service</text>
+<text x="35" y="313" fill="#142845" font-size="24" text-anchor="start">20 J / 4 completed = 5 J each</text>
+<text x="528" y="313" fill="#006e68" font-size="24" text-anchor="start">20 J / 2 qualified = 10 JQA</text>
+<text x="35" y="355" fill="#142845" font-size="18" text-anchor="start">Intervals are disjoint in this serial script. Do not allocate concurrent board energy by request duration.</text>
+</svg>

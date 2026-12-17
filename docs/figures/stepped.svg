@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 495" font-family="Arial, sans-serif" role="img">
+<title>Dispatch delay counts against the deadline</title>
+<rect x="0" y="0" width="1100" height="495" fill="#f6f9fd" rx="4"/>
+<text x="32" y="36" fill="#006e68" font-size="15" text-anchor="start">AI INFERENCE POWER &amp; ENERGY LAB    /    SYNTHETIC CONTROL    /    NO PHYSICAL READINGS</text>
+<text x="32" y="80" fill="#142845" font-size="30" text-anchor="start">Dispatch delay counts against the deadline</text>
+<rect x="719.0" y="123" width="315" height="246" fill="#dce7fc" rx="4"/>
+<text x="1020" y="146" fill="#3158b4" font-size="16" text-anchor="end">700 ms idle tail</text>
+<rect x="134.0" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="134.0" y="395" fill="#142845" font-size="16" text-anchor="middle">0</text>
+<rect x="246.5" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="246.5" y="395" fill="#142845" font-size="16" text-anchor="middle">250</text>
+<rect x="359.0" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="359.0" y="395" fill="#142845" font-size="16" text-anchor="middle">500</text>
+<rect x="471.5" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="471.5" y="395" fill="#142845" font-size="16" text-anchor="middle">750</text>
+<rect x="584.0" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="584.0" y="395" fill="#142845" font-size="16" text-anchor="middle">1000</text>
+<rect x="696.5" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="696.5" y="395" fill="#142845" font-size="16" text-anchor="middle">1250</text>
+<rect x="809.0" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="809.0" y="395" fill="#142845" font-size="16" text-anchor="middle">1500</text>
+<rect x="921.5" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="921.5" y="395" fill="#142845" font-size="16" text-anchor="middle">1750</text>
+<rect x="1034.0" y="125" width="1" height="245" fill="#becbe0" rx="4"/>
+<text x="1034.0" y="395" fill="#142845" font-size="16" text-anchor="middle">2000</text>
+<text x="32" y="172" fill="#142845" font-size="18" text-anchor="start">Req 0</text>
+<rect x="134.0" y="160" width="135.0" height="12" fill="#006e68" rx="4"/>
+<rect x="133.0" y="148" width="3" height="36" fill="#142845" rx="4"/>
+<rect x="128.0" y="160" width="12" height="12" fill="#3158b4" rx="4"/>
+<circle cx="224.0" cy="166" r="6" stroke="#006e68" fill="white" stroke-width="2"/>
+<rect x="265.0" y="158" width="8" height="16" fill="#142845" rx="4"/>
+<rect x="403.0" y="148" width="3" height="36" fill="#ab422e" rx="4"/>
+<text x="32" y="228" fill="#142845" font-size="18" text-anchor="start">Req 1</text>
+<rect x="224.0" y="216" width="180.0" height="12" fill="#006e68" rx="4"/>
+<rect x="178.0" y="204" width="3" height="36" fill="#142845" rx="4"/>
+<rect x="218.0" y="216" width="12" height="12" fill="#3158b4" rx="4"/>
+<circle cx="359.0" cy="222" r="6" stroke="#006e68" fill="white" stroke-width="2"/>
+<rect x="400.0" y="214" width="8" height="16" fill="#142845" rx="4"/>
+<rect x="448.0" y="204" width="3" height="36" fill="#ab422e" rx="4"/>
+<text x="32" y="284" fill="#142845" font-size="18" text-anchor="start">Req 2</text>
+<rect x="224.0" y="272" width="315.0" height="12" fill="#006e68" rx="4"/>
+<rect x="178.0" y="260" width="3" height="36" fill="#142845" rx="4"/>
+<rect x="218.0" y="272" width="12" height="12" fill="#3158b4" rx="4"/>
+<circle cx="494.0" cy="278" r="6" stroke="#006e68" fill="white" stroke-width="2"/>
+<rect x="535.0" y="270" width="8" height="16" fill="#142845" rx="4"/>
+<rect x="448.0" y="260" width="3" height="36" fill="#ab422e" rx="4"/>
+<text x="32" y="340" fill="#142845" font-size="18" text-anchor="start">Req 3</text>
+<rect x="584.0" y="328" width="135.0" height="12" fill="#006e68" rx="4"/>
+<rect x="583.0" y="316" width="3" height="36" fill="#142845" rx="4"/>
+<rect x="578.0" y="328" width="12" height="12" fill="#3158b4" rx="4"/>
+<circle cx="674.0" cy="334" r="6" stroke="#006e68" fill="white" stroke-width="2"/>
+<rect x="715.0" y="326" width="8" height="16" fill="#142845" rx="4"/>
+<rect x="853.0" y="316" width="3" height="36" fill="#ab422e" rx="4"/>
+<text x="30" y="433" fill="#142845" font-size="18" text-anchor="start">Host time (ms)     | due      ■ admitted      ○ first visible      ▮ terminal</text>
+<text x="666" y="433" fill="#ab422e" font-size="18" text-anchor="start">| completion deadline</text>
+<text x="30" y="466" fill="#006e68" font-size="18" text-anchor="start">Bar spans admission to return, including internal waiting. Overlapping markers indicate ties.</text>
+</svg>

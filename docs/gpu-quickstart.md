@@ -1,5 +1,7 @@
 # Optional NVIDIA burst harness
 
+After installation run `python -I tools/step_demo.py steps.json` followed by `python -I tools/audit_step.py steps.json`. See [scheduled stepping](traffic.md#scheduled-stepping) for optional timing controls. The scheduled GPU path awaits hardware validation. The following example uses default burst mode.
+
 Run from the [repository root](../README.md) after installing the package. Model weights are downloaded from the pinned Qwen checkpoint on first use. Use Linux x86-64, Python 3.12, a CUDA 12.8 compatible driver, and an Ampere or newer GPU with enough memory for the model and KV slots. In a virtual environment run:
 
 ```sh

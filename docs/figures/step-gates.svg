@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 365" font-family="Arial, sans-serif" role="img">
+<title>A missing meter changes the metric, not the answers</title>
+<rect x="0" y="0" width="1100" height="365" fill="#f6f9fd" rx="4"/>
+<text x="32" y="36" fill="#006e68" font-size="15" text-anchor="start">AI INFERENCE POWER &amp; ENERGY LAB    /    SYNTHETIC CONTROL    /    NO PHYSICAL READINGS</text>
+<text x="32" y="80" fill="#142845" font-size="30" text-anchor="start">A missing meter changes the metric, not the answers</text>
+<text x="35" y="126" fill="#142845" font-size="18" text-anchor="start">Request</text>
+<text x="193" y="126" fill="#142845" font-size="18" text-anchor="start">Exact sum</text>
+<text x="355" y="126" fill="#142845" font-size="18" text-anchor="start">On time</text>
+<text x="510" y="126" fill="#142845" font-size="18" text-anchor="start">Qualified</text>
+<text x="35" y="172" fill="#142845" font-size="18" text-anchor="start">0</text>
+<text x="193" y="172" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="355" y="172" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="510" y="172" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="35" y="218" fill="#142845" font-size="18" text-anchor="start">1</text>
+<text x="193" y="218" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="355" y="218" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="510" y="218" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="35" y="264" fill="#142845" font-size="18" text-anchor="start">2</text>
+<text x="193" y="264" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="355" y="264" fill="#ab422e" font-size="21" text-anchor="start">No</text>
+<text x="510" y="264" fill="#ab422e" font-size="21" text-anchor="start">No</text>
+<text x="35" y="310" fill="#142845" font-size="18" text-anchor="start">3</text>
+<text x="193" y="310" fill="#ab422e" font-size="21" text-anchor="start">No</text>
+<text x="355" y="310" fill="#006e68" font-size="21" text-anchor="start">Yes</text>
+<text x="510" y="310" fill="#ab422e" font-size="21" text-anchor="start">No</text>
+<rect x="675" y="103" width="395" height="231" fill="#142845" rx="4"/>
+<text x="695" y="145" fill="white" font-size="25" text-anchor="start">2 qualified / 4 offered</text>
+<text x="695" y="194" fill="white" font-size="21" text-anchor="start">Valid simulation    10 JQA</text>
+<text x="695" y="240" fill="white" font-size="21" text-anchor="start">Missing meter    JQA undefined</text>
+<text x="695" y="304" fill="#8ce6da" font-size="18" text-anchor="start">The same two answers qualify.</text>
+</svg>
