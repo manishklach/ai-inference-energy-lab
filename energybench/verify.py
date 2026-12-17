@@ -11,18 +11,31 @@ def integer(x):
 
 
 def measurement(trace):
-    m = trace["meter"]
-    if not m or trace["meter_error"] is not None:
+    if not trace["meter"] or trace["meter_error"] is not None:
+        return dict(status="UNAVAILABLE", joules=None)
+    return screen_window(
+        trace["meter"],
+        trace["runtime"]["uuid"],
+        trace["origin_ns"],
+        trace["end_ns"],
+        trace["requests"][-1]["end_ns"],
+        hardware=trace["runtime"]["kind"] == "qwen",
+    )
+
+
+def screen_window(m, device_uuid, origin, stop, tail_start, *, hardware=True):
+    """Common energy screen for serial evidence and concurrent service windows."""
+
+    if not m:
         return dict(status="UNAVAILABLE", joules=None)
     try:
         start, end = m["start_ns"], m["end_ns"]
         a, b = m["start_mj"], m["end_mj"]
         require(all(map(integer, [start, end, a, b])) and b > a, "counter")
-        require(m["uuid"] and m["uuid"] == trace["runtime"]["uuid"], "identity")
+        require(m["uuid"] and m["uuid"] == device_uuid, "identity")
         require(
-            start <= trace["origin_ns"] < trace["end_ns"] <= end
-            and 50 * (trace["origin_ns"] - start + end - trace["end_ns"])
-            <= end - start,
+            start <= origin < stop <= end
+            and 50 * (origin - start + end - stop) <= end - start,
             "boundary",
         )
         points = []
@@ -36,7 +49,7 @@ def measurement(trace):
                 and row["status"] == 0,
                 "sample",
             )
-            if trace["runtime"]["kind"] == "qwen":
+            if hardware:
                 require(
                     integer(row["entry_ns"])
                     and integer(row["exit_ns"])
@@ -52,8 +65,7 @@ def measurement(trace):
             and sum(start <= t <= end for t, _ in points) >= 2,
             "coverage",
         )
-        tail_start = trace["requests"][-1]["end_ns"]
-        tail_end = trace["end_ns"]
+        tail_end = stop
         tail = 0
         integral = 0
         for (s, p), (t, q) in zip(points, points[1:]):

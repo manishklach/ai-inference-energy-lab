@@ -51,3 +51,43 @@ Use the returned manifest hash with energy-verify. The qwen backend runs without
 ## Contributor checks
 
 Run `python -m unittest discover -s tests -v`. Set TRAFFIC_WALL=1 for the 54-second real-clock test. Use a new output directory if a prior run exists. A hash failure requires recovering the original evidence, never editing the expected pin to accept a changed report.
+
+## Scheduled stepping
+
+Use a clean checkout and Python 3.10+ virtual environment. The following commands use scripted CPU events and simulated energy exclusively. Choose a new output filename.
+
+~~~sh
+python -m pip install .
+python -I tools/step_demo.py steps.json
+python -I tools/audit_step.py steps.json
+python -m unittest discover -s tests -p test_schedule.py
+python tools/draw_step.py steps.json
+python tools/audit_coding.py examples/coding/task.json --svg examples/coding/task.svg
+~~~
+
+The standalone reader pins the full generated file and recomputes the scripted arrivals, terminal events, answers and meter arithmetic. Mutation tests challenge both the pin and the decisions. This reader covers this exact script only. Keep the earlier nine-request traffic/1 demo and reader for serial open-loop evidence. Neither constitutes independent physical replication.
+
+![Synthetic scheduled arrivals, actual admission, first token, EOS, completion deadline and idle tail](figures/stepped.svg)
+
+Four synthetic sums of 3 + 4 arrive at 0, 100, 100 and 1,000 ms. The first step blocks submission until 200 ms. The two tied requests enter in input order. One eventually returns the right answer too late. The last request returns 8 on time. Acceptance requires token 7 then EOS 99 under this toy vocabulary, first visible token by 500 ms and completion by 600 ms from **due time**, inclusive.
+
+![Synthetic answer checks and a separate energy screen](figures/step-gates.svg)
+
+At 10 simulated watts, 2 seconds costs 20 J including the 100 ms gap and 700 ms final tail. Divide by four completed answers for 5 J/completion, or two qualified answers for 10 JQA. A rejected observation keeps the scores but withholds JQA. For comparable disjoint windows use energybench.traffic.aggregate_jqa on the entire prespecified group. Sum eligible joules and divide by total qualifications. A zero total count, missing quality, or an ineligible member makes this group result undefined. Never silently drop failed windows or add the power integral to the counter.
+
+![Synthetic idle and unsuccessful work in the numerator](figures/step-tail.svg)
+
+The [coding example](../examples/coding) uses a separate synthetic whole-task boundary including tools, a failed test and repair. One qualified task costs 8 JQT, including its nested 5 board J. A device reading alone cannot establish that whole-task cost. Neither control reveals hidden reasoning.
+
+### Migration and physical limits
+
+- Existing qwen-burst and harness.measure calls default to a burst, even if an offset was stored. Opt in with scheduled=True. Request.arrival_time is a nonnegative offset in seconds on one host monotonic clock. In the CLI use --arrivals-ms 0,100,100,1000 for four prompts or --spacing-ms 100 for fixed spacing. Adding --seed 42 generates inclusive uniform integer gaps from zero to twice that spacing. Freeze the realized offsets before comparisons.
+- The batched adapter checks the due queue between steps. It submits every due request before the next step and sleeps only when idle. It preserves ties, while the engine owns waiting, slot capacity and batching. Unlike the serial threaded producer it cannot inject requests during a blocking step.
+- The additive stepping/1 result keeps board_joules_per_answer as gross counter joules per completed answer, a descriptive field only. Per-request times are absolute integer monotonic ns, durations relative ns. enqueue_ns marks submission entry, admission_ns its successful return into the engine queue. execution_start_ns and internal queue_ns remain unknown. lateness_ns counts submission delay. Token timestamps mark step return. first_ns and gaps_ns exclude EOS. terminal_ns records completion or failure detection. Use --capture-outputs to retain token IDs.
+- Pass an independent oracle(request, token_tuple), ttft_ms and deadline_ms together for qualification, with the expected device_uuid for a measured window. Free text has no implicit grader. Without a contract correct, timely and qualified remain null. Reported sensor consistency uses the serial screen above. No calibration or per-kernel attribution follows.
+- Use --window-ms 2000 or window_ms=2000 to observe from before release through two seconds, including initial idle and tail. Omit for drain-only observation. Overrun drains but invalidates fixed-window energy. Empty input is rejected. Service misses do not cancel work. With report_errors=True (scheduled CLI default), exceptions retain completed answers, record engine failures or timeouts, cancel future submissions and invalidate JQA. No automatic retries. Discard the failed engine. Interrupts propagate after meter finalization. External process death or a hung step requires separate supervision and cannot supply a verified result.
+- Follow [hardware prerequisites](gpu-quickstart.md). Freeze task, device, drain, clock, poll cadence and equivalent budgets first. Preserve all failures. This adapter has CPU coverage only. Validate overhead, sensor resolution and independent [electrical reference](board-power-validation.md) before interpreting a physical difference.
+
+![Synthetic layers and proposed learning research](figures/step-platform.svg)
+
+Task trajectories could connect qualified outcomes to energy evidence. Controlled alternatives, rights checks, independent holdouts and training eligibility would be needed before learning policies. No training, deployment or external benchmark integration is provided.

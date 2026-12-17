@@ -1,0 +1,183 @@
+{
+  "schema": "coding/1",
+  "task": "nonnegative",
+  "synthetic": true,
+  "cases": [
+    -1,
+    0,
+    1
+  ],
+  "events": [
+    {
+      "id": "spec",
+      "parents": [],
+      "ms": [
+        0,
+        3
+      ],
+      "revision": 0
+    },
+    {
+      "id": "read",
+      "parents": [
+        "spec"
+      ],
+      "ms": [
+        3,
+        9
+      ],
+      "revision": 0,
+      "file": "predicate.py"
+    },
+    {
+      "id": "propose",
+      "parents": [
+        "read"
+      ],
+      "ms": [
+        9,
+        22
+      ],
+      "revision": 0,
+      "request": "model-1",
+      "output": "return x > 0"
+    },
+    {
+      "id": "edit",
+      "parents": [
+        "propose"
+      ],
+      "ms": [
+        22,
+        26
+      ],
+      "revision": 1,
+      "from_request": "model-1"
+    },
+    {
+      "id": "fail",
+      "parents": [
+        "edit"
+      ],
+      "ms": [
+        26,
+        35
+      ],
+      "revision": 1,
+      "pass": false,
+      "error": "zero excluded"
+    },
+    {
+      "id": "diagnose",
+      "parents": [
+        "fail"
+      ],
+      "ms": [
+        35,
+        39
+      ],
+      "revision": 1,
+      "case": 0
+    },
+    {
+      "id": "repair",
+      "parents": [
+        "diagnose"
+      ],
+      "ms": [
+        39,
+        56
+      ],
+      "revision": 1,
+      "request": "model-2",
+      "output": "return x >= 0"
+    },
+    {
+      "id": "apply",
+      "parents": [
+        "repair"
+      ],
+      "ms": [
+        56,
+        60
+      ],
+      "revision": 2,
+      "from_request": "model-2"
+    },
+    {
+      "id": "test",
+      "parents": [
+        "apply"
+      ],
+      "ms": [
+        60,
+        67
+      ],
+      "revision": 2,
+      "pass": true
+    },
+    {
+      "id": "verify",
+      "parents": [
+        "test"
+      ],
+      "ms": [
+        67,
+        79
+      ],
+      "revision": 2,
+      "pass": true
+    },
+    {
+      "id": "terminal",
+      "parents": [
+        "verify"
+      ],
+      "ms": [
+        79,
+        82
+      ],
+      "revision": 2,
+      "qualified": true
+    }
+  ],
+  "artifacts": [
+    {
+      "source": "return x == 1",
+      "sha256": "51813184dc22687a4d66dea2c7c009d41063f7be974ee7430ce235c3c9d43d21"
+    },
+    {
+      "source": "return x > 0",
+      "sha256": "7482ffc5f128e24af81eec1c379f7c2324b8e41dedd22c324da3dd95b5f88983"
+    },
+    {
+      "source": "return x >= 0",
+      "sha256": "0f9090b1ca018b479e7c259bf70626eb6ac4bc261389d402c40447caa36d64be"
+    }
+  ],
+  "gpu": [
+    {
+      "request": "model-1",
+      "ms": [
+        9,
+        22
+      ],
+      "joules": 2
+    },
+    {
+      "request": "model-2",
+      "ms": [
+        39,
+        56
+      ],
+      "joules": 3
+    }
+  ],
+  "system": {
+    "ms": [
+      0,
+      82
+    ],
+    "joules": 8
+  }
+}
