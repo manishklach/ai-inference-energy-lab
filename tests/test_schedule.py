@@ -93,6 +93,81 @@ class Schedule(unittest.TestCase):
         self.assertEqual(r["board_joules_per_answer"], 5)
         self.assertEqual(r["j_per_qualified"], 20)
 
+    def test_conflicting_summary_preserves_work(self):
+        from tools.step_demo import Meter, Script
+
+        class WrongSummary(Meter):
+            def finish(self, start):
+                m = super().finish(start)
+                m.update(joules=200, average_watts=100)
+                return m
+
+        r = measure(
+            Script(self.clock), [Request(0, [3, 4], 2, 0)], WrongSummary(self.clock),
+            clock=self.clock, scheduled=True, window_ms=2000,
+            ttft_ms=500, deadline_ms=600, oracle=lambda r, t: t == (7, 99),
+            device_uuid="fixture", report_errors=True, capture_outputs=True,
+        )
+        self.assertEqual(r["qualified"], 1)
+        self.assertIn("joules", r["measurement"]["reason"])
+        self.assertEqual(r["board_observation"]["joules"], 200)
+        self.assertIsNone(r["eligible_j"])
+
+    def test_rejected_observation_withholds_group(self):
+        from energybench.traffic import aggregate_jqa
+
+        good = self.play([(1, 0)], report_errors=True, capture_outputs=True)
+        for change in (
+            lambda m: m.update(joules=200),
+            lambda m: m.update(average_watts=100),
+            lambda m: m.pop("joules"),
+            lambda m: m.pop("average_watts"),
+            lambda m: m.update(joules=float("nan")),
+            lambda m: m.update(average_watts=float("inf")),
+            lambda m: m.update(average_watts="10"),
+            lambda m: m["samples"][1].update(status=1),
+            lambda m: m.pop("uuid"),
+            lambda m: m.update(end_mj=0),
+            lambda m: m.clear(),
+        ):
+            with self.subTest(line=change.__code__.co_firstlineno):
+                self.setUp()
+                finish = self.meter.finish
+
+                def faulty(start):
+                    m = finish(start)
+                    change(m)
+                    return m
+
+                self.meter.finish = faulty
+                r = self.play([(1, 0)], report_errors=True, capture_outputs=True)
+                self.assertEqual(r["measurement"]["status"], "INELIGIBLE")
+                self.assertTrue(r["measurement"]["reason"])
+                self.assertEqual(r["scientific"], "ABSTAIN")
+                for key in ("completed", "correct", "qualified", "requests", "outputs"):
+                    self.assertEqual(r[key], good[key])
+                for key in ("eligible_j", "j_per_qualified", "board_joules",
+                            "average_board_watts", "board_joules_per_answer"):
+                    self.assertIsNone(r[key])
+                self.assertIsNone(aggregate_jqa([good, r]))
+
+    def test_counter_interval_and_rounding(self):
+        finish = self.meter.finish
+
+        def padded(start):
+            m = finish(start)
+            end = m["end_ns"] + 10 * MS
+            m["samples"].append(dict(entry_ns=end, exit_ns=end, monotonic_ns=end,
+                                     power_mw=10000, status=0))
+            m.update(end_ns=end, end_mj=20100, joules=20.1000004, average_watts=9.9999996)
+            return m
+
+        self.meter.finish = padded
+        r = self.play([(1, 0)])
+        self.assertEqual(r["board_joules"], 20.1)
+        self.assertAlmostEqual(r["average_board_watts"], 10)
+        self.assertEqual(r["j_per_qualified"], 20.1)
+
     def test_burst(self):
         a = self.play([(1, 0), (2, 0)])
         self.setUp()
@@ -226,6 +301,8 @@ class Schedule(unittest.TestCase):
             lambda r: r["outputs"]["1"].pop(),
             lambda r: r["board_observation"]["samples"].clear(),
             lambda r: r["board_observation"]["samples"].pop(9),
+            lambda r: r.update(average_board_watts=100),
+            lambda r: r["board_observation"].update(average_watts=100),
             lambda r: r.update(j_per_qualified=1),
             lambda r: r.update(qualified=4),
         ):
