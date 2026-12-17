@@ -2,7 +2,7 @@
 
 **AI Inference Power & Energy Lab** · [Capability evidence](product-capabilities.md) · [Product roadmap](product-roadmap.md) · [Strategy](product-strategy.md)
 
-[Start with the platform diagram](../README.md#research-mission). For a scheduler comparison, trace one offered request from its scheduled arrival through queueing, the returned tokens and the deadline decision. Then widen the boundary to the entire meter window. A shared interval belongs in the numerator once, even if several requests were active.
+[See the four layers](figures/benchmark-energy-stack.svg) and [where they fit in the benchmark lifecycle](../README.md#where-we-fit-in-the-ai-benchmark-ecosystem). The public CPU example uses its own frozen tasks. External benchmark adapters and automated EnergyPilot control remain proposals. For a scheduler comparison, trace one offered request from its scheduled arrival through queueing, the returned tokens and the deadline decision. Then widen the boundary to the entire meter window. A shared interval belongs in the numerator once, even if several requests were active.
 
 | Data path | Working boundary | Missing connection |
 |---|---|---|
