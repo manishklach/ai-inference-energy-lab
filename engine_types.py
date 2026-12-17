@@ -32,7 +32,7 @@ class Request:
     req_id: int
     prompt_ids: list[int]
     max_tokens: int
-    arrival_time: float = 0.0
+    arrival_time: float = 0.0  # seconds from the scheduled harness origin
 
 
 @dataclass(frozen=True)

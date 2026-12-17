@@ -165,3 +165,30 @@ class SyntheticMeter:
                 for x in range(t, end + 1, 100 * MS)
             ],
         )
+
+
+def offsets_ms(count, spacing_ms, seed=None):
+    """Fixed start-to-start spacing or seeded gaps in [0, 2 * spacing_ms]."""
+    import random
+
+    require(type(count) is int and count > 0, "count")
+    require(type(spacing_ms) is int and spacing_ms >= 0, "spacing")
+    if seed is None:
+        return [i * spacing_ms for i in range(count)]
+    require(type(seed) is int, "seed")
+    rng = random.Random(seed)
+    result = [0]
+    for _ in range(count - 1):
+        result.append(result[-1] + rng.randrange(2 * spacing_ms + 1))
+    return result
+
+
+def aggregate_jqa(windows):
+    """Caller groups compatible, disjoint scored windows. Never discard failures."""
+    rows = list(windows)
+    if not rows or len({r["domain"] for r in rows}) != 1:
+        raise ValueError("incompatible or empty windows")
+    if any(r["eligible_j"] is None or r["qualified"] is None for r in rows):
+        return None
+    count = sum(r["qualified"] for r in rows)
+    return sum(r["eligible_j"] for r in rows) / count if count else None
