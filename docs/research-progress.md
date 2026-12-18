@@ -13,11 +13,27 @@
 | Pending physical validation | Do the same quality and timing rules hold across accelerator backends under [scheduled traffic](traffic.md#scheduled-stepping)? |
 | Withheld claims | Internal meter agreement alone establishes neither physical accuracy nor an accelerator ranking. |
 
-Polling can compete with request handling for CPU time. Repeating an unchanged control at both positions of a pair shows how much timing moves even without an instrumentation change. Compare that variation with randomized polling-on and polling-off pairs before attributing a delay to the observer.
+### When to withhold a comparison
+
+**Replay checks the record.** In the [serial fixture](../examples/traffic), five correct answers arrive late and one wrong answer is also late. Only three of nine qualify. Run `python -I tools/audit_traffic.py examples/traffic` to verify the service failure and the arithmetic independently.
+
+**Count the whole window once.** The simulated board draws 10 W for 18 s. EnergyEval divides 180 J by three timely, correct answers to report **60 simulated JQA**. The 180 J includes unsuccessful attempts and 48 J during the final 4.8 s of idle time. Only a controlled test can show how much of that energy could be saved. With zero qualified answers, division by zero leaves JQA undefined.
+
+**Check measurement and controls separately.** Even if every answer qualifies, a gap in required meter coverage can leave JQA unavailable. Keep the trace and scores for diagnosis. With a valid meter but unstable controls, report the individual windows and withhold the improvement claim.
+
+Power polling can compete with request handling for CPU time. To test for interference, hold the workload, deadlines and measurement boundaries fixed. Use **A** for the baseline and **B** for the same configuration with only polling added. Randomize the order of repeated pairs across blocks.
+
+| Pair | What to look for |
+|---|---|
+| A/A | How much latency moves when nothing is deliberately changed. |
+| A/B | Whether latency shifts when polling is added second. A slower second run could also reflect drift. |
+| B/A | Whether the shift follows polling when it comes first. Compare B against A in both orders. |
+
+A shift comparable to A/A variation or one that follows position makes attribution uncertain. Neither unchanged repeats nor reversed order alone proves a cause. The [claim ledger](#public-claim-ledger) describes separate H200 phase and MI300X drafting studies. They answer different questions and cannot rank the two devices.
 
 **v0.4.0** · [Reproduce a synthetic ranking reversal](playbook/agents.md#cache-lab). A change in the number of timely answers can reverse a comparison based on gross energy. The 540 scenarios are arithmetic controls and add zero physical experiments to the inventory.
 
-- **Public software.** [Run the CPU example](../README.md#run-the-cpu-benchmark). Three requests met both requirements, five were late only and one was late and wrong. Count all nine once. Verify the [fixture](../examples/traffic) with `python -I tools/audit_traffic.py examples/traffic`. The 180 simulated joules include 48 during the idle tail. There is no physical meter in this replay.
+- **Public software.** [Run all three controls](../README.md#run-the-cpu-benchmark). The serial fixture above uses simulated power throughout.
 - **Historical program.** The private archive spans RTX 3090, H200, B300 and MI300X work, including model startup, execution and failed measurements. The case studies below and the counted subset overlap in subject matter. Never add them together.
 - **Audited selection.** The table counts records under one inclusion rule. It cannot supply program-wide counts of protocols, distinct physical boards, qualified answers, failed requests, calibrated measurements or independently replicated findings. A CPU replay adds no hardware observations.
 
