@@ -52,6 +52,20 @@ A 2 ms change in one request raises the ratio by a third. The example does not e
 
 For the proposed test, keep energy endpoints common to all arms. Compare wake-only against baseline to estimate the cost of activating the thread. Compare polling against wake-only to estimate the additional effect of sensor access. Record scheduler waits, host dispatch and GPU stream timings. These clocks overlap, so adding their durations would double-count work. Report missing observations, order effects and stopped trials before interpreting an apparent improvement.
 
+### Reading an overlap in a trace
+
+Suppose a power query overlaps a token step and the inference thread records a voluntary context switch during that step. The monitor may have disturbed inference. The thread may also have been waiting already, giving the monitor time to run. Longer steps have more opportunity to overlap a periodic query. A switch count alone cannot distinguish these explanations.
+
+| If the proposed experiment shows… | What to investigate next |
+|---|---|
+| Wake-only and polling both slow completion by similar amounts relative to baseline | Thread scheduling and coordination. Check wake times and host launch gaps. |
+| Only real power queries consistently slow completion | The sensor call path. Preserve the same thread implementation and bookkeeping when comparing the two arms. |
+| The direction changes with run order, or the difference resembles unchanged repeats | Repeat on another placement and withhold the recommendation. |
+
+A late meter check **after** the last answer can invalidate measurement coverage. It cannot have delayed an answer already delivered. Keep the answer verdict and the meter verdict separate.
+
+For a burst workload, report time from the first scheduled request to the last answer alongside the full energy window. The remaining service time counts toward gross energy. Its duration alone establishes neither GPU utilization nor recoverable savings.
+
 **v0.4.0** · [Reproduce a synthetic ranking reversal](playbook/agents.md#cache-lab). A change in the number of timely answers can reverse a comparison based on gross energy. The 540 scenarios are arithmetic controls and add zero physical experiments to the inventory.
 
 - **Public software.** [Run all three controls](../README.md#run-the-cpu-benchmark). The serial fixture above uses simulated power throughout.
