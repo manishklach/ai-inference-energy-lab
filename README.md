@@ -21,7 +21,7 @@ python -I tools/useful_work_demo.py
 
 ## Run the CPU benchmark
 
-Run three **synthetic controls** in the [v0.5.0 candidate](docs/RELEASE-0.5.0.md). Each tests a different workload and energy boundary. Their scores cannot rank hardware.
+Run three **synthetic controls** in [v0.5.0](docs/RELEASE-0.5.0.md). Each tests a different workload and energy boundary. Their scores cannot rank hardware.
 
 | Runnable example | Verified outcome | Simulated energy |
 |---|---|---|

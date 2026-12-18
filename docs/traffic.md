@@ -1,6 +1,6 @@
 # Reproduce the public traffic benchmark
 
-[v0.4.0](https://github.com/manishklach/ai-inference-energy-lab/releases/tag/v0.4.0) is the published release. These instructions cover the [v0.5.0 candidate](RELEASE-0.5.0.md) on `main` ([package version 0.5.0rc1](../pyproject.toml)).
+These instructions cover [v0.5.0](RELEASE-0.5.0.md) ([package version](../pyproject.toml)). For the previous release see [v0.4.0](RELEASE-0.4.0.md).
 
 Run `python -I tools/demo.py trial` after installation. The [walkthrough](../tools/demo.py) shows frozen arrivals, token format and deadlines. The independent audit checks correctness, service, request accounting, simulation scope and the idle integral. It can confirm a service failure faithfully. See the [physical evidence review](physical-review.md).
 

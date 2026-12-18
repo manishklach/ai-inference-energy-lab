@@ -1,6 +1,6 @@
 # Capability map
 
-[Evidence status](research-progress.md#what-can-you-verify) · [Unreleased deadline replay](traffic.md#what-did-a-joule-buy)
+[Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
 
 [Architecture](platform-architecture.md) · [Roadmap](product-roadmap.md)
 

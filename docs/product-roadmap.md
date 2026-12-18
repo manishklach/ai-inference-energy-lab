@@ -1,6 +1,6 @@
 # Product roadmap
 
-[Evidence status](research-progress.md#what-can-you-verify) · [Unreleased deadline replay](traffic.md#what-did-a-joule-buy)
+[Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
 
 [Electrical and thermal observability](../tools/gpu-dvfs-observatory/OPERATING.md) includes offline fixtures and read-only diagnostics. Next gate is matched hardware validation of sensor scope, cadence and overhead.
 
