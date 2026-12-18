@@ -1,5 +1,7 @@
 # Capability map
 
+[Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
+
 [Architecture](platform-architecture.md) · [Roadmap](product-roadmap.md)
 
 Statuses describe public evidence in this release. **Operational and verified** means the stated fixture was replayed. **Operational with limited validation** identifies working paths with narrower tests than their intended scope. **Experimental prototype** describes an early diagnostic. **Planned** and **Blocked** indicate missing implementation or prerequisite evidence. A methods article documents a question, never hardware validation. Unless stated otherwise, no model, physical device or public dataset has been qualified for that row.

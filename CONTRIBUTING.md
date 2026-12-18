@@ -30,6 +30,12 @@ Use a fresh output filename for export. Keep generated files out of commits. The
 
 Cite *AI Inference Power & Energy Lab*, the [repository](https://github.com/manishklach/ai-inference-energy-lab), release tag or full commit, protocol, schedule and trusted manifest digest. Include the oracle, deadlines, denominator and sensor scope. Label the CPU fixture synthetic. For a historical summary cite the exact report revision and state whether you inspected the original evidence. Never attach credentials or customer traces.
 
+## Challenge the score
+
+Where would this metric mislead a team? Submit a public or synthetic task, expected answer, arrival pattern, deadline, measurement scope, failure case, expected verdict and one replay command. Keep customer prompts, credentials and production logs out of the submission.
+
+For example, extend the [deadline replay](docs/traffic.md#what-did-a-joule-buy) with `python -I tools/audit_useful_work.py work.json --deadline-ms 399`. Both services answer correctly but even 400 ms misses this hypothetical limit. Expect zero qualified answers and undefined JQA for both, with all gross energy retained. Include the original 500 ms verdict alongside your example.
+
 ## Submit a focused change
 
 [Open an issue](https://github.com/manishklach/ai-inference-energy-lab/issues) with the command, package and Python versions, expected result, observed result and a minimal synthetic input. Include a failing regression case for fixes. For a PR, report tests, skips, measurement scope and remaining uncertainty. Keep frozen evidence intact. Propose a separately versioned protocol for a changed oracle or scientific threshold.

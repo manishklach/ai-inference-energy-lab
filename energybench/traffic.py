@@ -185,10 +185,37 @@ def offsets_ms(count, spacing_ms, seed=None):
 
 def aggregate_jqa(windows):
     """Caller groups compatible, disjoint scored windows. Never discard failures."""
+    from collections.abc import Mapping
+    from math import fsum, isfinite
+
     rows = list(windows)
-    if not rows or len({r["domain"] for r in rows}) != 1:
-        raise ValueError("incompatible or empty windows")
-    if any(r["eligible_j"] is None or r["qualified"] is None for r in rows):
-        return None
-    count = sum(r["qualified"] for r in rows)
-    return sum(r["eligible_j"] for r in rows) / count if count else None
+    if not rows:
+        raise ValueError("empty windows")
+    domain = None
+    energies = []
+    count = 0
+    complete = True
+    try:
+        for row in rows:
+            require(isinstance(row, Mapping), "window")
+            require({"domain", "eligible_j", "qualified"} <= row.keys(), "fields")
+            kind = row["domain"]
+            require(isinstance(kind, str) and kind.strip(), "domain")
+            require(domain is None or kind == domain, "incompatible windows")
+            domain = kind
+            j, q = row["eligible_j"], row["qualified"]
+            if j is not None:
+                require(type(j) in (float, int) and isfinite(j) and j >= 0, "energy")
+                energies.append(j)
+            if q is not None:
+                require(type(q) is int and q >= 0, "qualified")
+                count += q
+            if "offered" in row:
+                n = row["offered"]
+                require(type(n) is int and n >= 0 and (q is None or q <= n), "offered")
+            complete &= j is not None and q is not None
+        total = fsum(energies)
+        require(isfinite(total), "total energy")
+        return total / count if complete and count else None
+    except OverflowError as exc:
+        raise ValueError("unrepresentable aggregate") from exc

@@ -2,19 +2,26 @@
 
 **More Intelligence per Watt — Measured, Verified, and Eventually Learned.**
 
-**How much gross energy buys a correct answer delivered on time?**
+**Your new inference service used 20% less energy. Did it become more efficient?**
 
-Freeze the workload and deadlines. Record the execution trace alongside board telemetry. Independently replay correctness, timing and the meter checks before deciding whether to report **joules per qualified answer (JQA)** or withhold the comparison. For a whole agent task, count the energy of every attempt within its declared boundary.
+**Synthetic CPU example.** Both services get all 12 answers right. Service B spends 20% less energy, but three replies arrive late. Each correct, on-time answer costs **6.7% more**.
 
-[Run the CPU benchmark](#run-the-cpu-benchmark) · [Verify a result](docs/traffic.md) · [Try Memory Intelligence v0.4.0](#memory-intelligence) · [Where we fit](#where-we-fit-in-the-ai-benchmark-ecosystem) · [Public claim ledger](docs/research-progress.md#public-claim-ledger)
+In a Python 3.10+ virtual environment, install once from the checkout root. Run offline without a GPU or model weights.
 
-**Can monitoring change the score?** [Track the instrumentation study](docs/research-progress.md#does-monitoring-change-the-score) and see how a deadline crossing can change joules per qualified answer even when every answer is correct.
+~~~sh
+python -m pip install .
+python -I tools/useful_work_demo.py
+~~~
 
-![Four layers from task definition through inference traces to EnergyEval qualification and verification. Benchmark adapters are proposed and EnergyPilot optimization is future work.](docs/figures/benchmark-energy-stack.svg)
+[Save, verify and change the deadline](docs/traffic.md#what-did-a-joule-buy) · [Three more controls](#run-the-cpu-benchmark) · [Evidence status](docs/research-progress.md#what-can-you-verify) · [Contribute a counterexample](CONTRIBUTING.md#challenge-the-score)
+
+![Synthetic 500 ms deadline. A uses 120 J for 12 qualified answers at 10.00 J each. B uses 96 J for nine at 10.67 J each. Replies 10, 11 and 12 are late.](docs/figures/useful-work.svg)
+
+**JQA** means joules per qualified answer. Count the whole window once. Late replies consume energy even when they add nothing to the qualified count. [Replay at 550 ms](docs/traffic.md#what-did-a-joule-buy) and only reply 10 changes. B now costs **4% less** per qualified answer. The original 500 ms result stands.
 
 ## Run the CPU benchmark
 
-Run three **synthetic controls** in the [v0.5.0 candidate](docs/RELEASE-0.5.0.md). Each tests a different workload and energy boundary. Their scores cannot rank hardware.
+Run three **synthetic controls** in [v0.5.0](docs/RELEASE-0.5.0.md). Each tests a different workload and energy boundary. Their scores cannot rank hardware.
 
 | Runnable example | Verified outcome | Simulated energy |
 |---|---|---|
@@ -161,9 +168,7 @@ The external reference must cover every energized input exactly once. Missing a 
 
 ## Why This Research Matters
 
-Throughput counts tokens even when the answer is wrong. **Joules per qualified answer** divides gross eligible window energy by answers meeting both quality and service requirements. The numerator includes failed attempts, retries, queues and idle time within the window, counted once. With no qualifying answers the ratio is undefined. If the measurement fails, we withhold the ratio.
-
-A valid record can document a failing service. The independent checker can reconstruct the result without trusting a dashboard. Replaying the same bytes cannot establish physical accuracy or replicate an experiment on another board.
+A valid record can document a failing service. A verifier can reconstruct a deadline miss, but replaying the same bytes cannot establish physical accuracy. [Can monitoring itself change a score?](docs/research-progress.md#does-monitoring-change-the-score)
 
 ## Research at a Glance
 
@@ -191,9 +196,7 @@ Of the 70 audited windows, **37 had internally consistent energy observations, 2
 
 ## Research mission
 
-**Workload Intelligence → Execution Intelligence → Semiconductor Intelligence → Energy Measurement → Verification → Optimization**
-
-Start with a user task. Trace the work it triggers, ask where the hardware spends time and compare the energy of a complete service window against the number of useful answers. A recommendation needs a controlled comparison and an uncertainty bound.
+How should we design applications, models, serving systems and accelerators around the work they deliver under a power constraint? [Follow the evidence from applications to silicon](docs/product-roadmap.md#decisions-the-roadmap-should-support).
 
 [Workload Atlas](docs/research-roadmap.md#workload-atlas) · [Energy-aware profiling](docs/kernel.md#energy-aware-profiling) · [What reviewers can verify](docs/research-progress.md#public-claim-ledger)
 
@@ -257,7 +260,7 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 
 ## Research roadmap
 
-**Observe → Measure → Explain → Verify → Learn → Optimize.** [Research questions](docs/research-roadmap.md) guide the [product roadmap](docs/product-roadmap.md). The 100× vision is an aspiration. The public tools do not learn policies or control production GPUs.
+[Research questions](docs/research-roadmap.md) guide the [product roadmap](docs/product-roadmap.md). The 100× vision is an aspiration. The public tools do not learn policies or control production GPUs.
 
 ## Work With the Lab
 

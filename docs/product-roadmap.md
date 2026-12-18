@@ -1,5 +1,7 @@
 # Product roadmap
 
+[Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
+
 [Electrical and thermal observability](../tools/gpu-dvfs-observatory/OPERATING.md) includes offline fixtures and read-only diagnostics. Next gate is matched hardware validation of sensor scope, cadence and overhead.
 
 [Current evidence](product-capabilities.md) · [Scientific questions](research-roadmap.md) · [Product directions](product-strategy.md)
@@ -8,13 +10,18 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 
 ## Decisions the roadmap should support
 
-| Who decides | Runnable starting point | Next decision and evidence gate |
-|---|---|---|
-| AI laboratories and model developers | [Replay exact answers and deadlines](traffic.md) | Promote a model only after comparing frozen tasks, numerical changes and false accepts on held-out families with independent human adjudication. |
-| Inference providers and GPU operators | [Inspect idle tails](../examples/traffic) and [account for failed attempts](gpu-failure-intelligence.md) | Compare schedulers on matched arrivals. Require board coverage, latency tails, thermal stability and retry accounting before an EnergyPilot shadow trial. |
-| Semiconductor and accelerator designers | [Check kernel overlap](kernel.md) and [inspect sensor availability](gpu-dvfs-observatory.md) | Test a memory-path hypothesis using direct phase boundaries, cache counters, transfer controls, profiler overhead and independent devices before modeling a new architecture. |
+![The public replay connects task, output, serving and simulated energy. Missing evidence blocks comparison. Physical resolution remains open and learned optimization is future work.](figures/applications-to-silicon.svg)
 
-**Across all three paths**, retain rejected outcomes and human disagreement, check reliability after runtime changes and record operating state. Research Intelligence can suggest the next question from a synthetic fixture. An experiment still needs authorization. No public workflow learns a policy or sets power limits.
+| Audience | Research question | Public artifact and evidence still needed |
+|---|---|---|
+| Application builders | How much energy does a verified task cost after repairs and retries? | [Coding example](../examples/coding) counts a repair. Check every attempt and avoid counting nested board intervals twice. |
+| Model researchers | Does a smaller model still qualify on the same held-out task and deadline? | [Exact outputs](traffic.md) exercise the oracle. A real comparison needs held-out tasks, numerical checks and independent review of false accepts. |
+| Systems engineers | Does batching deliver more timely answers under the same arrival trace? | [Scheduled stepping](traffic.md#scheduled-stepping) exposes deadlines. Test matched arrivals, idle tails, thermal stability and retry accounting before any shadow trial. |
+| Accelerator designers | Which boundaries and time resolutions support a defensible comparison? | Inspect [kernel overlap](kernel.md) and [sensor availability](gpu-dvfs-observatory.md). Direct phase markers, profiler controls, independent calibration and replication remain necessary for attribution. |
+
+Withhold a comparison if evidence is missing, scopes differ or no work qualifies. A future EnergyPilot could learn from replayable alternatives only after validating rights, action coverage and held-out performance. Test recommendations in shadow mode against fixed policies before considering an intervention.
+
+**Across all four questions**, retain rejected outcomes and human disagreement, check reliability after runtime changes and record operating state. Research Intelligence can suggest the next question from a synthetic fixture. An experiment still needs authorization. No public workflow learns a policy or sets power limits.
 
 ## Memory Intelligence milestones
 
