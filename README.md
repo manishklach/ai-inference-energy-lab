@@ -6,19 +6,18 @@
 
 **Synthetic CPU example.** Both services get all 12 answers right. Service B spends 20% less energy, but three replies arrive late. Each correct, on-time answer costs **6.7% more**.
 
-In a Python 3.10+ virtual environment, install once from the checkout root. Generate and verify a fresh record offline. No GPU or weights required.
+In a Python 3.10+ virtual environment, install once from the checkout root. Run offline without a GPU or model weights.
 
 ~~~sh
 python -m pip install .
-python -I tools/useful_work_demo.py --out work.json
-python -I tools/audit_useful_work.py work.json
+python -I tools/useful_work_demo.py
 ~~~
 
-[Change the deadline](docs/traffic.md#what-did-a-joule-buy) · [Three more controls](#run-the-cpu-benchmark) · [Evidence status](docs/research-progress.md#what-can-you-verify) · [Contribute a counterexample](CONTRIBUTING.md#challenge-the-score)
+[Save, verify and change the deadline](docs/traffic.md#what-did-a-joule-buy) · [Three more controls](#run-the-cpu-benchmark) · [Evidence status](docs/research-progress.md#what-can-you-verify) · [Contribute a counterexample](CONTRIBUTING.md#challenge-the-score)
 
 ![Synthetic 500 ms deadline. A uses 120 J for 12 qualified answers at 10.00 J each. B uses 96 J for nine at 10.67 J each. Replies 10, 11 and 12 are late.](docs/figures/useful-work.svg)
 
-The **joules per qualified answer (JQA)** calculation counts the whole window once. Late replies consume energy even when they add nothing to the qualified count. [Replay at 550 ms](docs/traffic.md#what-did-a-joule-buy) and only reply 10 changes. B now costs **4% less** per qualified answer. The original 500 ms result stands.
+**JQA** means joules per qualified answer. Count the whole window once. Late replies consume energy even when they add nothing to the qualified count. [Replay at 550 ms](docs/traffic.md#what-did-a-joule-buy) and only reply 10 changes. B now costs **4% less** per qualified answer. The original 500 ms result stands.
 
 ## Run the CPU benchmark
 
