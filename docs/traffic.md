@@ -16,6 +16,41 @@ python -I tools/audit_traffic.py run-01
 
 For an independent check on a second machine, copy the bundle and obtain [audit_traffic.py](../tools/audit_traffic.py) from a trusted checkout. Run the last command with just Python. It checks the published pin, reconstructs qualification and integrates power using rational arithmetic. Try [the archived fixture](../examples/traffic) directly. The general verifier reuses scoring code for all schedules. Save the manifest pin outside the bundle before transfer. Hashes detect mutation relative to that pin. They cannot prove who ran a workload or authenticate a hardware claim.
 
+## What did a joule buy?
+
+**Synthetic CPU replay.** Run from a Python 3.10+ environment with the checkout installed. Use unused paths. The first command also works without `--out` for a read-only demonstration.
+
+~~~sh
+python -I tools/useful_work_demo.py --out work.json
+python -I tools/audit_useful_work.py work.json
+python -I tools/audit_useful_work.py work.json --deadline-ms 550
+python -I tools/draw_useful_work.py work.json --check
+~~~
+
+The [scheduled harness](../harness.py) offers ID *i* once at second *i* − 1. Each service uses a separate virtual clock starting at zero. The toy task returns the token *i* + 1 then end token 99. First token arrives at 100 ms for every request. Both the 200 ms first-token limit and the 500 ms completion limit are inclusive from **scheduled** arrival. A wrong or late reply fails qualification.
+
+| Synthetic service | Completion from arrival | Gross window | Correct | Qualified | J per qualified answer |
+|---|---|---|---|---|---|
+| A | IDs 1–12 at 400 ms | 10 W × 12 s = 120 J | 12/12 | 12/12 | 10.00 |
+| B | IDs 1–9 at 400 ms, then 550, 650, 750 ms | 8 W × 12 s = 96 J | 12/12 | 9/12 | 10.67 |
+
+Watts describe a rate. Joules count energy. Each gross simulated window includes all gaps, late work and the final tail (600 ms for A, 250 ms for B). No idle baseline is subtracted. This fixture uses the public board record format with scripted power. It measures neither a board nor a whole system. The counter and 100 ms samples describe the same energy and are never added together.
+
+Against A, 96/120 − 1 = −20%. But (96/9)/(120/12) − 1 ≈ **+6.7%**. JQA depends on the workload and contract. It cannot measure intelligence in general or replace the cost of a complete task with retries.
+
+At 550 ms **only B request 10** becomes timely. B costs 96/10 = 9.60 JQA, **4% below A**. The [auditor](../tools/audit_useful_work.py) keeps the original verdict visible. This sensitivity check reuses observed events. A changed deadline cannot rescue a missed deployment requirement or predict how queues, retries or cancellations would change.
+
+### Try to break it
+
+Create a disposable copy with an extra byte. The second command must exit 1 with `REJECTED: fixture digest mismatch`. Keep the original file.
+
+~~~sh
+python -c "from pathlib import Path; Path('damaged.json').open('xb').write(Path('work.json').read_bytes()+b' ')"
+python -I tools/audit_useful_work.py damaged.json
+~~~
+
+The independent standard-library checker pins the exact bytes and reconstructs releases, tokens, deadlines, counts, counter difference, sample integral and JQA. A digest detects byte changes against a trusted checkout. It does not authenticate an instrument. [Mutation tests](../tests/test_useful_work_demo.py) also exercise the arithmetic without the pin. Omit `--check` on the drawing command to regenerate both SVGs.
+
 ## What the fixture demonstrates
 
 Each request asks for one digit. The virtual worker takes 300 ms to deliver it and 100 ms more to finish. Request 5 (zero based) deliberately emits a wrong digit. The simulated board draws a constant 10 W for 18 s. The gross energy numerator includes unsuccessful work and the final idle interval.
@@ -80,6 +115,8 @@ At 10 simulated watts, 2 seconds costs 20 J including the 100 ms gap and 700 ms 
 Both ratios use **one screened counter difference**. The power integral checks agreement and adds no extra joules. If the [meter summary conflicts with the counter](../tests/test_schedule.py), the verifier keeps the raw observation and answer scores but withholds eligible energy and JQA. [See when to withhold a comparison](research-progress.md#when-to-withhold-a-comparison).
 
 For comparable disjoint windows use `energybench.traffic.aggregate_jqa` on the entire prespecified group. Sum eligible joules and divide by total qualifications. A zero total count, missing quality, or an ineligible member makes this group result undefined. Never silently drop failed windows.
+
+Each input needs a common `domain`, finite nonnegative `eligible_j` and nonnegative integer `qualified`. Either numeric field may be null to withhold the result. An optional integer `offered` bounds qualifications. Invalid fields or energy overflow raise `ValueError` even in an incomplete group. A valid zero-qualified window still contributes its energy. Callers must establish compatible tasks, scopes, deadlines and nonoverlapping windows and check population limits when offered counts are absent.
 
 ![Synthetic idle and unsuccessful work in the numerator](figures/step-tail.svg)
 

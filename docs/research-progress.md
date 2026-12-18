@@ -6,8 +6,11 @@
 
 ### Evidence status · 17 December 2026
 
+This dated baseline also tracks explicitly marked unreleased additions. Use this table for the distinction between replay, observation and proposed research.
+
 | Evidence | What it supports |
 |---|---|
+| Unreleased CPU example | [Replay the 20% reversal](traffic.md#what-did-a-joule-buy) with the same observations under two deadlines. Both services are scripted. |
 | CPU replay | [Three synthetic controls](../README.md#run-the-cpu-benchmark) test service deadlines, energy accounting and task repair in the [v0.5.0 candidate](RELEASE-0.5.0.md). |
 | Historical hardware summaries | The [dated ledger](#public-claim-ledger) describes scoped observations. Replaying the examples adds no physical trials. |
 | Pending physical validation | Do the same quality and timing rules hold across accelerator backends under [scheduled traffic](traffic.md#scheduled-stepping)? |

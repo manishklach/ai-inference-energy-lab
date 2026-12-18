@@ -2,6 +2,10 @@
 
 This release candidate adds scheduled arrivals to the stepped engine and a complete coding-task replay. The demonstrations below are synthetic. No hardware efficiency claim follows from their values.
 
+## Unreleased changes for review
+
+The [synthetic deadline example](traffic.md#what-did-a-joule-buy) adds a pinned replay and a hypothetical deadline. Pooled JQA now rejects malformed values and overflow before returning an undefined result. The three candidate controls below keep their original contracts. These additions are outside published tags.
+
 ## Run from the repository root
 
 Use Python 3.10 or newer in a clean environment and a fresh output path.
