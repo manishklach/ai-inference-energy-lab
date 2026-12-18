@@ -12,7 +12,7 @@ Freeze the workload and deadlines. Record the execution trace alongside board te
 
 ## Run the CPU benchmark
 
-The [v0.5.0 candidate](docs/RELEASE-0.5.0.md) includes three separate **synthetic controls**. Their workloads and energy boundaries differ. These numbers cannot rank hardware.
+Run three **synthetic controls** in the [v0.5.0 candidate](docs/RELEASE-0.5.0.md). Each tests a different workload and energy boundary. Their scores cannot rank hardware.
 
 | Runnable example | Verified outcome | Simulated energy |
 |---|---|---|
@@ -41,7 +41,9 @@ Use fresh output paths each run. The serial demo freezes three bursts of three r
 | Energy | 180 simulated J ÷ 3 = **60 simulated J per qualified answer**. The 48 J idle tail is already included. |
 | Evidence | Independent replay succeeds even though the service fails. The original files remain in `trial/`. |
 
-Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.5.0 candidate](docs/RELEASE-0.5.0.md) · [v0.4.0 release notes](docs/RELEASE-0.4.0.md).
+> **[When can you compare results?](docs/research-progress.md#when-to-withhold-a-comparison)** Synthetic replays test the verifier. The [claim ledger](docs/research-progress.md#public-claim-ledger) limits what historical hardware summaries support. Proposed tests need independent physical validation.
+
+Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second machine, transfer the directory and run `python -I tools/audit_traffic.py trial` from a trusted checkout. [Individual CLI steps and pinned digest](docs/traffic.md) · [v0.4.0 release notes](docs/RELEASE-0.4.0.md).
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
