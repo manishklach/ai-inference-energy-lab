@@ -19,6 +19,8 @@ python -I tools/useful_work_demo.py
 
 **JQA** means joules per qualified answer. Count the whole window once. Late replies consume energy even when they add nothing to the qualified count. [Replay at 550 ms](docs/traffic.md#what-did-a-joule-buy) and only reply 10 changes. B now costs **4% less** per qualified answer. The original 500 ms result stands.
 
+**Can p95 pass while a request misses its deadline?** [Walk through a burst of requests](docs/traffic.md#when-the-queue-spends-the-deadline). See why timing starts at scheduled arrival, how a correct response can arrive late, and when to withhold an energy comparison.
+
 ## Run the CPU benchmark
 
 Run three **synthetic controls** in [v0.5.0](docs/RELEASE-0.5.0.md). Each tests a different workload and energy boundary. Their scores cannot rank hardware.

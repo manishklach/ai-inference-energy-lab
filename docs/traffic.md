@@ -122,6 +122,34 @@ Each input needs a common `domain`, finite nonnegative `eligible_j` and nonnegat
 
 The [coding example](../examples/coding) measures **joules per verified task (JQT)** across a separate synthetic boundary including tools, a failed test and repair. One verified task costs 8 JQT, including its nested 5 board J once. A device reading alone cannot establish that whole-task cost. Neither control reveals hidden reasoning.
 
+### When the queue spends the deadline
+
+The [scheduled replay](#scheduled-stepping) contains two requests due at the same instant. Run the demo and auditor above, then follow the second and third requests through the saved trace. All times below are **synthetic milliseconds**. The first four columns after the request number are timestamps measured from the start of the window.
+
+| Request | Due | Admitted | First token | Complete | Time to first token | Completion latency |
+|---|---:|---:|---:|---:|---:|---:|
+| Second | 100 | 200 | 500 | 600 | 400 | 500 |
+| Third | 100 | 200 | 800 | 900 | 700 | 800 |
+
+Both answers are correct. Only the second qualifies. The third spends 100 ms waiting for admission and another 600 ms waiting for its first token. Its 700 ms time to first token (TTFT) exceeds the 500 ms limit. Starting the clock at admission would hide the first 100 ms. The time after admission can include waiting behind other requests.
+
+To investigate a real burst, record scheduled arrival, queue admission, dispatch, first visible token and completion on a common clock. A long wait before dispatch might mean the previous batch was still running. Establishing an operating-system scheduling delay requires separate evidence about when the thread became runnable and when it ran. A queue timestamp alone cannot identify a GPU stall.
+
+#### Why report both p95 and misses?
+
+Consider a separate **synthetic** example. Of 20 correct replies, 19 deliver a first token in 300 ms and one takes 520 ms. All complete on time. Nearest-rank p95 selects the 19th sorted value, so p95 is 300 ms. A 500 ms p95 target passes while a requirement that every first token arrive within 500 ms fails. Report the maximum, the missed request count and the population alongside the percentile.
+
+#### What survives an interrupted run?
+
+| Evidence available | What a reviewer can conclude |
+|---|---|
+| Correct output and timestamps for one late request | That request missed the deadline. Keep the miss in the record. |
+| The worker stopped before later arrivals | Separate planned, due, started and returned counts. Label percentiles computed on returned requests only. |
+| An opening energy counter with no closing reading or valid alternative | Gross energy and JQA are unavailable. A missing endpoint cannot be treated as zero joules. |
+| Only one scheduling policy ran | Its trace may explain a failure. The effect of changing policy remains unknown. |
+
+For a new policy comparison, freeze arrivals, deadlines, output checks and the full energy window including idle time. Balance policy order and report isolated requests separately from bursts. Keep each service miss visible even if a separately designed diagnostic run continues to observe the other policy. [See how we classify the evidence](research-progress.md#burst-traffic-and-first-token-deadlines).
+
 ### Migration and physical limits
 
 - Existing qwen-burst and harness.measure calls default to a burst, even if an offset was stored. Opt in with scheduled=True. Request.arrival_time is a nonnegative offset in seconds on one host monotonic clock. In the CLI use --arrivals-ms 0,100,100,1000 for four prompts or --spacing-ms 100 for fixed spacing. Adding --seed 42 generates inclusive uniform integer gaps from zero to twice that spacing. Freeze the realized offsets before comparisons.
