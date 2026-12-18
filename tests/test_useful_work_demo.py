@@ -66,6 +66,10 @@ class UsefulWork(unittest.TestCase):
                 subprocess.run(cmd + [path], capture_output=True).returncode, 0
             )
             verify(path)
+            subprocess.run(
+                [sys.executable, "-I", "tools/draw_useful_work.py", path, "--check"],
+                check=True,
+            )
             path.write_bytes(path.read_bytes() + b" ")
             with self.assertRaisesRegex(ValueError, "digest"):
                 verify(path)
