@@ -8,6 +8,8 @@ Freeze the workload and deadlines. Record the execution trace alongside board te
 
 [Run the CPU benchmark](#run-the-cpu-benchmark) · [Verify a result](docs/traffic.md) · [Try Memory Intelligence v0.4.0](#memory-intelligence) · [Where we fit](#where-we-fit-in-the-ai-benchmark-ecosystem) · [Public claim ledger](docs/research-progress.md#public-claim-ledger)
 
+**Can monitoring change the score?** [Track the instrumentation study](docs/research-progress.md#does-monitoring-change-the-score) and see how a deadline crossing can change joules per qualified answer even when every answer is correct.
+
 ![Four layers from task definition through inference traces to EnergyEval qualification and verification. Benchmark adapters are proposed and EnergyPilot optimization is future work.](docs/figures/benchmark-energy-stack.svg)
 
 ## Run the CPU benchmark
@@ -164,8 +166,6 @@ Throughput counts tokens even when the answer is wrong. **Joules per qualified a
 A valid record can document a failing service. The independent checker can reconstruct the result without trusting a dashboard. Replaying the same bytes cannot establish physical accuracy or replicate an experiment on another board.
 
 ## Research at a Glance
-
-**[Does measuring power change inference latency?](docs/research-progress.md#does-measuring-power-change-inference-latency)** Every scored answer in our H200 study met its deadline. We explain why we still withheld the comparison and how a monitoring thread that wakes without reading power could help isolate the cause.
 
 | Evidence | What it covers |
 |---|---|

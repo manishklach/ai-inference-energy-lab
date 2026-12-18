@@ -31,6 +31,41 @@ Power polling can compete with request handling for CPU time. To test for interf
 
 A shift comparable to A/A variation or one that follows position makes attribution uncertain. Neither unchanged repeats nor reversed order alone proves a cause. The [claim ledger](#public-claim-ledger) describes separate H200 phase and MI300X drafting studies. They answer different questions and cannot rank the two devices.
 
+### Does monitoring change the score?
+
+**Progress · 18 December 2026.** The [public CPU fixture](../examples/traffic) lets readers verify how deadlines affect qualification. The effect of monitoring on physical inference remains an open question. This entry adds no physical measurement to the public claim ledger.
+
+**Synthetic example.** Four answers are correct, the first-token deadline is 500 ms inclusive, and all other requirements pass. Hold gross eligible energy at 100 J to isolate the denominator.
+
+| Illustrative first-token times (ms) | Timely and correct | Gross J per qualified answer |
+|---|---:|---:|
+| 410, 450, 480, 499 | 4 of 4 | 100 / 4 = 25.00 |
+| 410, 450, 480, 501 | 3 of 4 | 100 / 3 ≈ 33.33 |
+
+A 2 ms change in one request raises the ratio by a third. The example does not establish why latency changed. Preserve the late verdict. If the comparison fails its prespecified controls, withhold the ranking even when the individual scores can be calculated.
+
+| Research step | Status | Evidence needed to advance |
+|---|---|---|
+| Check request accounting | Runnable on CPU | [Replay the public fixture](#when-to-withhold-a-comparison) and inspect correct but late answers. |
+| Separate timer wakeups from sensor access | Proposed | Compare a baseline, a thread waking on the same cadence without a sensor call, and a thread reading power. Repeat unchanged controls and vary execution order. |
+| Recommend a monitoring configuration | Open | Reproduce the effect on an independent placement with comparable quality, deadlines, energy boundaries and measurement coverage. |
+
+For the proposed test, keep energy endpoints common to all arms. Compare wake-only against baseline to estimate the cost of activating the thread. Compare polling against wake-only to estimate the additional effect of sensor access. Record scheduler waits, host dispatch and GPU stream timings. These clocks overlap, so adding their durations would double-count work. Report missing observations, order effects and stopped trials before interpreting an apparent improvement.
+
+### Reading an overlap in a trace
+
+Suppose a power query overlaps a token step and the inference thread records a voluntary context switch during that step. The monitor may have disturbed inference. The thread may also have been waiting already, giving the monitor time to run. Longer steps have more opportunity to overlap a periodic query. A switch count alone cannot distinguish these explanations.
+
+| If the proposed experiment shows… | What to investigate next |
+|---|---|
+| Wake-only and polling both slow completion by similar amounts relative to baseline | Thread scheduling and coordination. Check wake times and host launch gaps. |
+| Only real power queries consistently slow completion | The sensor call path. Preserve the same thread implementation and bookkeeping when comparing the two arms. |
+| The direction changes with run order, or the difference resembles unchanged repeats | Repeat on another placement and withhold the recommendation. |
+
+A late meter check **after** the last answer can invalidate measurement coverage. It cannot have delayed an answer already delivered. Keep the answer verdict and the meter verdict separate.
+
+For a burst workload, report time from the first scheduled request to the last answer alongside the full energy window. The remaining service time counts toward gross energy. Its duration alone establishes neither GPU utilization nor recoverable savings.
+
 **v0.4.0** · [Reproduce a synthetic ranking reversal](playbook/agents.md#cache-lab). A change in the number of timely answers can reverse a comparison based on gross energy. The 540 scenarios are arithmetic controls and add zero physical experiments to the inventory.
 
 - **Public software.** [Run all three controls](../README.md#run-the-cpu-benchmark). The serial fixture above uses simulated power throughout.
@@ -38,32 +73,6 @@ A shift comparable to A/A variation or one that follows position makes attributi
 - **Audited selection.** The table counts records under one inclusion rule. It cannot supply program-wide counts of protocols, distinct physical boards, qualified answers, failed requests, calibrated measurements or independently replicated findings. A CPU replay adds no hardware observations.
 
 For planned coverage, see the [Workload Atlas](research-roadmap.md#workload-atlas). Its scenarios add no observations to the counts below.
-
-## Does measuring power change inference latency?
-
-**18 December 2026 · H200 research update · Comparison withheld**
-
-Every scored answer in a recent H200 study was correct and on time. We still withheld the performance comparison. When we added periodic GPU power reads, some runs got faster and others got slower. A final pair exceeded the latency stability limit, and the study stopped before the last unchanged control.
-
-**What the trace revealed.** Power reads overlapped some token-generation steps in which the inference thread voluntarily gave up the CPU. That leaves two plausible explanations. Waking the monitoring thread could disturb inference, or a pause in inference could give the monitor time to run. A longer step also gives a periodic read more time to overlap it. The trace alone cannot tell us which came first.
-
-**Why the timing boundary matters.** An earlier experiment saw a slow energy-counter read after the answers had finished. That read can invalidate a meter check. It cannot explain a delay in an answer already delivered. We did not see the same long read in the follow-up, which also changed how we timed the call. Its cause remains open.
-
-### The next control
-
-To find out what a profiler costs, we propose changing one thing at a time. Keep the requests, deadlines, energy boundaries and scheduling policy fixed. Randomize the order and repeat the unchanged baseline to measure drift.
-
-| Configuration | Question it answers |
-|---|---|
-| No periodic monitoring thread | How much does latency vary by itself? |
-| A thread wakes on schedule and records a timestamp | What does waking and coordinating the thread cost? |
-| The same thread also queries GPU power | What does the power query add beyond waking the thread? |
-
-For a short burst, also report how long the requests took and how long the service remained available afterward. Gross energy includes both. A long quiet interval tells us when the answers finished. It cannot tell us how much energy a different serving policy would save.
-
-**Implication for EnergyPilot.** Before recommending a sampling frequency, a profiler should show that its own overhead is small enough for the workload and the decision being made. That remains a research goal.
-
-This is a qualitative summary from one follow-up placement. The underlying traces are private. Reanalyzing the trace adds no hardware trial. The [public replay](../README.md#run-the-cpu-benchmark) demonstrates the verification method with synthetic inputs. See [when to withhold a comparison](#when-to-withhold-a-comparison) and the [research roadmap](research-roadmap.md).
 
 ## Public claim ledger
 
@@ -73,7 +82,6 @@ The check column records the review of each linked historical source at [57db015
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check |
 |---|---|---|---|---|
-| H200 monitoring overhead · latency moved in both directions | [Power polling update](#does-measuring-power-change-inference-latency). Public narrative only. | One follow-up placement. No causal attribution, savings estimate or sampling recommendation. | Qualitative summary only | 18 Dec 2026 · scope review |
 | v0.4.0 synthetic cache lab · three slots qualify 3/4 with retention and 4/4 with rebuild. Four slots qualify 4/4 for both | [Walkthrough](playbook/agents.md#cache-lab) and [tests](../tests/test_memory.py) | Correctness assumed. Costs and slots are illustrative. No hardware or production ranking. | Public simulation | 17 Dec 2026 - CPU replay |
 | CPU burst fixture · 3 of 9 qualify, 5 late only, 1 wrong and late. 180 / 3 = 60 simulated J per qualified answer | [Replay inputs](../examples/traffic) and [independent checker](../tools/audit_traffic.py) | One simulated window including 48 J of idle tail. Service fails even when replay passes. | Public synthetic files | 17 Dec 2026 - CPU replay |
 | Scheduled RTX protocols · 500 ms first token, 1,000 ms completion, nine 18 s windows, 10% internal agreement gate. Optional 4 s guard outside scoring. | [Frozen plan](rtx-public-01.md) and [guard](rtx-public-03.md). Inspect the rules and code. | Design constants only. The guard cannot rescue a failed window. | Public protocols only | 17 Dec 2026 - public text only |
