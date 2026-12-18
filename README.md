@@ -165,6 +165,8 @@ A valid record can document a failing service. The independent checker can recon
 
 ## Research at a Glance
 
+**[Does measuring power change inference latency?](docs/research-progress.md#does-measuring-power-change-inference-latency)** Every scored answer in our H200 study met its deadline. We explain why we still withheld the comparison and how a monitoring thread that wakes without reading power could help isolate the cause.
+
 | Evidence | What it covers |
 |---|---|
 | Historical research | RTX 3090, H200, B300 and MI300X studies of startup, serving, memory and failures. There is no verified lifetime total here. |
