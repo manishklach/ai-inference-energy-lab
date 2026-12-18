@@ -1,6 +1,8 @@
 # Reproduce the public traffic benchmark
 
-**After v0.3.0, in review.** The [walkthrough](../tools/demo.py) displays the frozen arrivals, expected token format and both deadlines. Run `python -I tools/demo.py trial` after installation. The independent audit now checks service and correctness verdicts, accounting, simulation scope and the idle integral. Its JSON output and the published pin are unchanged. A passing audit means the record describes the fixture faithfully, even when the service failed. For physical evidence see the [disclosure review](physical-review.md).
+[v0.4.0](https://github.com/manishklach/ai-inference-energy-lab/releases/tag/v0.4.0) is the published release. These instructions cover the [v0.5.0 candidate](RELEASE-0.5.0.md) on `main` ([package version 0.5.0rc1](../pyproject.toml)).
+
+Run `python -I tools/demo.py trial` after installation. The [walkthrough](../tools/demo.py) shows frozen arrivals, token format and deadlines. The independent audit checks correctness, service, request accounting, simulation scope and the idle integral. It can confirm a service failure faithfully. See the [physical evidence review](physical-review.md).
 
 Use the repository root on Python 3.10 or later. The fixture requires no model download, vendor library, GPU or network after installation. Choose new paths on every run. The CLI writes the SHA-256 of the workload and then the manifest to stdout.
 
@@ -16,7 +18,7 @@ For an independent check on a second machine, copy the bundle and obtain [audit_
 
 ## What the fixture demonstrates
 
-Each request asks for one digit. The virtual worker takes 300 ms to deliver it and 100 ms more to finish. Request 5 (zero based) deliberately emits a wrong digit. The simulated board draws a constant 10 W for 18 s. The gross denominator includes unsuccessful work and the final idle interval.
+Each request asks for one digit. The virtual worker takes 300 ms to deliver it and 100 ms more to finish. Request 5 (zero based) deliberately emits a wrong digit. The simulated board draws a constant 10 W for 18 s. The gross energy numerator includes unsuccessful work and the final idle interval.
 
 |Schedule|Release rule|Qualified / 9|Synthetic J per qualified answer|
 |---|---|---:|---:|
@@ -73,11 +75,15 @@ Four synthetic sums of 3 + 4 arrive at 0, 100, 100 and 1,000 ms. The first step 
 
 ![Synthetic answer checks and a separate energy screen](figures/step-gates.svg)
 
-At 10 simulated watts, 2 seconds costs 20 J including the 100 ms gap and 700 ms final tail. Divide by four completed answers for 5 J/completion, or two qualified answers for 10 JQA. A rejected observation keeps the scores but withholds JQA. For comparable disjoint windows use energybench.traffic.aggregate_jqa on the entire prespecified group. Sum eligible joules and divide by total qualifications. A zero total count, missing quality, or an ineligible member makes this group result undefined. Never silently drop failed windows or add the power integral to the counter.
+At 10 simulated watts, 2 seconds costs 20 J including the 100 ms gap and 700 ms final tail. Divide by four completed answers for 5 J/completion, or two qualified answers for 10 JQA.
+
+Both ratios use **one screened counter difference**. The power integral checks agreement and adds no extra joules. If the [meter summary conflicts with the counter](../tests/test_schedule.py), the verifier keeps the raw observation and answer scores but withholds eligible energy and JQA. [See when to withhold a comparison](research-progress.md#when-to-withhold-a-comparison).
+
+For comparable disjoint windows use `energybench.traffic.aggregate_jqa` on the entire prespecified group. Sum eligible joules and divide by total qualifications. A zero total count, missing quality, or an ineligible member makes this group result undefined. Never silently drop failed windows.
 
 ![Synthetic idle and unsuccessful work in the numerator](figures/step-tail.svg)
 
-The [coding example](../examples/coding) uses a separate synthetic whole-task boundary including tools, a failed test and repair. One qualified task costs 8 JQT, including its nested 5 board J. A device reading alone cannot establish that whole-task cost. Neither control reveals hidden reasoning.
+The [coding example](../examples/coding) measures **joules per verified task (JQT)** across a separate synthetic boundary including tools, a failed test and repair. One verified task costs 8 JQT, including its nested 5 board J once. A device reading alone cannot establish that whole-task cost. Neither control reveals hidden reasoning.
 
 ### Migration and physical limits
 
