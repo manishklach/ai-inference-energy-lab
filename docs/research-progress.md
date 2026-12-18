@@ -4,6 +4,14 @@
 
 ## What can you verify?
 
+### Burst traffic and first-token deadlines
+
+**18 December 2026 · Methods update.** Our scheduling investigation reached a physical first-token deadline miss during a serial control. The returned answer was correct and completed within its end-to-end deadline. Earlier work occupied nearly all the time available before dispatch. The run stopped before a complete energy measurement or a matched comparison. We cannot say whether batching would have recovered that request or saved energy.
+
+The [public queue walkthrough](traffic.md#when-the-queue-spends-the-deadline) uses scripted events to explain the analysis. Its numbers are synthetic. The physical observation is a qualitative research update only. The underlying trace is private and the public demo cannot independently verify it.
+
+The next question is whether a policy can help requests arriving together without delaying isolated ones. A useful comparison must record first-token misses even when p95 passes, match the offered work and preserve the same energy boundary across policies.
+
 ### Evidence status · 17 December 2026
 
 The v0.5.0 example extends this dated baseline with a synthetic replay. Use this table for the distinction between replay, observation and proposed research.

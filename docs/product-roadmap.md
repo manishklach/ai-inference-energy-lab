@@ -16,7 +16,7 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 |---|---|---|
 | Application builders | How much energy does a verified task cost after repairs and retries? | [Coding example](../examples/coding) counts a repair. Check every attempt and avoid counting nested board intervals twice. |
 | Model researchers | Does a smaller model still qualify on the same held-out task and deadline? | [Exact outputs](traffic.md) exercise the oracle. A real comparison needs held-out tasks, numerical checks and independent review of false accepts. |
-| Systems engineers | Does batching deliver more timely answers under the same arrival trace? | [Scheduled stepping](traffic.md#scheduled-stepping) exposes deadlines. Test matched arrivals, idle tails, thermal stability and retry accounting before any shadow trial. |
+| Systems engineers | Does batching deliver more timely answers under the same arrival trace? | [Trace a deadline miss](traffic.md#when-the-queue-spends-the-deadline). Compare bursts and isolated arrivals under both policies. Keep missed deadlines, idle tails, thermal conditions and retries visible before any shadow trial. |
 | Accelerator designers | Which boundaries and time resolutions support a defensible comparison? | Inspect [kernel overlap](kernel.md) and [sensor availability](gpu-dvfs-observatory.md). Direct phase markers, profiler controls, independent calibration and replication remain necessary for attribution. |
 
 Withhold a comparison if evidence is missing, scopes differ or no work qualifies. A future EnergyPilot could learn from replayable alternatives only after validating rights, action coverage and held-out performance. Test recommendations in shadow mode against fixed policies before considering an intervention.
