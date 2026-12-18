@@ -8,6 +8,8 @@ Freeze the workload and deadlines. Record the execution trace alongside board te
 
 [Run the CPU benchmark](#run-the-cpu-benchmark) · [Verify a result](docs/traffic.md) · [Try Memory Intelligence v0.4.0](#memory-intelligence) · [Where we fit](#where-we-fit-in-the-ai-benchmark-ecosystem) · [Public claim ledger](docs/research-progress.md#public-claim-ledger)
 
+**Can monitoring change the score?** [Track the instrumentation study](docs/research-progress.md#does-monitoring-change-the-score) and see how a deadline crossing can change joules per qualified answer even when every answer is correct.
+
 ![Four layers from task definition through inference traces to EnergyEval qualification and verification. Benchmark adapters are proposed and EnergyPilot optimization is future work.](docs/figures/benchmark-energy-stack.svg)
 
 ## Run the CPU benchmark

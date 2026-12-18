@@ -31,6 +31,27 @@ Power polling can compete with request handling for CPU time. To test for interf
 
 A shift comparable to A/A variation or one that follows position makes attribution uncertain. Neither unchanged repeats nor reversed order alone proves a cause. The [claim ledger](#public-claim-ledger) describes separate H200 phase and MI300X drafting studies. They answer different questions and cannot rank the two devices.
 
+### Does monitoring change the score?
+
+**Progress · 18 December 2026.** The [public CPU fixture](../examples/traffic) lets readers verify how deadlines affect qualification. The effect of monitoring on physical inference remains an open question. This entry adds no physical measurement to the public claim ledger.
+
+**Synthetic example.** Four answers are correct, the first-token deadline is 500 ms inclusive, and all other requirements pass. Hold gross eligible energy at 100 J to isolate the denominator.
+
+| Illustrative first-token times (ms) | Timely and correct | Gross J per qualified answer |
+|---|---:|---:|
+| 410, 450, 480, 499 | 4 of 4 | 100 / 4 = 25.00 |
+| 410, 450, 480, 501 | 3 of 4 | 100 / 3 ≈ 33.33 |
+
+A 2 ms change in one request raises the ratio by a third. The example does not establish why latency changed. Preserve the late verdict. If the comparison fails its prespecified controls, withhold the ranking even when the individual scores can be calculated.
+
+| Research step | Status | Evidence needed to advance |
+|---|---|---|
+| Check request accounting | Runnable on CPU | [Replay the public fixture](#when-to-withhold-a-comparison) and inspect correct but late answers. |
+| Separate timer wakeups from sensor access | Proposed | Compare a baseline, a thread waking on the same cadence without a sensor call, and a thread reading power. Repeat unchanged controls and vary execution order. |
+| Recommend a monitoring configuration | Open | Reproduce the effect on an independent placement with comparable quality, deadlines, energy boundaries and measurement coverage. |
+
+For the proposed test, keep energy endpoints common to all arms. Compare wake-only against baseline to estimate the cost of activating the thread. Compare polling against wake-only to estimate the additional effect of sensor access. Record scheduler waits, host dispatch and GPU stream timings. These clocks overlap, so adding their durations would double-count work. Report missing observations, order effects and stopped trials before interpreting an apparent improvement.
+
 **v0.4.0** · [Reproduce a synthetic ranking reversal](playbook/agents.md#cache-lab). A change in the number of timely answers can reverse a comparison based on gross energy. The 540 scenarios are arithmetic controls and add zero physical experiments to the inventory.
 
 - **Public software.** [Run all three controls](../README.md#run-the-cpu-benchmark). The serial fixture above uses simulated power throughout.
