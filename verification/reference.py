@@ -41,7 +41,13 @@ def invalid(_):
     raise ValueError("FORMAT")
 
 
-def decode(raw):
+def decode(raw, maximum=MAX):
+    def unsigned(s):
+        require(len(s) <= len(str(maximum)) and not s.startswith("-"))
+        n = int(s)
+        require(n <= maximum)
+        return n
+
     require(len(raw) <= LIMIT, "SIZE")
     try:
         return json.loads(
@@ -49,9 +55,7 @@ def decode(raw):
             object_pairs_hook=unique,
             parse_constant=invalid,
             parse_float=invalid,
-            parse_int=lambda s: (
-                number(int(s)) if len(s) <= 10 and s[0] != "-" else invalid(s)
-            ),
+            parse_int=unsigned,
         )
     except (UnicodeError, json.JSONDecodeError, RecursionError):
         raise ValueError("FORMAT") from None
@@ -196,38 +200,43 @@ def combine(op, ws, reports):
     )
 
 
-def audit(raw, pin):
+def evaluate(data):
+    fields(data, "profile op windows")
+    require(data["profile"] == PROFILE, "PROFILE")
+    ws, op = data["windows"], data["op"]
+    require(
+        type(ws) is list
+        and (
+            (op == "single" and len(ws) == 1)
+            or (op == "compare" and len(ws) == 2)
+            or (op == "pool" and 2 <= len(ws) <= 32)
+        )
+    )
+    reports = [window(w) for w in ws]
+    decision, pool = combine(op, ws, reports)
+    return dict(profile=PROFILE, decision=decision, windows=reports, pool=pool)
+
+
+def pinned(raw, pin, version, maximum, reader):
     digest = hashlib.sha256(raw).hexdigest()
     base = dict(
-        verifier=VERSION,
+        verifier=version,
         expected=pin,
         observed=digest,
         integrity="MATCH" if digest == pin else "FAIL",
     )
     try:
         require(pin == digest, "PIN")
-        data = decode(raw)
-        fields(data, "profile op windows")
-        require(data["profile"] == PROFILE, "PROFILE")
-        ws, op = data["windows"], data["op"]
-        require(
-            type(ws) is list
-            and (
-                (op == "single" and len(ws) == 1)
-                or (op == "compare" and len(ws) == 2)
-                or (op == "pool" and 2 <= len(ws) <= 32)
-            )
-        )
-        reports = [window(w) for w in ws]
-        decision, pool = combine(op, ws, reports)
-        return dict(
-            **base, profile=PROFILE, decision=decision, windows=reports, pool=pool
-        )
+        return dict(**base, **reader(decode(raw, maximum)))
     except ValueError as exc:
         return dict(**base, error=str(exc))
 
 
-if __name__ == "__main__":
+def audit(raw, pin):
+    return pinned(raw, pin, VERSION, MAX, evaluate)
+
+
+def main(reader):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file", type=Path)
     p.add_argument(
@@ -242,6 +251,10 @@ if __name__ == "__main__":
         require(len(data) <= LIMIT, "SIZE")
     except (OSError, ValueError) as exc:
         p.error(str(exc))
-    result = audit(data, args.pin)
+    result = reader(data, args.pin)
     print(json.dumps(result, sort_keys=True))
     raise SystemExit(int("error" in result))
+
+
+if __name__ == "__main__":
+    main(audit)
