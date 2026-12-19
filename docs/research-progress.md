@@ -12,6 +12,20 @@ The [public queue walkthrough](traffic.md#when-the-queue-spends-the-deadline) us
 
 The next question is whether a policy can help requests arriving together without delaying isolated ones. A useful comparison must record first-token misses even when p95 passes, match the offered work and preserve the same energy boundary across policies.
 
+### Offered load
+
+**Research question.** Does useful work per joule rise with offered load before deadlines begin to fail? Freeze quality and arrival patterns, then compare policies at each density using matched windows and held-out bursts. Include isolated requests. Report gross joules, qualified count, queue expirations and first-token and completion misses separately. If the ratio improves solely because more answers qualify, report that explicitly. A replay with relaxed deadlines tests sensitivity only.
+
+### Evidence behind the draft
+
+| Claim class | Inspectable source | Limit |
+|---|---|---|
+| Reproducible synthetic | [Reversal and changed service rule](../verification/README.md#challenge-a-claim) · [figure generator](../tools/draw_useful_work.py) | Scripted response times and power |
+| Experimental implementation | [Reference](../verification/reference.py) · [expected reports](../verification/expected.json) | One narrow profile |
+| Formal result | [Model, witnesses and gaps](../verification/MODEL.md) | Accounting implications only |
+| Previously published physical summary | [Claim ledger](#public-claim-ledger) | Underlying recordings unavailable for public replay |
+| Research question | [From applications to silicon](product-roadmap.md#decisions-the-roadmap-should-support) | No learned controller claim |
+
 ### Evidence status · 17 December 2026
 
 The v0.5.0 example extends this dated baseline with a synthetic replay. Use this table for the distinction between replay, observation and proposed research.
@@ -154,13 +168,15 @@ The summaries for the H200 series do not enumerate independent replicate counts,
 
 Would spacing identical work cost less? In the [RTX 3090 traffic series](../README.md#findings-from-gpu-inference-lab), three 18-second windows per schedule included the idle tail. Spacing increased median board joules per completed answer by 9.1% over back-to-back work. Burst followers waited a median 612 ms to first token. Compare nine requests within each window, then compare windows. One board cannot establish a fleet policy. [Replay the schedules](traffic.md) with simulated work.
 
+Idle time and operating-state changes can both shift gross totals. Repeat randomized schedule pairs at matched starting states on independent boards before attributing the difference.
+
 ### Token equivalence
 
-Does parallel verification preserve greedy decoding? In the [MI300X code and prose series](../README.md#findings-from-gpu-inference-lab), closely ranked alternatives changed order. Checking positions serially restored all target tokens on those prompts. Repeating two prompts tests repeatability, not broad model quality. A [prefix cache](publications/prefix-caching.md) needs its own exactness test against an uncached control including finish reasons. Prime separately.
+Does parallel verification preserve greedy decoding? In the [MI300X code and prose series](../README.md#findings-from-gpu-inference-lab), closely ranked alternatives changed order. Checking positions serially restored all target tokens on those prompts. Repeating two prompts tests repeatability, not broad model quality. A [prefix cache](publications/prefix-caching.md) needs its own exactness test against an uncached control including finish reasons. Prime separately. Compare serial and parallel verification on held-out prompts with fixed precision to separate numerical sensitivity from prompt selection.
 
 ### Phase boundaries
 
-**ENERGY-07.** Can we isolate prompt and decode work? On one H200, repeated Qwen prefills processed the entire prompt. Each repeated decode rewrote the same next cache position. Separate gross board-counter windows and sampled-power checks covered ordinary and instrumented runs in both orders. The prompt required more board joules per operation than a single step. Report the two denominators separately. A growing context changes the work, and board sensors share a measurement domain. This descriptive comparison supplies neither whole-system energy nor independent calibration. [Board measurement guide](publications/board-energy.md).
+**ENERGY-07.** Can we isolate prompt and decode work? On one H200, repeated Qwen prefills processed the entire prompt. Each repeated decode rewrote the same next cache position. Separate gross board-counter windows and sampled-power checks covered ordinary and instrumented runs in both orders. The prompt required more board joules per operation than a single step. Report the two denominators separately. A growing context changes the work, and board sensors share a measurement domain. This descriptive comparison supplies neither whole-system energy nor independent calibration. Test growing cache depth separately from repeated fixed-depth steps. [Board measurement guide](publications/board-energy.md).
 
 ### Memory placement
 
@@ -168,7 +184,7 @@ Does parallel verification preserve greedy decoding? In the [MI300X code and pro
 
 ### An incomplete comparison
 
-**ENERGY-06.** Could we estimate instrumentation overhead after a diagnostic stall? A gap during quiet admission left a prefill arm unpaired. The power stream alone could not establish operating-state coverage. The archive retains the failed admission, partial windows, raw call timings and signed receipts. Offline analysis can reconstruct the stop but cannot establish its hardware cause. ENERGY-07 used a separate prospective protocol with shorter arms and separate monitoring. Completion does not isolate which change mattered. The original verdict stays **incomplete**. [Run the synthetic failure audit](gpu-failure-intelligence.md) to see why unknown energy must remain unknown.
+**ENERGY-06.** Could we estimate instrumentation overhead after a diagnostic stall? A gap during quiet admission left a prefill arm unpaired. The power stream alone could not establish operating-state coverage. The archive retains the failed admission, partial windows, raw call timings and signed receipts. Offline analysis can reconstruct the stop but cannot establish its hardware cause. ENERGY-07 used a separate prospective protocol with shorter arms and separate monitoring. Completion does not isolate which change mattered. The original verdict stays **incomplete**. Vary only monitoring in a matched repeat to separate observer stalls from changes in arm duration. [Run the synthetic failure audit](gpu-failure-intelligence.md) to see why unknown energy must remain unknown.
 
 ## Methods review, December 2026
 

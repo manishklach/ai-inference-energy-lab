@@ -1,0 +1,620 @@
+{
+  "boundary": {
+    "verifier": "reference/1",
+    "expected": "08cb4c6d80594f25ba3792edfba34cf7a3dae639c779870baab57d634ee042e4",
+    "observed": "08cb4c6d80594f25ba3792edfba34cf7a3dae639c779870baab57d634ee042e4",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": [
+          1,
+          1
+        ],
+        "reason": "OK"
+      }
+    ],
+    "pool": null
+  },
+  "late": {
+    "verifier": "reference/1",
+    "expected": "e5c19e3343ce68321f986b6fae6f031411d0afe9225cb0593822efd4fce70839",
+    "observed": "e5c19e3343ce68321f986b6fae6f031411d0afe9225cb0593822efd4fce70839",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 0,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "ZERO"
+      }
+    ],
+    "pool": null
+  },
+  "tamper": {
+    "verifier": "reference/1",
+    "expected": "08cb4c6d80594f25ba3792edfba34cf7a3dae639c779870baab57d634ee042e4",
+    "observed": "e5c19e3343ce68321f986b6fae6f031411d0afe9225cb0593822efd4fce70839",
+    "integrity": "FAIL",
+    "error": "PIN"
+  },
+  "missing": {
+    "verifier": "reference/1",
+    "expected": "1582fd07b815a291fa06e8586876451a3b9a60440b4780b26e0503c09877fdf5",
+    "observed": "1582fd07b815a291fa06e8586876451a3b9a60440b4780b26e0503c09877fdf5",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 0,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "MISSING",
+        "gross_mj": null,
+        "jqa": null,
+        "reason": "MISSING"
+      }
+    ],
+    "pool": null
+  },
+  "slow-first": {
+    "verifier": "reference/1",
+    "expected": "efe68bae423748d38f6df55be730935a4d78fb15aaf3105f2e001a5b57bc8027",
+    "observed": "efe68bae423748d38f6df55be730935a4d78fb15aaf3105f2e001a5b57bc8027",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 0,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "ZERO"
+      }
+    ],
+    "pool": null
+  },
+  "reversed": {
+    "verifier": "reference/1",
+    "expected": "96e63cf67733dc3e64a7831b6674744a9c5520db0f480e796625e3ab9a026a94",
+    "observed": "96e63cf67733dc3e64a7831b6674744a9c5520db0f480e796625e3ab9a026a94",
+    "integrity": "MATCH",
+    "error": "TIME"
+  },
+  "unserved": {
+    "verifier": "reference/1",
+    "expected": "b5561e3c69badec716580e6ed976bb06ae9b89fa338ada3645f25b20a73c0887",
+    "observed": "b5561e3c69badec716580e6ed976bb06ae9b89fa338ada3645f25b20a73c0887",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 0,
+        "dispatched": 0,
+        "correct": 0,
+        "timely": 0,
+        "qualified": 0,
+        "unserved": 1,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "ZERO"
+      }
+    ],
+    "pool": null
+  },
+  "canceled": {
+    "verifier": "reference/1",
+    "expected": "d545bc908e81bd3ef72350572d72ffba7a856c685df3f2065957094850b7c9d6",
+    "observed": "d545bc908e81bd3ef72350572d72ffba7a856c685df3f2065957094850b7c9d6",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 0,
+        "dispatched": 0,
+        "correct": 0,
+        "timely": 0,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 1,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "ZERO"
+      }
+    ],
+    "pool": null
+  },
+  "lost-id": {
+    "verifier": "reference/1",
+    "expected": "59536b826a305a5792adf98f65b6b5c649a3d5b2879cfff8c1ec147e4df3e4ac",
+    "observed": "59536b826a305a5792adf98f65b6b5c649a3d5b2879cfff8c1ec147e4df3e4ac",
+    "integrity": "MATCH",
+    "error": "ROSTER"
+  },
+  "partial": {
+    "verifier": "reference/1",
+    "expected": "23f21cd5cbfac28b731ca254196da3cdeb68a7f0a6025ecfbea6137fe67e76d8",
+    "observed": "23f21cd5cbfac28b731ca254196da3cdeb68a7f0a6025ecfbea6137fe67e76d8",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 2,
+        "unobserved": 1,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "PARTIAL",
+        "service": "UNKNOWN",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "PARTIAL"
+      }
+    ],
+    "pool": null
+  },
+  "unseen": {
+    "verifier": "reference/1",
+    "expected": "3d8d556e67e24dbe3d770ccb94ba73b5d9d2c8f6debbe985a8f039b451230512",
+    "observed": "3d8d556e67e24dbe3d770ccb94ba73b5d9d2c8f6debbe985a8f039b451230512",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": [
+          1,
+          1
+        ],
+        "reason": "OK"
+      }
+    ],
+    "pool": null
+  },
+  "false-summary": {
+    "verifier": "reference/1",
+    "expected": "dd431d96bf0e66d5a95e41a19cfb33613dbdcffc481d2e42938861bc7e76de4a",
+    "observed": "dd431d96bf0e66d5a95e41a19cfb33613dbdcffc481d2e42938861bc7e76de4a",
+    "integrity": "MATCH",
+    "error": "SUMMARY"
+  },
+  "duplicate-charge": {
+    "verifier": "reference/1",
+    "expected": "2aea8b38e58a2d53e6ebae1ceb24e653a90b729ea9d7a7590c4dc809f1947f17",
+    "observed": "2aea8b38e58a2d53e6ebae1ceb24e653a90b729ea9d7a7590c4dc809f1947f17",
+    "integrity": "MATCH",
+    "error": "COVERAGE"
+  },
+  "wrong": {
+    "verifier": "reference/1",
+    "expected": "1c3b42d77b680ed3c14864555b469916a0788917417e3a5dc431769f45b45d43",
+    "observed": "1c3b42d77b680ed3c14864555b469916a0788917417e3a5dc431769f45b45d43",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 0,
+        "timely": 1,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "ZERO"
+      }
+    ],
+    "pool": null
+  },
+  "zero-exact": {
+    "verifier": "reference/1",
+    "expected": "f26c749482aa0b9cebc1ead7a84721193d207477469688e54e6a7dd409fa4a8b",
+    "observed": "f26c749482aa0b9cebc1ead7a84721193d207477469688e54e6a7dd409fa4a8b",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "UNASSESSED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 0,
+        "jqa": [
+          0,
+          1
+        ],
+        "reason": "OK"
+      }
+    ],
+    "pool": null
+  },
+  "matched": {
+    "verifier": "reference/1",
+    "expected": "4fb1a83d788c4bb32d8fe012dd2b81f44b10e3ddbb143016b714e995f2a70369",
+    "observed": "4fb1a83d788c4bb32d8fe012dd2b81f44b10e3ddbb143016b714e995f2a70369",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "MATCHED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": [
+          1,
+          1
+        ],
+        "reason": "OK"
+      },
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": [
+          1,
+          1
+        ],
+        "reason": "OK"
+      }
+    ],
+    "pool": null
+  },
+  "drift": {
+    "verifier": "reference/1",
+    "expected": "6d3dbf291c37bdb226f2b6baddc7dc684caefdc864db3c23f4f98fbffecc1afb",
+    "observed": "6d3dbf291c37bdb226f2b6baddc7dc684caefdc864db3c23f4f98fbffecc1afb",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "MISMATCH",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": [
+          1,
+          1
+        ],
+        "reason": "OK"
+      },
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 1,
+        "timely": 1,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": [
+          1,
+          1
+        ],
+        "reason": "OK"
+      }
+    ],
+    "pool": null
+  },
+  "weighted": {
+    "verifier": "reference/1",
+    "expected": "690b0ab542fbd0d23fb51c48fb7a18427990a44dbab20053d13dfe86648c888c",
+    "observed": "690b0ab542fbd0d23fb51c48fb7a18427990a44dbab20053d13dfe86648c888c",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "POOLED",
+    "windows": [
+      {
+        "offered": 3,
+        "unobserved": 0,
+        "admitted": 3,
+        "dispatched": 3,
+        "correct": 3,
+        "timely": 3,
+        "qualified": 3,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 30000,
+        "jqa": [
+          10,
+          1
+        ],
+        "reason": "OK"
+      },
+      {
+        "offered": 3,
+        "unobserved": 0,
+        "admitted": 3,
+        "dispatched": 3,
+        "correct": 1,
+        "timely": 3,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 20000,
+        "jqa": [
+          20,
+          1
+        ],
+        "reason": "OK"
+      }
+    ],
+    "pool": {
+      "gross_mj": 50000,
+      "qualified": 4,
+      "jqa": [
+        25,
+        2
+      ],
+      "reason": "OK"
+    }
+  },
+  "keep-zero": {
+    "verifier": "reference/1",
+    "expected": "3fcbf7f55872d8d3f6a8e0443d98eb0dd727015804943b39354ca9b47fbf82c2",
+    "observed": "3fcbf7f55872d8d3f6a8e0443d98eb0dd727015804943b39354ca9b47fbf82c2",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "POOLED",
+    "windows": [
+      {
+        "offered": 3,
+        "unobserved": 0,
+        "admitted": 3,
+        "dispatched": 3,
+        "correct": 3,
+        "timely": 3,
+        "qualified": 3,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "PASS",
+        "energy": "ELIGIBLE",
+        "gross_mj": 30000,
+        "jqa": [
+          10,
+          1
+        ],
+        "reason": "OK"
+      },
+      {
+        "offered": 3,
+        "unobserved": 0,
+        "admitted": 3,
+        "dispatched": 3,
+        "correct": 1,
+        "timely": 3,
+        "qualified": 1,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 20000,
+        "jqa": [
+          20,
+          1
+        ],
+        "reason": "OK"
+      },
+      {
+        "offered": 3,
+        "unobserved": 0,
+        "admitted": 3,
+        "dispatched": 3,
+        "correct": 0,
+        "timely": 3,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 10000,
+        "jqa": null,
+        "reason": "ZERO"
+      }
+    ],
+    "pool": {
+      "gross_mj": 60000,
+      "qualified": 4,
+      "jqa": [
+        15,
+        1
+      ],
+      "reason": "OK"
+    }
+  },
+  "overlap": {
+    "verifier": "reference/1",
+    "expected": "abce47e869e4d1e2fed577f646b13cc4cc3327ef01144846ee32e927d5c7ff0f",
+    "observed": "abce47e869e4d1e2fed577f646b13cc4cc3327ef01144846ee32e927d5c7ff0f",
+    "integrity": "MATCH",
+    "error": "OVERLAP"
+  },
+  "all-zero": {
+    "verifier": "reference/1",
+    "expected": "67bf258dd2943f5c55e96c7347be7e3cc488734abff6eb01310d887ea8dca7dd",
+    "observed": "67bf258dd2943f5c55e96c7347be7e3cc488734abff6eb01310d887ea8dca7dd",
+    "integrity": "MATCH",
+    "profile": "ev-open/1",
+    "decision": "POOLED",
+    "windows": [
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 0,
+        "timely": 1,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "ZERO"
+      },
+      {
+        "offered": 1,
+        "unobserved": 0,
+        "admitted": 1,
+        "dispatched": 1,
+        "correct": 0,
+        "timely": 1,
+        "qualified": 0,
+        "unserved": 0,
+        "canceled": 0,
+        "trace": "COMPLETE",
+        "service": "FAIL",
+        "energy": "ELIGIBLE",
+        "gross_mj": 1000,
+        "jqa": null,
+        "reason": "ZERO"
+      }
+    ],
+    "pool": {
+      "gross_mj": 2000,
+      "qualified": 0,
+      "jqa": null,
+      "reason": "ZERO"
+    }
+  }
+}

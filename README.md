@@ -2,24 +2,35 @@
 
 **More Intelligence per Watt — Measured, Verified, and Eventually Learned.**
 
-**Your new inference service used 20% less energy. Did it become more efficient?**
+How much energy does it take to deliver a correct AI answer on time? **[EnergyEval](verification/README.md)** lets you replay requests, check deadlines and audit the reported score. Our goal is to help teams design applications, models, serving software and accelerators around useful work under a power constraint.
 
-**Synthetic CPU example.** Both services get all 12 answers right. Service B spends 20% less energy, but three replies arrive late. Each correct, on-time answer costs **6.7% more**.
+**Synthetic CPU example · Would you deploy B?** Both services get all 12 answers right. B uses **20% less energy** but misses three deadlines. Each correct, on-time answer costs **6.7% more**.
 
-In a Python 3.10+ virtual environment, install once from the checkout root. Run offline without a GPU or model weights.
+In a Python 3.10+ environment at the checkout root, install once and run offline.
 
 ~~~sh
 python -m pip install .
 python -I tools/useful_work_demo.py
 ~~~
 
-[Save, verify and change the deadline](docs/traffic.md#what-did-a-joule-buy) · [Three more controls](#run-the-cpu-benchmark) · [Evidence status](docs/research-progress.md#what-can-you-verify) · [Contribute a counterexample](CONTRIBUTING.md#challenge-the-score)
+[Run and verify](verification/README.md#challenge-a-claim) · [Explore the research](docs/research-progress.md#public-claim-ledger) · [Collaborate](CONTRIBUTING.md#challenge-the-score)
+
+| Reader | Inspect | Open question |
+|---|---|---|
+| App or agent developer | [Repair replay](examples/coding) | [What does a verified task cost with retries?](docs/playbook/agents.md) |
+| Model researcher | [Exact oracle](tools/audit_useful_work.py) | [Will lower energy preserve held-out behavior and deadlines?](docs/playbook/models.md) |
+| Inference provider | [Scheduled traffic](docs/traffic.md) | [When does load break service?](docs/research-progress.md#offered-load) |
+| Runtime engineer | [Event replay](docs/kernel.md) | [Where does waiting occur?](docs/research-progress.md#reading-an-overlap-in-a-trace) |
+| Chip architect | [Kernel timeline](docs/kernel.md#reading-a-cuda-timeline) | [What can memory counters distinguish?](docs/playbook/accelerators.md) |
+| Operator | [Board inputs](docs/board-power-validation.md) | [What else is needed for facility sizing?](docs/product-roadmap.md#decisions-the-roadmap-should-support) |
+
+**Implement your own check** · [Draft specification](verification/SPEC.md) · [Executable model and limits](verification/MODEL.md) · [Independent conformance kit](verification/README.md#implement-a-compatible-reader)
 
 ![Synthetic 500 ms deadline. A uses 120 J for 12 qualified answers at 10.00 J each. B uses 96 J for nine at 10.67 J each. Replies 10, 11 and 12 are late.](docs/figures/useful-work.svg)
 
-**JQA** means joules per qualified answer. Count the whole window once. Late replies consume energy even when they add nothing to the qualified count. [Replay at 550 ms](docs/traffic.md#what-did-a-joule-buy) and only reply 10 changes. B now costs **4% less** per qualified answer. The original 500 ms result stands.
+**JQA** means joules per qualified answer. The full window counts, even when a reply misses the deadline. [Rescore both services at 550 ms](verification/README.md#challenge-a-claim). Only reply 10 changes, putting B **4% lower** on JQA. B still fails service. The original verdict stands.
 
-**Can p95 pass while a request misses its deadline?** [Walk through a burst of requests](docs/traffic.md#when-the-queue-spends-the-deadline). See why timing starts at scheduled arrival, how a correct response can arrive late, and when to withhold an energy comparison.
+[Can p95 pass while a request misses its deadline?](docs/traffic.md#when-the-queue-spends-the-deadline)
 
 ## Run the CPU benchmark
 
@@ -60,25 +71,13 @@ Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second
 
 ## Where We Fit in the AI Benchmark Ecosystem
 
-| Perspective | Question |
-|---|---|
-| Inference performance | How fast did the model generate tokens? |
-| Agent evaluation | Did the agent complete the task correctly? |
-| Our research | How much energy and compute did the complete system consume to deliver a qualified outcome? |
-
-**A qualified answer passes both the task check and the deadline.** Failed attempts, retries and idle intervals can consume energy without adding a single success. We count energy once across the declared window. With no qualified outcomes or insufficient measurement evidence, we withhold the efficiency result.
-
-- **AI labs** can [replay a synthetic example](#run-the-cpu-benchmark) of JQA. We also study JQT across model calls and tools.
-- **Inference providers** can explore how scheduling and [KV-cache retention](#memory-intelligence) affect latency, throughput and deadlines in inference serving.
-- **Chip designers** can use [GPU observability](docs/gpu-dvfs-observatory.md) and [kernel timelines](docs/kernel.md#reading-a-cuda-timeline) for workload characterization. A board reading alone cannot establish whole-system energy or the cost of one kernel.
+We combine task verification with service deadlines and gross energy. A zero qualified count or unresolved energy makes JQA unavailable. [GPU Observatory](docs/gpu-dvfs-observatory.md) provides read-only diagnostics and offline fixtures. EnergyPilot is a [research direction](docs/product-roadmap.md) for testing future decisions against verified alternatives.
 
 In eval-driven development, the benchmark lifecycle covers versioned tasks, reproducible environments, agent trajectories and verifiers. [Harbor](https://docs.harborframework.com/) provides a framework for agent evaluations. [Terminal-Bench](https://www.tbench.ai/) tests agents on terminal tasks. [MLPerf Inference](https://github.com/mlcommons/inference) measures system performance under defined scenarios. These are reference points only. We claim no integration, compatibility, affiliation or endorsement.
 
 Our [Playbook](#the-intelligence-efficiency-playbook) asks whether a performance-per-watt improvement survives a controlled comparison with fixed quality requirements and explicit measurement uncertainty.
 
-[Findings](#what-weve-discovered) · [Research mission](#research-mission) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [Workload Atlas proposal](docs/research-roadmap.md#workload-atlas) · [v0.4.0 release](https://github.com/manishklach/ai-inference-energy-lab/releases/tag/v0.4.0)
-
-[RTX profiling](#rtx-execution-profiling) · [Board-power simulation](#board-ref-01-synthetic-board-power-demo) · [Measurement limits](docs/research-progress.md#reading-a-measurement) · [Serving architectures](docs/research-roadmap.md#where-to-run-prefill) · [Collaborate](#work-with-the-lab)
+[Findings](#what-weve-discovered) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [Workload Atlas proposal](docs/research-roadmap.md#workload-atlas)
 
 ## Memory Intelligence
 
@@ -198,9 +197,7 @@ Of the 70 audited windows, **37 had internally consistent energy observations, 2
 
 ## Research mission
 
-How should we design applications, models, serving systems and accelerators around the work they deliver under a power constraint? [Follow the evidence from applications to silicon](docs/product-roadmap.md#decisions-the-roadmap-should-support).
-
-[Workload Atlas](docs/research-roadmap.md#workload-atlas) · [Energy-aware profiling](docs/kernel.md#energy-aware-profiling) · [What reviewers can verify](docs/research-progress.md#public-claim-ledger)
+[From applications to silicon](docs/product-roadmap.md#decisions-the-roadmap-should-support) · [Energy-aware profiling](docs/kernel.md#energy-aware-profiling) · [Evidence limits](docs/research-progress.md#public-claim-ledger)
 
 ## Platform relationships
 

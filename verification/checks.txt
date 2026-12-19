@@ -1,0 +1,30 @@
+{"bfs": {"legal": 4464, "max_depth": 8, "rejected": 127248, "service": {"FAIL": 2511, "PASS": 25, "UNKNOWN": 600}, "states": 3136}, "mutants": {"boundary": 4, "late": 5, "lost-id": ["0", "0"], "weighted": 15000}}
+Z3 4.13.4
+QUAL SAT dispatch=0 due=0 end=2 extra=0 first=1 limit=2 returned=True right=True ttft=1
+QUAL UNSAT
+EDGE SAT dispatch=0 due=0 end=2 extra=1 first=1 limit=2 returned=True right=True ttft=1
+EDGE UNSAT
+RELAX SAT dispatch=0 due=0 end=2 extra=1 first=1 limit=2 returned=True right=True ttft=1
+RELAX UNSAT
+BOUND SAT dispatch=0 due=0 end=2 extra=0 first=1 i=0 j=1 limit=2 other=True returned=True right=True ttft=1
+BOUND UNSAT
+COUNT-ONLY SAT i=0 j=0
+COUNT-ONLY UNSAT
+TERMINAL SAT action=4 second=4 state=3
+TERMINAL UNSAT
+ZERO SAT energy=0 present=True qualified=0 tail=1
+ZERO UNSAT
+METER SAT energy=0 present=False qualified=1 tail=1
+METER UNSAT
+SERVICE SAT dispatch=0 due=0 end=1 extra=0 first=0 limit=0 other=True present=False returned=True right=True ttft=0
+SERVICE UNSAT
+TAIL SAT energy=0 qualified=1 tail=1
+TAIL UNSAT
+POOL SAT a=30 b=20 c=10 x=3 y=1 z=0
+POOL UNSAT
+OVERLAP SAT horizon=1 start=0 stop=0
+OVERLAP UNSAT
+WORKLOAD SAT key1=1 key2=0 score1=True score2=True
+WORKLOAD UNSAT
+SCOPE SAT scope1=1 scope2=0 score1=True score2=True
+SCOPE UNSAT

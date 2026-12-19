@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "verifier",
+        "expected",
+        "observed",
+        "integrity",
+        "error"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verifier": {
+          "enum": [
+            "reference/1"
+          ]
+        },
+        "expected": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observed": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "integrity": {
+          "enum": [
+            "MATCH",
+            "FAIL"
+          ]
+        },
+        "error": {
+          "enum": [
+            "PROFILE",
+            "CONTRACT",
+            "SUMMARY",
+            "ROSTER",
+            "PIN",
+            "COVERAGE",
+            "OVERLAP",
+            "FORMAT",
+            "TIME",
+            "KEY",
+            "SIZE"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "verifier",
+        "expected",
+        "observed",
+        "integrity",
+        "profile",
+        "decision",
+        "windows",
+        "pool"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verifier": {
+          "enum": [
+            "reference/1"
+          ]
+        },
+        "expected": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observed": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "integrity": {
+          "enum": [
+            "MATCH",
+            "FAIL"
+          ]
+        },
+        "profile": {
+          "enum": [
+            "ev-open/1"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "UNASSESSED",
+            "MISMATCH",
+            "INCOMPLETE",
+            "MATCHED",
+            "SERVICE",
+            "POOLED"
+          ]
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "offered",
+              "admitted",
+              "dispatched",
+              "correct",
+              "timely",
+              "qualified",
+              "unserved",
+              "canceled",
+              "unobserved",
+              "trace",
+              "service",
+              "energy",
+              "gross_mj",
+              "jqa",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "offered": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "admitted": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "dispatched": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "correct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "timely": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "qualified": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "unserved": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "canceled": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "unobserved": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "trace": {
+                "enum": [
+                  "PARTIAL",
+                  "COMPLETE"
+                ]
+              },
+              "service": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "UNKNOWN"
+                ]
+              },
+              "energy": {
+                "enum": [
+                  "ELIGIBLE",
+                  "MISSING"
+                ]
+              },
+              "gross_mj": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  }
+                ]
+              },
+              "jqa": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 32000000000
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                ]
+              },
+              "reason": {
+                "enum": [
+                  "PARTIAL",
+                  "MISSING",
+                  "ZERO",
+                  "OK"
+                ]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "pool": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "qualified",
+                "gross_mj",
+                "jqa",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "qualified": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "gross_mj": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 32000000000
+                },
+                "jqa": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 32000000000
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  ]
+                },
+                "reason": {
+                  "enum": [
+                    "ZERO",
+                    "OK"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

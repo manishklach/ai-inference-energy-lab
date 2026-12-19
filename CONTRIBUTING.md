@@ -32,7 +32,17 @@ Cite *AI Inference Power & Energy Lab*, the [repository](https://github.com/mani
 
 ## Challenge the score
 
-Where would this metric mislead a team? Submit a public or synthetic task, expected answer, arrival pattern, deadline, measurement scope, failure case, expected verdict and one replay command. Keep customer prompts, credentials and production logs out of the submission.
+Submit the smallest **synthetic** record that challenges a rule. Remove credentials, sensitive prompts, customer data, host identifiers and production logs. Include this information in the change description.
+
+~~~text
+Profile and version / rule ID
+Minimal synthetic input and trusted fixture pin
+Command and verifier revision
+Expected decision and arithmetic
+Observed decision and smallest conflicting event
+~~~
+
+Use the [kit](verification/README.md) to demonstrate the disagreement. Reviewers should reproduce both decisions, distinguish a code defect from a disputed definition and add the counterexample before changing behavior. Version changed semantics separately and retain original pins and verdicts. A fixed trace may answer a new scoring question only if all relevant facts survive and the rule did not affect execution. Label that sensitivity analysis. Changes to scheduling, termination, instrumentation or missing boundaries require new observations.
 
 For example, extend the [deadline replay](docs/traffic.md#what-did-a-joule-buy) with `python -I tools/audit_useful_work.py work.json --deadline-ms 399`. Both services answer correctly but even 400 ms misses this hypothetical limit. Expect zero qualified answers and undefined JQA for both, with all gross energy retained. Include the original 500 ms verdict alongside your example.
 

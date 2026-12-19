@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "profile",
+    "op",
+    "windows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "enum": [
+        "ev-open/1"
+      ]
+    },
+    "op": {
+      "enum": [
+        "single",
+        "compare",
+        "pool"
+      ]
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "config",
+          "offset",
+          "contract",
+          "rows",
+          "energy"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "config": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,32}$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "contract": {
+            "type": "object",
+            "required": [
+              "clock",
+              "scope",
+              "meter",
+              "task",
+              "deadline",
+              "ttft",
+              "horizon",
+              "roster"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "clock": {
+                "enum": [
+                  "origin-ms"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "simulation"
+                ]
+              },
+              "meter": {
+                "enum": [
+                  "interval-mJ/1"
+                ]
+              },
+              "task": {
+                "enum": [
+                  "plus-one/1"
+                ]
+              },
+              "deadline": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "ttft": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "horizon": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000000
+              },
+              "roster": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "due",
+                    "input"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,32}$"
+                    },
+                    "due": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "input": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 999999999
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 1024
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "status",
+                    "admit",
+                    "dispatch",
+                    "first",
+                    "end",
+                    "answer"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,32}$"
+                    },
+                    "status": {
+                      "enum": [
+                        "returned"
+                      ]
+                    },
+                    "admit": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "dispatch": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "first": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "answer": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "status",
+                    "end"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,32}$"
+                    },
+                    "status": {
+                      "enum": [
+                        "canceled",
+                        "unserved"
+                      ]
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  }
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 1024
+          },
+          "energy": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "start",
+                    "stop",
+                    "mj"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "stop": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "mj": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 1024
+              }
+            ]
+          },
+          "summary": {
+            "type": "object",
+            "required": [
+              "qualified",
+              "gross_mj"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "qualified": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "gross_mj": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 32
+    }
+  }
+}

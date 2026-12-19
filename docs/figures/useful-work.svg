@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 256" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
 <title id="title">Synthetic CPU example. -20% energy, +6.7% JQA for B.</title>
-<rect x="0" y="0" width="640" height="256" rx="10" fill="#f1f5fa"/>
+<rect x="0" y="0" width="640" height="510" rx="10" fill="#f1f5fa"/>
 <rect x="0" y="0" width="640" height="66" rx="10" fill="#10253d"/>
 <text x="18" y="27" fill="white" font-size="20" font-weight="600" text-anchor="start">Synthetic CPU example</text>
 <text x="18" y="52" fill="#b8d5ff" font-size="18" font-weight="600" text-anchor="start">12 seconds per service</text>
@@ -73,4 +73,23 @@
 <path d="M245 219l10 12 -10 12 -10 -12Z" fill="#a4371c"/>
 <text x="265" y="238" fill="#a4371c" font-size="18" font-weight="600" text-anchor="start">Correct late</text>
 <text x="620" y="238" fill="#10253d" font-size="18" font-weight="600" text-anchor="end">500 ms limit</text>
+<rect x="12" y="256" width="616" height="184" rx="10" fill="white"/>
+<text x="26" y="284" fill="#10253d" font-size="21" font-weight="600" text-anchor="start">B   /   Arrival to delivery</text>
+<text x="608" y="283" fill="#214f9c" font-size="17" font-weight="600" text-anchor="end">Due time  /  Latency</text>
+<text x="26" y="314" fill="#10253d" font-size="17" font-weight="600" text-anchor="start">#9   8,000 ms</text>
+<rect x="185" y="302" width="147.2" height="12" rx="3" fill="#00665e"/>
+<text x="610" y="314" fill="#00665e" font-size="17" font-weight="600" text-anchor="end">400 ms  pass</text>
+<text x="26" y="344" fill="#10253d" font-size="17" font-weight="600" text-anchor="start">#10   9,000 ms</text>
+<rect x="185" y="332" width="202.4" height="12" rx="3" fill="#a4371c"/>
+<text x="610" y="344" fill="#a4371c" font-size="17" font-weight="600" text-anchor="end">550 ms  late</text>
+<text x="26" y="374" fill="#10253d" font-size="17" font-weight="600" text-anchor="start">#11   10,000 ms</text>
+<rect x="185" y="362" width="239.2" height="12" rx="3" fill="#a4371c"/>
+<text x="610" y="374" fill="#a4371c" font-size="17" font-weight="600" text-anchor="end">650 ms  late</text>
+<text x="26" y="404" fill="#10253d" font-size="17" font-weight="600" text-anchor="start">#12   11,000 ms</text>
+<rect x="185" y="392" width="276.0" height="12" rx="3" fill="#a4371c"/>
+<text x="610" y="404" fill="#a4371c" font-size="17" font-weight="600" text-anchor="end">750 ms  late</text>
+<path d="M369.0 294v120" stroke="#10253d" stroke-width="3" stroke-dasharray="4 3"/>
+<text x="26" y="431" fill="#10253d" font-size="17" font-weight="600" text-anchor="start">Gross interval 0 to 12 s includes idle and late work.</text>
+<rect x="12" y="448" width="616" height="49" rx="10" fill="#10253d"/>
+<text x="25" y="479" fill="white" font-size="19" font-weight="600" text-anchor="start">Missing meter  /  keep service failure, withhold JQA</text>
 </svg>
