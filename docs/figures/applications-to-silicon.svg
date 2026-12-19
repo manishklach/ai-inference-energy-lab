@@ -1,31 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 597" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
 <title id="title">Public artifacts, limits on comparison and research directions</title>
-<rect x="0" y="0" width="640" height="540" rx="10" fill="#f1f5fa"/>
+<rect x="0" y="0" width="640" height="597" rx="10" fill="#f1f5fa"/>
 <text x="20" y="33" fill="#10253d" font-size="26" font-weight="600" text-anchor="start">From applications to silicon</text>
 <text x="620" y="32" fill="#00665e" font-size="16" font-weight="600" text-anchor="end">PUBLIC REPLAY</text>
 <rect x="15" y="48" width="610" height="50" rx="10" fill="white"/>
 <rect x="15" y="48" width="6" height="50" rx="2" fill="#00665e"/>
-<text x="33" y="80" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">01   Task</text>
-<text x="190" y="80" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Freeze arrivals, expected output and limits.</text>
+<text x="33" y="80" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">01   Application</text>
+<text x="202" y="80" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">One task includes every repair.</text>
 <rect x="15" y="105" width="610" height="50" rx="10" fill="white"/>
 <rect x="15" y="105" width="6" height="50" rx="2" fill="#00665e"/>
-<text x="33" y="137" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">02   Output</text>
-<text x="190" y="137" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Replay answer tokens against the oracle.</text>
+<text x="33" y="137" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">02   Model</text>
+<text x="202" y="137" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Check tokens and the terminal event.</text>
 <rect x="15" y="162" width="610" height="50" rx="10" fill="white"/>
 <rect x="15" y="162" width="6" height="50" rx="2" fill="#00665e"/>
 <text x="33" y="194" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">03   Serving</text>
-<text x="190" y="194" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Check first token and finish against arrival.</text>
+<text x="202" y="194" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Time delivery from scheduled arrival.</text>
 <rect x="15" y="219" width="610" height="50" rx="10" fill="white"/>
 <rect x="15" y="219" width="6" height="50" rx="2" fill="#00665e"/>
-<text x="33" y="251" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">04   Energy</text>
-<text x="190" y="251" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Check window, scope and simulated meter.</text>
-<rect x="15" y="279" width="610" height="75" rx="10" fill="#ffe8df"/>
-<text x="32" y="307" fill="#a4371c" font-size="18" font-weight="600" text-anchor="start">WITHHOLD COMPARISON</text>
-<text x="32" y="335" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Missing evidence, incompatible scope or no qualified work.</text>
-<rect x="15" y="365" width="610" height="75" rx="10" fill="#e0eafb"/>
-<text x="32" y="392" fill="#214f9c" font-size="18" font-weight="600" text-anchor="start">OPEN  /  ACCELERATOR MEASUREMENT</text>
-<text x="32" y="421" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Can the physical sensor resolve the difference?</text>
-<rect x="15" y="451" width="610" height="75" rx="10" fill="#10253d"/>
-<text x="32" y="478" fill="#79ede2" font-size="18" font-weight="600" text-anchor="start">FUTURE  /  DESIGN FEEDBACK</text>
-<text x="32" y="507" fill="white" font-size="19" font-weight="600" text-anchor="start">Test learned scheduling and inform accelerator design.</text>
+<text x="33" y="251" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">04   Runtime</text>
+<text x="202" y="251" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Align dispatch and device events.</text>
+<rect x="15" y="276" width="610" height="50" rx="10" fill="white"/>
+<rect x="15" y="276" width="6" height="50" rx="2" fill="#00665e"/>
+<text x="33" y="308" fill="#00665e" font-size="19" font-weight="600" text-anchor="start">05   Board</text>
+<text x="202" y="308" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Count the gross interval once.</text>
+<rect x="15" y="336" width="610" height="75" rx="10" fill="#ffe8df"/>
+<text x="32" y="364" fill="#a4371c" font-size="18" font-weight="600" text-anchor="start">WITHHOLD COMPARISON</text>
+<text x="32" y="392" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Missing coverage or an incompatible boundary.</text>
+<rect x="15" y="422" width="610" height="75" rx="10" fill="#e0eafb"/>
+<text x="32" y="449" fill="#214f9c" font-size="18" font-weight="600" text-anchor="start">OPEN  /  ACCELERATOR MEASUREMENT</text>
+<text x="32" y="478" fill="#10253d" font-size="19" font-weight="600" text-anchor="start">Which memory events need direct counters?</text>
+<rect x="15" y="508" width="610" height="75" rx="10" fill="#10253d"/>
+<text x="32" y="535" fill="#79ede2" font-size="18" font-weight="600" text-anchor="start">FUTURE  /  DESIGN FEEDBACK</text>
+<text x="32" y="564" fill="white" font-size="19" font-weight="600" text-anchor="start">Test learned scheduling and hardware trade-offs.</text>
 </svg>
