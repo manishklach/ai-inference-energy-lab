@@ -4,7 +4,7 @@
 
 How much energy does it take to deliver a correct AI answer on time? **[EnergyEval](verification/README.md)** lets you replay requests, check deadlines and audit the reported score. Our goal is to help teams design applications, models, serving software and accelerators around useful work under a power constraint.
 
-[Vision and phased roadmap](docs/vision.md) · [Current priorities](docs/vision.md#current-priorities) · [Fault tolerance](docs/vision.md#fault-tolerance-and-recovery) · [Economic verification](docs/vision.md#how-we-will-verify-economic-benefit)
+[Silicon Intelligence](docs/silicon-intelligence.md) · [Vision and phased roadmap](docs/vision.md) · [Current priorities](docs/vision.md#current-priorities) · [Fault tolerance](docs/vision.md#fault-tolerance-and-recovery) · [Economic verification](docs/vision.md#how-we-will-verify-economic-benefit)
 
 **Synthetic CPU example · Would you deploy B?** Both services get all 12 answers right. B uses **20% less energy** but misses three deadlines. Each correct, on-time answer costs **6.7% more**.
 

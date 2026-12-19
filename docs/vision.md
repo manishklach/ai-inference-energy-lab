@@ -31,6 +31,16 @@ The next **physical** priority is to establish comparable starting conditions. I
 
 We defer autonomous control, broad hardware rankings, a hosted service and fleet savings forecasts. They depend on evidence that the present demonstrations cannot supply.
 
+## Silicon Intelligence
+
+**Can we explain a change in useful work per joule all the way down to the hardware evidence?** Imagine a server that finishes its last response and then draws more power again. An operator needs to know whether work continued, clocks changed, the meter lagged or the act of observing the GPU changed its behavior. Each explanation calls for a different next test.
+
+[Silicon Intelligence](silicon-intelligence.md) is our research program for connecting request outcomes to GPU execution, memory movement, power readings and faults. In Phase 1 we establish what each device exposes and which time intervals its sensors can resolve. Phase 2 adds offline reconstruction of incidents and controlled comparisons. A useful report identifies the affected requests, shows the strongest competing explanations and says what evidence could distinguish them.
+
+Only after replication should these findings influence a serving policy. A proposed change must preserve correctness, deadlines and recovery under matched demand. We count the cost of observation, retries and time after the final reply. Operators should be able to see whether a gain survives those costs before assigning it a dollar value.
+
+See the [first five studies](research-roadmap.md#silicon-intelligence) and the [operator report](product-roadmap.md#silicon-intelligence).
+
 ## What counts as useful work
 
 Define the unit before running the test. A bounded model task may use one correct answer delivered within both deadlines. An agent workflow may require a verified final state across several model calls, tools and retries. Publish the task, grading rule, quality floor, service limits and offered work alongside the score.
