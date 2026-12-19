@@ -20,7 +20,7 @@ The horizon sweep uses two synthetic services that deliver the same two timely a
 - #67 adds an independent C++17 reader and differential tests. See [native build instructions](../verification/cpp/README.md) for dependencies.
 - #68 adds ev-board/1 for timestamped sampled power and energy counters. [Board replay](../verification/BOARD.md) keeps meter agreement separate from task qualification.
 - #69 and #70 add the [horizon sweep](horizon-sweep.md) and the recovery comparison. Inspect the full window before claiming an efficiency gain.
-- #71 through #73 update the [vision](vision.md), research priorities and [Silicon Intelligence roadmap](silicon-intelligence.md). Hardware diagnostics and economic validation remain research directions.
+- #71 through #74 update the [vision](vision.md), research priorities and [Silicon Intelligence roadmap](silicon-intelligence.md). The roadmap now includes measurement overhead and scheduling decisions. Hardware diagnostics and economic validation remain research directions.
 
 ## Compatibility and limits
 
