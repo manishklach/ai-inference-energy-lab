@@ -261,7 +261,7 @@ In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 
 
 ## Research roadmap
 
-[Research questions](docs/research-roadmap.md) guide the [product roadmap](docs/product-roadmap.md). The 100× vision is an aspiration. The public tools do not learn policies or control production GPUs.
+Our North Star is **more useful work per joule while meeting quality and latency requirements**. [See the next experiments](docs/research-roadmap.md#next-experiments) and [how feedback changes our priorities](docs/product-roadmap.md#how-feedback-changes-priorities). The public tools do not learn policies or control production GPUs.
 
 ## Work With the Lab
 

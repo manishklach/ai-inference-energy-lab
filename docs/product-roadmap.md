@@ -8,6 +8,24 @@
 
 The 100× ambition concerns scientific reach, reproducibility, adoption and potential business value. It is not a measured speedup. Each row moves forward only when its evidence gate passes. The current column spans the research program. Consult the capability map for public distribution.
 
+## How feedback changes priorities
+
+Our North Star is more useful work per joule under explicit quality and latency requirements. We revisit priorities after each study and when new hardware, research or operator feedback challenges an assumption. Keep the question stable while the tests evolve.
+
+1. **Record the signal.** Link a dated source or reproducible report. Identify the affected workload, existing assumption and decision an operator faces. Label forecasts and observations separately.
+2. **Choose a test.** State what would disprove the idea and select the least expensive experiment that could change the decision. Start with existing evidence or a synthetic counterexample when possible.
+3. **Keep a decision record.** Add a dated entry with the source, test, scope, outcome and reason to adopt, defer or reject the change. For a deferral, specify what would reopen it. Preserve earlier conclusions with their original boundaries.
+4. **Update the evidence.** Link a public reproduction when cleared. Change the [capability map](product-capabilities.md) only after the [milestone review](#milestone-review). Keep restricted inputs out of public reports.
+
+### Decision record
+
+| Date | Signal and evidence | Decision | Revisit when |
+|---|---|---|---|
+| 19 Dec 2026 | The [synthetic cutoff sweep](horizon-sweep.md) reverses a ranking even though both services finish together. | Include a prespecified gross window and separate cutoff sensitivity in the [next studies](research-roadmap.md#next-experiments). | An independent reproduction challenges the boundary or reveals incomplete coverage. |
+| 19 Dec 2026 | The [board readers](../verification/BOARD.md) check meter consistency. Their agreement alone cannot establish the cause of an energy difference. | Defer automated intervention. Evaluate research recommendations offline against a fixed checklist first. | Held-out evaluation and matched physical comparisons support a specific intervention. |
+
+For a proposed change, [open a public issue](https://github.com/manishklach/ai-inference-energy-lab/issues/new) with the decision, a public source or minimal synthetic example, and the result that would change your mind. Exclude credentials, private prompts and raw operator telemetry.
+
 ## Decisions the roadmap should support
 
 ![Follow one task through model outputs, arrival and delivery, runtime events and gross board evidence. Direct memory counters and learned optimization remain research questions.](figures/applications-to-silicon.svg)
