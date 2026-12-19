@@ -2,7 +2,7 @@
 
 **Would you deploy the service that used less energy?** Check the work that arrived on time first. This directory contains an independent draft profile and a standard-library verifier. It requires neither the installed benchmark nor a solver.
 
-[Specification](SPEC.md) · [Mathematical coverage](MODEL.md) · [Inputs](cases) · [Expected reports](expected.json) · [Reproduction log](REPLAY.md)
+[Native C++ reader and differential tests](cpp/README.md) · [Specification](SPEC.md) · [Mathematical coverage](MODEL.md) · [Inputs](cases) · [Expected reports](expected.json) · [Reproduction log](REPLAY.md)
 
 ## Challenge a claim
 
