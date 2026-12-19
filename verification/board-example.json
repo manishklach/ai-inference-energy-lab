@@ -1,0 +1,47 @@
+{
+  "profile": "ev-board/1",
+  "source": "synthetic",
+  "scope": "board",
+  "clock": "monotonic_ns",
+  "device": "example",
+  "origin_ns": 1234567890123000,
+  "stop_ns": 1234568290123000,
+  "tail_ns": 1234568190123000,
+  "meter": {
+    "uuid": "example",
+    "start_ns": 1234567890123000,
+    "end_ns": 1234568290123000,
+    "start_mj": 1234567890,
+    "end_mj": 1234571890,
+    "samples": [
+      {
+        "entry_ns": 1234567790122999,
+        "exit_ns": 1234567790123002,
+        "monotonic_ns": 1234567790123000,
+        "power_mw": 7000,
+        "status": 0
+      },
+      {
+        "entry_ns": 1234567990122999,
+        "exit_ns": 1234567990123002,
+        "monotonic_ns": 1234567990123000,
+        "power_mw": 9000,
+        "status": 0
+      },
+      {
+        "entry_ns": 1234568190122999,
+        "exit_ns": 1234568190123002,
+        "monotonic_ns": 1234568190123000,
+        "power_mw": 11000,
+        "status": 0
+      },
+      {
+        "entry_ns": 1234568390122999,
+        "exit_ns": 1234568390123002,
+        "monotonic_ns": 1234568390123000,
+        "power_mw": 13000,
+        "status": 0
+      }
+    ]
+  }
+}

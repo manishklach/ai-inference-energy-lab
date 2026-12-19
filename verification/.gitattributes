@@ -1,1 +1,2 @@
 cases/*.json -text
+board-example.json -text
