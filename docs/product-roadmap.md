@@ -89,6 +89,18 @@ For the proposed Advisor, start with one report an operator can reproduce. Ident
 
 Exercise worker loss, memory pressure, slow peers, telemetry loss and rollback in isolation. Track [service restoration](vision.md#fault-tolerance-and-recovery) independently from device power recovery. Require [cost reconciliation](vision.md#how-we-will-verify-economic-benefit) before claiming financial benefit.
 
+## Silicon Intelligence
+
+The first product milestone is a read-only evidence section in the release report. An engineer should be able to follow a single missed deadline or unexplained power interval back to the supporting records.
+
+| Operator need | Planned report | Acceptance test |
+|---|---|---|
+| Can I trust the comparison? | SI-01 and SI-02 show available counters, units, time resolution and gaps | Replay a missing sensor and a real zero. Only the latter counts as a measurement. |
+| What interrupted service? | SI-03 aligns a sanitized device event with request failures, retries and recovery | A restarted worker with a failing correctness check remains unrecovered. |
+| What ran after the response? | SI-04 and SI-05 compare process activity and board telemetry with matched controls | A trace gap or an unobserved interval stays unknown. A coincident copy alone cannot establish energy waste. |
+
+Advance from offline replay to a pilot when reviewers can reproduce the decision on held-out cases, see the overhead of observation and identify a safe next test. A recommendation to change serving behavior still requires the Phase 3 comparison. [Research designs and limits](silicon-intelligence.md)
+
 ## Implementation dependencies
 
 [Research comparisons](research-roadmap.md#open-questions-by-research-area) describe the tests behind future capabilities. A timeline, a simulator and a validated deployment recommendation each require different evidence.

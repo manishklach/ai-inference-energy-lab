@@ -32,6 +32,20 @@ The first two questions support the next physical comparisons. The blinded revie
 
 **Challenge the roadmap.** Bring a reproducible counterexample, an operator constraint or a new hardware capability to the [feedback review](product-roadmap.md#how-feedback-changes-priorities). We welcome negative results and independent replications.
 
+## Silicon Intelligence
+
+These are planned studies. Start with capability discovery and meter characterization. Prepare fault and trace analysis offline in parallel. Interpret the rebound study only within the limits established for each signal.
+
+| Study | Question | Evidence needed to advance |
+|---|---|---|
+| SI-01 · GPU capabilities and counters | Which signals can this environment expose? | A device and driver inventory that distinguishes a measured zero from unavailable, unsupported or denied access |
+| SI-02 · Power sensor semantics and resolution | What interval and hardware does a reading represent? | Units, scope, averaging, timing uncertainty and an explicit limit on claims about short phases |
+| SI-03 · GPU faults and driver logs | Did a device event coincide with lost service? | A sanitized timeline linking driver events, affected requests and independently verified recovery |
+| SI-04 · CUPTI execution and memory tracing | Was the application computing, copying or waiting? | A time-aligned activity trace with coverage checks, a known activity control and a trace-off comparison |
+| SI-05 · Late power rebound | Why might board power rise again after a response? | Matched polling controls, separate trace diagnostics and a verdict that preserves unresolved causes |
+
+[Study designs, falsification tests and longer-term research](silicon-intelligence.md) · [Release decision](product-roadmap.md#silicon-intelligence)
+
 ## Diagnostics and fault tolerance
 
 **Start with existing records and isolated fixtures.** Reconstruct one delay from due time to completion. Use a healthy control, a known fault and an ambiguous trace to measure false diagnoses. For missing readings, check that the verifier withholds unsupported conclusions. Begin with [failure accounting](gpu-failure-intelligence.md).
