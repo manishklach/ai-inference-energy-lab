@@ -4,6 +4,8 @@
 
 **Research plan · 19 December 2026.** Our goal is to explain why a workload uses more time or energy and test whether fixing the suspected cause improves correct, on-time work per joule. The milestones below describe proposed investigations. The [capability map](product-capabilities.md) tracks what readers can run today.
 
+Two related studies help interpret hardware evidence. [Measurement Overhead](research-roadmap.md#measurement-overhead) tests whether collection changes execution. [Scheduling Intelligence](research-roadmap.md#scheduling-intelligence) connects observed activity to the requests waiting for it.
+
 ## Start with a release decision
 
 Suppose two configurations serve the same burst of requests. One finishes sooner, yet the board draws more energy over the full observation window. Should the team change its scheduler?

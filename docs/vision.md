@@ -31,6 +31,18 @@ The next **physical** priority is to establish comparable starting conditions. I
 
 We defer autonomous control, broad hardware rankings, a hosted service and fleet savings forecasts. They depend on evidence that the present demonstrations cannot supply.
 
+## Measurement Overhead
+
+**How much does it cost to observe a workload?** A power query, timing event or trace can change the execution being measured. We want every benchmark to say which instruments ran, what they revealed and how much they affected service and energy. An operator needs to know whether the same release decision holds with lighter instrumentation.
+
+The [measurement studies](research-roadmap.md#measurement-overhead) start with matched comparisons. We will report latency, energy and evidence quality separately. When an instrument cannot resolve an event, the report should explain which conclusions remain available.
+
+## Scheduling Intelligence
+
+**Which requests waited, what occupied the server and who benefits if the scheduler changes?** A batch can improve throughput while delaying the next eligible request. We want to show each part of that delay, then test whether a different release decision helps the full workload.
+
+The [scheduling studies](research-roadmap.md#scheduling-intelligence) hold arrivals and quality requirements fixed. A change advances only if the gain survives checks for displaced delay, missed deadlines, retries and total energy. [Operator acceptance criteria](product-roadmap.md#scheduling-intelligence) connect these studies to the release decision.
+
 ## Silicon Intelligence
 
 **Can we explain a change in useful work per joule all the way down to the hardware evidence?** Imagine a server that finishes its last response and then draws more power again. An operator needs to know whether work continued, clocks changed, the meter lagged or the act of observing the GPU changed its behavior. Each explanation calls for a different next test.

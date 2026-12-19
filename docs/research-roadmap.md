@@ -32,6 +32,33 @@ The first two questions support the next physical comparisons. The blinded revie
 
 **Challenge the roadmap.** Bring a reproducible counterexample, an operator constraint or a new hardware capability to the [feedback review](product-roadmap.md#how-feedback-changes-priorities). We welcome negative results and independent replications.
 
+## Measurement Overhead
+
+**Planned benchmark dimension.** Compare the same offered workload with one observation method changed. Document the probes common to both arms. A baseline with endpoint readings still has measurement cost. Separate the incremental cost of polling, event timing, tracing and export.
+
+| Study | Question | Evidence needed |
+|---|---|---|
+| MO-01 · Paired measurements | Does observation change the release decision? | Opposite treatment orders, a same-setting control, matched device state and separate energy and latency differences |
+| MO-02 · Collector cost | What resources did observation consume? | Call time, thread CPU time, cadence, jitter, bytes, coverage and missing records with explicit units and boundaries |
+| MO-03 · Information gained | Which cheaper settings preserve the required diagnosis? | Compare fixed and adaptive sampling at equal diagnostic coverage using known events, missed events and false alarms |
+
+Report signed differences against the stated baseline. A comparison with two unchanged settings gives a reference for variation. A single such pair cannot establish equivalence or statistical confidence. Keep individual requests grouped by run and device when estimating uncertainty. An instrument may improve visibility while interfering with a latency measurement. Preserve both findings.
+
+## Scheduling Intelligence
+
+**Planned diagnostic and policy studies.** Start with a burst of requests. If the first batch is still running when the next request becomes eligible, how much of that request’s delay comes from the batching rule and how much from the earlier work?
+
+| Study | Question | Evidence needed |
+|---|---|---|
+| Arrival and eligibility | When could the scheduler first serve each request? | A common clock for offered arrival, eligibility, queue position, dispatch and response |
+| Batch occupancy | What kept the next request waiting? | Preceding batch membership, overlapping host and device intervals, and uncertainty where the timing sources cannot separate them |
+| Release policy | Would releasing the first batch earlier help? | Matched arrivals, randomized order, identical observation settings and results for every request, including later batches and failures |
+| Transfer across hardware | Does the explanation survive a change of accelerator? | Independent within-device controls before comparing NVIDIA H200 and AMD Instinct MI300X, with native meter scope and runtime versions disclosed |
+
+Count each interval once. A host waiting interval may include device execution. A device event span may include gaps between launches. Keep the cause unresolved when those records cannot distinguish it. Compare useful work, latency distributions, fairness and gross energy over the same horizon before recommending a policy.
+
+[Product acceptance criteria](product-roadmap.md#measurement-overhead) · [Hardware evidence and limits](silicon-intelligence.md)
+
 ## Silicon Intelligence
 
 These are planned studies. Start with capability discovery and meter characterization. Prepare fault and trace analysis offline in parallel. Interpret the rebound study only within the limits established for each signal.

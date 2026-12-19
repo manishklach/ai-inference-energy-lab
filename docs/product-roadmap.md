@@ -89,6 +89,22 @@ For the proposed Advisor, start with one report an operator can reproduce. Ident
 
 Exercise worker loss, memory pressure, slow peers, telemetry loss and rollback in isolation. Track [service restoration](vision.md#fault-tolerance-and-recovery) independently from device power recovery. Require [cost reconciliation](vision.md#how-we-will-verify-economic-benefit) before claiming financial benefit.
 
+## Measurement Overhead
+
+Add an independent section to the proposed release report. Show the monitoring method and baseline, the incremental change in energy and latency, resources consumed by collection, and which questions the extra evidence answers.
+
+| Operator question | Acceptance test |
+|---|---|
+| Does polling affect service? | Display paired results and the same-setting control. An exact tie stays unresolved. |
+| Can we trust a quiet trace? | Missing scope, unknown event loss or incomplete clock coverage prevents a zero-activity claim. |
+| Can we collect less data? | A lower-cost setting must preserve the evidence needed for the decision, including failure detection. |
+
+## Scheduling Intelligence
+
+The first deliverable is a request timeline with a clear explanation of queue delay. Follow one delayed request through eligibility, prior batch occupancy, dispatch, first token and completion. Show the rest of the burst beside it so the operator can see where the waiting time moved.
+
+Before a recommendation advances, replay identical arrivals, preserve missed and retried work, and compare the full distribution of response times, correct on-time completions and gross energy. Require a reversible change and a tested fallback before a supervised pilot. Keep [research designs](research-roadmap.md#scheduling-intelligence) separate from the [current capability map](product-capabilities.md).
+
 ## Silicon Intelligence
 
 The first product milestone is a read-only evidence section in the release report. An engineer should be able to follow a single missed deadline or unexplained power interval back to the supporting records.
