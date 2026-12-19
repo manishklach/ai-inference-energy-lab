@@ -1,5 +1,7 @@
 # Capability map
 
+[Response and full-window replay](../verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner) exercises synthetic service qualification and board accounting offline. Physical recovery and automatic control remain unvalidated.
+
 [EnergyEval draft](../verification/README.md) · [Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
 
 The standalone synthetic profile checks identity, timing, delivered answers, interval coverage and exact pools. [Bounded exploration and solver checks](../verification/MODEL.md) cover accounting rules. Physical accuracy and general model quality remain outside that scope.

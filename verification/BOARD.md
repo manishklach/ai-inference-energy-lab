@@ -64,3 +64,31 @@ Exit 0 reports a decision. Check status before use. UNAVAILABLE means MISSING. I
 A consistent window establishes agreement under the declared interpolation rule. Shared sensor bias, asynchronous reporting, missed transients, instrument resolution, observer effects and device provenance remain unverified. No physical accuracy, per-kernel attribution, useful-work qualification or savings claim follows. Compare against an [independent electrical reference](../docs/board-power-validation.md) before estimating accuracy.
 
 [Regression cases](../tests/test_board_profile.py) cover interpolation, descending power, exact and just-outside limits, duplicate time, tampering, a missing meter, stalled or reversed counters, large clocks and a pinned serial projection. The public synthetic serial control uses explicitly scripted read bounds for this test alone. Existing saved fixtures are unchanged.
+
+## When does stopping at the final reply pick the wrong winner?
+
+Run this from the repository root with Python 3.10+. It needs no installation, network or GPU.
+
+~~~sh
+python -I verification/recovery.py
+~~~
+
+![Synthetic ten-second board energy. Service A uses 40 J before and 49 J after the last reply. B uses 48 J before and 17 J after. B wins over the whole window.](../docs/figures/response-tail.svg)
+
+| Synthetic service | Through 4 s | 4–5 s ramp | 5–10 s | Tail included | Gross | Qualified | Gross J/answer |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 40 J | 9 J | 40 J | 49 J | 89 J | 2 | 44.5 |
+| B | 48 J | 7 J | 10 J | 17 J | 65 J | 2 | 32.5 |
+
+Both services answer the same two plus-one questions at 2 and 4 seconds. A draws 10 W until 4 s, ramps linearly to 8 W in one second and stays there. B draws 12 W, ramps to 2 W and holds. Each ramp costs its mean watts times one second. At the last reply A leads by 8 J. At the common stop B leads by 24 J. Count the tail once, inside gross. The example proves a ranking reversal for these invented inputs only. The stop time says nothing about a board having recovered.
+
+[The example](recovery.py) generates synthetic board records at quarter-second intervals, including support outside both edges. Its fixed SHA-256 pins apply to the exact emitted bytes. The separate ev-open/1 window checker grades the answers and deadlines with energy absent. The example joins on service identity, the fixed task contract, aligned origin, final reply and common horizon. The board profile supplies no correctness verdict. This pencil check requires exact integral and counter agreement. Keep the readers’ general measurement rules unchanged. Zero qualified work gives undefined JQA. Failed service cannot support a deployment recommendation.
+
+To inspect inputs and compare the Python and native reports, first build the board reader above. Use a new directory each time.
+
+~~~sh
+python3 -I verification/recovery.py --out "$out/inputs"
+ENERGYEVAL_BOARD_BIN="$out/ev-board" python3 -B -m unittest discover -s tests -p test_recovery.py -v
+~~~
+
+The tests compare complete reports and changed-byte rejection. Reader agreement checks the arithmetic. Physical calibration requires [independent instrumentation](../docs/board-power-validation.md).

@@ -103,6 +103,8 @@ For planned coverage, see the [Workload Atlas](research-roadmap.md#workload-atla
 
 ## Public claim ledger
 
+**19 December 2026 · Synthetic check.** [Two equal-service windows](../verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner) reverse order when energy after the last reply is included. Reproduce with `python -I verification/recovery.py`. This adds no device observation or calibration claim.
+
 Reviewed **14 December 2026** against the linked public sources. That date applies to the original rows. The cache lab entry is tied separately to the public v0.4.0 release. Public summaries retain their original scopes. This ledger covers the headline measurements, inventory counts and runnable example. Version numbers, protocol thresholds and illustrative numbers in tutorials are not measured outcomes.
 
 The check column records the review of each linked historical source at [57db015](https://github.com/manishklach/ai-inference-energy-lab/tree/57db015ecb2296e548ec31d81a8f8c2a2e6de369). Observation dates remain unchanged. Reading a chart or summary cannot reverify the underlying recording. The [disclosure inventory](physical-review.md) still supplies no public physical replay. Independent physical replication would require new hardware observations. [Access requests](dataset-access.md) require separate review.

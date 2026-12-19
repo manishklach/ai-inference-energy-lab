@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="title description">
+<title id="title">Which service uses less energy?</title>
+<desc id="description">Invented ten-second windows. A spends 40 joules through the last reply and 49 after. B spends 48 plus 17. With two qualified replies each, B wins on gross joules per qualified answer.</desc>
+<rect width="760" height="290" fill="#f5f8fc" rx="12"/>
+<g font-family="system-ui, sans-serif" fill="#142a42">
+<text x="28" y="38" font-weight="700" font-size="23">Board energy over ten seconds</text>
+<text x="730" y="37" font-size="15" text-anchor="end">SYNTHETIC  /  2 qualified each</text>
+<g font-size="16">
+<rect x="75" y="63" width="15" height="15" fill="#11536a"/><text x="99" y="76">Through final reply</text>
+<rect x="290" y="63" width="15" height="15" fill="#f4bb63"/><text x="315" y="76">After reply</text>
+<text x="690" y="76" text-anchor="middle">J / answer</text>
+</g>
+<g font-weight="700" font-size="19">
+<text x="29" y="130">A</text><text x="29" y="199">B</text>
+<path fill="#11536a" d="M75 97h220v51H75z M75 166h264v51H75z"/>
+<path fill="#f4bb63" d="M295 97h269.5v51H295z M339 166h93.5v51H339z"/>
+<g text-anchor="middle">
+<text x="185" y="130" fill="white">40 J</text><text x="430" y="130">49 J</text>
+<text x="207" y="199" fill="white">48 J</text><text x="386" y="199">17 J</text>
+<text x="690" y="130">44.5</text><text x="690" y="199">32.5</text>
+</g></g>
+<text x="75" y="257" font-size="17">A uses 8 J less through the reply. B uses 24 J less over the full window.</text>
+</g></svg>
