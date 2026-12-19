@@ -1,5 +1,19 @@
 # Product roadmap
 
+[Vision and phased roadmap](vision.md) · [Company strategy](vision.md#how-the-lab-can-become-a-sustainable-business) · [Progress measures](vision.md#how-we-will-measure-progress)
+
+## Delivery sequence
+
+| Phase | Deliverable | Condition for advancing |
+|---|---|---|
+| 1 · Now | Replayable energy and service comparison | Fresh state, matched controls and an independently reproducible verdict |
+| 2 · Offline work now | Read-only diagnosis and isolated fault tests | Correct diagnosis and verified service restoration on held-out incidents |
+| 3 · Next | A reversible policy comparison on identical arrivals | Repeatable improvement without service regression, including fallback overhead |
+| 4 · After replication | Cross-hardware evaluation and an operator pilot | Scope survives independent challenge and value reconciles to operating records |
+| 5 · Longer term | Supervised research recommendations | Better held-out decisions than simpler baselines within a fixed budget |
+
+The phases describe the order of validation. Offline preparation can start earlier. [Exit criteria](vision.md#phases-and-exit-criteria) govern which results justify broader use.
+
 [Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
 
 [Electrical and thermal observability](../tools/gpu-dvfs-observatory/OPERATING.md) includes offline fixtures and read-only diagnostics. Next gate is matched hardware validation of sensor scope, cadence and overhead.
@@ -68,6 +82,12 @@ Withhold a comparison if evidence is missing, scopes differ or no work qualifies
 | Optimize | Propose changes that preserve quality | Compare a shadow recommendation with a fixed policy | Test only authorized, reversible operating points |
 
 These are decisions to support. The first three stages have runnable examples within the [capability limits](product-capabilities.md). Discovery currently offers deterministic follow-up questions. Optimization needs a separate human decision and a measured intervention.
+
+## Release diagnostics and resilience
+
+For the proposed Advisor, start with one report an operator can reproduce. Identify the first missed obligation, show the timing and energy boundaries, separate observed symptoms from suspected causes, and propose a reversible test. Follow the [eight diagnostic questions](vision.md#eight-questions-for-every-investigation).
+
+Exercise worker loss, memory pressure, slow peers, telemetry loss and rollback in isolation. Track [service restoration](vision.md#fault-tolerance-and-recovery) independently from device power recovery. Require [cost reconciliation](vision.md#how-we-will-verify-economic-benefit) before claiming financial benefit.
 
 ## Implementation dependencies
 

@@ -1,5 +1,9 @@
 # Product directions
 
+[Vision and phased roadmap](vision.md) · [Economic verification](vision.md#how-we-will-verify-economic-benefit) · [Adoption and sustainability](vision.md#how-the-lab-can-become-a-sustainable-business)
+
+**First product hypothesis.** Help an inference release owner decide whether to ship one change. Start with a reproducible report covering service, energy, fault recovery and cost. Seek evidence of independent reproduction and repeat use before investing in a hosted service.
+
 The open-source contribution is a small, inspectable decision. An engineer can reproduce why a correct but late response failed and why a missing reading prevents an energy claim. A future product must help a team make the same decision on its own workloads.
 
 **EnergyEval** grades useful work. **GPU Observatory** collects device signals. **Execution Intelligence** connects scheduling, Kernel Intelligence and Memory Intelligence to candidate explanations. **Failure Intelligence** keeps failed attempts in scope. Today these have separate [validation boundaries](product-capabilities.md).
