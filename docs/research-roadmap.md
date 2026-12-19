@@ -14,6 +14,22 @@ A faster request can leave a server waiting longer between bursts. To tell wheth
 | Proposed experiments | Test the workload questions below. A public physical evidence package still needs review. |
 | Long-term objective | Use verified comparisons to inform EnergyPilot recommendations. Production learning and autonomous control remain outside the public tools. |
 
+## Next experiments
+
+**19 December 2026 · Proposed studies.** We want to know when a change delivers more correct, timely work per joule. For a fixed task and observation window, divide qualified completions by gross energy. Report the completion count, missed deadlines, elapsed time and energy scope alongside the ratio. Never rank a service that fails the agreed constraints as a deployment winner.
+
+| Question | Smallest useful test | What would change our plans? |
+|---|---|---|
+| Do we know the device state when work begins? | Timestamp observations after conditioning and immediately before service. Measure probe overhead and compare with a loaded idle control. | If the readings are stale, perturb the workload or fail matching, improve observation before comparing policies. |
+| Does the ranking depend on where measurement stops? | Freeze a common horizon, observe recovery and show a separate [cutoff sensitivity analysis](horizon-sweep.md). | If power remains elevated at the boundary, withhold full-cycle conclusions. Define a new study before extending the horizon. |
+| Can an operator improve an unchanged workload? | Replay identical arrivals against a fixed policy and one candidate. Include idle periods, failed work and transition costs. | Require independent replay, preserved service and a repeatable energy benefit before proposing a shadow trial. |
+| Can a research agent identify a misleading result? | Give one agent blinded cases with valid comparisons, measurement faults and ambiguous evidence. Compare with a deterministic checklist. | Track false approvals, missed valid improvements and justified abstentions on held-out studies. Retain the simpler method if the agent adds no value. |
+| Does the finding transfer? | Reserve an unfamiliar device or workload family for a test after freezing the method. Check sensor support before comparing results. | Record where a finding stops applying. A second device of the same model cannot establish cross-architecture generality. |
+
+The first two questions support the next physical comparisons. The blinded review can begin offline. The evaluator, protected answers and final decision stay outside the proposing agent’s control. Independent board-power validation remains necessary for claims of electrical accuracy.
+
+**Challenge the roadmap.** Bring a reproducible counterexample, an operator constraint or a new hardware capability to the [feedback review](product-roadmap.md#how-feedback-changes-priorities). We welcome negative results and independent replications.
+
 ## Open questions by research area
 
 These are proposed studies. The [claim ledger](research-progress.md#public-claim-ledger) identifies the observations already released.
