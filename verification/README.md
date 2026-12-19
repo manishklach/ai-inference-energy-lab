@@ -4,6 +4,8 @@
 
 [Native C++ reader and differential tests](cpp/README.md) · [Specification](SPEC.md) · [Mathematical coverage](MODEL.md) · [Inputs](cases) · [Expected reports](expected.json) · [Reproduction log](REPLAY.md)
 
+**Have counters and sampled power?** [Audit a board window offline](BOARD.md) with the separate Python and C++ readers. The included control is synthetic.
+
 ## Challenge a claim
 
 From the checkout root on Python 3.10+ run the installed [synthetic demo](../tools/useful_work_demo.py) and its [independent reader](../tools/audit_useful_work.py). Use a fresh filename.

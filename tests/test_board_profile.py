@@ -162,3 +162,34 @@ class Board(unittest.TestCase):
         self.record["tail_ns"] += 17
         self.points[1]["power_mw"] += 1
         self.verify("OK")
+
+    def test_pinned_serial_projection(self):
+        from energybench.traffic import Fixture, SyntheticMeter, Virtual, run
+        from energybench.protocol import freeze, encode, sha
+        from energybench.verify import evaluate
+        from tools.extract_board import extract
+
+        plan = freeze("bursts")
+        clock = Virtual()
+        trace = run(plan, Fixture(clock, plan), clock, SyntheticMeter(clock))
+        for s in trace["meter"]["samples"]:
+            s.update(entry_ns=s["monotonic_ns"], exit_ns=s["monotonic_ns"])
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            report = evaluate(plan, trace)
+            files = {"plan": plan, "trace": trace, "report": report}
+            for name, value in files.items():
+                (folder / (name + ".json")).write_bytes(encode(value))
+            manifest = encode({k: sha(encode(v)) for k, v in files.items()})
+            (folder / "manifest.json").write_bytes(manifest)
+            pin = sha(manifest)
+            raw = extract(folder, pin, "synthetic")
+            result = self.compare(raw, sha(raw))
+            self.assertEqual(result["gross_mj"], 180000)
+            self.assertEqual(result["tail_j"], ["48", "1"])
+            self.assertEqual(report["service"], "FAIL")
+            with self.assertRaises(ValueError):
+                extract(folder, pin, "physical")
+            (folder / "trace.json").write_bytes(b"{}")
+            with self.assertRaises(ValueError):
+                extract(folder, pin, "synthetic")
