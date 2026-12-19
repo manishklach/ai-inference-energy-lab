@@ -30,6 +30,8 @@ python -I tools/useful_work_demo.py
 
 **JQA** means joules per qualified answer. The full window counts, even when a reply misses the deadline. [Rescore both services at 550 ms](verification/README.md#challenge-a-claim). Only reply 10 changes, putting B **4% lower** on JQA. B still fails service. The original verdict stands.
 
+**What happens after the last reply?** Run `python -I verification/recovery.py` to see a synthetic winner reverse when the full window counts. [Check the arithmetic and both board readers](verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner).
+
 [Can p95 pass while a request misses its deadline?](docs/traffic.md#when-the-queue-spends-the-deadline)
 
 ## Run the CPU benchmark

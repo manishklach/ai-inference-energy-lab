@@ -4,7 +4,6 @@
 
 ## What can you verify?
 
-[Explore a shared measurement cutoff](horizon-sweep.md) with an offline synthetic example. Both services finish together. Their cumulative energy ranking changes after the final reply.
 
 ### Burst traffic and first-token deadlines
 
@@ -102,6 +101,8 @@ For a burst workload, report time from the first scheduled request to the last a
 For planned coverage, see the [Workload Atlas](research-roadmap.md#workload-atlas). Its scenarios add no observations to the counts below.
 
 ## Public claim ledger
+
+**19 December 2026 · Synthetic check.** [Two equal-service windows](../verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner) reverse order when energy after the last reply is included. Reproduce with `python -I verification/recovery.py`. Compare the [standalone cutoff sweep](horizon-sweep.md), which assumes qualification and uses different invented inputs. Neither example measures hardware.
 
 Reviewed **14 December 2026** against the linked public sources. That date applies to the original rows. The cache lab entry is tied separately to the public v0.4.0 release. Public summaries retain their original scopes. This ledger covers the headline measurements, inventory counts and runnable example. Version numbers, protocol thresholds and illustrative numbers in tutorials are not measured outcomes.
 
