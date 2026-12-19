@@ -4,6 +4,8 @@
 
 ## What can you verify?
 
+[Explore a shared measurement cutoff](horizon-sweep.md) with an offline synthetic example. Both services finish together. Their cumulative energy ranking changes after the final reply.
+
 ### Burst traffic and first-token deadlines
 
 **18 December 2026 · Methods update.** Our scheduling investigation reached a physical first-token deadline miss during a serial control. The returned answer was correct and completed within its end-to-end deadline. Earlier work occupied nearly all the time available before dispatch. The run stopped before a complete energy measurement or a matched comparison. We cannot say whether batching would have recovered that request or saved energy.
