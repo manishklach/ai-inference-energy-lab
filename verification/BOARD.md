@@ -92,3 +92,5 @@ ENERGYEVAL_BOARD_BIN="$out/ev-board" python3 -B -m unittest discover -s tests -p
 ~~~
 
 The tests compare complete reports and changed-byte rejection. Reader agreement checks the arithmetic. Physical calibration requires [independent instrumentation](../docs/board-power-validation.md).
+
+To vary the cutoff without running either reader, try the [standalone arithmetic sweep](../docs/horizon-sweep.md). It assumes qualification and uses separate synthetic inputs.

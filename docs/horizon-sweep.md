@@ -33,3 +33,5 @@ At second 4, B has used 5 J more. Over the next two seconds A draws 4 W more, er
 Energy through the last reply answers a service-period question. A shared longer window also captures the cost of staying powered afterward. Specify the primary boundary before collecting data, keep arrivals and obligations comparable, and show sensitivity to other supported cutoffs separately. If a trace ends while power remains elevated, report the incomplete observation. Never count a tail twice.
 
 At 10 seconds the gross cost is 24 J per qualified answer for A and 20.5 for B. This arithmetic cannot establish electrical accuracy, service quality or a deployable policy. For pinned meter evidence use the [board readers](../verification/BOARD.md). For qualification see [EnergyEval](../verification/README.md).
+
+For a separate example that verifies service and board evidence, run the [pinned walkthrough](../verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner). Its invented power traces differ from this arithmetic exercise.
