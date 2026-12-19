@@ -1,5 +1,7 @@
 # Research roadmap
 
+[Lab vision and phase gates](vision.md) · [Current priorities](vision.md#current-priorities) · [Diagnostics](vision.md#eight-questions-for-every-investigation)
+
 [Methods and CPU walkthrough](research-release.md) · [Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)
 
 **Observe → Measure → Explain → Verify → Learn → Optimize**
@@ -29,6 +31,19 @@ A faster request can leave a server waiting longer between bursts. To tell wheth
 The first two questions support the next physical comparisons. The blinded review can begin offline. The evaluator, protected answers and final decision stay outside the proposing agent’s control. Independent board-power validation remains necessary for claims of electrical accuracy.
 
 **Challenge the roadmap.** Bring a reproducible counterexample, an operator constraint or a new hardware capability to the [feedback review](product-roadmap.md#how-feedback-changes-priorities). We welcome negative results and independent replications.
+
+## Diagnostics and fault tolerance
+
+**Start with existing records and isolated fixtures.** Reconstruct one delay from due time to completion. Use a healthy control, a known fault and an ambiguous trace to measure false diagnoses. For missing readings, check that the verifier withholds unsupported conclusions. Begin with [failure accounting](gpu-failure-intelligence.md).
+
+| Later research question | Required comparison |
+|---|---|
+| Does an execution gap reflect a device stall or missing host work? | Align dispatch and device events, measure profiler overhead and change one dependency. |
+| Can a transfer be removed without changing outputs? | Compare bytes moved, correctness, memory pressure and completion times under the same arrivals. |
+| Does a fallback restore useful service? | Compare fault-free, faulted and recovered trajectories. Count duplicate effects, retries, backlog and time to stable service. |
+| Is the intervention worth its overhead? | Compare whole-window energy, qualified goodput and actual billed units. Retain negative and inconclusive outcomes. |
+
+See the [fault scenarios and recovery criteria](vision.md#fault-tolerance-and-recovery). These are proposed investigations. A recorded symptom alone cannot establish its cause.
 
 ## Open questions by research area
 
