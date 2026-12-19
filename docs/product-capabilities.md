@@ -1,6 +1,8 @@
 # Capability map
 
-[Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
+[EnergyEval draft](../verification/README.md) · [Evidence status](research-progress.md#what-can-you-verify) · [v0.5.0 deadline replay](traffic.md#what-did-a-joule-buy)
+
+The standalone synthetic profile checks identity, timing, delivered answers, interval coverage and exact pools. [Bounded exploration and solver checks](../verification/MODEL.md) cover accounting rules. Physical accuracy and general model quality remain outside that scope.
 
 [Architecture](platform-architecture.md) · [Roadmap](product-roadmap.md)
 

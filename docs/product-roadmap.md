@@ -10,7 +10,17 @@ The 100× ambition concerns scientific reach, reproducibility, adoption and pote
 
 ## Decisions the roadmap should support
 
-![The public replay connects task, output, serving and simulated energy. Missing evidence blocks comparison. Physical resolution remains open and learned optimization is future work.](figures/applications-to-silicon.svg)
+![Follow one task through model outputs, arrival and delivery, runtime events and gross board evidence. Direct memory counters and learned optimization remain research questions.](figures/applications-to-silicon.svg)
+
+| Layer | Evidence to inspect | What remains open |
+|---|---|---|
+| Application | [One verified task across attempts](../examples/coding) | Does the oracle capture real utility? |
+| Model | [Token and end checks](../tools/audit_useful_work.py) | Do held-out behaviors survive? |
+| Serving | [Scheduled delivery](traffic.md) | Which arrivals miss under load? |
+| Runtime | [Event intervals](kernel.md) | Can host and device clocks be aligned tightly enough? |
+| Board | [Gross scope and uncertainty](board-power-validation.md) | Can an independent instrument resolve the difference? |
+
+These are separate public examples. A board total cannot identify HBM energy, a kernel's cost, network energy or a silicon bottleneck. Facility sizing also needs coincident host, networking and cooling loads, duty cycles and peak demand. Future learned decisions need validated comparisons across those boundaries.
 
 | Audience | Research question | Public artifact and evidence still needed |
 |---|---|---|
