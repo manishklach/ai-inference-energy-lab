@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+<title>Two views of the same ten seconds</title><desc>Synthetic example. Four offers per arm. Gross energy rises from 100 to 120 joules. Energy per qualified answer falls from 50 to 40 joules.</desc>
+<rect width="1040" height="380" rx="18" fill="#101e32"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f5f7fc">
+<text x="36" y="39" font-size="15" font-weight="700" fill="#64e2ca">ENERGYEVAL    /    SYNTHETIC EXAMPLE</text>
+<text x="36" y="84" font-size="32" font-weight="700" fill="white">More total energy, less energy per useful answer</text>
+<text x="36" y="119" font-size="19" font-weight="400" fill="#c6d6e8">Four scheduled requests in each 10-second window. Every failure stays in the energy total.</text>
+<text x="36" y="174" font-size="20" font-weight="700" fill="white">Gross board energy</text>
+<text x="401" y="174" font-size="21" font-weight="700" fill="#ffcd85">+20%</text>
+<text x="36" y="220" font-size="17" font-weight="400" fill="#c6d6e8">Base</text>
+<rect x="102" y="199" width="288" height="27" rx="7" fill="#273a55"/>
+<rect x="102" y="199" width="240.0" height="27" rx="7" fill="#8bbcff"/>
+<text x="403" y="220" font-size="19" font-weight="700" fill="white">100 J</text>
+<text x="36" y="277" font-size="17" font-weight="400" fill="#c6d6e8">Trial</text>
+<rect x="102" y="256" width="288" height="27" rx="7" fill="#273a55"/>
+<rect x="102" y="256" width="288.0" height="27" rx="7" fill="#ffcd85"/>
+<text x="403" y="277" font-size="19" font-weight="700" fill="white">120 J</text>
+<text x="544" y="174" font-size="20" font-weight="700" fill="white">Energy per qualified answer</text>
+<text x="909" y="174" font-size="21" font-weight="700" fill="#64e2ca">−20%</text>
+<text x="544" y="220" font-size="17" font-weight="400" fill="#c6d6e8">Base</text>
+<rect x="610" y="199" width="288" height="27" rx="7" fill="#273a55"/>
+<rect x="610" y="199" width="288.0" height="27" rx="7" fill="#8bbcff"/>
+<text x="911" y="220" font-size="19" font-weight="700" fill="white">50 J</text>
+<text x="544" y="277" font-size="17" font-weight="400" fill="#c6d6e8">Trial</text>
+<rect x="610" y="256" width="288" height="27" rx="7" fill="#273a55"/>
+<rect x="610" y="256" width="230.4" height="27" rx="7" fill="#64e2ca"/>
+<text x="911" y="277" font-size="19" font-weight="700" fill="white">40 J</text>
+<text x="36" y="343" font-size="19" font-weight="700" fill="#8bbcff">Base    100 J ÷ 2 qualified = 50 J each</text>
+<text x="544" y="343" font-size="19" font-weight="700" fill="#64e2ca">Trial    120 J ÷ 3 qualified = 40 J each</text>
+</g></svg>

@@ -134,6 +134,9 @@ enforce(
 )
 import runpy
 runpy.run_path("verification/decision.py")["verify_math"]()
+for name, data in runpy.run_path("tools/draw_evidence.py")["figures"]():
+    enforce((Path("docs") / (name + ".svg")).read_text(encoding="utf8") == data,
+            "Regenerate teaching diagrams with python -I tools/draw_evidence.py")
 r = registry()
 out = json.dumps(r, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()
 lock = Path("verification/claims.sha256")

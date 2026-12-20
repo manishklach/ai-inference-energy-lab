@@ -1,5 +1,11 @@
 # Vision and phased roadmap
 
+Our goal is to help operators deliver more correct, timely answers per joule and per dollar. A useful recommendation names the workload, identifies who waited longer, and shows which observation could overturn it.
+
+![Service and energy decisions follow separate checks on the same inference trace.](inference-evidence.svg)
+
+**What we can learn today.** A valid request trace can reveal late answers, extra generation and avoidable transfers even when sensors disagree. A faster run still needs a quality check. A lower energy reading still needs a comparable workload and a trustworthy meter. Follow the [worked example](evaluation-methodology.md#from-a-smoke-test-to-a-claim) or the [proposed AMD replication](research-roadmap.md#amd-instinct-replication).
+
 A claim about useful work must survive changed inputs, a challenged deadline and an independent meter replay. [Run the challenge](../verification/README.md#one-window-challenge).
 
 **From traces to decisions.** Useful work counts one distinct correct response delivered within its original deadlines. Start with the [operator walkthrough](../verification/README.md#trace-to-decision). Ask which peer waited, which measured interval changed and whether the change reduced a bill. The reader can reject an unsupported comparison today. Autonomous action requires independent replication, subgroup safety, reversible rollout and verified recovery.

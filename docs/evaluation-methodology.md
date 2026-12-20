@@ -6,17 +6,7 @@ After installation run `python -I tools/step_demo.py steps.json` and `python -I 
 
 A server can answer a prompt and still miss every service deadline. Track each offer, including rejected or late requests, against the original arrival clock. A visible answer starts at the first non-whitespace answer content. An internal generation event does not satisfy this deadline.
 
-```mermaid
-flowchart LR
-    A[Qualification] --> B{Device and meters valid?}
-    B -->|No| H[Withhold]
-    B -->|Yes| C[Fixed arrivals and deadlines]
-    C --> D[Retain successes and misses]
-    D --> E[Replay raw events and energy]
-    E --> F{Matched controls and agreement?}
-    F -->|No| H
-    F -->|Yes| G[Scoped comparison]
-```
+![Synthetic comparison. Gross energy increases from 100 to 120 J while energy per qualified answer falls from 50 to 40 J.](useful-energy-example.svg)
 
 **Synthetic example.** In each 10 s arm, four tasks arrive. Require a correct terminal answer, visible within 1 s and complete within 5 s, both inclusive from scheduled arrival. The baseline qualifies two tasks at 100 J. A second configuration qualifies three at 120 J. Gross energy rises 20%, while joules per qualified answer fall from 50 to 40, a 20% reduction. Useful throughput rises from 0.2 to 0.3 answers/s. This is a configuration comparison. More successful answers explain the ratio change. The example cannot identify a kernel effect or show invoice savings.
 
@@ -82,3 +72,41 @@ Let Q be verified on-time successes, U unresolved outcomes and E eligible joules
 Recompute each output decision and denominator from authorized artifacts in a separate environment. Verify hashes against trusted pins and use an independently provisioned signing key reference. Recheck subgroup errors after changes to the model, prompt, traffic mix or evaluator. A shift alert calls for investigation. Wait for enough new labels before drawing conclusions.
 
 [More on qualified work](publications/intelligence-per-watt.md) · [Meter limitations](publications/counter-replay.md)
+
+## When meters disagree
+
+Keep the service record and the meter record separately replayable. For a bracketed interval, convert the cumulative counter difference using its documented unit and resolution. Integrate sampled power on the same clock, clipping both edges and documenting the sensor averaging period. Preserve gaps, resets and unsupported values. Two endpoints alone cannot reconstruct the interior power trace.
+
+For positive counter energy, report both the signed gap in joules (counter minus integrated power) and its absolute value divided by counter energy. Report each window before averaging. Opposite signs can hide large errors. Shared telemetry can agree even when both readings are biased.
+
+**Synthetic stress test.** A 100 J integral paired with 80 J and 120 J counter readings gives gaps of −20 J and +20 J. The mean gap is zero. The individual disagreements are 25% and 16.7%. Both fail an illustrative 5% screen. Retain the failure and use an independent reference for accuracy claims.
+
+### What the trace can establish
+
+| Observation | Supported conclusion | Missing evidence |
+|---|---|---|
+| First stream event | The server emitted an event | First visible answer content |
+| A correct answer after its deadline | The task was solved late | On-time service |
+| No power sample during a short request | Coverage is insufficient | Request energy |
+| PCIe receive rate during a load | Link activity in that interval | Per-task device memory traffic |
+| A timeout followed by a healthy response | Service resumed | Recovery cost without matched controls |
+
+![Signed meter gaps cancel despite two failures](observer-effects.svg)
+
+## Reasoning efficiency
+
+![Illustrative token counts and useful work at two budgets](effort-example.svg)
+
+For each offered task count one success only when its final answer passes the frozen oracle and meets both applicable deadlines. Let Q be that count and C total cost in dollars, including failed work inside the declared scope. For a positive gain, marginal dollars per additional qualified answer = (C2 - C1) / (Q2 - Q1). In the synthetic example, ($0.10 - $0.06) / (8 - 7) = $0.04. At equal useful work compare total costs directly. If quality falls, report the loss. Completion-token counts are workload descriptors. They cannot establish reasoning quality. Retain aggregate usage and permitted final answers only.
+
+For a model comparison freeze offered requests, template versions, limits and grading. Check the actual rendered token inputs for each tokenizer. Rotate order on the same device. Count prefill, generation and recovery once inside each window. Keep cold load separate when estimating warm service. Report matched task outcomes, incomplete pairs and uncertainty across independent blocks. Never treat tokens as experimental replicates.
+
+![Dense versus routed model comparison protocol](dense-and-routed.svg)
+
+## Reading an I/O trace
+
+![Storage, host link and device memory observation points](io-boundaries.svg)
+
+Integrate a directional rate in bytes/s over elapsed seconds to estimate bytes at that link. For example, a synthetic constant 200 MB/s for 0.25 s gives 50 MB (decimal). Device-wide counts can include other activity. A copy and a kernel that overlap for 2 ms contribute only 2 ms of shared elapsed time to the critical path. Confirm attribution with correlated events in a separate profiling pass.
+
+Recheck the five generated diagrams with `python -I tools/draw_evidence.py --check`. The two introductory illustrations are editable SVGs. Run `python -I tools/check_docs.py` to audit links. The examples describe reasoning about evidence and do not report hardware results.
