@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "side": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "object",
+          "required": [
+            "profile",
+            "windows"
+          ],
+          "properties": {
+            "profile": {
+              "const": "ev-open/1"
+            },
+            "windows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "board": {
+          "type": "object",
+          "required": [
+            "profile",
+            "source"
+          ],
+          "properties": {
+            "profile": {
+              "const": "ev-board/1"
+            },
+            "source": {
+              "const": "synthetic"
+            }
+          }
+        },
+        "cutoffs": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "service",
+        "board",
+        "cutoffs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "decision/1"
+    },
+    "A": {
+      "$ref": "#/$defs/side"
+    },
+    "B": {
+      "$ref": "#/$defs/side"
+    },
+    "controls_mj": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 100,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "seconds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "cents_per_hour": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "schema",
+    "A",
+    "B",
+    "controls_mj",
+    "seconds",
+    "cents_per_hour"
+  ],
+  "additionalProperties": false
+}

@@ -1,5 +1,24 @@
 # AI Inference Power & Energy Lab
 
+**Try one deployment decision in 30 seconds.** From a checkout with Python 3.10+, run `python -I verification/decision.py`. The synthetic alternative uses one joule less but delays a peer by 75 ms. Expect **WITHHOLD** and exit 2. [Follow that request, change the evidence and inspect the cost](verification/README.md#trace-to-decision).
+
+**15-minute review** · First 3 minutes, run the example above. By minute 8, run `python -I verification/decision.py explain --request peer` and inspect the [two timelines](verification/README.md#eight-operator-questions). By minute 12, [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Finish by checking the [claim ledger](docs/research-progress.md#public-claim-ledger). Which result can you verify from raw hardware bytes here? None yet.
+
+For the full CPU review from a Git checkout with Python 3.10–3.12, install both distributions. The base benchmark needs no third-party dependencies. The review extra installs JSON Schema and Z3. The second path installs the Observatory package.
+
+~~~sh
+python -m pip install ".[review]" ./tools/gpu-dvfs-observatory
+python -m pip check
+python -m unittest discover -s tests
+python -m unittest discover -s tools/gpu-dvfs-observatory
+python -I tools/check_docs.py
+python -I tools/draw_decision.py --check
+~~~
+
+![Client to independent replay, with hardware and recovery boundaries](docs/decision-system.svg)
+
+The client supplies demand. Service and board observations meet at verification. The [CPU example](verification/decision.py) scripts the serving path. Live control is outside its scope.
+
 **More Intelligence per Watt — Measured, Verified, and Eventually Learned.**
 
 How much energy does it take to deliver a correct AI answer on time? **[EnergyEval](verification/README.md)** lets you replay requests, check deadlines and audit the reported score. Our goal is to help teams design applications, models, serving software and accelerators around useful work under a power constraint.

@@ -1,5 +1,19 @@
 # Product roadmap
 
+## What must ship together?
+
+| Stage | Entry | Exit test | Excluded claim |
+|---|---|---|---|
+| Import | Pinned record | Reject duplicates and clock drift | Device authenticity |
+| Diagnose | Matched demand | Link a delayed peer to timestamps | Kernel cause from power |
+| Observer | Covered readings | Repeated controls bound overhead | Free instrumentation |
+| Advice | Comparable windows | Explain uncertainty or abstain | Automatic action |
+| Trial | Authorized rollback | Retain every failure and subgroup | General rollout |
+| Recovery | Simulated interruption | Restore once and verify cleanup | Production availability |
+| Economics | Matched successful work | Confirm avoided charges net of migration | Joules equal invoice savings |
+
+[Exercise the first gates](../verification/README.md#trace-to-decision). The comparison and cost examples are synthetic. Later gates require additional evidence.
+
 [Vision and phased roadmap](vision.md) · [Company strategy](vision.md#how-the-lab-can-become-a-sustainable-business) · [Progress measures](vision.md#how-we-will-measure-progress)
 
 ## Delivery sequence

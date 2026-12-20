@@ -1,5 +1,7 @@
 # Vision and phased roadmap
 
+**From traces to decisions.** Useful work counts one distinct correct response delivered within its original deadlines. Start with the [operator walkthrough](../verification/README.md#trace-to-decision). Ask which peer waited, which measured interval changed and whether the change reduced a bill. The reader can reject an unsupported comparison today. Autonomous action requires independent replication, subgroup safety, reversible rollout and verified recovery.
+
 **AI Inference Power & Energy Lab · 19 December 2026**
 
 [Current priorities](#current-priorities) · [Phases](#phases-and-exit-criteria) · [Diagnostics](#eight-questions-for-every-investigation) · [Reliability](#fault-tolerance-and-recovery) · [Economics](#how-we-will-verify-economic-benefit) · [Scorecard](#how-we-will-measure-progress)

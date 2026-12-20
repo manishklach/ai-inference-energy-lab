@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" role="img"><title>Is the difference large enough?</title><desc>Control envelope and two sampling choices. Read cost is a synthetic assumption.</desc><rect width="500" height="340" rx="12" fill="#f7fafc"/><g font-family="Arial,sans-serif">
+<text x="18" y="30" font-size="21" fill="#172739">Is the difference large enough?</text>
+<text x="18" y="55" font-size="16" fill="#005b73">SYNTHETIC   /   EnergyEval   ·   decision/1</text>
+<text x="20" y="91" font-size="18" fill="#172739">B − A -1 J · shaded control range ±2.3 J</text>
+<rect x="89.0" y="105" width="322.0" height="45" fill="#c1d9df"/>
+<path d="M40 128L460 128" stroke="#172739" stroke-width="2" />
+<path d="M180 106L180 149" stroke="#923710" stroke-width="7" />
+<text x="31" y="175" font-size="18" fill="#172739">-3</text>
+<text x="241" y="175" font-size="18" fill="#172739">0</text>
+<text x="451" y="175" font-size="18" fill="#172739">3</text>
+<text x="20" y="212" font-size="18" fill="#172739">Observer trade-off · assumed 10 µs/read</text>
+<path d="M22 242L154 242" stroke="#005b73" stroke-width="12" />
+<text x="166" y="248" font-size="18" fill="#172739">60 µs · missed peak 0 W</text>
+<path d="M22 278L88 278" stroke="#005b73" stroke-width="12" />
+<text x="166" y="284" font-size="18" fill="#172739">30 µs · missed peak 26 W</text>
+<text x="18" y="321" font-size="17" fill="#172739">Sparse series is a stress test, not eligible.</text>
+</g></svg>

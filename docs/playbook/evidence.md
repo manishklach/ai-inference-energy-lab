@@ -1,5 +1,6 @@
 # Evidence index and glossary
 
+
 [Playbook](README.md) · [Public claim ledger](../research-progress.md#public-claim-ledger) · [Capability map](../product-capabilities.md)
 
 The [public claim ledger](../research-progress.md#public-claim-ledger) gives the study scope and disclosure limits. Start with the recommendation, then check which part of the comparison you can reproduce. The [ten principles](manifesto.md) are design guidance.

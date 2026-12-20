@@ -1,5 +1,80 @@
 # EnergyEval verification kit
 
+## Trace to decision
+
+Run `python -I verification/decision.py` from the repository root. Requires Python 3.10+ only. A valid comparison that should be withheld returns **2**. Invalid input returns **1**. Validate, explain and comparable inputs return **0**. Comparable does not mean better. This is an independently written synthetic teaching record under the repository license.
+
+~~~sh
+python -I verification/decision.py validate
+python -I verification/decision.py explain --request peer
+python -I verification/decision.py compare --json
+python -I verification/decision.py fixture > own.json
+pin=$(python -c "import hashlib;print(hashlib.sha256(open('own.json','rb').read()).hexdigest())")
+python -I verification/decision.py report --file own.json --pin "$pin"
+python -I verification/decision.py validate --file own.json --pin 0
+~~~
+
+Use a separate trusted digest for external records. The last command deliberately fails. To test absent coverage set B.board.meter to null and pin your modified fixture. Replacing a row ID with its neighbor's should produce INVALID. Never include prompts, credentials or raw application logs. See [tests](../tests/test_decision.py) and [adapter](decision.py).
+
+### One compatibility map
+
+| Input | Time, identity and units | Required invariant |
+|---|---|---|
+| [ev-open/1](SPEC.md) | Offer IDs, due, admit, dispatch, first and end in origin ms, interval mJ | One synthetic plus-one window per side. Same ordered roster, horizon and inclusive deadlines. Count each timely correct return once |
+| [ev-board/1](BOARD.md) | Device alias, monotonic ns, cumulative mJ and sample mW | Same origin and horizon. Tail starts at last end. Missing or inconsistent meter withholds the comparison |
+| decision/1 | A and B each contain service, board and cutoffs in ms aligned by roster position | Synthetic only. Distinct configurations. Same device. Gross mJ must reconcile. controls_mj contains pairs of repeated same-setting totals. seconds and cents_per_hour model billing |
+| decision-report/1 | Request row offsets, duration ms, goodput/s, gross J per qualified, qualified/J, modeled cents | Nearest-rank quantiles, null unit costs for zero qualified. Never add electricity to inclusive rental |
+
+The [envelope schema](decision.schema.json) checks the transport shape. The two versioned readers and the join enforce units, ordering and evidence constraints. Use the CLI for a verdict. Draft readers keep their individual input limits and exit codes. The join rejects duplicate keys, unknown fields, floats, wrong pins and files above 1 MiB. Physical imports stay in the standalone board path. For a consented physical record freeze work, clocks, aliases and boundaries before collection, hash each original and the manifest and keep the pin separately. [Extract and independently verify](BOARD.md) before any disclosure. Review rights, timing fingerprints, device IDs and revocation with data owners. Publish only explicitly cleared fields.
+
+### Eight operator questions
+
+1. **Where did resources go?** Two qualified replies each. A uses 36 J and B uses 35 J over 1 s. Demand fixes goodput at two per second. No capacity claim follows.
+2. **Who waited?** Peer row 1 arrives at 160 ms. Cutoff moves from 210 to 260 ms, dispatch 260 to 330, first token 350 to 445, completion 500 to 575. Early finishes 70 ms sooner. Inspect the peer's extra 50 ms holding and 20 ms queueing before attributing runtime effects.
+
+![Request stages in milliseconds](../docs/decision-request.svg)
+
+Vertical ticks mark arrival, cutoff, dispatch, first token and finish. The prefill and decode labels represent scripted intervals. Real phase attribution requires synchronized activity records.
+
+3. **What stalled?** No kernel IDs, cache counters or transfer dependencies were captured. Compare activity traces with tracing disabled controls before proposing a memory change.
+4. **Can the meter decide?** The 1 J difference is inside the larger 2.3 J absolute control difference. Neither missing endpoints nor late recovery may be discarded.
+
+![Full power boundary](../docs/decision-power.svg)
+
+Samples every 200 ms. Arrivals at 100 and 160, last replies at 500 and 575, recovery included through 1,000. At 200 ms B has used 6.2 J versus 6.0 for A. At the full cutoff B uses less. Deleting the final sample loses coverage.
+
+![Control range and synthetic observer trade-off](../docs/decision-uncertainty.svg)
+
+Six reads cost an assumed 60 µs. Keeping indices 0, 3 and 5 halves this cost but misses 26 W of peak and violates coverage. No process CPU measurement was made.
+
+5. **Is service protected?** Both answers pass, but one peer regresses. Repeat with independently shuffled identities and inspect worst subgroups.
+6. **Can recovery be trusted?** No recovery event is present. The following design requires retained checkpoints, deduplication and verified teardown before promotion.
+
+![Proposed failure handling](../docs/decision-recovery.svg)
+
+Freeze new work, recover once, verify the response, then confirm cleanup. An unknown outcome blocks promotion.
+
+7. **What was saved?** At 120 cents/hour, both paid minutes cost two cents. No invoice was observed. Subtract monitoring, migration, recovery and rollout costs once from verified avoided charges.
+
+![Modeled expense waterfall](../docs/decision-bill.svg)
+
+Both runs use the same paid duration. Lower energy alone releases zero billed seconds.
+
+8. **What next?** Repeat matched controls and require a stable effect beyond the control envelope without peer harm. All diagrams come from [the synthetic generator](../tools/draw_decision.py). Run `python -I tools/draw_decision.py --check` to verify them.
+
+### Measuring uncertainty
+
+For one preregistered endpoint, define benefit as reference minus candidate, in integer ticks (such as mJ per matched window). For fixed qualified count divide both effect and bound by that count. With unequal useful work withhold this comparison. Model each difference as a paired effect plus residual variation and differential bias. Use separate nonnegative bounds for bias, resolution, integration, boundary alignment and observer disturbance. Add these conservatively, including both sides. Shared sensors can make the channels agree while both are biased. Never estimate systematic accuracy from their agreement.
+
+The [reader](decision.py) implements `credible_effect`. For n independent exchangeable pairs from the same population with a common median, choose the largest k with 40 × sum(C(n,i), i=0…k−1) ≤ 2ⁿ. The interval from sorted observation k to n+1−k has at least 95% marginal coverage for the median by the two binomial tails. Ties count conservatively. Widen each side by the sum U of the differential bounds. To claim a reduction the lower endpoint must strictly exceed both the worst absolute sham difference and the prespecified practical margin. The smallest eligible observed lower order statistic is max(sham, margin) + U + 1 tick. Six identical independent observations of 12 ticks with U=7, sham=3 and margin=4 give [5,19]. Five are insufficient. See `python -m unittest discover -s tests -p test_decision.py`.
+
+This single-endpoint bound assumes independent units, externally justified bounds and a fixed stopping rule. It does not cover post-selection or multiplicity. Use independent placement contrasts when windows share a device or reference. Unknown terms, too few independent pairs or a tie at the limit withhold the effect. The example has one synthetic contrast. COMPARABLE means matched inputs eligible for further review. Inspect `credibility_mj` separately in JSON. No fixture establishes physical savings.
+
+
+For paired gross differences in J use Var(B−A) = Var(A)+Var(B)−2 Cov(A,B). Correlation can cancel common offsets but scale error and correlated meter filtering remain. A boundary displacement dt seconds contributes up to peak W × |dt| J per edge when power is bounded. Two counter endpoints each rounded within half a tick give at most one tick of delta error per window. Include clock mapping residuals, sensor lag, integration and phase aliasing separately. Compare changes in cadence and offsets against a synchronized [external reference](../docs/board-power-validation.md). Internal agreement cannot calibrate a common sensor.
+
+Freeze practical margin and bounded systematic uncertainty before testing. Require the lower bound on benefit to exceed both the placebo envelope and practical margin plus systematic uncertainty, with service, qualification, fairness and recovery gates satisfied. A tie withholds. The demo screens controls only. Unknown bias blocks a physical benefit. Use independent pairs across placements with order balance, thermal matching and carryover checks. For planning under independent normal paired differences with known SD s, two-sided 5% size and 80% power, approximate pairs = ceil((2.8s / target)²). For a 1 J target and s of 1 or 2 J, plan 8 or 32 pairs. Two synthetic controls give no confidence interval. Treat estimates as scenarios until an independent pilot supports them.
+
 [Audit board energy](BOARD.md) · [Compare the response and full-window rankings](BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner)
 
 **Would you deploy the service that used less energy?** Check the work that arrived on time first. This directory contains an independent draft profile and a standard-library verifier. It requires neither the installed benchmark nor a solver.

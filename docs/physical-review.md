@@ -1,6 +1,16 @@
 # Physical evidence selection · disclosure review
 
-**Disclosure status as of 14 December 2026.** No physical bundle for the three protocols below is cleared here for public replay. [Claim ledger](research-progress.md#public-claim-ledger). This review uses published protocols and summaries. It includes no physical bundle, rights grant or new result. The inventory below is a checklist for custodians. File existence, eligibility and redistribution rights require separate inspection.
+**20 December 2026 review.** The public tree still has no complete physical replay. The synthetic [operator fixture](../verification/README.md#trace-to-decision) can be redistributed under the repository license. Never attach a physical label to its scripted clocks or energy.
+
+## Alternative collection with consent
+
+Use a new collection ID and participants who authorize redistribution before collection. Prefer an independently owned board with no shared workloads. Freeze an author-owned arithmetic task and exact typed answers, permissively distributable model and tokenizer revisions, deployment license, request roster, offers, deadlines, fixed horizon including post-service time, thermal matching and failure rules. Precommit paired order and repeated identical-service controls. First publish a single complete feasibility record with no comparative claim. Retain every failed or truncated attempt in the cohort manifest.
+
+Derive an alias per collection. Save actual clock domain, boundary, raw counter units and resolution, sampled power timestamps, complete output and error events and observer configuration. Follow [the board reader](../verification/BOARD.md#use-existing-serial-evidence) with the actual supported serial evidence format. Unsupported formats stay blocked. Independently replay service eligibility with the frozen task oracle and reconcile the same window ID, clock, endpoint and offer counts. Never substitute the synthetic service join for physical qualification.
+
+Require two checks before disclosure. A second engineer should verify all hashes from a clean checkout and reproduce the verdict including wrong-pin rejection. A rights reviewer must approve the license, attribution, sanitized keys, timing fingerprint risk and immutable download warning. Preserve the source separately and issue fresh hashes for approved derivatives. If a required fact cannot be shared, publish only a scoped summary. Revoking future access cannot retract downloaded copies.
+
+**Original disclosure status as of 14 December 2026.** No physical bundle for the three protocols below is cleared here for public replay. [Claim ledger](research-progress.md#public-claim-ledger). This review uses published protocols and summaries. It includes no physical bundle, rights grant or new result. The inventory below is a checklist for custodians. File existence, eligibility and redistribution rights require separate inspection.
 
 | Candidate | What can be tested | What prevents a stronger claim |
 |---|---|---|
