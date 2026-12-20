@@ -316,12 +316,135 @@ def analyze(x):
     )
 
 
+def ledger(regions, qualified, events):
+    """Non-overlapping direct counters on a shared clock. Caller supplies a
+    reviewed set of atomic domains. Overlapping diagnostic events are links only."""
+    from fractions import Fraction
+
+    check(type(qualified) is int and qualified >= 0 and regions)
+    accounted = []
+    gross = 0
+    for domains, lo, hi, mj in regions:
+        check(
+            type(domains) is frozenset
+            and domains
+            and all(type(x) is str and x for x in domains)
+        )
+        check(all(type(x) is int for x in (lo, hi, mj)) and 0 <= lo < hi and mj > 0)
+        for previous, a, b in accounted:
+            check(
+                not (previous & domains and max(a, lo) < min(b, hi)),
+                "overlapping energy",
+            )
+        accounted.append((domains, lo, hi))
+        gross += mj
+    links = {}
+    for label, domain, start, end in events:
+        check(
+            type(label) is str and label and label not in links and type(domain) is str
+        )
+        check(type(start) is type(end) is int and 0 <= start < end)
+        ids = [
+            i
+            for i, (domains, lo, hi) in enumerate(accounted)
+            if domain in domains and max(lo, start) < min(hi, end)
+        ]
+        covered = sum(
+            min(accounted[i][2], end) - max(accounted[i][1], start) for i in ids
+        )
+        check(covered == end - start, "uncovered interval")
+        links[label] = dict(regions=ids, component_mj=None)
+    return dict(
+        gross_mj=gross,
+        j_per_qualified=str(Fraction(gross, 1000 * qualified)) if qualified else None,
+        links=links,
+    )
+
+
+def locality(external_bytes, local_bytes, external_pj, local_pj, other_pj):
+    """Counterfactual only. No defaults for missing costs."""
+    values = (external_bytes, local_bytes, external_pj, local_pj, other_pj)
+    check(all(v is None or type(v) is int and v >= 0 for v in values))
+    if None in values:
+        return None
+    return external_bytes * external_pj - local_bytes * local_pj - other_pj
+
+
+def lifecycle():
+    """Synthetic worked examples. Energy and billed cost use distinct boundaries."""
+    from fractions import Fraction as F
+
+    runs = [("Base", 200, 50), ("Lower watts", 180, 60), ("Reuse", 210, 45)]
+    rows = []
+    for name, w, t in runs:
+        ratio = F(w * t, 1000)
+        delta = (10 - ratio) * F(10**6, 3600000)
+        rows.append(
+            f"| {name} | {w} W | {t} s | {float(ratio):.2f} | {float(delta):+.3f} |"
+        )
+    events = [
+        ("offer", "cpu", 0, 10),
+        ("prefill", "gpu", 10, 20),
+        ("tile", "gpu", 12, 17),
+        ("read", "gpu", 14, 16),
+        ("decode", "gpu", 20, 44),
+        ("delivery", "cpu", 43, 45),
+        ("recovery", "gpu", 45, 50),
+    ]
+    parts = [
+        (frozenset({"cpu", "gpu"}), 0, 45, 210 * 45 * 1000),
+        (frozenset({"cpu", "gpu"}), 45, 50, 120 * 5 * 1000),
+    ]
+    return dict(
+        source="SYNTHETIC",
+        modeled_pj=locality(1000, 2000, 10, 2, 3000),
+        rows=rows,
+        common_horizon=ledger(parts, 1000, events),
+        extra_j=120 * 5,
+        break_even_time_ratio=str(F(200, 180)),
+        million_offered=dict(
+            energy_j=9450000, qualified=900000, j_per_qualified=str(F(9450000, 900000))
+        ),
+        invoice=None,
+    )
+
+
+def verify_math():
+    """Bind rendered examples and the directed service sequence to the executable example."""
+    page = (HERE.parent / "docs/playbook/accelerators.md").read_text("utf8")
+    diagram = (HERE.parent / "docs/silicon-intelligence.md").read_text("utf8")
+    data = lifecycle()
+    for row in data["rows"]:
+        check(page.count(row) == 1, "stale numerical example")
+    for label in [
+        str(data["modeled_pj"]) + " pJ",
+        str(data["extra_j"]) + " J",
+        str(data["common_horizon"]["j_per_qualified"]) + " J/qualified",
+        data["break_even_time_ratio"],
+        data["million_offered"]["j_per_qualified"] + " J/qualified",
+    ]:
+        check(label in page, "stale boundary calculation")
+    lanes = [
+        "A[Offer and queue]",
+        "B[Prefill]",
+        "C[Decode and KV reuse]",
+        "D[Delivery and retries]",
+        "E[Return to readiness]",
+    ]
+    flow = "flowchart LR\n" + "\n".join(
+        "    " + (l if i == 0 else l[0]) + " --> " + r
+        for i, (l, r) in enumerate(zip(lanes, lanes[1:]))
+    )
+    check(flow + "\n~~~" in diagram, "lifecycle diagram drift")
+    return data
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument(
         "operation",
         nargs="?",
-        choices=["report", "compare", "validate", "explain", "fixture"],
+        choices=["report", "compare", "validate", "explain", "fixture", "math"],
         default="report",
     )
     p.add_argument("--file", type=Path)
@@ -330,6 +453,10 @@ def main():
     p.add_argument("--json", action="store_true")
     args = p.parse_args()
     try:
+        if args.operation == "math":
+            check(not args.file and not args.pin and args.request == "peer")
+            print(json.dumps(verify_math(), indent=2))
+            return 0
         if args.operation == "fixture":
             print(json.dumps(example(), indent=2))
             return 0

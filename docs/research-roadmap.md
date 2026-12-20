@@ -169,6 +169,35 @@ For an energy comparison, synchronize counter endpoints and sampled power to com
 | [Agentic AI](playbook/agents.md) | At what tool pause does keeping KV hurt other sessions more than it helps the returning agent? |
 | [Measurement](playbook/measurement.md) | Can an independent reference resolve a ranking when onboard meters disagree? |
 
+## Hardware access and research grants
+
+**Access requested, no standing allocation.** Our immediate publication priority is [one owner-consented board window](physical-review.md). Separately, academic grants could fund compiler and kernel research, an instrumentation loan could establish uncertainty, and a technical partner could host an independent replication. Agree on export rights, negative-result retention, device isolation, cost and a fixed stopping rule before any work.
+
+**Custom ASIC and memory research.** For each candidate keep the model and numerical contract fixed. Compare SRAM capacity and tiling against HBM traffic, on-chip interconnect, host staging and chiplet I/O. Request compiler reports, performance counters and independently synchronized rails where available. Treat any design lacking a runnable implementation as a modeled sensitivity study only.
+
+We welcome grants of instrumented compute time, independent power measurement, engineering support and permission to publish a reproducible result. Our [historical research](research-progress.md) includes B300 experiments. The next question is whether energy and latency findings survive larger models, longer contexts, sustained service and replication across systems.
+
+The organizations below illustrate technical directions. These are proposed studies. No affiliation, sponsorship, hardware allocation or access to customer designs is implied.
+
+| Research opportunity | Access that would help | Decision we could test |
+|---|---|---|
+| [NVIDIA HGX B300](https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components) and an H200 reference | Reserved Blackwell Ultra time, first on one GPU and then on a dedicated multi-GPU node, with topology, telemetry and repeat windows | For a rights-cleared 70B-class dense model, where does longer context or increased concurrency change the preferred placement? Test a larger mixture-of-experts model separately, reporting active and total parameters, routing imbalance and collective traffic. |
+| [Cerebras WSE-3](https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine) | Partner-run workload or research system, placement description and synchronized system energy for all participating devices | How do on-chip SRAM residency, weight distribution and wafer-to-wafer communication change decode cost as model and KV working sets grow? Include separate prefill systems and transfers if used. |
+| [Broadcom](https://www.broadcom.com/info/ai/3point5d), [MediaTek](https://www.mediatek.com/products/data-center) and [Marvell](https://www.marvell.com/ai-data-center/custom-silicon.html) custom accelerator ecosystems | A willing design partner or system operator with an approved workload, compiler/runtime mapping and publishable measurements. A partner-hosted replay is welcome. | How do on-chip storage, external memory interfaces, chiplet links and kernel placement affect qualified work per joule? Evaluate each named system individually. A design partnership alone does not identify a benchmarkable processor. |
+| Independent measurement laboratory | Calibrated synchronized instrumentation at a documented board or whole-system boundary, with uncertainty and export rights | How small an effect can the deployed telemetry resolve? Which comparisons must remain open? |
+
+### What each level of access can establish
+
+- **Hosted API.** Compare observable service behavior, quality, latency and price for the disclosed model and service configuration. Without energy data, leave joules unknown.
+- **Provider-run measurements.** We can supply original prompts, deadlines, a frozen manifest and a verifier. A partner can return approved raw records or reviewed aggregates. State clearly which results an outsider can recompute.
+- **Instrumented hardware.** Align traces and power, test a single kernel or scheduling change, repeat same-policy controls and replicate under a second allocation. Separate architecture comparisons with matching model, weights, precision and decoding from end-to-end comparisons of different serving stacks.
+
+Start with one workload that fits both systems at the same precision. Record how many devices, cache replicas and host processes are required. If a larger workload fits only one configuration, report a capacity result and compare complete configurations where possible. Do not compare a single-board reading against a whole-rack measurement.
+
+**What a grant would deliver.** First establish meter quality and workload compatibility. Use that pilot to size repetitions against a predeclared meaningful effect. Proceed to the larger matrix only if it can resolve the decision. Return a reproducible protocol, rights-cleared traces where permitted, cross-checked calculations, a diagram of measurement boundaries, negative results and the limits of each conclusion. If disclosure is restricted, identify exactly what remains unverifiable.
+
+[Propose a study](https://github.com/manishklach/ai-inference-energy-lab/issues/new) with the platform, permitted measurement boundary, available access window and question you want answered. Share only public information. Keep credentials, private designs and workload data out of issues.
+
 ## Priority experiment · independent board power
 
 [BOARD-REF-01 protocol and vendor shortlist](board-power-validation.md) separates internal consistency, physical accuracy and the precision needed to rank policies. The first prerequisite is access to a calibrated slot and auxiliary power measurement setup with synchronized raw export. This is an unfunded research proposal.

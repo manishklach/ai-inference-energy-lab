@@ -52,6 +52,7 @@ def registry():
         docs[md].split("| Claim and study |")[1].split("### Reading a protocol")[0]
     )
     units = {
+        "lifecycle": "decision",
         "owned": "owned",
         "peer": "decision",
         "scheduled": "schedule",
@@ -131,6 +132,8 @@ enforce(
     == {"docs/product-roadmap.md", "docs/research-roadmap.md"},
     "review roadmap proliferation",
 )
+import runpy
+runpy.run_path("verification/decision.py")["verify_math"]()
 r = registry()
 out = json.dumps(r, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()
 lock = Path("verification/claims.sha256")

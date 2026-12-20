@@ -290,6 +290,8 @@ Our North Star is **more useful work per joule while meeting quality and latency
 
 ## Work With the Lab
 
+**Can you help us measure where inference energy goes?** We welcome compute grants, independent measurement facilities and partner-run experiments. Our [hardware access plan](docs/research-roadmap.md#hardware-access-and-research-grants) explains what B300 time, wafer-scale SRAM systems and custom accelerators could establish. Follow [one energy spike](docs/silicon-intelligence.md#from-a-power-spike-to-a-testable-cause) or [replay the million-request calculation](docs/playbook/accelerators.md#one-million-requests).
+
 For an evaluation study, replication or cross-hardware collaboration, [open a research discussion as an issue](https://github.com/manishklach/ai-inference-energy-lab/issues/new). Describe the decision, workload, hardware and what result would change your mind. Use public examples only.
 
 ## Private evidence and access requests

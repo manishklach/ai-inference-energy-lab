@@ -121,3 +121,45 @@ class TestDecision(unittest.TestCase):
         with self.assertRaises(ValueError):
             screen([12] * 6, bias=-1)
         self.assertEqual(analyze(example())["credibility_mj"]["verdict"], "WITHHOLD")
+
+
+class MathematicalEvidence(unittest.TestCase):
+    def test_horizon(self):
+        r = api["verify_math"]()
+        self.assertEqual(r["common_horizon"]["j_per_qualified"], "201/20")
+        self.assertEqual(r["million_offered"]["j_per_qualified"], "21/2")
+        self.assertIsNone(r["invoice"])
+        self.assertEqual(
+            subprocess.run(
+                [sys.executable, "-I", file, "math"], capture_output=True
+            ).returncode,
+            0,
+        )
+
+    def test_traffic_does_not_guarantee_savings(self):
+        cost = api["locality"]
+        self.assertEqual(cost(1000, 2000, 10, 2, 3000), 3000)
+        self.assertIsNone(cost(1000, 2000, None, 2, 3000))
+        self.assertLess(cost(1000, 2000, 10, 2, 7000), 0)
+
+    def test_boundaries(self):
+        audit = api["ledger"]
+        node = frozenset(["cpu", "gpu"])
+        gpu = frozenset(["gpu"])
+        a = (node, 0, 10, 500)
+        self.assertIsNone(audit([a], 0, [])["j_per_qualified"])
+        for invalid in [
+            (gpu, 3, 4, 10),
+            (node, 9, 12, 100),
+            (gpu, 0, 1, 0),
+            (gpu, 1, 1, 20),
+        ]:
+            with self.assertRaises(ValueError):
+                audit([a, invalid], 1, [])
+        with self.assertRaises(ValueError):
+            audit([a], 1, [("memory", "gpu", 5, 11)])
+        events = [("memory", "gpu", 5, 11), ("kernel", "gpu", 5, 10)]
+        result = audit([a, (gpu, 10, 12, 100)], 1, events)
+        self.assertEqual(result["gross_mj"], 600)
+        self.assertIsNone(result["links"]["memory"]["component_mj"])
+        self.assertEqual(result["links"]["memory"]["regions"], [0, 1])
