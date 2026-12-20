@@ -1,5 +1,7 @@
 # Product roadmap
 
+Current CPU capability includes deterministic capture, a redacted preview and a deadline challenge. Physical onboarding requires consent, device validation and review of the exact manifest. [Run the challenge](../verification/README.md#one-window-challenge).
+
 ## What must ship together?
 
 | Stage | Entry | Exit test | Excluded claim |

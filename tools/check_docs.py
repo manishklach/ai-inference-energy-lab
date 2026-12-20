@@ -52,6 +52,7 @@ def registry():
         docs[md].split("| Claim and study |")[1].split("### Reading a protocol")[0]
     )
     units = {
+        "owned": "owned",
         "peer": "decision",
         "scheduled": "schedule",
         "repair": "coding",

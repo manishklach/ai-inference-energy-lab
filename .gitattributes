@@ -1,1 +1,2 @@
 examples/failure.json -text
+verification/owned.json -text

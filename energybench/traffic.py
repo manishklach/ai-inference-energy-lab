@@ -29,6 +29,10 @@ class Virtual(Clock):
 
 def run(plan, worker, clock, meter=None):
     validate(plan)
+    return _drive(plan, worker, clock, meter)
+
+
+def _drive(plan, worker, clock, meter):
     scheduled = plan["schedule"] != "back-to-back"
     fifo = Queue()
     trace = []
