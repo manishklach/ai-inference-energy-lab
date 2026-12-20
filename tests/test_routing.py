@@ -55,3 +55,22 @@ class Routing(unittest.TestCase):
         self.assertEqual(m["lru"]([2] * 5, 1)["misses"], 1)
         with self.assertRaises(ValueError):
             m["lru"]([2], -1)
+
+
+class DeadlineExample(unittest.TestCase):
+    def test_public_numbers(self):
+        data = m["deadline_example"]()
+        self.assertEqual(data["useful_per_second"], [0.2, 0.3])
+        self.assertEqual(data["J_per_Q"], [50, 40])
+        doc = (
+            Path(__file__).resolve().parents[1] / "docs/evaluation-methodology.md"
+        ).read_text("utf8")
+        for label in (
+            "100 J",
+            "120 J",
+            "50 to 40",
+            "0.2 to 0.3",
+            "20%",
+            "flowchart LR",
+        ):
+            self.assertIn(label, doc)
