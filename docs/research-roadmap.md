@@ -1,5 +1,7 @@
 # Research roadmap
 
+Next evidence gate is one consented board window, followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
+
 ## Research order
 
 Start with [paired uncertainty](../verification/README.md#trace-to-decision) and a [calibrated independent reference](board-power-validation.md). Progress from typed task suites with held-out labels to peer-aware scheduling and equal-horizon loaded-idle controls. Require stability before changing pacing. Then reconcile device versus socket scopes on matched hardware. Reserve phase power experiments for synchronized phase markers with overhead controls. Advance only if the proposed decision survives uncertainty, failures and worst-group analysis.

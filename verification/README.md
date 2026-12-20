@@ -1,5 +1,51 @@
 # EnergyEval verification kit
 
+## One window challenge
+
+ENERGYEVAL-PUBLIC-01 is the public name of OWNED-BOARD-01. Use [revision 2](owned.json) for new work. The following synthetic exercise needs a current checkout and a fresh Python environment. Linux or macOS shell, Python 3.11 tested. The replay alone requires only the standard library.
+
+~~~sh
+python -m pip install .
+python -I tools/collect_owned.py plan
+python -I tools/collect_owned.py demo review
+pin=41b89b444b4af25f290ae9516e08d538d2ef52fd73047d77f40d9d9ae753f476
+python -I verification/owned.py review/preview --pin "$pin"
+python -c "import json; print(json.load(open('review/preview/service.json'))['rows'][0])"
+python -I tools/collect_owned.py export-preview review/preview --pin "$pin"
+python -I verification/owned.py review/preview --pin "$pin" --deadline-ms 399
+python -I verification/owned.py review/preview --pin 0
+~~~
+
+**Minutes 1–5.** Compare the printed digest with the independent constant above. The first request asks for 1+1. Token 17 represents 2 and token 151645 ends the answer. First token occurs 300 ms after due and completion at 400 ms. Open the generated timeline.svg. The 18 s service horizon is inside an 18.002 s board interval.
+
+**Minutes 6–10.** Both synthetic meters return 1,800.2 J. All nine qualify at the frozen 1,000 ms limit and also at 400 ms. The exact result is 9001/45 J per qualified answer. The 160 J post-service integral is included. The 399 ms scenario yields 0/9 and undefined efficiency, exit 2. The wrong pin exits 1. Counterfactuals retain the original service and board files. Run the demo again only in a different empty directory. Never take a supplied digest from the bundle as its own authority.
+
+**Minutes 11–15.** Run `python -m unittest discover -s tests -p test_owned.py` from the checkout. Change the counter endpoint to zero in the in-memory negative test. Service survives and energy is withheld. For reproducible task trajectories run `python -I tools/robust.py > stress.json` and `python -I tools/robust.py --plot > stress.svg`. Compare the table below to the plot. The six operator views below cover the live decision questions separately.
+
+| Synthetic intervention | Qualified of 45 | Interpretation |
+|---|---:|---|
+| Clean, typo, spacing, priority separately |45 each| Oracle preserves meaning |
+| Burst, then jitter around 4 ms |30 each| Compare jitter against burst |
+| Cancellation only |40| Five abandoned |
+| Length only |15| Lexical work proxy |
+| Combined |13| Five cancellations and 27 late |
+| Faults and ambiguous input, separate 8 |2 of 8| Four correct refusals, timeout recovered, OOM and overload lost |
+
+Seed 812 fixes 15 original public items per family. The [generator](../tools/robust.py) supplies arithmetic labels, counts remaining after a passage transfer and typed integers. A [separate parser](robust.py) checks every expected output. Siblings stay together. All public templates are exposed at revision 1. Refresh by source and template before future evaluation, record access and rerun these pinned regressions. No hidden-model or production claim. A lexical token here is a word, individual whitespace character or punctuation mark. These counts differ from model tokens. The CPU server waits 4 ms unless high priority, then charges 20 ms plus lexical length in the length arms. Deadline 45 ms inclusive. It models contention without fusing batches. Paired loss counts retain cancelled offers and surface missing IDs. Null ITL, energy and observer cost mean unavailable. Goodput uses the later of the last completion and last arrival plus 100 ms. Quality is conditional on completion. Correct refusals never earn useful work. For a hypothetical 50/50 exposure mix of (100 J,10) and (110 J,5), pooled cost is 14 J per answer. The generator varies the first weight from zero to one in quarters. These weights have no field provenance.
+
+### Independent native challenge
+
+After [installing the C++ prerequisites](cpp/README.md) including Boost headers, from the checkout root run the commands below. The service binary checks the pinned task sequence arithmetically after Python validates the manifest, chronology and disclosure fields. [Board arithmetic](BOARD.md) is checked independently in full. Neither binary invokes a model. For the complete suite install both packages as described in the [README](../README.md).
+
+~~~sh
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic verification/cpp/owned.cpp -lcrypto -o /tmp/owned
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic verification/cpp/board.cpp -lcrypto -o /tmp/board
+python3 -I tests/test_owned.py review/preview /tmp/owned /tmp/board
+ENERGYEVAL_BOARD_BIN=/tmp/board python3 -B -m unittest discover -s tests -p test_board_profile.py
+~~~
+
+Inventory and field definitions are in the [collection review](../docs/physical-review.md). The old ev-open/1 synthetic and ev-board/1 formats remain separate.
+
 ## Trace to decision
 
 Run `python -I verification/decision.py` from the repository root. Requires Python 3.10+ only. A valid comparison that should be withheld returns **2**. Invalid input returns **1**. Validate, explain and comparable inputs return **0**. Comparable does not mean better. This is an independently written synthetic teaching record under the repository license.

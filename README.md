@@ -1,5 +1,7 @@
 # AI Inference Power & Energy Lab
 
+**Can you reproduce a joules-per-answer result?** [EnergyEval's CPU challenge](verification/README.md#one-window-challenge) takes nine scheduled requests through collection, integrity checks and independent replay. Tighten one deadline and see the same gross energy yield zero qualifying answers. The demonstration is synthetic. [Physical collection](docs/physical-review.md) awaits device consent.
+
 **Try one deployment decision in 30 seconds.** From a checkout with Python 3.10+, run `python -I verification/decision.py`. The synthetic alternative uses one joule less but delays a peer by 75 ms. Expect **WITHHOLD** and exit 2. [Follow that request, change the evidence and inspect the cost](verification/README.md#trace-to-decision).
 
 **15-minute review** · First 3 minutes, run the example above. By minute 8, run `python -I verification/decision.py explain --request peer` and inspect the [two timelines](verification/README.md#eight-operator-questions). By minute 12, [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Finish by checking the [claim ledger](docs/research-progress.md#public-claim-ledger). Which result can you verify from raw hardware bytes here? None yet.

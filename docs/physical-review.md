@@ -1,8 +1,50 @@
 # Physical evidence selection · disclosure review
 
+## One window on a consented board
+
+**Collection blocked. Distribution withheld.** ENERGYEVAL-PUBLIC-01 is OWNED-BOARD-01 under a public alias. [Version 2](../verification/owned.json) preserves the even cadence and service contract and uses nine distinct ordered sums. Earlier plans and observations remain historical. Use only this version for a new capture. Start with the [CPU challenge](../verification/README.md#one-window-challenge).
+
+The plan SHA-256 is `0bb5a3710059db93d3e941069a0c1d61fbfc977ff9af91ba37447244f3b2fede`. Register a unique attempt, UTC approval, source revision and plan pin independently before collection. Use a clean installed checkout and private storage. No remote transfers. First produce a **blank** rights record with `python -I tools/collect_owned.py template`. Keep completed records and signatures outside the checkout. The owner and operator must authorize this particular device, operation and telemetry. Counsel or the rights holder must clear the license, workload, outputs, labels, dependencies, timing fingerprints, permitted redactions, retention and limits of withdrawal. Mark unresolved distribution rights withheld. A populated form checks shape and dates only. Human verification of identity, written approval, exclusivity and terms remains mandatory. The collection record must keep release false. Later require independent review of exact manifest bytes and a separate distribution decision.
+
+### Later authorized operator only
+
+Use one owner-controlled exclusive Linux GeForce RTX 3090 24 GB, working NVML whole-board mJ counter and mW samples, no sharing or MIG, local model and tokenizer cache matching all seven pins. Use the [Linux dependencies](gpu-quickstart.md) and exact versions in the plan. Confirm driver compatibility, no competing graphics or compute users, independent access to interrupt the process, safe cooling and at least 100 MiB free beyond dependencies. Establish an owner-approved local timeout and energy allowance first. No clock writes. Capture diagnostic output privately. Never retry a failure automatically.
+
+~~~sh
+python -I tools/collect_owned.py plan
+python -I tools/collect_owned.py preflight "$RAW" --collect-once "$FORM"
+python -I tools/collect_owned.py capture "$RAW" --collect-once "$FORM"
+python -I tools/collect_owned.py finalize "$RAW" --pin "$CHECKPOINT"
+python -I tools/collect_owned.py export-preview "$RAW/preview" --pin "$MANIFEST"
+python -I verification/owned.py "$RAW/preview" --pin "$MANIFEST"
+~~~
+
+Set RAW to a new private path and FORM to the approved private file. Save the capture checkpoint digest and final manifest digest separately. Preflight is static. Only explicit capture with the authorized record touches hardware. The operator must compare the source and environment, protect the original receipt and independently review the transformation before sharing anything. Recheck plan pin after capture. Raw includes UUID and diagnostic details. The preview is a candidate only. A hash detects changes relative to a trusted copy. It cannot prove ownership, origin or accuracy. No verifier can detect a consistently fabricated trace given a new trust root.
+
+### Evidence dictionary
+
+| File and class | Fields, units and source | Validation and missingness |
+|---|---|---|
+| Private intent, before, raw, complete, checkpoint | Attempt alias, NVML and CUDA identity, runtime, inputs, exact service events, cumulative ticks, unshifted monotonic ns, CPU and cleanup | Hash each member. Failure receipt on handled interruption. Preserve partial directories after a hard stop. No resumption of scored work. |
+| owned.json, review | UTF-8 prompt plus assistant prefix, ordered input keys, revision, pins, policy, due ms, stopping rule | Exact plan bytes including LF. Hash input over canonical task JSON with LF. |
+| service.json, review | Random device/run alias, source, logical/pair/id, base variant, due, enqueue, dispatch, batch and slot, token [ns,id] pairs, done, status, correct, timely | One logical attempt, null retry. Absent dispatch has no batch. Missing output fails qualification. Pending lacks done. Any residual work or overrun blocks this bounded preview. Errors remain private. |
+| board.json, review | Same alias, first sample entry as time zero for both files. Exact service interval, last terminal event, enclosing counter endpoints at read exit and delta mJ relative to first tick. Poll entry, midpoint, exit ns, status and mW | Whole board, no partition. Preserve both offsets. Samples must bracket endpoints. Timing gaps over 250 ms or unresolved counter withhold energy. Tail uses the clipped service horizon. |
+| service.json, review | Counter brackets, summed thread CPU ns inside sample calls, three pre-states then post-state [C, P-state, utilization %, throttle mask], drained marker | Optional unsupported utilization and throttle flags are null. Abort initial spread over 2 C, any start at least 85 C, changing starting P-state, identity drift or observed sharing. No continuous exclusivity guarantee. |
+| result.json, timeline.svg and README.txt, review | Exact fraction string pairs, 20 ms target vs observed gaps, count, offsets, read span, tail ns, energy and scenario verdict | Recreate from evidence. Reject unexpected members, tampering and switched inputs. Withhold incomplete packages. Private-to-preview transform subtracts one clock and one energy origin, replaces hardware identity, and omits private runtime fields. |
+
+Only the frozen nine offers count. No retries. Charge all idle, failed and waiting work in the gross boundary. A late correct answer is a service miss. Zero qualified means undefined efficiency. Thermal establishment follows a Hello warmup, fixed 2 s plus 30 s rest and three one-second-spaced starts. The 18 s horizon is fixed even if the host wakes late. Counter padding above 2% or disagreement above 10% with clipped linear interpolation blocks descriptive energy. A consistent single observation cannot establish a ranking.
+
+### Uncertainty and later replication
+
+Endpoint quantization for rounded ticks of size q contributes at most q to a difference under the ideal rounding assumption. mJ encoding alone does not establish q. For verified maximum power P, bracket widths plus service padding multiplied by P bound the associated time-placement error in joules after conversion to seconds. For a known curvature bound K, linear integration error is bounded by K times the sum of cubed sample intervals divided by 12. Without these assumptions leave the bounds unknown. Compare both phases of every-other-sample decimation to full cadence. This sensitivity cannot bound hidden transients. Call CPU time excludes scheduling overhead. Separate polling controls must measure its effect.
+
+Before a comparison, fix six independent board-session pairs per primary contrast as an exploratory minimum for the existing sign interval. Balance clean/noisy and identical-policy order equally, use the same 32 s rest, match starting states and preserve drift, misses and exclusions. Treat repeated windows on a board as clustered. Keep one primary endpoint. Other subgroup tests are descriptive pending multiplicity control. Use [credible_effect](../verification/decision.py) with the larger of practical floor and worst matched sham, plus differential quantization, observer, clock, integration and bias bounds. Unknown bounds or insufficient independent units force abstention. An internally shared sensor bias may survive perfect agreement. For future unfunded BOARD-REF use synchronized slot and auxiliary rail instruments, load steps, idle references and repeats. Propagate channel calibration, time alignment and correlated errors before any accuracy claim.
+
 **20 December 2026 review.** The public tree still has no complete physical replay. The synthetic [operator fixture](../verification/README.md#trace-to-decision) can be redistributed under the repository license. Never attach a physical label to its scripted clocks or energy.
 
-## OWNED-BOARD-01 | proposed one-window feasibility test
+## Historical revision 1 only
+
+Archived procedure for interpreting earlier plans. Do not execute this version or mix its repeated tasks with revision 2.
 
 **HOLD for consent and hardware authorization.** Can an outside reviewer reproduce gross board joules per correct, on-time answer from one newly collected record? No cloud rental or automatic retry is proposed. RTX-PUBLIC-02 measurements stay withheld. Only its published workload definition is reused. Never repackage an old attempt.
 

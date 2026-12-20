@@ -1,5 +1,7 @@
 # Vision and phased roadmap
 
+A claim about useful work must survive changed inputs, a challenged deadline and an independent meter replay. [Run the challenge](../verification/README.md#one-window-challenge).
+
 **From traces to decisions.** Useful work counts one distinct correct response delivered within its original deadlines. Start with the [operator walkthrough](../verification/README.md#trace-to-decision). Ask which peer waited, which measured interval changed and whether the change reduced a bill. The reader can reject an unsupported comparison today. Autonomous action requires independent replication, subgroup safety, reversible rollout and verified recovery.
 
 **AI Inference Power & Energy Lab · 19 December 2026**
