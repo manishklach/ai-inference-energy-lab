@@ -69,6 +69,34 @@ Hold workload, starting conditions, endpoints and observation horizon fixed. Rev
 
 Report a rise still in progress at the boundary as incomplete. Keep the original horizon and avoid projecting a return to idle. A small number of quiet repeats cannot establish that the effect is gone.
 
+## From a power spike to a testable cause
+
+Suppose power rises after a new batch enters prefill. Did it do more useful work, reload data, or wait for another device? First mark the interval. Then test the explanation.
+
+~~~mermaid
+flowchart LR
+    A[Offer and queue] --> B[Prefill]
+    B --> C[Decode and KV reuse]
+    C --> D[Delivery and retries]
+    D --> E[Return to readiness]
+~~~
+
+Start from fleet energy per qualifying outcome and locate the contributing sites, nodes and device windows. Resolve the request and retry chain against each interval. [The executable boundary check](../verification/decision.py) links parallel events without assigning joules to them. A direct reading may cover several physical domains. Declare their disjoint atomic IDs, half-open times and common clock before aggregation. Reject overlapping readings sharing any domain or an event without full time coverage. The caller must validate completeness, the meter and clock map separately. Unmetered NIC, storage, host or cooling energy stays unknown. Explicitly distinguish node DC, facility AC, electrical rails and modeled silicon costs.
+
+Align the power timeline with the service trace using a shared clock or a measured clock mapping. Include observer calls, host work and transfers as parallel lanes. Preserve original timestamps, integration boundaries, device scope, uncertainty and missing samples. An execution timeline can be more precise than the meter. If a reading averages across several requests, label the whole interval and leave individual joules unknown.
+
+| Zoom level | Record | Test that could change the explanation |
+|---|---|---|
+| Host and queue | Offered arrivals, workers, tokenization, ready depth, dispatch and CPU wakeups | Replay identical demand with one scheduling change. Inspect the other requests in the batch. |
+| Prefill | Prompt lengths, launch gaps, shapes, attention and output projection | Compute only consumed output positions when the model permits. Check logits needed by the task and exact generated outputs. |
+| Decode | Per-token delivery, live KV blocks, cache hits, DRAM traffic and synchronization | Vary prefix reuse or KV layout separately. Keep generated length and quality fixed. |
+| Kernel and memory | Kernel identity, tile shape, registers, occupancy, spills, cache traffic, HBM or GDDR reads and writes | Run the [SRAM locality test](playbook/accelerators.md#test-the-value-of-sram-reuse). Check whether traffic moved elsewhere. |
+| I/O and recovery | PCIe and peer bytes, NIC traffic, retries, return to ready state and next-request latency | Compare local and remote placement, or matched loaded-idle and work windows. Reconcile the full node boundary. |
+
+**Attribution rule.** A coincident event identifies a candidate. A controlled change with matched work can estimate the effect of that change. A component energy claim additionally requires direct instrumentation or a validated model with stated error. Do not sum overlapping kernel intervals, inclusive node and board readings, or a recovery tail already inside the gross window.
+
+Use a diagnostic pass for profiler counters and separate profiler-off repetitions for scoring. Repeat short phases in bounded blocks when sensors cannot resolve them. Check that repetition preserves the relevant cache and thermal conditions. Keep the result at block resolution. Link each claim to input digest, event range, units, formula, code revision, replay command, control variation and the reason for any withheld verdict.
+
 ## Longer-term research
 
 These directions depend on validated measurement and a specific operator decision. They carry no delivery dates.

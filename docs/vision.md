@@ -22,6 +22,8 @@ The [capability map](product-capabilities.md) records what works today. This doc
 
 ## Current priorities
 
+A useful diagnosis should let an operator move from a fleet-wide energy change to a request, a serving phase and a testable cause. We want to know when the same work could cross fewer memory boundaries, when a faster kernel saves energy after recovery, and when a change simply moves cost to another device. Our [hardware access plan](research-roadmap.md#hardware-access-and-research-grants) pairs each open question with the minimum evidence a partner could help provide.
+
 **Phase 1 is active. Phase 2 starts with offline diagnostics.** A small team can make progress by resolving one uncertainty at a time and reusing each result as a test case.
 
 | Priority | Work now | Deliverable | Decision it informs |

@@ -1,5 +1,13 @@
 # EnergyEval verification kit
 
+## Mathematical evidence contract
+
+Every new or materially revised quantitative claim must identify the input record and version, formula, units, assumptions, control, example, executable reference, exact command, expected result, uncertainty and scope. Link the row from the [claim ledger](../docs/research-progress.md#public-claim-ledger). If the raw data or a term is missing, label the gap and withhold the corresponding inference. Historical summaries retain their original disclosure class. A pin detects drift, never truth.
+
+Run `python -I verification/decision.py math` for the [worked example](../docs/playbook/accelerators.md#one-million-requests). The [diagram](../docs/silicon-intelligence.md#from-a-power-spike-to-a-testable-cause) and numerical table are checked by `python -I tools/check_docs.py`. The synthetic reference uses integer seconds for time and mJ for disjoint energy increments. For each measurement interval i let Eᵢ denote its increment. Gross J = Σ Eᵢ / 1,000. Divide by Q unique correct and timely outcomes. Thus (9,450,000 + 600,000) / (1,000 × 1,000) = 10.05 J per outcome. Component attribution remains null. If an independently verified bill C in dollars covers exactly this work, useful outcomes per dollar = Q/C for C > 0. A hypothetical $2 bill gives 500 outcomes per dollar for either policy. The demonstration has no invoice. Recovery costs enter once.
+
+For service membership, clipping, counter resolution, nulls and uncertainty see [service](SPEC.md), [board](BOARD.md) and [physical review](../docs/physical-review.md). Run `python -m unittest discover -s tests -p test_decision.py` to challenge overlapping boundaries and missing costs. A passing local check covers the registered calculations and pinned sources only. Human review must still check domain definitions, causality and the completeness of the ledger.
+
 ## One window challenge
 
 ENERGYEVAL-PUBLIC-01 is the public name of OWNED-BOARD-01. Use [revision 2](owned.json) for new work. The following synthetic exercise needs a current checkout and a fresh Python environment. Linux or macOS shell, Python 3.11 tested. The replay alone requires only the standard library.
