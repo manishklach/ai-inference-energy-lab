@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Does a longer generation earn its extra cost?</title><desc>Equal offered tasks and deadlines. One additional qualified answer costs $0.04 in this illustration.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">SERVICE CHOICE    /    SYNTHETIC</text>
+<text x="36" y="82" font-size="29" fill="white">Does a longer generation earn its extra cost?</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Equal offered tasks and deadlines. One additional qualified answer costs $0.04 in this illustration.</text>
+<text x="36" y="171" font-size="21" fill="white">Short</text>
+<rect x="156" y="146" width="192.0" height="36" fill="#64e2ca" rx="5"/>
+<text x="620" y="171" font-size="18" fill="#c6d6e8">400 tokens    7/10 qualified    $0.06</text>
+<text x="36" y="261" font-size="21" fill="white">Long</text>
+<rect x="156" y="236" width="432.0" height="36" fill="#8bbcff" rx="5"/>
+<text x="620" y="261" font-size="18" fill="#c6d6e8">900 tokens    8/10 qualified    $0.10</text>
+<text x="156" y="119" font-size="17" fill="#c6d6e8">Completion tokens across ten offers</text>
+<text x="156" y="317" font-size="17" fill="#c6d6e8">The marginal cost is undefined when the qualification gain is zero.</text>
+</g></svg>

@@ -325,3 +325,11 @@ python -I tools/audit_failure.py
 | Would this justify a deployment change? | Require paired runs, declared boundaries and uncertainty. Check whether changing meter or aggregation changes the recommendation. | A passing replay alone cannot establish an improvement. |
 
 The [traffic guide](traffic.md) explains the files and replay options. [The roadmap](product-roadmap.md) separates available tooling from prospective work. For physical claims, review sensor coverage, independent calibration and repeatability separately. Ask for the relevant evidence scope and access terms before relying on a private observation.
+
+## Service evidence when meters disagree
+
+The [paired synthetic meter example](evaluation-methodology.md#when-meters-disagree) demonstrates a reproducible failure of averaging signed discrepancies. Neither sample meets its illustrative screen. Service traces can still establish answer acceptance and visible latency. No physical device, energy savings or product ranking is claimed by this example. Existing board findings retain their original scope and disclosure status.
+
+![Current and planned hardware evidence](hardware-evidence.svg)
+
+A future physical release needs approved source data, a pinned workload, actual sensor boundaries, separate error and overhead controls, and a verifier that rejects changed inputs. [Follow the proposed cross-platform protocol](research-roadmap.md#amd-instinct-replication).

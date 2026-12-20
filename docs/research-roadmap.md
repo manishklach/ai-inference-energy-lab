@@ -2,6 +2,15 @@
 
 Next evidence gate is one consented board window, followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
+## AMD Instinct replication
+
+**Proposed study.** Can two runtimes serve the same tasks correctly under the same deadlines, and which measurements support an energy comparison? Prior [MI300X drafting results](../README.md#findings-from-gpu-inference-lab) showed that verification choices affected both output parity and throughput. That study does not answer the energy question.
+
+1. Run the same pinned text model on one MI300X and a comparable NVIDIA configuration. Freeze the prompt bytes, tokenizer, template, generation limits, arrival schedule and grading rules. Record backend and precision differences. If parity fails, describe the configurations separately.
+2. Counterbalance loaded-idle and active windows. Keep power sampling fixed while varying counter reads. Repeat matched windows and record actual timestamps, observer CPU time, temperature, clocks and transitions. Check [meter disagreement](evaluation-methodology.md#when-meters-disagree) before publishing a ranking.
+3. Separate file download, disk read, host-to-device copy, prefill, decode and recovery. Distinguish link rates from memory bandwidth and record unavailable counters explicitly. Use a separate diagnostic pass for intrusive profiling.
+4. Publish only cleared summaries with scope, uncertainty and replay status. Keep public physical evidence contingent on consent and independent reproduction.
+
 ## Research order
 
 Start with [paired uncertainty](../verification/README.md#trace-to-decision) and a [calibrated independent reference](board-power-validation.md). Progress from typed task suites with held-out labels to peer-aware scheduling and equal-horizon loaded-idle controls. Require stability before changing pacing. Then reconcile device versus socket scopes on matched hardware. Reserve phase power experiments for synchronized phase markers with overhead controls. Advance only if the proposed decision survives uncertainty, failures and worst-group analysis.
@@ -220,3 +229,7 @@ Progress through observation, matched interventions, offline evaluation, simulat
 ## From observations to decisions
 
 Record supported readings first. Freeze the task oracle, deadlines and assignment unit before comparing policies. Require repeated independent groups and overlap before estimating counterfactual performance. Test a simulator on unseen traces before using it for shadow recommendations. Any physical intervention requires separate authorization and restoration checks. The [Observatory](../tools/gpu-dvfs-observatory/README.md#offline-coverage) remains read-only.
+
+## Model and runtime comparisons
+
+Compare fixed generation limits with explicitly selected effort levels under the same quality oracle. Measure marginal cost and peer delays before considering adaptive budgets. Compare dense and routed paths with [paired workloads](evaluation-methodology.md#reasoning-efficiency). Use the [I/O boundary map](evaluation-methodology.md#reading-an-io-trace) to select counters. Prioritize direct measurements of device transfers and recovery before inferring a hardware bottleneck.

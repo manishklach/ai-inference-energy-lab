@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Hardware coverage follows the available evidence</title><desc>Summary findings cannot certify a new deployment. Recheck each runtime, device and measurement boundary.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">RESEARCH MAP    /    ILLUSTRATIVE</text>
+<text x="36" y="82" font-size="29" fill="white">Hardware coverage follows the available evidence</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Summary findings cannot certify a new deployment. Recheck each runtime, device and measurement boundary.</text>
+<rect x="36" y="113" width="306" height="212" fill="#203653" rx="5"/>
+<text x="52" y="151" font-size="20" fill="#8bbcff">01   CPU replay</text>
+<text x="52" y="191" font-size="16" fill="#c6d6e8">Available today</text>
+<text x="52" y="225" font-size="16" fill="#c6d6e8">Synthetic request traces</text>
+<text x="52" y="259" font-size="16" fill="#c6d6e8">Adversarial meter cases</text>
+<text x="52" y="293" font-size="16" fill="#c6d6e8">Deterministic grading</text>
+<text x="344" y="230" font-size="21" fill="#64e2ca">→</text>
+<rect x="366" y="113" width="306" height="212" fill="#203653" rx="5"/>
+<text x="382" y="151" font-size="20" fill="#64e2ca">02   Board studies</text>
+<text x="382" y="191" font-size="16" fill="#c6d6e8">Summary evidence</text>
+<text x="382" y="225" font-size="16" fill="#c6d6e8">NVIDIA and AMD studies</text>
+<text x="382" y="259" font-size="16" fill="#c6d6e8">Consent before raw release</text>
+<text x="382" y="293" font-size="16" fill="#c6d6e8">Require independent replay</text>
+<text x="674" y="230" font-size="21" fill="#64e2ca">→</text>
+<rect x="696" y="113" width="306" height="212" fill="#203653" rx="5"/>
+<text x="712" y="151" font-size="20" fill="#ffcd85">03   Future validation</text>
+<text x="712" y="191" font-size="16" fill="#c6d6e8">Proposed research</text>
+<text x="712" y="225" font-size="16" fill="#c6d6e8">External board reference</text>
+<text x="712" y="259" font-size="16" fill="#c6d6e8">Matched backend tests</text>
+<text x="712" y="293" font-size="16" fill="#c6d6e8">Multi-device accounting</text>
+</g></svg>

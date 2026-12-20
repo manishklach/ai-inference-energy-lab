@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>A zero mean gap can conceal two failures</title><desc>Counter minus integral, in joules. The integral is 100 J in both windows. The illustrative limit is 5%.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">METER CHECK    /    SYNTHETIC</text>
+<text x="36" y="82" font-size="29" fill="white">A zero mean gap can conceal two failures</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Counter minus integral, in joules. The integral is 100 J in both windows. The illustrative limit is 5%.</text>
+<text x="36" y="159" font-size="17" fill="#c6d6e8">Window 1  /  80 J</text>
+<rect x="292" y="134" width="200" height="36" fill="#ffcd85" rx="5"/>
+<text x="731" y="159" font-size="17" fill="white">-20 J    25.0%    WITHHOLD</text>
+<text x="36" y="253" font-size="17" fill="#c6d6e8">Window 2  /  120 J</text>
+<rect x="492" y="228" width="200" height="36" fill="#8bbcff" rx="5"/>
+<text x="731" y="253" font-size="17" fill="white">+20 J    16.7%    WITHHOLD</text>
+<rect x="491" y="109" width="2" height="185" fill="#c6d6e8" rx="5"/>
+<text x="475" y="319" font-size="17" fill="#c6d6e8">0 J</text>
+</g></svg>
