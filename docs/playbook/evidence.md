@@ -1,6 +1,5 @@
 # Evidence index and glossary
 
-**Evidence review · 20 December 2026 · public base 03ade24.** [Trace-to-decision](../../verification/README.md#trace-to-decision) adds one synthetic scenario with two matched service windows. Count zero physical allocations for that example. Reproduce with `python -I verification/decision.py` at the source root. Earlier ledger rows keep their original dates and evidence limits. Treat hardware summaries here as summary-only unless a raw bundle and independent replay are both linked. No physical ranking or supersession follows from a synthetic example.
 
 [Playbook](README.md) · [Public claim ledger](../research-progress.md#public-claim-ledger) · [Capability map](../product-capabilities.md)
 
