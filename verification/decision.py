@@ -1,0 +1,320 @@
+"""Independent synthetic profile join, local only."""
+
+import argparse, json, runpy, sys, hashlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+service = runpy.run_path(str(HERE / "reference.py"))
+board = runpy.run_path(str(HERE / "board.py"))
+check, fields = service["require"], service["fields"]
+MS = 10**6
+
+
+def example():
+    def side(config, events, power):
+        roster = [
+            dict(id=k, due=d, input=v)
+            for k, d, v in [("early", 100, 6), ("peer", 160, 11)]
+        ]
+        contract = dict(
+            task="plus-one/1",
+            clock="origin-ms",
+            meter="interval-mJ/1",
+            scope="simulation",
+            ttft=310,
+            deadline=450,
+            horizon=1000,
+            roster=roster,
+        )
+        rows = [
+            dict(
+                id=q["id"],
+                status="returned",
+                admit=q["due"],
+                dispatch=d,
+                first=f,
+                end=e,
+                answer=q["input"] + 1,
+            )
+            for q, (_, d, f, e) in zip(roster, events)
+        ]
+        samples = [
+            dict(
+                entry_ns=i * 200 * MS,
+                monotonic_ns=i * 200 * MS,
+                exit_ns=i * 200 * MS,
+                status=0,
+                power_mw=p * 1000,
+            )
+            for i, p in enumerate(power)
+        ]
+        mj = 100 * sum(a + b for a, b in zip(power, power[1:]))
+        meter = dict(
+            uuid="example",
+            start_ns=0,
+            end_ns=1000 * MS,
+            start_mj=1000,
+            end_mj=1000 + mj,
+            samples=samples,
+        )
+        trace = dict(
+            profile="ev-board/1",
+            device="example",
+            clock="monotonic_ns",
+            source="synthetic",
+            scope="board",
+            origin_ns=0,
+            stop_ns=1000 * MS,
+            tail_ns=max(r["end"] for r in rows) * MS,
+            meter=meter,
+        )
+        w = dict(
+            config=config,
+            offset=0,
+            contract=contract,
+            rows=rows,
+            energy=[dict(start=0, stop=1000, mj=mj)],
+        )
+        return dict(
+            service=dict(profile="ev-open/1", op="single", windows=[w]),
+            board=trace,
+            cutoffs=[v[0] for v in events],
+        )
+
+    return dict(
+        schema="decision/1",
+        A=side(
+            "A", [(180, 220, 330, 470), (210, 260, 350, 500)], [18, 42, 62, 36, 21, 20]
+        ),
+        B=side(
+            "B", [(110, 120, 245, 400), (260, 330, 445, 575)], [18, 44, 49, 33, 30, 20]
+        ),
+        controls_mj=[[35000, 37300], [35600, 34900]],
+        seconds=[60, 60],
+        cents_per_hour=120,
+    )
+
+
+def stats(values):
+    v = sorted(values)
+    n = len(v)
+    return (
+        dict(n=n, p50=v[(n - 1) // 2], p95=v[(95 * n - 1) // 100], maximum=v[-1])
+        if n
+        else None
+    )
+
+
+def one(side):
+    fields(side, "service board cutoffs")
+    s = side["service"]
+    t = side["board"]
+    check(
+        s["profile"] == "ev-open/1" and s["op"] == "single" and len(s["windows"]) == 1
+    )
+    service["evaluate"](s)
+    w = s["windows"][0]
+    c = w["contract"]
+    check(
+        t["source"] == "synthetic"
+        and t["origin_ns"] == w["offset"] == 0
+        and t["stop_ns"] == c["horizon"] * MS
+    )
+    check(len(w["rows"]) == len(c["roster"]) == len(side["cutoffs"]))
+    a = service["window"](w)
+    b = board["evaluate"](t)
+    check(b["gross_mj"] is None or a["gross_mj"] == b["gross_mj"], "METER_JOIN")
+    check(t["tail_ns"] == max(r["end"] for r in w["rows"]) * MS)
+    trace = {}
+    for i, (task, r, cut) in enumerate(zip(c["roster"], w["rows"], side["cutoffs"])):
+        check(task["id"] == r["id"])
+        d = task["due"]
+        v = dict(row=i, due=d, status=r["status"], end=r["end"], qualified=False)
+        if r["status"] == "returned":
+            check(type(cut) == int and r["admit"] <= cut <= r["dispatch"])
+            v.update(
+                cutoff=cut,
+                hold=cut - r["admit"],
+                queue=r["dispatch"] - cut,
+                dispatch=r["dispatch"],
+                first=r["first"],
+                ttft=r["first"] - d,
+                completion=r["end"] - d,
+                qualified=r["answer"] == task["input"] + 1
+                and r["first"] - d <= c["ttft"]
+                and r["end"] - d <= c["deadline"],
+            )
+        else:
+            check(cut is None)
+        trace[r["id"]] = v
+    q = a["qualified"]
+    g = b["gross_mj"]
+    return dict(
+        trace=trace,
+        service=a["service"],
+        offered=a["offered"],
+        qualified=q,
+        deadline_misses=sum(
+            x.get("ttft", 0) > c["ttft"] or x.get("completion", 0) > c["deadline"]
+            for x in trace.values()
+        ),
+        failure_rate=(a["offered"] - q) / a["offered"],
+        meter=b,
+        goodput=q * 1000 / c["horizon"],
+        jqa=g / (1000 * q) if g and q else None,
+        per_J=q * 1000 / g if g else None,
+        reason="ZERO" if not q else b["reason"],
+        ttft_ms=stats([x["ttft"] for x in trace.values() if "ttft" in x]),
+        completion_ms=stats(
+            [x["completion"] for x in trace.values() if "completion" in x]
+        ),
+    )
+
+
+def analyze(x):
+    fields(x, "schema A B controls_mj seconds cents_per_hour")
+    check(x["schema"] == "decision/1")
+    a, b = one(x["A"]), one(x["B"])
+    wa, wb = [x[k]["service"]["windows"][0] for k in "AB"]
+    check(
+        wa["contract"] == wb["contract"]
+        and wa["config"] != wb["config"]
+        and x["A"]["board"]["device"] == x["B"]["board"]["device"],
+        "MATCH",
+    )
+    check(
+        type(x["controls_mj"]) == list
+        and 2 <= len(x["controls_mj"]) <= 100
+        and all(
+            type(p) == list and len(p) == 2 and all(type(v) == int and v > 0 for v in p)
+            for p in x["controls_mj"]
+        )
+    )
+    band = max(abs(y - z) for z, y in x["controls_mj"])
+    check(
+        type(x["cents_per_hour"]) == int
+        and x["cents_per_hour"] > 0
+        and len(x["seconds"]) == 2
+        and all(
+            type(t) == int and t * 1000 >= wa["contract"]["horizon"]
+            for t in x["seconds"]
+        )
+    )
+    for side, s in zip([a, b], x["seconds"]):
+        side["modeled_cents"] = s * x["cents_per_hour"] / 3600
+        side["modeled_cents_per_qualified"] = (
+            side["modeled_cents"] / side["qualified"] if side["qualified"] else None
+        )
+    delta = {
+        k: (
+            b["trace"][k]["completion"] - v["completion"]
+            if "completion" in v and "completion" in b["trace"][k]
+            else None
+        )
+        for k, v in a["trace"].items()
+    }
+    g, h = a["meter"]["gross_mj"], b["meter"]["gross_mj"]
+    effect = h - g if g and h else None
+    gates = []
+    if effect is None:
+        gates.append("METER")
+    elif abs(effect) <= band:
+        gates.append("NOISE")
+    if a["service"] != "PASS" or b["service"] != "PASS":
+        gates.append("SERVICE")
+    if any(v is not None and v > 0 for v in delta.values()):
+        gates.append("PEER")
+    return dict(
+        schema="decision-report/1",
+        scope="synthetic",
+        A=a,
+        B=b,
+        delta_ms=delta,
+        effect_mj=effect,
+        control_mj=band,
+        invoice_savings=None,
+        gates=gates,
+        status="WITHHOLD" if gates else "COMPARABLE",
+        action=(
+            "repeat matched controls" if gates else "inspect direction and replicate"
+        ),
+        unknown=[
+            "kernel stalls",
+            "transfer necessity",
+            "recovery overhead",
+            "observer CPU",
+            "calibration",
+            "realized savings",
+        ],
+    )
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument(
+        "operation",
+        nargs="?",
+        choices=["report", "compare", "validate", "explain", "fixture"],
+        default="report",
+    )
+    p.add_argument("--file", type=Path)
+    p.add_argument("--pin")
+    p.add_argument("--request", default="peer")
+    p.add_argument("--json", action="store_true")
+    args = p.parse_args()
+    try:
+        if args.operation == "fixture":
+            print(json.dumps(example(), indent=2))
+            return 0
+        if args.file:
+            with args.file.open("rb") as f:
+                raw = f.read(1048577)
+            check(len(raw) <= 1048576, "SIZE")
+            check(hashlib.sha256(raw).hexdigest() == args.pin, "PIN")
+            x = service["decode"](raw, 2**63 - 1)
+        else:
+            x = example()
+        y = analyze(x)
+        if args.operation == "explain":
+            print(json.dumps({k: y[k]["trace"][args.request] for k in "AB"}))
+        elif args.json:
+            print(json.dumps(y, sort_keys=True, allow_nan=False))
+        else:
+            print(y["status"], y["gates"], "| synthetic B minus A")
+            print(
+                "Completion change (ms)",
+                y["delta_ms"],
+                "| energy (mJ)",
+                y["effect_mj"],
+                "| control envelope (mJ)",
+                y["control_mj"],
+            )
+            for k in "AB":
+                r = y[k]
+                print(
+                    k,
+                    r["qualified"],
+                    "qualified",
+                    r["jqa"],
+                    "J/qualified",
+                    r["modeled_cents"],
+                    "modeled cents",
+                )
+            print("Unknown:", ", ".join(y["unknown"]), "| Next:", y["action"])
+        return 0 if args.operation in ["validate", "explain"] or not y["gates"] else 2
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        IndexError,
+        OSError,
+        ArithmeticError,
+        AttributeError,
+        RecursionError,
+    ):
+        print("INVALID", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
