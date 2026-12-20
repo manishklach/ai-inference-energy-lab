@@ -117,6 +117,8 @@ Add an independent section to the proposed release report. Show the monitoring m
 
 ## Scheduling Intelligence
 
+Before recommending an effort change, show which requests benefit, which peers lose deadline slack and whether the conclusion survives meter uncertainty. A [synthetic walkthrough](evaluation-methodology.md#the-cost-of-one-better-answer) demonstrates the decision. A live recommendation still requires matched traffic, independent replication and a rollback test.
+
 The first deliverable is a request timeline with a clear explanation of queue delay. Follow one delayed request through eligibility, prior batch occupancy, dispatch, first token and completion. Show the rest of the burst beside it so the operator can see where the waiting time moved.
 
 Before a recommendation advances, replay identical arrivals, preserve missed and retried work, and compare the full distribution of response times, correct on-time completions and gross energy. Require a reversible change and a tested fallback before a supervised pilot. Keep [research designs](research-roadmap.md#scheduling-intelligence) separate from the [current capability map](product-capabilities.md).

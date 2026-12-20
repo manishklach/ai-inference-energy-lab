@@ -6,6 +6,8 @@
 
 **Can a meter change a decision?** [Two synthetic windows](docs/evaluation-methodology.md#when-meters-disagree) have a zero mean gap and both fail the measurement check. [Compare generation cost and memory traffic](docs/evaluation-methodology.md#reasoning-efficiency) before recommending a deployment.
 
+**Can a better answer hurt its neighbors?** Run `python -I verification/neighbors.py`, then add `--shift 25`. [Replay the queue](docs/evaluation-methodology.md#the-cost-of-one-better-answer) to see why higher accuracy can halve useful throughput in a synthetic workload.
+
 **Explore expert routing.** Run `python -I verification/routing.py review.html` and open the file. [Inspect a missed deadline and audit the arithmetic](docs/silicon-intelligence.md#routing-and-service). All observations are synthetic.
 
 **15-minute review** · First 3 minutes, run the example above. By minute 8, run `python -I verification/decision.py explain --request peer` and inspect the [two timelines](verification/README.md#eight-operator-questions). By minute 12, [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Finish by checking the [claim ledger](docs/research-progress.md#public-claim-ledger). Which result can you verify from raw hardware bytes here? None yet.
