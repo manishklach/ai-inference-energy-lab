@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" role="img"><title>Who waits when dispatch changes?</title><desc>Symbols divide waiting, scripted prefill and decode. Times use one common origin.</desc><rect width="500" height="340" rx="12" fill="#f7fafc"/><g font-family="Arial,sans-serif">
+<text x="18" y="30" font-size="21" fill="#172739">Who waits when dispatch changes?</text>
+<text x="18" y="55" font-size="16" fill="#005b73">SYNTHETIC   /   EnergyEval   ·   decision/1</text>
+<text x="15" y="101" font-size="18" fill="#172739">A early</text>
+<path d="M157 95L207.4 95" stroke="#64748b" stroke-width="4" />
+<path d="M207.4 95L232.6 95" stroke="#172739" stroke-width="9" />
+<path d="M232.6 95L301.9 95" stroke="#005b73" stroke-width="15" />
+<path d="M301.9 95L390.1 95" stroke="#923710" stroke-width="15" />
+<path d="M157 85L157 105" stroke="#172739" stroke-width="2" />
+<path d="M207.4 85L207.4 105" stroke="#172739" stroke-width="2" />
+<path d="M232.6 85L232.6 105" stroke="#172739" stroke-width="2" />
+<path d="M301.9 85L301.9 105" stroke="#172739" stroke-width="2" />
+<path d="M390.1 85L390.1 105" stroke="#172739" stroke-width="2" />
+<text x="375.1" y="81" font-size="15" fill="#172739">470</text>
+<text x="15" y="149" font-size="18" fill="#172739">B early</text>
+<path d="M157 143L163.3 143" stroke="#64748b" stroke-width="4" />
+<path d="M163.3 143L169.6 143" stroke="#172739" stroke-width="9" />
+<path d="M169.6 143L248.35 143" stroke="#005b73" stroke-width="15" />
+<path d="M248.35 143L346 143" stroke="#923710" stroke-width="15" />
+<path d="M157 133L157 153" stroke="#172739" stroke-width="2" />
+<path d="M163.3 133L163.3 153" stroke="#172739" stroke-width="2" />
+<path d="M169.6 133L169.6 153" stroke="#172739" stroke-width="2" />
+<path d="M248.35 133L248.35 153" stroke="#172739" stroke-width="2" />
+<path d="M346 133L346 153" stroke="#172739" stroke-width="2" />
+<text x="331.0" y="129" font-size="15" fill="#172739">400</text>
+<text x="15" y="197" font-size="18" fill="#172739">A peer</text>
+<path d="M194.8 191L226.3 191" stroke="#64748b" stroke-width="4" />
+<path d="M226.3 191L257.8 191" stroke="#172739" stroke-width="9" />
+<path d="M257.8 191L314.5 191" stroke="#005b73" stroke-width="15" />
+<path d="M314.5 191L409 191" stroke="#923710" stroke-width="15" />
+<path d="M194.8 181L194.8 201" stroke="#172739" stroke-width="2" />
+<path d="M226.3 181L226.3 201" stroke="#172739" stroke-width="2" />
+<path d="M257.8 181L257.8 201" stroke="#172739" stroke-width="2" />
+<path d="M314.5 181L314.5 201" stroke="#172739" stroke-width="2" />
+<path d="M409 181L409 201" stroke="#172739" stroke-width="2" />
+<text x="394.0" y="177" font-size="15" fill="#172739">500</text>
+<text x="15" y="245" font-size="18" fill="#172739">B peer</text>
+<path d="M194.8 239L257.8 239" stroke="#64748b" stroke-width="4" />
+<path d="M257.8 239L301.9 239" stroke="#172739" stroke-width="9" />
+<path d="M301.9 239L374.35 239" stroke="#005b73" stroke-width="15" />
+<path d="M374.35 239L456.25 239" stroke="#923710" stroke-width="15" />
+<path d="M194.8 229L194.8 249" stroke="#172739" stroke-width="2" />
+<path d="M257.8 229L257.8 249" stroke="#172739" stroke-width="2" />
+<path d="M301.9 229L301.9 249" stroke="#172739" stroke-width="2" />
+<path d="M374.35 229L374.35 249" stroke="#172739" stroke-width="2" />
+<path d="M456.25 229L456.25 249" stroke="#172739" stroke-width="2" />
+<text x="441.25" y="225" font-size="15" fill="#172739">575</text>
+<text x="18" y="284" font-size="18" fill="#172739">Left to right, ms from origin · end labels</text>
+<text x="18" y="311" font-size="18" fill="#172739">Hold → queue → prefill → decode (scripted)</text>
+</g></svg>

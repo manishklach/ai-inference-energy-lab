@@ -1,5 +1,11 @@
 # AI Inference Power & Energy Lab
 
+**Try one deployment decision in 30 seconds.** From a checkout with Python 3.10+, run `python -I verification/decision.py`. The synthetic alternative uses one joule less but delays a peer by 75 ms. Expect **WITHHOLD** and exit 2. [Follow that request, change the evidence and inspect the cost](verification/README.md#trace-to-decision).
+
+![Client to independent replay, with hardware and recovery boundaries](docs/decision-system.svg)
+
+The client supplies demand. Service and board observations meet at verification. The [CPU example](verification/decision.py) scripts the serving path. Live control is outside its scope.
+
 **More Intelligence per Watt — Measured, Verified, and Eventually Learned.**
 
 How much energy does it take to deliver a correct AI answer on time? **[EnergyEval](verification/README.md)** lets you replay requests, check deadlines and audit the reported score. Our goal is to help teams design applications, models, serving software and accelerators around useful work under a power constraint.

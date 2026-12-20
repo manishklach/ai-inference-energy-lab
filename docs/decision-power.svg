@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" role="img"><title>Which energy boundary counts?</title><desc>Full counter span 0 to 1000 ms. Dashes indicate B. Vertical markers show arrivals and completion.</desc><rect width="500" height="340" rx="12" fill="#f7fafc"/><g font-family="Arial,sans-serif">
+<text x="18" y="30" font-size="21" fill="#172739">Which energy boundary counts?</text>
+<text x="18" y="55" font-size="16" fill="#005b73">SYNTHETIC   /   EnergyEval   ·   decision/1</text>
+<path d="M40 79L40 220" stroke="#98a7b4" stroke-width="2" />
+<path d="M82 79L82 220" stroke="#98a7b4" stroke-width="2" />
+<path d="M107.2 79L107.2 220" stroke="#98a7b4" stroke-width="2" />
+<path d="M250 79L250 220" stroke="#98a7b4" stroke-width="2" />
+<path d="M281.5 79L281.5 220" stroke="#98a7b4" stroke-width="2" />
+<path d="M460 79L460 220" stroke="#98a7b4" stroke-width="2" />
+<path d="M40 184L124 136" stroke="#005b73" stroke-width="3" />
+<path d="M124 136L208 96" stroke="#005b73" stroke-width="3" />
+<path d="M208 96L292 148" stroke="#005b73" stroke-width="3" />
+<path d="M292 148L376 178" stroke="#005b73" stroke-width="3" />
+<path d="M376 178L460 180" stroke="#005b73" stroke-width="3" />
+<circle cx="40.0" cy="184.0" r="4" fill="#005b73"/>
+<circle cx="124.0" cy="136.0" r="4" fill="#005b73"/>
+<circle cx="208.0" cy="96.0" r="4" fill="#005b73"/>
+<circle cx="292.0" cy="148.0" r="4" fill="#005b73"/>
+<circle cx="376.0" cy="178.0" r="4" fill="#005b73"/>
+<circle cx="460.0" cy="180.0" r="4" fill="#005b73"/>
+<text x="40" y="276" font-size="18" fill="#005b73">A · 36 J solid</text>
+<path d="M40 184L124 132" stroke="#923710" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M124 132L208 122" stroke="#923710" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M208 122L292 154" stroke="#923710" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M292 154L376 160" stroke="#923710" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M376 160L460 180" stroke="#923710" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="40.0" cy="184.0" r="4" fill="#923710"/>
+<circle cx="124.0" cy="132.0" r="4" fill="#923710"/>
+<circle cx="208.0" cy="122.0" r="4" fill="#923710"/>
+<circle cx="292.0" cy="154.0" r="4" fill="#923710"/>
+<circle cx="376.0" cy="160.0" r="4" fill="#923710"/>
+<circle cx="460.0" cy="180.0" r="4" fill="#923710"/>
+<text x="255" y="276" font-size="18" fill="#923710">B · 35 J dashed</text>
+<text x="8" y="94" font-size="16" fill="#172739">65</text>
+<text x="15" y="220" font-size="16" fill="#172739">0</text>
+<path d="M40 220L460 220" stroke="#172739" stroke-width="2" />
+<text x="35" y="244" font-size="18" fill="#172739">0              W vs elapsed ms             1000</text>
+<text x="20" y="305" font-size="18" fill="#172739">Replies end at 500 / 575 ms. Keep the tail.</text>
+<text x="20" y="328" font-size="16" fill="#923710">Missing final sample → withhold.</text>
+</g></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" role="img"><title>What changes the invoice?</title><desc>Read top to bottom. Final bar shows the stop condition.</desc><rect width="500" height="340" rx="12" fill="#f7fafc"/><g font-family="Arial,sans-serif">
+<text x="18" y="30" font-size="21" fill="#172739">What changes the invoice?</text>
+<text x="18" y="55" font-size="16" fill="#005b73">SYNTHETIC   /   EnergyEval   ·   decision/1</text>
+<path d="M28 76L28 100" stroke="#005b73" stroke-width="5" />
+<text x="44" y="93" font-size="18" fill="#172739">1   Same work · 2 timely replies each</text>
+<path d="M28 125L28 149" stroke="#005b73" stroke-width="5" />
+<text x="44" y="142" font-size="18" fill="#172739">2   Gross · 36 → 35 J</text>
+<path d="M28 174L28 198" stroke="#005b73" stroke-width="5" />
+<text x="44" y="191" font-size="18" fill="#172739">3   Paid time · 60 → 60 s at 120 cents/h</text>
+<path d="M28 223L28 247" stroke="#005b73" stroke-width="5" />
+<text x="44" y="240" font-size="18" fill="#172739">4   Rental · 2 → 2 cents before recovery</text>
+<path d="M28 272L28 296" stroke="#923710" stroke-width="5" />
+<text x="44" y="289" font-size="18" fill="#172739">5   Net saving withheld · invoice missing</text>
+</g></svg>
