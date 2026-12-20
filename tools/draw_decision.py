@@ -34,7 +34,7 @@ def save(name):
     data = ("\n".join(parts + ["</g></svg>"]) + "\n").encode()
     p = root / "docs" / ("decision-" + name + ".svg")
     if "--check" in sys.argv:
-        if p.read_bytes() != data:
+        if p.read_bytes().replace(b"\r\n", b"\n") != data:
             raise ValueError(name)
     else:
         p.write_bytes(data)
