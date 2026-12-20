@@ -90,3 +90,34 @@ class TestDecision(unittest.TestCase):
                         ).returncode,
                         expected,
                     )
+
+    def test_median_bound(self):
+        def screen(xs, independent=True, bias=2):
+            return api["credible_effect"](
+                xs,
+                [-3, 1],
+                independent=independent,
+                bounds=dict(
+                    resolution=1, bias=bias, observer=1, boundary=2, integration=1
+                ),
+                practical=4,
+            )
+
+        self.assertEqual(screen([12] * 6)["median_interval_ticks"], [5, 19])
+        self.assertEqual(screen([12] * 6)["verdict"], "LOWER")
+        self.assertEqual(screen([-12] * 6)["verdict"], "HIGHER")
+        self.assertEqual(screen([12] * 6)["minimum_observed_ticks"], 12)
+        for case in [
+            screen([11] * 6),
+            screen([12] * 5),
+            screen([12] * 6, False),
+            screen([12] * 6, bias=None),
+            screen([0] + [12] * 5),
+        ]:
+            self.assertEqual(case["verdict"], "WITHHOLD")
+        self.assertEqual(screen([12] * 9)["order"], 2)
+        with self.assertRaises(ValueError):
+            screen([True] * 6)
+        with self.assertRaises(ValueError):
+            screen([12] * 6, bias=-1)
+        self.assertEqual(analyze(example())["credibility_mj"]["verdict"], "WITHHOLD")

@@ -171,6 +171,52 @@ def one(side):
     )
 
 
+def credible_effect(pairs, controls, *, practical, bounds, independent=False):
+    """One endpoint in integer ticks. Positive = reference minus candidate.
+    Equal-tail nonparametric interval for the median of independent paired
+    differences, widened for a uniform additive differential error bound.
+    """
+    from math import comb
+
+    check(type(pairs) is list and 1 <= len(pairs) <= 512)
+    check(type(controls) is list and 1 <= len(controls) <= 512)
+    check(type(practical) is int and practical >= 0 and type(independent) is bool)
+    check(all(type(x) is int for x in pairs + controls))
+    fields(bounds, "bias resolution integration boundary observer")
+    check(all(v is None or type(v) is int and v >= 0 for v in bounds.values()))
+    n = len(pairs)
+    # Each tail has mass <= 1/40. Retain an infinite interval if too few pairs.
+    count = k = 0
+    if independent:
+        while 40 * (count + comb(n, k)) <= 2**n:
+            count += comb(n, k)
+            k += 1
+    noise = max(map(abs, controls))
+    missing = [key for key, v in bounds.items() if v is None]
+    error = None if missing else sum(bounds.values())
+    target = None if missing else max(noise, practical) + error
+    interval = None
+    verdict = "WITHHOLD"
+    if k and target is not None:
+        ordered = sorted(pairs)
+        low, high = ordered[k - 1], ordered[-k]
+        interval = [low - error, high + error]
+        if low > target:
+            verdict = "LOWER"
+        if high < -target:
+            verdict = "HIGHER"
+    return dict(
+        pairs=n,
+        sham=noise,
+        missing=missing,
+        independent=independent,
+        minimum_observed_ticks=None if target is None else target + 1,
+        median_interval_ticks=interval,
+        order=k,
+        verdict=verdict,
+    )
+
+
 def analyze(x):
     fields(x, "schema A B controls_mj seconds cents_per_hour")
     check(x["schema"] == "decision/1")
@@ -237,6 +283,22 @@ def analyze(x):
         delta_ms=delta,
         effect_mj=effect,
         control_mj=band,
+        credibility_mj=(
+            credible_effect(
+                [g - h],
+                [v - u for u, v in x["controls_mj"]],
+                practical=0,
+                bounds=dict(
+                    bias=None,
+                    resolution=None,
+                    integration=None,
+                    boundary=None,
+                    observer=None,
+                ),
+            )
+            if effect is not None
+            else None
+        ),
         invoice_savings=None,
         gates=gates,
         status="WITHHOLD" if gates else "COMPARABLE",
