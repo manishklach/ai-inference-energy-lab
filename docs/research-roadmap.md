@@ -1,5 +1,9 @@
 # Research roadmap
 
+## Research order
+
+Start with [paired uncertainty](../verification/README.md#trace-to-decision) and a [calibrated independent reference](board-power-validation.md). Progress from typed task suites with held-out labels to peer-aware scheduling and equal-horizon loaded-idle controls. Require stability before changing pacing. Then reconcile device versus socket scopes on matched hardware. Reserve phase power experiments for synchronized phase markers with overhead controls. Advance only if the proposed decision survives uncertainty, failures and worst-group analysis.
+
 [Lab vision and phase gates](vision.md) · [Current priorities](vision.md#current-priorities) · [Diagnostics](vision.md#eight-questions-for-every-investigation)
 
 [Methods and CPU walkthrough](research-release.md) · [Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)

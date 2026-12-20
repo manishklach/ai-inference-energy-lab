@@ -1,5 +1,17 @@
 # Silicon Intelligence
 
+## Diagnostic boundaries
+
+| Investigation | Observe | What still needs a controlled test |
+|---|---|---|
+| SI-01 | Identity, partition and sensor availability | Unsupported fields stay missing |
+| SI-02 | Native counter and timestamped watts | External reference and boundary error |
+| SI-03 | Error events joined to affected requests | Recoverability under injected offline faults |
+| SI-04 | Correlated launch and copy intervals when available | Trace loss, overhead and dependency before calling a copy redundant |
+| SI-05 | Tail power and state transitions | Matched loaded idle and tracing disabled controls |
+
+[Replay the boundary](../verification/README.md#trace-to-decision). A host gap cannot locate a silicon stall. Future native activity collection must carry clock uncertainty. DVFS remains prospective and requires separate safety and performance validation.
+
 [Vision](vision.md#silicon-intelligence) · [Research roadmap](research-roadmap.md#silicon-intelligence) · [Product roadmap](product-roadmap.md#silicon-intelligence)
 
 **Research plan · 19 December 2026.** Our goal is to explain why a workload uses more time or energy and test whether fixing the suspected cause improves correct, on-time work per joule. The milestones below describe proposed investigations. The [capability map](product-capabilities.md) tracks what readers can run today.
