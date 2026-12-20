@@ -15,10 +15,21 @@ class TestDecision(unittest.TestCase):
         self.assertIsNone(r["invoice_savings"])
 
     def test_bad(self):
-        for field in ["id", "first", "due", "extra", "energy", "profile", "unit"]:
+        for field in [
+            "id",
+            "first",
+            "due",
+            "extra",
+            "energy",
+            "profile",
+            "unit",
+            "billing",
+        ]:
             x = example()
             s = x["B"]
             w = s["service"]["windows"][0]
+            if field == "billing":
+                x["seconds"] = "60"
             if field == "id":
                 w["rows"][1]["id"] = "early"
             if field == "first":

@@ -194,6 +194,7 @@ def analyze(x):
     check(
         type(x["cents_per_hour"]) == int
         and x["cents_per_hour"] > 0
+        and type(x["seconds"]) == list
         and len(x["seconds"]) == 2
         and all(
             type(t) == int and t * 1000 >= wa["contract"]["horizon"]
@@ -220,7 +221,11 @@ def analyze(x):
         gates.append("METER")
     elif abs(effect) <= band:
         gates.append("NOISE")
-    if a["service"] != "PASS" or b["service"] != "PASS":
+    if (
+        a["service"] != "PASS"
+        or b["service"] != "PASS"
+        or a["qualified"] != b["qualified"]
+    ):
         gates.append("SERVICE")
     if any(v is not None and v > 0 for v in delta.values()):
         gates.append("PEER")
