@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnergyEval • Routing inspector</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f8;color:#112c3e;max-width:1160px;margin:auto;padding:28px;font:16px/1.45 system-ui}header{border-top:6px solid #006c63;display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}h1{letter-spacing:-.04em;margin:15px 0}h2{font-size:19px;margin-top:0}button,select{border:1px solid #95aab9;border-radius:6px;padding:8px;background:white;color:inherit;font:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{background:#153849;color:white}.card{padding:20px;border:1px solid #d9e1e7;border-radius:12px;background:white;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fail{background:#fff0de;color:#823e00;padding:10px;border-left:4px solid #ce6100}table{width:100%;text-align:left;border-collapse:collapse;margin-top:12px}td,th{padding:7px;border-bottom:1px solid #dee6eb;font-variant-numeric:tabular-nums}small{color:#446479}.bar{height:17px;display:flex;position:relative;background:#eef2f5;margin:4px 0 13px}.bar i{display:block}.bar b{position:absolute;top:-3px;height:24px;border-left:2px dashed #aa3e09}.track{font-size:14px}.eyebrow{color:#006c63;font-weight:bold;letter-spacing:.11em;font-size:13px}#heat td{text-align:center;font-weight:600;border:2px solid white}#tasks{display:flex;flex-wrap:wrap;gap:6px}#tasks button{min-width:53px}#detail{font-size:14px}summary{cursor:pointer} @media(max-width:810px){body{padding:10px}.grid{display:block}.card{padding:12px;overflow:auto}}
+</style>
+<header><div><p class="eyebrow">ENERGYEVAL / SYNTHETIC TRACE</p><h1>Who pays for a faster batch?</h1></div><button id="save">Export redacted report ↓</button></header>
+<div class="fail"><strong>WITHHOLD</strong> · The candidate misses a deadline. Both arms use 10 J per qualified answer.</div>
+<section class="card"><h2>01 &nbsp; Serving timeline</h2><div id="tasks"></div><p id="affected"></p>
+<div class="track" id="tracks"></div><small>Slate wait · teal prefill · blue decode · pale recovery · dashed deadline. Scripted phases in ms from common origin. Gross cutoff 2,000 ms.</small></section>
+<div class="grid">
+<section class="card"><h2>02 &nbsp; Requested routes</h2>
+<label>Phase <select id="phase"><option>prefill</option><option>decode</option></select></label>
+<label>Units <select id="units"><option>counts</option><option>share</option></select></label>
+<table id="heat"></table><p id="detail"></p><small>Two selected per token per layer. Requested routes only. No kernel execution, memory transactions or cache hits observed.</small></section>
+<section class="card"><h2>03 &nbsp; Efficiency and cost</h2><table id="score"></table><p id="why"></p>
+<details><summary>Audit the arithmetic</summary><p>Count distinct correct answers by the 500 ms completion deadline. Gross joules include the tail once. A gives 90 / 9 = 10 J, B gives 80 / 8 = 10 J. Each modeled bill is $0.02. No measured memory, thermal controls or observer bound. Zero physical pairs.</p></details></section></div>
+<script>
+const d=/*DATA*/, el=id=>document.getElementById(id);
+let selected=0;
+const cell=s=>'<td>'+s+'</td>', row=xs=>'<tr>'+xs.map(cell).join('')+'</tr>';
+function draw(){
+ const r=d.rows[selected], peers=d.rows.filter(t=>t.batch===r.batch), phase=el('phase').value;
+ el('tasks').innerHTML=d.rows.map((t,i)=>'<button aria-pressed="'+(i===selected)+'" data-i="'+i+'">'+t.id+(t.candidate[3]>t.deadline?' ×':'')+'</button>').join('');
+ el('tasks').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;draw()});
+ el('affected').textContent=r.id+' · batch '+(r.batch+1)+' · peers '+peers.filter(p=>p!==r).map(p=>p.id).join(', ')+' · deadline '+r.deadline+' ms · '+(r.candidate[3]>r.deadline?'MISSED':'ON TIME');
+ el('tracks').innerHTML=['baseline','candidate'].map(key=>{
+ const v=r[key],a=[...v,d.cutoff];return key+' · offer '+v[0]+' / dispatch '+v[1]+' / first '+v[2]+' / final '+v[3]+' ms<div class="bar"><b style="left:'+r.deadline/20+'%"></b>'+['#597182','#048475','#445db4','#d2dfeb'].map((c,i)=>'<i style="margin-left:'+(i?0:v[0]/20)+'%;width:'+(a[i+1]-a[i])/20+'%;background:'+c+'"></i>').join('')+'</div>'}).join('');
+ let lines=[],grid='<tr><th>Layer</th>'+[0,1,2,3].map(i=>'<th>E'+i+'</th>').join('')+'</tr>';
+ for(let layer=0;layer<2;layer++){
+ const ev=d.events.filter(e=>e.task===r.id&&e.layer===layer&&e.phase===phase),c=[0,0,0,0];ev.forEach(e=>e.ids.forEach(id=>c[id]++));
+ const m=c.reduce((a,b)=>a+b);grid+='<tr><th>L'+layer+'</th>'+c.map(x=>'<td style="background:rgba(0,160,143,'+(x/m)+')">'+(el('units').value==='counts'?x:x/m)+'</td>').join('')+'</tr>';
+ lines.push('L'+layer+' · '+ev.map(e=>'token '+e.token+' → '+e.ids.join(',')).join(' / ')+' · top '+Math.max(...c)+'/'+m+' · unused E'+c.indexOf(0))}
+ el('heat').innerHTML=grid;el('detail').innerHTML=lines.join('<br>')+'<br>4/4 layer-token records · adjacent overlap 1/3';
+ el('score').innerHTML=row(['All offers','A','B'])+row(['Correct','9/9','9/9'])+['q','mj','jqa','mean_ms','answers_usd'].map((k,i)=>row([['On time','Gross mJ','J / qualified','Mean ms','Qualified / $'][i],...[d.baseline[k],d.candidate[k]].map(x=>typeof x==='number'?+x.toFixed(2):x)])).join('');
+ el('why').textContent='B changes this task by '+(r.candidate[3]-r.baseline[3])+' ms. The mean improves, yet T1 loses 140 ms. Selection never changes the nine-offer denominator.';
+}
+el('phase').onchange=el('units').onchange=draw;
+el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({source:d.source,verdict:d.verdict,reason:d.reason,baseline:d.baseline,candidate:d.candidate},null,2)],{type:'application/json'}));a.download='routing-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw()
+</script></html>

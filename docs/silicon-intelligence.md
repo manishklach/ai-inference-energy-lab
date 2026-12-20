@@ -118,3 +118,26 @@ Hardware counters and assembly can locate expensive work. Assigning joules to in
 Publish methods, synthetic examples, limitations and reproducible checks suitable for public review. Keep raw traces, sensitive logs and private workload data out of public reports. Separate observations, hypotheses, controlled results and replicated benefits. Report energy and billed cost separately when the billing model charges for elapsed time.
 
 Technical references include [NVML device queries](https://docs.nvidia.com/deploy/nvml-api/group__nvmlDeviceQueries.html), [NVIDIA Xid events](https://docs.nvidia.com/deploy/xid-errors/latest/introduction.html) and [CUPTI](https://docs.nvidia.com/cupti/).
+
+## Routing and service
+
+Run `python -I verification/routing.py review.html` from a checkout with a fresh filename. Select T2, switch to decode and share, then return to T1. The two rows show requested experts for two synthetic layers. Export contains only aggregate service outcomes. Run `python -I verification/decision.py math` to check the examples.
+
+```mermaid
+flowchart LR
+  T[Token state] --> D[Dense layer: all tokens]
+  D --> R[Router scores]
+  D --> S[Shared path if present]
+  R --> K[Requested top k]
+  K --> C[Capacity and dispatch]
+  C --> X[Executed experts]
+  S --> A[Combine]
+  X --> A
+  A --> Y[Visible answer and deadlines]
+```
+
+Dense feed-forward layers process every token through the same weights. A shared expert can run on every token alongside selected experts. A small active set may still require large resident weights and irregular reads. An assignment is neither a measured transaction nor proof of execution. Compare [dense Qwen](https://huggingface.co/Qwen/Qwen3-4B-GGUF), [sparse Qwen](https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF), [OLMoE](https://huggingface.co/allenai/OLMoE-1B-7B-0125-Instruct), [GPT-OSS](https://huggingface.co/openai/gpt-oss-20b) and [Kimi Linear](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct) for architectural context only.
+
+**Count assignments per layer.** T1 layer 0 across both phases gives [4, 2, 2, 0]. Divide by eight assignments for shares p. Top share is 0.5, maximum divided by mean is 4 × 0.5 = 2 and coverage is 3/4. With H = −Σ p ln p over positive terms, H/ln(4) = 0.75 and exp(H) ≈ 2.828 effective experts. No assignments leave shares undefined and a single possible expert has no normalized entropy. Adjacent sets {1,2} and {2,3} overlap by intersection/union = 1/3. Two empty sets yield no estimate. Compare only within a sequence, phase and layer. A seeded positional shuffle is a diagnostic reference.
+
+**Keep all nine offers.** In two seconds A delivers 90 J / 9 = 10 J per qualified answer. B delivers 80 J / 8 = 10 J. Its first task finishes at 560 ms against 500 ms, so all-pass service fails even though mean latency falls. Gross energy includes the entire tail once. Qualification Q/N drops from 1 to 8/9, goodput Q/T from 4.5 to 4 answers/s and Q/E stays at 0.1 answers/J. At the same illustrative bill C of $0.02, Q/C falls from 450 to 400 answers/USD and C/Q rises from $0.00222 to $0.00250. Ratios require nonzero denominators. Pool comparable windows by totals, e.g. (90+20)/(9+1) = 11 J per answer versus an incorrect unweighted (10+20)/2 = 15. A 70 W two-second job uses 140 J versus 100 W for one second at 100 J. Saving 1 J across each of one million comparable qualified answers would save 1,000,000/3,600,000 ≈ 0.27778 kWh. A flat rental charge need not change. No physical inference or customer savings follow from these examples.

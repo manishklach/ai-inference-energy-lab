@@ -4,6 +4,8 @@
 
 **Try one deployment decision in 30 seconds.** From a checkout with Python 3.10+, run `python -I verification/decision.py`. The synthetic alternative uses one joule less but delays a peer by 75 ms. Expect **WITHHOLD** and exit 2. [Follow that request, change the evidence and inspect the cost](verification/README.md#trace-to-decision).
 
+**Explore expert routing.** Run `python -I verification/routing.py review.html` and open the file. [Inspect a missed deadline and audit the arithmetic](docs/silicon-intelligence.md#routing-and-service). All observations are synthetic.
+
 **15-minute review** · First 3 minutes, run the example above. By minute 8, run `python -I verification/decision.py explain --request peer` and inspect the [two timelines](verification/README.md#eight-operator-questions). By minute 12, [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Finish by checking the [claim ledger](docs/research-progress.md#public-claim-ledger). Which result can you verify from raw hardware bytes here? None yet.
 
 For the full CPU review from a Git checkout with Python 3.10–3.12, install both distributions. The base benchmark needs no third-party dependencies. The review extra installs JSON Schema and Z3. The second path installs the Observatory package.
