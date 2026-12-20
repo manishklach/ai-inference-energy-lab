@@ -2,6 +2,52 @@
 
 **20 December 2026 review.** The public tree still has no complete physical replay. The synthetic [operator fixture](../verification/README.md#trace-to-decision) can be redistributed under the repository license. Never attach a physical label to its scripted clocks or energy.
 
+## OWNED-BOARD-01 | proposed one-window feasibility test
+
+**HOLD for consent and hardware authorization.** Can an outside reviewer reproduce gross board joules per correct, on-time answer from one newly collected record? No cloud rental or automatic retry is proposed. RTX-PUBLIC-02 measurements stay withheld. Only its published workload definition is reused. Never repackage an old attempt.
+
+Before collection, preregister one unique attempt ID, clean source commit, plan hash, outcome rules and operator. Obtain signed consent from the independent owner of an exclusive GeForce RTX 3090 24 GB and the operator. Review authority to distribute prompts, tokens, timing and power samples, model and tokenizer terms, license and withdrawal limits. Keep consent, serials, environment, timestamps and raw records private. Record even failed starts and retain incomplete telemetry. One attempt ends the pilot regardless of result.
+
+### CPU preparation
+
+From the repository root with the project installed, use a fresh private directory outside Git. These commands exercise the workload definition and fabricated controls only.
+
+```sh
+energy-bench freeze even "$PRIVATE/plan.json" --protocol RTX-PUBLIC-02
+python -m unittest discover -s tests -p test_rtx3090.py -k owned
+```
+
+Require plan SHA-256 `b9f9435abda08c6ad0d817dbdfa483a53ab65bcd9f23ed1f38242c83d631c9cf`. Check the seven [model and tokenizer hashes](../tools/check_rtx_prompt.py) and exact greedy outputs for Qwen3-0.6B revision `c1899de289a04d12100db370d81485cdf75e47ca`. CPU output checks cannot establish CUDA correctness or service eligibility.
+
+### Future capture, only after separate authorization
+
+Use Linux CPython 3.12, torch 2.8.0+cu128, Transformers 4.57.6, tokenizers 0.22.2, Triton 3.4.0 and flash-attn 2.8.3. Confirm installed sources match the registered commit. Privately record driver, package versions, power limit, starting temperature, other processes, warmup, meter resolution and device UUID before and after. Stop on sharing, identity drift, runtime mismatch or missing consent. Use the single-window CLI once, **never** the nine-window collection loop.
+
+```sh
+energy-bench run "$PRIVATE/plan.json" "$PRIVATE/raw" --backend qwen-metered --device 0
+```
+
+Preserve stdout, stderr, manifest pin and all raw files. Nine serial FIFO tasks arrive at 0, 2, ..., 16 seconds. The horizon is 18 seconds including idle time. Score exact digit and termination, first token within 500 ms and completion within 1,000 ms of scheduled arrival. Keep misses in the denominator of service attainment and their work in gross energy. Incomplete service records stay private. An eligible observation reports counter delta in mJ divided by 1,000 and then by qualified count. Zero qualified means undefined. No idle subtraction, host energy, phase attribution or savings claim.
+
+Retain every power call with entry, midpoint, exit, status and mW. Require increasing counter, enclosing endpoints with at most 2% combined excess time, bracketed 20 ms target polling, gaps at most 250 ms, and integrated power within 10% of counter joules. Reject meter failures. Report both readings, signed difference, observed gaps, endpoint excess and post-service integral. Agreement is a consistency screen. Shared bias, sampling lag and observer cost remain unknown. One window cannot estimate repeatability, establish calibration or justify deployment.
+
+### Private transformation and independent replay
+
+After checking the original device identity, sign and independently pin a private receipt. Store the detached signature separately. Canonical receipt JSON uses sorted keys, no spaces and one final LF. Replace placeholders with lowercase hex digests and the 40-character commit. The consent digest covers the attempt registration and signed permissions.
+
+```json
+{"consent_sha256":"<consent>","manifest":"<raw manifest>","plan":"<plan>","profile":"OWNED-BOARD-01","source_commit":"<commit>"}
+```
+
+Verify signer authority and receipt externally. The packer checks content binding only. Preserve the original separately. Run from the checkout and transmit the resulting index pin independently to the authorized reviewer.
+
+```sh
+python -m tools.owned_board pack "$PRIVATE/raw" "$PRIVATE/receipt.json" "$PRIVATE/review" --pin "$RAW_PIN" --receipt-pin "$RECEIPT_PIN"
+python -I tools/owned_board.py verify "$PRIVATE/review" --pin "$INDEX_PIN"
+```
+
+The six-file derivative removes the UUID, counter baseline and absolute monotonic origin. The independent standard-library reader regrades tokens and deadlines, checks the report, and binds the board projection to the same calls and endpoints. Run the [C++ reader](../verification/BOARD.md) on the derivative's board.json with the returned board pin. Reject disagreement or any unexpected file. Fabricated device-shaped inputs can pass numerical checks, so provenance stays UNATTESTED and disclosure stays WITHHOLD. Require independent review of source provenance, output rights and residual fingerprint risk plus explicit owner release approval.
+
 ## Alternative collection with consent
 
 Use a new collection ID and participants who authorize redistribution before collection. Prefer an independently owned board with no shared workloads. Freeze an author-owned arithmetic task and exact typed answers, permissively distributable model and tokenizer revisions, deployment license, request roster, offers, deadlines, fixed horizon including post-service time, thermal matching and failure rules. Precommit paired order and repeated identical-service controls. First publish a single complete feasibility record with no comparative claim. Retain every failed or truncated attempt in the cohort manifest.

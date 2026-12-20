@@ -73,6 +73,88 @@ class Replay(unittest.TestCase):
         )
         return public
 
+    def review_bundle(self, wrong=False):
+        from tools.owned_board import PROFILE, PLAN, PROTOCOL, pack
+
+        self.make(1, wrong=wrong, protocol=PROTOCOL)
+        raw, out = self.root / "1", self.root / "bundle"
+        receipt = self.root / "private.json"
+        pin = sha((raw / "manifest.json").read_bytes())
+        proof = save(
+            receipt,
+            dict(
+                profile=PROFILE,
+                plan=PLAN,
+                manifest=pin,
+                consent_sha256="c" * 64,
+                source_commit="d" * 40,
+            ),
+        )
+        with self.assertRaises(ValueError):
+            pack(raw, pin, out, receipt, "a" * 64)
+        self.assertFalse(out.exists())
+        index = pack(raw, pin, out, receipt, proof)
+        self.assertEqual(pin, sha((raw / "manifest.json").read_bytes()))
+        with self.assertRaises(ValueError):
+            pack(raw, pin, out, receipt, proof)
+        return out, index
+
+    def test_owned_replay(self):
+        from tools.owned_board import replay, inspect_trace
+
+        out, index = self.review_bundle()
+        data = subprocess.check_output(
+            [
+                sys.executable,
+                "-I",
+                "tools/owned_board.py",
+                "verify",
+                str(out),
+                "--pin",
+                index,
+            ],
+            cwd=Path(__file__).resolve().parents[1],
+        )
+        result = json.loads(data)
+        self.assertEqual(result["provenance"], "UNATTESTED")
+        self.assertEqual(result["disclosure"], "WITHHOLD")
+        self.assertEqual(result["observation"]["qualified"], 8)
+        self.assertEqual(result["endpoint_excess_ns"], 0)
+        self.assertEqual(result["sampled_minus_counter_j"], 0)
+        self.assertEqual(result["tail_duration_ns"], 1_600_000_000)
+        self.assertTrue(0 < result["max_gap_ns"] <= 250_000_000)
+        for path in out.iterdir():
+            self.assertNotIn(b"GPU-private", path.read_bytes())
+            self.assertNotIn(b"c" * 64, path.read_bytes())
+        with self.assertRaises(ValueError):
+            replay(out, "0" * 64)
+        trace = json.loads((out / "trace.json").read_bytes())
+        trace["meter"]["samples"][0]["private"] = "reject"
+        with self.assertRaises(ValueError):
+            inspect_trace(trace)
+        sidecar = out / "operator.log"
+        sidecar.touch()
+        with self.assertRaises(ValueError):
+            replay(out, index)
+        sidecar.unlink()
+        path = out / "board.json"
+        raw = json.loads(path.read_bytes())
+        raw["meter"]["end_mj"] += 1
+        path.unlink()
+        idx = out / "index.json"
+        record = json.loads(idx.read_bytes())
+        record["board"] = save(path, raw)
+        idx.unlink()
+        with self.assertRaisesRegex(ValueError, "different board window"):
+            replay(out, save(idx, record))
+
+    def test_owned_no_qualified_answer(self):
+        from tools.owned_board import replay
+
+        result = replay(*self.review_bundle(wrong=True))["observation"]
+        self.assertEqual(result["qualified"], 0)
+        self.assertIsNone(result["j_per_qualified"])
+
     def test_guard_replay(self):
         from energybench.guard import analyze
         from energybench.protocol import MS, encode
