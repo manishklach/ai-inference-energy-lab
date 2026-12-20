@@ -110,3 +110,70 @@ For a model comparison freeze offered requests, template versions, limits and gr
 Integrate a directional rate in bytes/s over elapsed seconds to estimate bytes at that link. For example, a synthetic constant 200 MB/s for 0.25 s gives 50 MB (decimal). Device-wide counts can include other activity. A copy and a kernel that overlap for 2 ms contribute only 2 ms of shared elapsed time to the critical path. Confirm attribution with correlated events in a separate profiling pass.
 
 Recheck the five generated diagrams with `python -I tools/draw_evidence.py --check`. The two introductory illustrations are editable SVGs. Run `python -I tools/check_docs.py` to audit links. The examples describe reasoning about evidence and do not report hardware results.
+
+## The cost of one better answer
+
+A team tests a longer reasoning budget. Accuracy rises from two correct answers to three. Useful throughput halves. Can both be true?
+
+Run this **synthetic CPU experiment** from a checkout with Python 3.10+. All inputs are invented. The [replay](../verification/neighbors.py) schedules work with a virtual clock. No model, traffic capture or physical meter enters this example.
+
+~~~sh
+python -I verification/neighbors.py
+python -I verification/neighbors.py --shift 15
+python -I verification/neighbors.py --shift 25
+python -m unittest discover -s tests -p test_neighbors.py
+~~~
+
+![Synthetic first-come, first-served timelines and useful answer count as peer arrivals shift](neighbor-cost.svg)
+
+*Black ticks mark completion deadlines. In the lower plot, both policies qualify two answers for shifts from 15 through 24 ms. The tests check every integer shift from 0 to 60 ms. Regenerate the chart with* `python -I verification/neighbors.py --draw`*.*
+
+### When accuracy rises and useful throughput falls
+
+Assume one non-preemptive worker, arrival order, no overlap and a 240 ms service window. The first token arrives 10 ms after dispatch. Service time includes this delay. Both deadlines run from arrival and accept equality. Only A changes its effort. Its short answer is wrong and its extended answer correct. Both peers always return correct answers.
+
+| Request | Arrival (ms) | Service (ms) | First token limit (ms) | Completion limit (ms) |
+|---|---:|---:|---:|---:|
+| A | 0 | 30 or 100 | 20 | 150 |
+| B | 25 | 35 | 60 | 85 |
+| C | 60 | 35 | 70 | 95 |
+
+Count an answer once if it passes the quality oracle and both deadlines. Divide that count Q by the full window in seconds. At shift zero, short effort yields 2 / 0.240 = **8.33 qualified answers/s**. Extended effort yields 1 / 0.240 = **4.17/s**. Counting correct answers alone would reverse the choice. If A were essential, neither the miss on A nor the two late peers should disappear into the average. Report each class separately.
+
+### Which request caused the delay?
+
+Dispatch at the later of arrival and the previous completion. Add service time to get completion. B waits 5 ms behind short A, then finishes at 65 ms. Behind extended A it waits 75 ms and finishes at 135 ms, missing its absolute 110 ms deadline by 25 ms. C finishes at 170 ms, missing 155 ms by 15 ms. A's extra 70 ms propagates through both requests. Summing the two delays measures customer impact, not 140 ms of extra GPU work.
+
+Move B and C together by *d* ms while keeping their relative limits fixed. Under extended effort both wait max(0, 75 − *d*) ms. B can tolerate min(60 − 10, 85 − 35) = 50 ms of waiting. C tolerates 60 ms. C thus recovers at 15 ms and B at 25 ms. The shifted workload illustrates sensitivity. A deployment comparison must serve identical arrivals in both arms. With continuous batching, shared KV pressure or preemption, reconstruct actual dispatch and overlap before assigning cause.
+
+### Energy, latency and movement per useful answer
+
+For illustration, assign the entire window 24 J, $0.012 and 9 decimal MB of host-to-device traffic for short effort and 30 J, $0.018 and 12 MB for extended effort. These independent assumptions include failures and idle time. They imply neither measured power nor a rental tariff. Divide each total by Q and withhold all three ratios if Q is zero.
+
+| Case | Q | Gross J | J per qualified | USD per qualified | MB per qualified |
+|---|---:|---:|---:|---:|---:|
+| Short, all shifts | 2 | 24 | 12 | 0.006 | 4.5 |
+| Extended, 0 ms | 1 | 30 | 30 | 0.018 | 12 |
+| Extended, 15 ms | 2 | 30 | 15 | 0.009 | 6 |
+| Extended, 25 ms | 3 | 30 | 10 | 0.006 | 4 |
+
+At 25 ms the extra answer improves useful work per joule while **gross energy increases by 6 J**. Cost per useful answer ties. B still spends 85 ms from arrival to completion versus 35 ms with short effort. Report the latency of all offers alongside normalized efficiency. Correlate directional link counters with copy spans before proposing a transfer reduction. Device memory traffic, link bytes and allocated cache capacity have different meanings. See the [I/O boundaries](evaluation-methodology.md#reading-an-io-trace).
+
+### Could the observer change the winner?
+
+At 25 ms B has zero slack on both limits. A single millisecond of additional service ahead of B can erase the apparent benefit. To test for [monitoring interference](evaluation-methodology.md#when-meters-disagree), repeat the same schedule with identical-policy controls and counterbalanced polling enabled and disabled. Keep required endpoint reads in both arms. Run intrusive kernel tracing separately. Record thermal state, clocks and initial idle time. Compare paired differences against same-policy variability and report each signed and absolute residual before averaging.
+
+For example, 120 J from a counter and 126 J from integrated samples give (126 − 120) / 120 = +5% relative disagreement. Another window at 114 J against 120 J gives −5%. Mean signed error vanishes while mean absolute disagreement remains 5%. Neither stream establishes calibration. Missing coverage blocks energy conclusions, even if the timing result survives.
+
+### Comparing NVIDIA and AMD without changing the question
+
+| Decision | Evidence to preserve | Reason to withhold |
+|---|---|---|
+| Same task? | Rendered inputs, final-answer oracle, generation cap, deadlines, arrivals and failures | Different quality requirements or dropped demand |
+| Same timing? | Host monotonic clock, device correlation markers, CUDA or HIP spans in diagnostic runs | Unbounded alignment error or observer effect |
+| Same energy boundary? | NVIDIA board scope and AMD socket scope recorded separately, actual device support, raw units, counter resolution, sampling gaps and recovery | No common validated boundary |
+| Same economic benefit? | Total provisioned seconds, price, failed work, retries and useful work | Missing charges or unmatched workload |
+
+When a counter is cumulative, multiply its valid end-minus-start increment by its documented joules per tick. For sampled watts, integrate adjacent sample averages over elapsed seconds within the same boundaries. Reject resets, ambiguous scales and missing boundary coverage. Validate each instrument independently before attempting a cross-platform claim. Compare service outcomes separately when energy remains unresolved. A shared external system meter could support a common system boundary, but cannot isolate on-chip components by itself.
+
+See the [reference measurement design](board-power-validation.md) and [public evidence ledger](research-progress.md#public-claim-ledger). This exercise establishes no hardware ranking, causal effect on a real model or policy recommendation.

@@ -8,6 +8,8 @@
 
 ## What can you verify?
 
+**Synthetic reasoning replay.** [One better answer](evaluation-methodology.md#the-cost-of-one-better-answer) derives two deadline boundaries and checks 61 arrival patterns against closed-form queue delays. Run `python -m unittest discover -s tests -p test_neighbors.py` for four checks. This adds zero hardware observations. Physical effects and cross-device rankings remain open.
+
 
 ### Burst traffic and first-token deadlines
 

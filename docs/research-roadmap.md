@@ -61,6 +61,8 @@ Report signed differences against the stated baseline. A comparison with two unc
 
 ## Scheduling Intelligence
 
+Test incremental reasoning effort against fixed budgets on held-out task families. Preserve the joint distribution of difficulty, arrival gaps and deadlines. Report newly qualified tasks and displaced peers separately. Use [the queue example](evaluation-methodology.md#the-cost-of-one-better-answer) as an arithmetic control. Validate measurement overhead independently on each backend before comparing efficiency.
+
 **Planned diagnostic and policy studies.** Start with a burst of requests. If the first batch is still running when the next request becomes eligible, how much of that request’s delay comes from the batching rule and how much from the earlier work?
 
 | Study | Question | Evidence needed |
