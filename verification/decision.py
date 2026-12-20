@@ -436,6 +436,12 @@ def verify_math():
         for i, (l, r) in enumerate(zip(lanes, lanes[1:]))
     )
     check(flow + "\n~~~" in diagram, "lifecycle diagram drift")
+    routing = runpy.run_path(str(HERE / "routing.py"))
+    result = routing["verify"]()
+    for label in ("baseline", "candidate"):
+        arm = result[label]
+        check(f"{arm['mj']//1000} J / {arm['q']} = {arm['jqa']} J" in diagram)
+    check("4, 2, 2, 0" in diagram and "2.828" in diagram)
     return data
 
 
