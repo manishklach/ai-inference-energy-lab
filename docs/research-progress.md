@@ -1,5 +1,7 @@
 # Research progress
 
+[From a smoke test to a claim](evaluation-methodology.md#from-a-smoke-test-to-a-claim) demonstrates why gross energy and useful efficiency can move in opposite directions. The executable example uses only synthetic events. It contributes zero physical trials.
+
 **Evidence review · 20 December 2026 · public base 03ade24.** [Trace-to-decision](../verification/README.md#trace-to-decision) adds one synthetic scenario with two matched service windows. Count zero physical allocations for that example. Reproduce with `python -I verification/decision.py` at the source root. Earlier ledger rows keep their original dates and evidence limits. Treat hardware summaries here as summary-only unless a raw bundle and independent replay are both linked. No physical ranking or supersession follows from a synthetic example.
 
 [Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)

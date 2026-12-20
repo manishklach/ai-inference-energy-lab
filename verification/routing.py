@@ -28,7 +28,7 @@ def counts(xs):
     n = len(xs)
     need(integer(m))
     p = [x / m for x in xs if x]
-    h = -sum(x * math.log(x) for x in p)
+    h = -math.fsum(x * math.log(x) for x in p)
     return dict(
         total=m,
         counts=xs,
@@ -239,7 +239,48 @@ def demo():
     )
 
 
+def deadline_example():
+    # Seconds from scheduled arrival, terminal state and answer correctness.
+    arms = [
+        [
+            (1, 5, "eos", True),
+            (0.2, 2, "eos", True),
+            (0.3, 3, "limit", True),
+            (1.1, 5, "eos", True),
+        ],
+        [
+            (1, 5, "eos", True),
+            (0.2, 2, "eos", True),
+            (0.3, 3, "eos", True),
+            (1.1, 5, "eos", True),
+        ],
+    ]
+    q = [
+        sum(
+            0 <= t <= 1 and t <= end <= 5 and stop == "eos" and ok
+            for t, end, stop, ok in rows
+        )
+        for rows in arms
+    ]
+    energy = [100, 120]
+    per = [F(j, n) if n else None for j, n in zip(energy, q)]
+    need(
+        q == [2, 3]
+        and per == [50, 40]
+        and 1 - per[1] / per[0] == F(1, 5)
+        and F(energy[1], energy[0]) - 1 == F(1, 5)
+    )
+    return dict(
+        qualified=q,
+        joules=energy,
+        J_per_Q=list(map(int, per)),
+        useful_per_second=[n / 10 for n in q],
+        source="synthetic",
+    )
+
+
 def verify():
+    deadline_example()
     data = demo()
     a, b = data["baseline"], data["candidate"]
     need(
