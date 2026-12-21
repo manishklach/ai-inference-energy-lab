@@ -22,15 +22,74 @@ flowchart TD
     J --> K{"Independently verified<br/>J per qualified answer?"}
     K -- "No" --> I
     K -- "Yes" --> L["Candidate for future deployment review"]
-    classDef evidence fill:#142b3b,stroke:#38bdf8,color:#e0f2fe
-    classDef model fill:#292247,stroke:#a78bfa,color:#f5f3ff
-    classDef gate fill:#3b2b18,stroke:#fbbf24,color:#fff7ed
-    classDef safe fill:#17362d,stroke:#34d399,color:#ecfdf5
-    class A,B evidence
-    class C,D,E,F,G model
-    class H,K gate
-    class I,J,L safe
 ```
+
+## Visual research map
+
+The following diagrams show **proposed experiments and evaluation logic**, not observed GPU performance. They intentionally use the reader's GitHub theme rather than imposing a dark or light palette.
+
+### Where energy enters the inference lifecycle
+
+```mermaid
+flowchart LR
+    A["Arrival and queue"] --> B["Prefill"]
+    B --> C["Decode"]
+    C --> D["Completion"]
+    D --> E["Recovery and idle tail"]
+    M["Gross board energy boundary"] -. "includes" .-> A
+    M -. "includes" .-> B
+    M -. "includes" .-> C
+    M -. "includes" .-> D
+    M -. "includes" .-> E
+    Q["Correctness and deadlines"] --> R{"Qualified answer?"}
+    D --> Q
+    R --> S["Whole-workload J / qualified answer"]
+    M --> S
+```
+
+The meter may not resolve each short phase separately. Phase attribution is a research question; gross energy accounting must remain consistent across candidate and control.
+
+### How we would evaluate a learned predictor
+
+```mermaid
+flowchart LR
+    A["Private physical sessions"] --> B{"Measurement valid?"}
+    B -- "No" --> C["Quarantine for diagnostics"]
+    B -- "Yes" --> D["Group by session and device"]
+    D --> E["Training groups"]
+    D --> F["Held-out groups"]
+    E --> G["Simple rule or statistical baseline"]
+    E --> H["Small learned predictor"]
+    G --> I["Compare error, calibration and overhead"]
+    H --> I
+    F --> I
+    I --> J{"Better on unseen conditions?"}
+    J -- "No" --> K["Retain simpler baseline"]
+    J -- "Yes" --> L["Controlled physical policy test"]
+    L --> M{"Quality, deadlines and energy pass?"}
+    M -- "No" --> K
+    M -- "Yes" --> N["Candidate for further validation"]
+```
+
+The grouping is essential: splitting near-identical requests from one physical session between training and evaluation could overstate generalization.
+
+### A hypothetical decision is not a saving
+
+```mermaid
+flowchart TD
+    A["Candidate predicts lower energy"] --> B{"Prediction uncertainty acceptable?"}
+    B -- "No" --> Z["Keep existing policy"]
+    B -- "Yes" --> C{"Predicted quality and deadlines safe?"}
+    C -- "No" --> Z
+    C -- "Yes" --> D["Run matched physical control"]
+    D --> E{"Valid meter and complete workload?"}
+    E -- "No" --> F["Withhold energy claim"]
+    E -- "Yes" --> G{"Measured benefit exceeds control variation?"}
+    G -- "No" --> F
+    G -- "Yes" --> H["Reproduce independently before deployment"]
+```
+
+No numerical improvement is implied by these paths.
 
 ## Why this matters
 
