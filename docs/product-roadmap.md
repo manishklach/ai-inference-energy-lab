@@ -2,6 +2,10 @@
 
 Current CPU capability includes deterministic capture, a redacted preview and a deadline challenge. Physical onboarding requires consent, device validation and review of the exact manifest. [Run the challenge](../verification/README.md#one-window-challenge).
 
+## Request inspection
+
+Available in a checkout today, the [local inspector](../verification/README.md#request-inspector) links service outcomes to peer delays, meter boundaries and missing signals. The next decision is whether a forecast can warn an operator before the queue loses useful work. Require calibrated warnings on held-out traffic, documented false alarms and tested fallback before automating a change.
+
 ## What must ship together?
 
 | Stage | Entry | Exit test | Excluded claim |

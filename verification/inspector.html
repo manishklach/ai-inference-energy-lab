@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EnergyPilot · Request inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#172b40;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0b2136;color:white;padding:19px 4%;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header b{font-size:21px;letter-spacing:-.7px}header span{color:#70e3d5;font:13px monospace;letter-spacing:1px}
+header small{margin-left:auto;color:#cbdaeb}
+main{max-width:1450px;margin:auto;padding:22px 4%} h1,h2,p{margin:0 0 10px}h1{font-size:25px;letter-spacing:-.8px}h2{font-size:18px}
+button,select,input{font:inherit;color:inherit;padding:7px 10px;border:1px solid #becdda;background:white;border-radius:6px;max-width:100%}
+button{cursor:pointer}button:hover,button:focus{background:#e1f1f7}nav button{border:0;background:transparent;font-weight:600;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:3px;margin:18px 0}
+nav button.active{color:white;background:#124d65}
+section,details{background:white;border-radius:12px;border:1px solid #d3dee6;padding:18px;margin-bottom:14px;min-width:0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}
+.grid,.stats,.filters{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.filters{grid-template-columns:repeat(auto-fit,minmax(132px,1fr));margin-top:12px}
+label,small,.muted{color:#4c6377;font-size:13px}label>*{display:block;width:100%;margin-top:4px}
+.stats section{border-top:3px solid #087871}strong{display:block;font-size:27px;letter-spacing:-.7px}
+.scroll{overflow:auto;max-height:440px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:left}
+th,td{padding:9px 12px;border-bottom:1px solid #dfebf1}th{position:sticky;top:0;background:#edf4f9;color:#435970}
+td button{border:0;padding:0;background:none;text-decoration:underline;color:#126189}
+.chip{display:inline-block;padding:3px 9px;font:13px monospace;border-radius:5px;background:#e3f3fb;color:#154476}
+.measured,.qualified{background:#d8f6ef;color:#00604d}.modeled{color:#64338a;background:#f0e3fa}.synthetic{background:#fff1cb;color:#785007}.warn{color:#a63416;background:#ffebe0}.missing{color:#60697a;background:#ebeef3}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.row>:first-child{margin-right:auto}
+svg{display:block;width:100%;font:13px system-ui;min-width:470px}
+.band{width:260px;height:9px;background:#d7e0e9;position:relative;display:block}
+.band i{position:absolute;top:0;height:9px}.band em{position:absolute;height:17px;top:-4px;border-left:2px solid #c53f20}
+.ribbon{display:flex;gap:2px;align-items:center;margin:7px 0}
+.ribbon button{background:#b54b29;flex:1;min-width:0;border:0;padding:0;height:20px;border-radius:3px}
+.ribbon .good{background:#00796f}
+.ribbon button:hover,.ribbon button:focus{outline:2px solid #00233c}
+.ribbon b{width:105px;font-size:13px}
+.ribbon span{width:70px;text-align:right;font-size:13px}
+aside{padding:13px;background:#edf7fa;border-left:3px solid #228494;margin:10px 0}
+footer{font-size:13px;color:#465d70;padding-bottom:25px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}section{padding:11px}strong{font-size:21px}header small{margin-left:0}}
+</style>
+<header><b>EnergyPilot</b><span>REQUEST INSPECTOR</span><small>Offline report · No network access</small></header>
+<main>
+<details open><summary>Filter requests</summary><div id="filters" class="filters"></div></details>
+<nav aria-label="Analysis"></nav>
+<div id="content" aria-live="polite"></div>
+<footer>Values inherit the source label of each run. Timing differences and ratios are derived. Imported labels are supplied by the analyst. This report cannot certify evidence or authorize deployment.</footer>
+</main>
+<script type="application/json" id="payload">REPORT_PAYLOAD</script>
+<script>
+"use strict";
+const data=JSON.parse(document.querySelector('#payload').textContent), rows=data.requests, windows=data.windows||[];
+const $=s=>document.querySelector(s), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const views=['Overview','Models','Timeline','Neighbors','Power','Memory & I/O','Effort','Failures','Integrity','Next test'];
+const fields={model:'Model',config:'Configuration',family:'Task family',workload:'Traffic',hardware:'Hardware',outcome:'Outcome',status:'Meter status',source:'Evidence',run:'Run'};
+const diff=(a,b)=>a==null||b==null?null:a-b, wait=r=>diff(r.start_ms,r.arrival_ms), lat=r=>diff(r.finish_ms,r.arrival_ms), service=r=>diff(r.finish_ms,r.start_ms), slack=r=>diff(r.deadline_ms,r.finish_ms), due=r=>diff(r.deadline_ms,r.arrival_ms), ok=r=>r.outcome==='qualified';
+const chip=(s,c='')=>`<span class="chip ${c}">${esc(s)}</span>`, missing=chip('Unavailable','missing'), source=r=>chip(r.source,r.source), grade=r=>chip(r.outcome,ok(r)?'qualified':'warn');
+const n=(a,u='')=>a==null||!Number.isFinite(a)?missing:Number(a.toFixed(4))+u, ms=a=>n(a,' ms'), q=rs=>rs.filter(ok).length;
+const panel=(title,body)=>`<section><h2>${title}</h2>${body}</section>`, metric=(a,b)=>`<section><small>${a}</small><strong>${b}</strong></section>`;
+const table=(headers,lines)=>`<div class="scroll"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${lines.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const btn=(r,s,v=2)=>`<button data-index="${index.get(r)}" data-view="${v}">${esc(s)}</button>`, link=r=>btn(r,r.id);
+const group=(rs,k)=>Array.from(new Set(rs.map(r=>r[k]))), index=new Map(rows.map((r,i)=>[r,i]));
+let view=0, focus=rows.find(r=>r.outcome==='late')||rows[0];
+$('#filters').innerHTML=Object.entries(fields).map(([k,label])=>`<label>${label}<select id="${k}"><option value="">All</option>${group(rows,k).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select></label>`).join('')+
+'<label>Deadline ≤ ms<input type="number" min="0" id="due" placeholder="Any"></label><label>Latency ≥ ms<input type="number" min="0" id="lat" placeholder="Any"></label><button id="reset">Reset filters</button>';
+function selected(){return rows.filter(r=>Object.keys(fields).every(k=>!$('#'+k).value||r[k]===$('#'+k).value)&&(!$('#due').value||due(r)<=Number($('#due').value))&&(!$('#lat').value||(lat(r)!=null&&lat(r)>=Number($('#lat').value))))}
+function context(r){return rows.filter(t=>r.run===t.run)}
+function windowFor(r){return windows.find(w=>w.run===r.run)||{}}
+function ribbon(rs){
+const runs=group(rs,'run')
+if(runs.length>8||rs.length>250)return ''
+return panel('Outcomes by arrival',runs.map(run=>{
+const a=rs.filter(x=>x.run===run).sort((x,y)=>x.arrival_ms-y.arrival_ms)
+return `<div class="ribbon"><b>${esc(run)}</b>${a.map(r=>`<button class="${ok(r)?'good':''}" data-index="${index.get(r)}" data-view="2" aria-label="${esc(r.id+' '+r.outcome)}" title="${esc(r.id+' '+r.outcome)}"></button>`).join('')}<span>${q(a)} / ${a.length}</span></div>`
+}).join('')+'<small>One tile per offer within each run. Teal qualified · rust unqualified. Select any tile to inspect it.</small>')
+}
+function summary(rs){
+return panel('Model and configuration · matching requests',table(['Run','Evidence','Model','Hardware','Configuration','Qualified','p95 latency¹','Meter'],group(rs,'run').map(run=>{
+const a=rs.filter(r=>r.run===run), r=a[0], t=a.map(lat).filter(x=>x!=null).sort((a,b)=>a-b);
+return [btn(a.find(x=>!ok(x))||r,run),source(r),esc(r.model),esc(r.hardware),esc(r.config),q(a)+' / '+a.length,ms(t[Math.ceil(.95*t.length)-1]),btn(r,r.status,8)]
+}))+'<small>¹ Nearest rank across observed completions only. Select a run to inspect one matching request. Filtering does not change whole-window totals.</small>')
+}
+function details(r){
+const peers=rows.filter(x=>x.id===r.id&&x.family===r.family&&x.workload===r.workload);
+return panel('Request '+esc(r.id)+' · all matching IDs across runs',table(['Run','Evidence','Effort','Wait','Service','First visible¹','Latency','Slack','Tokens','Outcome'],peers.map(t=>[btn(t,t.run),source(t),esc(t.effort||'—'),ms(wait(t)),ms(service(t)),ms(diff(t.first_ms,t.arrival_ms)),ms(lat(t)),ms(slack(t)),n(t.tokens),grade(t)]))+
+'<small>¹ From arrival. Negative slack indicates a late completion. Check template and deadline parity before attributing a difference to effort. Token counts alone cannot establish wasted work.</small>')
+}
+function timeline(rs,r){
+return panel('Service timeline · each row relative to arrival', '<p class="muted">Gray queue · teal execution · red completion deadline · common time scale</p>'+(()=>{
+const end=rs.reduce((v,t)=>Math.max(v,lat(t)||0,due(t),wait(t)||0),1);
+const pct=x=>100*x/end;
+return table(['Request','Run','Outcome','0 to '+ms(end),'Queue','Service','Deadline','Slack'],rs.map(t=>[link(t),esc(t.run),grade(t),`<span class="band" style="background:#eef4f7"><i style="background:#92aabc;width:${pct(wait(t))}%"></i><i style="background:#00847a;left:${pct(wait(t))}%;width:${pct(service(t))}%"></i><em style="left:${pct(due(t))}%"></em></span>`,ms(wait(t)),ms(service(t)),ms(due(t)),ms(slack(t))]))
+})()+'<small>Missing spans are blank. Select an ID to compare across runs. Inspect Neighbors for dependencies.</small>')
+}
+function neighbors(r){
+const rs=context(r),lookup=new Map(rs.map(t=>[t.id,t])), path=[],seen=new Set();
+let t=r;
+while(t&&!seen.has(t.id)){path.unshift(t);seen.add(t.id);t=lookup.get(t.blocker)}
+const relative=rs.filter(t=>t.blocker===r.id)
+return panel('Upstream chain · '+esc(r.run),'<p>'+path.map(link).join(' → ')+'</p>'+
+(t?'Invalid dependency cycle':path.length===1?'No recorded upstream request.':'Recorded dependencies. A host wait may include other causes.')+
+table(['Request','Arrival','Start','Finish','Queue','Outcome'],path.map(x=>[link(x),ms(x.arrival_ms),ms(x.start_ms),ms(x.finish_ms),ms(wait(x)),grade(x)]))+
+'<aside>Direct downstream requests of '+esc(r.id)+' · '+(relative.map(link).join(', ')||'None recorded')+'</aside>Do not add peer waiting intervals to estimate GPU execution time.')
+}
+function chart(series,title,units) {
+if(!series?.length)return panel(title,missing)
+const first=series[0][0],last=series.at(-1)[0],peak=series.reduce((p,x)=>Math.max(x[1],p),0);
+const pts=series.map(([t,v])=>[60+570*(t-first)/(last-first||1),150-125*v/(peak||1)].join(','));
+return panel(title,`<div class="scroll"><svg viewBox="0 0 680 190" role="img" aria-label="${title}"><path d="M60 25 V150 H630" stroke="#647b92" fill="none"/><path d="M60 150 L${pts.join(' ')} L630 150Z" fill="#dbf1f1"/><polyline points="${pts.join(' ')}" fill="none" stroke="#00766c" stroke-width="3"/>${pts.map((p,i)=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="3" fill="#125d7c"><title>${ms(series[i][0])} · ${n(series[i][1],units)}</title></circle>`).join('')}<text x="60" y="15">Peak ${n(peak,units)}</text><text x="60" y="174">${ms(first)}</text><text x="630" y="174" text-anchor="end">${ms(last)}</text></svg></div>${series.length} samples · lines interpolate for display only. Times relative to the run origin.`)
+}
+function energy(r,w){
+return panel('Whole run · '+esc(r.run)+' · '+esc(w.domain||'scope unavailable'),`<p>Meter status ${chip(r.status)} · ${source(r)}</p>`+
+table(['Counter','Power integral','Signed gap','Window cost','Qualified'],[[n(w.counter_j,' J'),n(w.sampled_j,' J'),w.counter_j&&w.sampled_j!=null?n(100*(w.sampled_j-w.counter_j)/w.counter_j,'%'):missing,n(w.usd,' USD'),q(context(r))]])+
+'<aside>Signed gap = (sampled − counter) / counter. Both readings need coverage, matched boundaries and observer controls. Agreement alone cannot establish absolute accuracy.</aside>Energy rankings withheld. No request-level or component attribution. Keep board and socket domains separate.')
+}
+function advice(r){
+const late=slack(r)!=null&&slack(r)<0;
+const queue=late&&wait(r)!=null&&wait(r)>=-slack(r)
+const msg=queue?'Removing all queue delay would meet the completion deadline at unchanged service time. Replay matched arrivals with the upstream job isolated. Check for new misses elsewhere.':late?'Check service duration against the deadline before testing queue changes. Compare visible-token and completion times under matched arrivals.':'Separate observation overhead from natural variation using repeated identical-policy controls. Test one change at a time.'
+return panel('Recommended verification · '+esc(r.id),`<p>Observed wait ${ms(wait(r))} · service ${ms(service(r))} · slack ${ms(slack(r))}</p><aside>${msg}</aside>${chip('Hypothesis','modeled')} Low causal confidence. Missing GPU spans prevent attribution to compute, transfers or cache stalls. Validate on held-out paired runs before deployment.`)
+}
+function report(rs){
+if(!rs.length)return panel('No matching requests','Clear a filter or select Reset filters.')
+if(!rs.includes(focus))focus=rs.find(r=>r.outcome==='late')||rs[0]
+const r=focus,w=windowFor(r),a=context(r);
+const title=`<div class="row"><h1>${views[view]}</h1>${source(r)} ${esc(r.run)} / ${esc(r.id)} ${grade(r)}</div>`
+const chooser=panel('Inspect another request',`<select aria-label="Choose request" id="choose">${rs.map(x=>`<option value="${index.get(x)}" ${x===r?'selected':''}>${esc(x.run)} · ${esc(x.id)} · ${esc(x.outcome)}</option>`).join('')}</select>`);
+let body;
+switch(view){
+case 0:
+body=`<div class="stats">${metric('Offers',rs.length)}${metric('Qualified',q(rs))}${metric('Labeled late',rs.filter(t=>t.outcome==='late').length)}${metric('Runs',group(rs,'run').length)}</div>`+
+ribbon(rs)+panel('Start with one request',`<p>${btn(r,'Trace '+r.id)} waited ${ms(wait(r))} before ${ms(service(r))} of service. ${btn(r,'Inspect upstream requests →',3)}</p>Counts span selected runs. Keep incomparable workloads separate when evaluating a policy.`)+summary(rs)+details(r);break
+case 1:body=summary(rs)+details(r);break
+case 2:body=details(r)+timeline(rs,r);break
+case 3:body=neighbors(r)+details(r);break
+case 4:body=chart(w.power,'Reported power',' W')+energy(r,w);break
+case 5:body=chart(w.memory,'Device allocation',' MB')+chart(w.io,'Link traffic',' MB/s')+panel('Evidence limits','Allocated bytes do not establish traffic. Traffic cannot show that compute stalled. Correlate copy and kernel intervals in a separate diagnostic pass. Cache hit rate and component energy are unavailable.');break
+case 6:body=details(r)+panel("Effort among matching requests",table(["Run","Effort","Qualified","Total output tokens"],group(rs,"run").flatMap(run=>{
+ const a=rs.filter(t=>t.run===run)
+ return group(a,"effort").map(level=>{
+ const b=a.filter(t=>t.effort===level)
+ return [esc(run),level?esc(level):missing,q(b)+' / '+b.length,b.some(t=>t.tokens==null)?missing:n(b.reduce((acc,x)=>acc+x.tokens,0))]
+ })
+})));break
+case 7:body=panel('Unqualified offers',table(['Request','Run','Outcome','Latency','Recovery'],rs.filter(t=>!ok(t)).map(t=>[link(t),esc(t.run),grade(t),ms(lat(t)),ms(t.recovery_ms)]))+'<small>Recovery interval is from incident detection through requalification, when supplied. A recovered worker does not turn a failed offer into a success.</small>');break
+case 8:body=energy(r,w)+summary(rs);break
+case 9:body=advice(r)+panel('Economics · full run',`Window cost ${n(w.usd,' USD')} · per qualified answer ${q(a)&&w.usd!=null?n(w.usd/q(a),' USD'):missing}<p>Estimated savings ${missing}. Require comparable billed windows, repeated paired gains and uncertainty before estimating economic benefit.</p>`)+details(r);break
+}
+return title+(view?chooser:'')+body
+}
+function render(){
+$('nav').innerHTML=views.map((v,i)=>`<button data-view="${i}" class="${view===i?'active':''}" aria-pressed="${view===i}">${v}</button>`).join('')
+$('#content').innerHTML=report(selected())
+}
+document.addEventListener('click',e=>{
+const el=e.target.closest('button')
+if(!el)return
+if(el.id==='reset')document.querySelectorAll('#filters input,#filters select').forEach(x=>x.value='')
+if(el.dataset.index!==undefined){
+ const target=rows[+el.dataset.index]
+ if(!selected().includes(target))document.querySelectorAll('#filters input,#filters select').forEach(x=>x.value='')
+ focus=target
+}
+if(el.dataset.view!==undefined)view=+el.dataset.view
+render()
+})
+$('#filters').addEventListener('input',render)
+document.addEventListener('change',e=>{if(e.target.id==='choose'){focus=rows[+e.target.value];render()}})
+render()
+</script>
+</html>

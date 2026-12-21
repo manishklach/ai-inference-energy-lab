@@ -2,6 +2,12 @@
 
 Next evidence gate is one consented board window, followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
+## Predictive inference priorities
+
+1. [Forecast service time](evaluation-methodology.md#predicting-duration-before-dispatch) using only information observable before dispatch. Quantify underprediction on long generations and stale queue estimates.
+2. Repeat matched low and extended effort across held-out workloads. Grade additional successes and displaced peers separately. Compare against fixed low effort before testing any adaptive action.
+3. Validate whether data movement is on the critical path. Capture copy spans in separate diagnostic passes, match load and initial state, then retest without profiling. Preserve missing counters and recovery periods.
+
 ## AMD Instinct replication
 
 **Proposed study.** Can two runtimes serve the same tasks correctly under the same deadlines, and which measurements support an energy comparison? Prior [MI300X drafting results](../README.md#findings-from-gpu-inference-lab) showed that verification choices affected both output parity and throughput. That study does not answer the energy question.

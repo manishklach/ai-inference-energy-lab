@@ -26,6 +26,12 @@ Our goal is to give the engineer a reproducible answer. Show which tasks succeed
 
 The [capability map](product-capabilities.md) records what works today. This document proposes priorities and the evidence required to advance. The [research roadmap](research-roadmap.md) describes the studies and the [product roadmap](product-roadmap.md) tracks dependencies.
 
+## From diagnosis to prediction
+
+![Proposed inference decision path, memory hierarchy and offline evaluation](predictive-path.svg)
+
+Before spending another token, estimate how long service might take and whose deadline is exposed. After service, measure which tasks improved, which regressed and which neighboring requests paid for the change. The [offline inspector](../verification/README.md#request-inspector) lets a researcher challenge the diagnosis. Predictive routing in production remains a research objective.
+
 ## Current priorities
 
 A good decision must account for everyone sharing a queue. The [synthetic reasoning experiment](evaluation-methodology.md#the-cost-of-one-better-answer) shows how a quality gain for one task can displace useful work elsewhere. Our target is to verify both the gain and its cost to neighboring requests under unchanged demand.
