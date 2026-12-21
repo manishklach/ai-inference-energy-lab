@@ -2,6 +2,36 @@
 
 **Proposed future experiment — not an implemented or validated model.**
 
+## Research concept at a glance
+
+The diagram is **conceptual**. It does not represent a trained model, deployed controller, or validated energy savings.
+
+```mermaid
+flowchart TD
+    A["Private inference measurements<br/>qualified evidence only"] --> B["Evidence and quality gates"]
+    B --> C["Compact predictive model<br/>future research"]
+    C --> D["Energy forecast"]
+    C --> E["Latency and throughput forecast"]
+    C --> F["Power and workload behavior"]
+    D --> G["Candidate policy evaluation"]
+    E --> G
+    F --> G
+    G --> H{"Quality, deadlines,<br/>uncertainty acceptable?"}
+    H -- "No" --> I["Abstain: retain baseline policy"]
+    H -- "Yes" --> J["Controlled physical comparison"]
+    J --> K{"Independently verified<br/>J per qualified answer?"}
+    K -- "No" --> I
+    K -- "Yes" --> L["Candidate for future deployment review"]
+    classDef evidence fill:#142b3b,stroke:#38bdf8,color:#e0f2fe
+    classDef model fill:#292247,stroke:#a78bfa,color:#f5f3ff
+    classDef gate fill:#3b2b18,stroke:#fbbf24,color:#fff7ed
+    classDef safe fill:#17362d,stroke:#34d399,color:#ecfdf5
+    class A,B evidence
+    class C,D,E,F,G model
+    class H,K gate
+    class I,J,L safe
+```
+
 ## Why this matters
 
 Today's AI serving systems make decisions about workload placement, batching, runtime settings and hardware operation under latency, throughput and power constraints. Our long-term research question is whether a **small, specialized predictive model** can help estimate the energy and performance consequences of those decisions *before* they are made.
