@@ -6,6 +6,8 @@
 
 [Product roadmap and evidence gates](product-roadmap.md) · [Public capability map](product-capabilities.md)
 
+**Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
+
 ## What can you verify?
 
 **Synthetic reasoning replay.** [One better answer](evaluation-methodology.md#the-cost-of-one-better-answer) derives two deadline boundaries and checks 61 arrival patterns against closed-form queue delays. Run `python -m unittest discover -s tests -p test_neighbors.py` for four checks. This adds zero hardware observations. Physical effects and cross-device rankings remain open.
