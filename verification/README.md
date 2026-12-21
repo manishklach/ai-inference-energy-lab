@@ -1,5 +1,29 @@
 # EnergyEval verification kit
 
+## Request inspector
+
+From the checkout root with Python 3.10+, generate a self-contained report and open it in a browser.
+
+~~~sh
+python -I verification/inspector.py report.html
+~~~
+
+Choose a new output name each time. The report embeds all imported rows and makes no network calls. Filters change the selection, never the underlying data. Keep sensitive files outside the checkout. Send only independently cleared reports. Never supply prompts, answers, private reasoning, secrets or identifiers that require redaction.
+
+**Two-minute walkthrough.** In Overview select the late XB request, then inspect Neighbors. XA's longer service pushes XB's start from 30 to 100 ms. Both versions of XB require 35 ms. Its deadline of 110 ms leaves 45 ms slack in one arm and a 25 ms deficit in the other. The same delay propagates to XC. Filter Outcome to late to find both copies of each affected peer. Select a timeline ID to compare across runs. Navigating to an excluded request clears filters.
+
+In Models and Effort compare qualified counts within matched groups. In Power and Integrity inspect the extended run. In Memory & I/O hover over link samples. In Failures reset filters and locate the separate timeout. Recovery took 84 synthetic ms after detection and earns no credit for the failed offer. Next test shows a counterfactual, never a verified saving. No deployment decision follows.
+
+**Inputs.** `python -I verification/inspector.py review.html --data summary.json` reads one allowlisted JSON object. The [generator](inspector.py) defines the schema and [tests](../tests/test_inspector.py) reproduce the fixture. Use a unique run per measurement window. Stable IDs across runs must denote the same offered work. Use a new ID for a different task. Reviewer-supplied grades, blockers, meter statuses and totals must already be verified externally.
+
+~~~json
+{"requests":[{"run":"control","id":"a","model":"toy","config":"short","hardware":"sim","workload":"burst","family":"lookup","outcome":"qualified","source":"synthetic","status":"unavailable","arrival_ms":0,"start_ms":1,"first_ms":3,"finish_ms":7,"deadline_ms":8}]}
+~~~
+
+Use strings for labels. Source is synthetic, measured or modeled. Times are nonnegative absolute ms from a common run origin, except recovery_ms which is elapsed detection to requalification. Arrival and completion deadline are required. Omit missing optional start, visible first token, finish, recovery, tokens, effort or blocker. A qualified label requires timely completion. The blocker references an upstream request ID in the same run. The supplied status describes energy eligibility. Each optional windows entry includes run, domain, status and optionally counter_j, sampled_j, usd and arrays of [ms, value] for power (W), memory (allocated decimal MB) and io (directional decimal MB/s). Use monotonically increasing timestamps. Window totals stay whole when filtering requests. Lines joining samples do not establish continuous coverage.
+
+Run `python -m unittest discover -s tests -p test_inspector.py` for arithmetic and import checks. With local Playwright and Edge run `python tools/check_inspector.py --channel msedge` to exercise the ten views, filters, narrow layout and offline navigation. No browser dependency is needed to generate the report.
+
 ## Mathematical evidence contract
 
 Every new or materially revised quantitative claim must identify the input record and version, formula, units, assumptions, control, example, executable reference, exact command, expected result, uncertainty and scope. Link the row from the [claim ledger](../docs/research-progress.md#public-claim-ledger). If the raw data or a term is missing, label the gap and withhold the corresponding inference. Historical summaries retain their original disclosure class. A pin detects drift, never truth.

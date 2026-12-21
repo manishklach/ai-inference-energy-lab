@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 536" role="img" aria-labelledby="title desc">
+<title id="title">Predicting useful work before dispatch</title>
+<desc id="desc">A proposed decision path isolates pre-dispatch inputs from later evaluation. Four measurement points separate host and accelerator activity. The inspector consumes evidence offline.</desc>
+<defs><marker id="arrow" orient="auto" refX="7" refY="4" markerWidth="9" markerHeight="9"><path d="M0 0 L8 4 L0 8Z" fill="#47647b"/></marker></defs>
+<rect width="832" height="536" rx="18" fill="#eff4f8"/>
+<g font-family="Arial,sans-serif" font-size="16" fill="#132d46">
+<text x="25" y="40" font-size="23" font-weight="bold">Prediction before dispatch · verification after service</text>
+<text x="25" y="73" fill="#275375" letter-spacing="1">01   PROPOSED DECISION PATH</text>
+<g fill="white" stroke="#a9c0d0">
+<rect x="25" y="88" width="227" height="88" rx="8"/><rect x="302" y="88" width="227" height="88" rx="8"/><rect x="579" y="88" width="227" height="88" rx="8"/>
+</g>
+<g stroke="#47647b" stroke-width="2" marker-end="url(#arrow)">
+<path d="M255 132H296"/><path d="M532 132H573"/>
+<path d="M193 269H222"/><path d="M398 269H427"/><path d="M603 269H632"/>
+<path d="M255 428H296"/><path d="M532 428H573"/>
+</g>
+<g font-weight="bold"><text x="42" y="115">Inputs known now</text><text x="319" y="115">Duration forecast</text><text x="596" y="115">Candidate action</text></g>
+<text x="42" y="139">Prompt size, queue age</text><text x="42" y="160">Deadlines, model, load</text>
+<text x="319" y="139">Interval and late risk</text><text x="319" y="160">Track uncertainty</text>
+<text x="596" y="139">Compare peer slack</text><text x="596" y="160">Fallback if uncertain</text>
+<text x="25" y="213" fill="#275375" letter-spacing="1">02   DATA PATH  /  OBSERVATION POINTS</text>
+<g fill="#0b5365">
+<rect x="25" y="229" width="165" height="80" rx="8"/><rect x="230" y="229" width="165" height="80" rx="8"/><rect x="435" y="229" width="165" height="80" rx="8"/><rect x="640" y="229" width="166" height="80" rx="8"/>
+</g>
+<g fill="white"><text x="40" y="259">Host memory</text><text x="40" y="286">Staged bytes</text>
+<text x="245" y="259">PCIe link</text><text x="245" y="286">RX / TX rates</text>
+<text x="450" y="259">GDDR or HBM</text><text x="450" y="286">Device traffic</text>
+<text x="655" y="259">On-chip cache</text><text x="655" y="286">Validated hits</text></g>
+<path d="M25 337H805" stroke="#78879a" stroke-dasharray="5 5"/>
+<text x="25" y="370" fill="#275375" letter-spacing="1">03   AFTER SERVICE  /  KEEP OUT OF PREDICTION FEATURES</text>
+<g fill="white" stroke="#a9c0d0">
+<rect x="25" y="384" width="227" height="88" rx="8"/><rect x="302" y="384" width="227" height="88" rx="8"/><rect x="579" y="384" width="227" height="88" rx="8"/>
+</g>
+<g font-weight="bold"><text x="42" y="410">Capture</text><text x="319" y="410">Replay</text><text x="596" y="410">Local inspector</text></g>
+<text x="42" y="435">Completions, faults</text><text x="42" y="456">Power and clocks</text>
+<text x="319" y="435">Grading and deadlines</text><text x="319" y="456">Check meter separately</text>
+<text x="596" y="435">Request → affected peer</text><text x="596" y="456">Test one hypothesis</text>
+<text x="25" y="509" fill="#375a70">Conceptual path · instrument availability varies · no transfer or energy attribution implied</text>
+</g></svg>

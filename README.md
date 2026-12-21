@@ -1,5 +1,7 @@
 # AI Inference Power & Energy Lab
 
+**Why did four correct answers arrive late?** From the repository root run `python -I verification/inspector.py report.html` and open the file. Select **Inspect upstream requests** to trace the delay back through the queue. [Explore ten diagnostic views](verification/README.md#request-inspector) and [review the research articles](docs/evaluation-methodology.md#six-inference-questions). The example is synthetic and works offline without a GPU.
+
 **Can you reproduce a joules-per-answer result?** [EnergyEval's CPU challenge](verification/README.md#one-window-challenge) takes nine scheduled requests through collection, integrity checks and independent replay. Tighten one deadline and see the same gross energy yield zero qualifying answers. The demonstration is synthetic. [Physical collection](docs/physical-review.md) awaits device consent.
 
 **Try one deployment decision in 30 seconds.** From a checkout with Python 3.10+, run `python -I verification/decision.py`. The synthetic alternative uses one joule less but delays a peer by 75 ms. Expect **WITHHOLD** and exit 2. [Follow that request, change the evidence and inspect the cost](verification/README.md#trace-to-decision).

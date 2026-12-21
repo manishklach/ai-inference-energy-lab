@@ -2,6 +2,39 @@
 
 After installation run `python -I tools/step_demo.py steps.json` and `python -I tools/audit_step.py steps.json`. Follow [scheduled stepping](traffic.md#scheduled-stepping) for schema, controls and the separate task-level boundary.
 
+## Six inference questions
+
+These short articles share a [synthetic request inspector](../verification/README.md#request-inspector). Reproduce the examples from the checkout root. The teaching cases deliberately separate observed timing, modeled alternatives and what a meter can establish.
+
+1. [When more reasoning delivers fewer useful answers](#when-accuracy-rises-and-useful-throughput-falls)
+2. [The hidden cost of delaying neighbors](#which-request-caused-the-delay)
+3. [Predicting duration before dispatch](#predicting-duration-before-dispatch)
+4. [Why data movement matters](#following-bytes-to-the-critical-path)
+5. [How monitoring can change the winner](#could-the-observer-change-the-winner)
+6. [Measuring useful work across GPU architectures](#comparing-nvidia-and-amd-without-changing-the-question)
+
+### Predicting duration before dispatch
+
+![Forecast, data movement and evaluation paths](predictive-path.svg)
+
+Suppose B arrives while A is still running. Service time alone is a poor completion forecast. Predict the remaining service of A, add any queued work ahead of B, then add B's own service. Under the [single-worker assumptions](#the-cost-of-one-better-answer), a prediction of 5 ms wait and 35 ms service implies 40 ms total. If A takes the longer path, B actually takes 110 ms. The forecast understates latency by 70 ms and admits work that misses its 85 ms limit. The same service estimate is exactly right in both cases. Test this difference with `python -m unittest discover -s tests -p test_neighbors.py`.
+
+A fair evaluation freezes a simple baseline, such as the training-set median for each model. Use separate task families or templates for fitting, interval calibration and final evaluation. Store the forecast at admission. Exclude actual response length, expected answers and later queue observations. Report generation caps as censored observations. Compare mean absolute error (sum of absolute errors divided by forecast count), high-percentile error and the fraction of true durations inside the predicted interval. Group forecasts of deadline success by probability and compare with observed frequency. Include predictor overhead in the candidate's measured path.
+
+A lower mean error can still raise incident risk. Inspect underpredictions near a deadline and count the peer losses that follow. Measure unchanged external arrivals with repeated independent blocks before interpreting modeled gains as service improvement.
+
+### Following bytes to the critical path
+
+In Memory & I/O the short run shows two synthetic transfer peaks at 600 MB/s. One triangular pulse transfers 0.5 × 0.030 s × 600 MB/s = 9 MB. Two transfer 18 MB. The allocation trace peaks at 1,200 MB. Using that peak as a byte count would invent more than a gigabyte of link traffic. The [fixture test](../tests/test_inspector.py) integrates the reported rates with trapezoids. Run `python -m unittest discover -s tests -p test_inspector.py`.
+
+Inspect the link direction and whether the receiving computation actually waits for a transfer. Compare aligned DMA and kernel spans, then vary just one copy in an unprofiled comparison. Overlap can hide a real transfer from latency. A host-link trace cannot establish a cache miss or a DRAM bottleneck. Compare identical warmed prefixes before attributing reuse.
+
+### Reading the rest of the report
+
+In the extended synthetic arm the 480 ms power trace integrates to 72 J against a 60 J endpoint increment, a +20% gap relative to the counter. Each 120 ms period averages 150 W under linear interpolation. This deliberately inconsistent arm can explain a timing failure without certifying energy efficiency. The short arm integrates to 48 J and matches its counter by construction. Neither is calibration.
+
+For failures preserve the event, detection timestamp, attempted recovery, requalification result and any replayed work. Count one success at most per logical ID. A restart can restore service without recovering the original request. Include retries and recovery within gross cost where declared. Withhold savings when charges or matched controls are absent.
+
 ## From a smoke test to a claim
 
 A server can answer a prompt and still miss every service deadline. Track each offer, including rejected or late requests, against the original arrival clock. A visible answer starts at the first non-whitespace answer content. An internal generation event does not satisfy this deadline.
