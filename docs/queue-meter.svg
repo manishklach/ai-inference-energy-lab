@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>What did the whole board consume?</title><desc>Gross J · 9 offers per arm, failures included · 0–600 ms service, 600–800 ms tail. Candidate withheld.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">SYNTHETIC     /     MATCHED QUEUE     /     V1</text>
+<text x="36" y="82" font-size="29" fill="white">What did the whole board consume?</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Gross J · 9 offers per arm, failures included · 0–600 ms service, 600–800 ms tail. Candidate withheld.</text>
+<text x="36" y="159" font-size="17" fill="#c6d6e8">Baseline</text>
+<rect x="164" y="131" width="538.0" height="42" fill="#8bbcff" rx="5"/>
+<text x="174" y="158" font-size="15" fill="#101e32">60 J service</text>
+<rect x="704.0" y="131" width="110.5" height="42" fill="#64e2ca" rx="5"/>
+<text x="714.0" y="158" font-size="15" fill="#101e32">12.5 J tail</text>
+<text x="842" y="157" font-size="18" fill="white">72.5 J total</text>
+<text x="164" y="209" font-size="17" fill="#c6d6e8">Power integral 72.5 J   /   gap 100 ms   /   combined residual 0.00%</text>
+<text x="36" y="269" font-size="17" fill="#c6d6e8">Candidate</text>
+<rect x="164" y="241" width="448.0" height="42" fill="#8bbcff" rx="5"/>
+<text x="174" y="268" font-size="15" fill="#101e32">50 J service</text>
+<rect x="614.0" y="241" width="106.0" height="42" fill="#64e2ca" rx="5"/>
+<text x="624.0" y="268" font-size="15" fill="#101e32">12 J tail</text>
+<text x="842" y="267" font-size="18" fill="white">62 J total</text>
+<text x="164" y="319" font-size="17" fill="#ffcd85">Power integral 66 J   /   gap 200 ms   /   combined residual 6.45%</text>
+</g></svg>

@@ -2,6 +2,8 @@
 
 Next evidence gate is one consented board window, followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
+Challenge the service result with equal arrivals, independent board metering, memory transaction counters and an AMD port that preserves its distinct measurement boundary. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).
+
 ## Predictive inference priorities
 
 1. [Forecast service time](evaluation-methodology.md#predicting-duration-before-dispatch) using only information observable before dispatch. Quantify underprediction on long generations and stale queue estimates.

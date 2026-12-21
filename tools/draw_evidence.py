@@ -47,7 +47,71 @@ def tiles(title, rows, desc):
     return finish(parts)
 
 
+def operator_figures():
+    import runpy
+
+    case=runpy.run_path(str(DOC.parent/"verification"/"paired.py"))
+    data=case["report"](case["fixture"]())
+    rows=data["rows"]
+    tag="SYNTHETIC     /     MATCHED QUEUE     /     V1"
+    p,label,box=canvas(tag,"Can the parser accept a wrong answer?",
+        "Exact integer contract · negative signs carry meaning. Reject wrappers and never repair the sign.")
+    for x,t in zip([45,240,405,575,797],["Request","Reference","Response","Parser","Meaning"]):
+        label(x,130,t,16)
+    for j,i in enumerate([1,2,3,4]):
+        r=rows[i]
+        e=r["change"]
+        y=173+49*j
+        for x,value in zip([45,240,405,575,797],[r['id'],r['answer'],e['value'],"accept" if e["valid"] else "reject","correct" if e['hit'] else "wrong sign" if e["sign"] else "ungraded"]):
+            label(x,y,value,21,mint if e['hit'] else amber)
+    yield "queue-grade",finish(p)
+
+    p,label,box=canvas(tag,"One rescue, one late peer, one delayed peer",
+        "Milliseconds from first arrival · bars show service · vertical marker is B’s deadline. Other offers omitted.")
+    def line(x,y,x2,y2,color):
+        p.append(f'<path d="M{x} {y} L{x2} {y2}" stroke="{color}" stroke-width="2"/>')
+    x=lambda t:180+t*3.7
+    for j,arm in enumerate(["base","change"]):
+        y=165+j*83
+        label(36,y+8,["Baseline","Candidate"][j])
+        for r,col in zip(rows[:3],[blue,amber,mint]):
+            e=r[arm]
+            box(x(e["start"]),y-20,x(e["end"])-x(e["start"])-3,42,col)
+            label(x(e["start"])+10,y+7,r["id"]+(" pass" if e["Q"] else " fail"),16,ink)
+    t=rows[1]["due"]
+    line(x(t),126,x(t),288,"white")
+    label(x(t)-14,118,f"B due {t} ms",15,"white")
+    for t in range(0,211,30):
+        label(x(t)-9,320,t,16)
+    yield "queue-delay",finish(p)
+
+    p,label,box=canvas(tag,"Which resource became available?",
+        "Times in ms · only G has a server termination record. Neither event proves the accelerator became idle.")
+    g,h,i=(r["change"] for r in rows[6:])
+    for j,(t,k) in enumerate([(g["end"],"G cancelled"),(g['release'],"Slot released"),(h['first'],"H first token"),(h["visible"],"H visible"),(i['end'],"I timed out")]):
+        x=45+192*j
+        box(x,142,178,97,mint if j<4 else amber)
+        label(x+13,181,f"{t} ms",22,ink)
+        label(x+13,215,k,16,ink)
+    label(45,302,"I   /   backend termination unknown    ·    release unknown    ·    hardware idle unknown",18,amber)
+    yield "queue-release",finish(p)
+
+    p,label,box=canvas(tag,"What did the whole board consume?",
+        "Gross J · 9 offers per arm, failures included · 0–600 ms service, 600–800 ms tail. Candidate withheld.")
+    for j,(key,a) in enumerate(data['arms'].items()):
+        m=a['meter']
+        y=147+110*j
+        label(36,y+12,["Baseline","Candidate"][j])
+        for left,length,text,col in [(0,m['service'],'service',blue),(m['service'],m['tail'],'tail',mint)]:
+            box(164+9*left,y-16,9*length-2,42,col)
+            label(174+9*left,y+11,f"{length:g} J {text}",15,ink)
+        label(842,y+10,f"{m['whole']:g} J total",18,"white")
+        label(164,y+62,f"Power integral {m['full']:g} J   /   gap {m['gap']} ms   /   combined residual {m['residuals'][1]:.2%}",17,amber if m['reasons'] else muted)
+    yield "queue-meter",finish(p)
+
+
 def figures():
+    yield from operator_figures()
     parts, label, box = canvas(
         "METER CHECK    /    SYNTHETIC",
         "A zero mean gap can conceal two failures",

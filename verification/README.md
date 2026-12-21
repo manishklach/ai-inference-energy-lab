@@ -22,7 +22,7 @@ In Models and Effort compare qualified counts within matched groups. In Power an
 
 Use strings for labels. Source is synthetic, measured or modeled. Times are nonnegative absolute ms from a common run origin, except recovery_ms which is elapsed detection to requalification. Arrival and completion deadline are required. Omit missing optional start, visible first token, finish, recovery, tokens, effort or blocker. A qualified label requires timely completion. The blocker references an upstream request ID in the same run. The supplied status describes energy eligibility. Each optional windows entry includes run, domain, status and optionally counter_j, sampled_j, usd and arrays of [ms, value] for power (W), memory (allocated decimal MB) and io (directional decimal MB/s). Use monotonically increasing timestamps. Window totals stay whole when filtering requests. Lines joining samples do not establish continuous coverage.
 
-Run `python -m unittest discover -s tests -p test_inspector.py` for arithmetic and import checks. With local Playwright and Edge run `python tools/check_inspector.py --channel msedge` to exercise the ten views, filters, narrow layout and offline navigation. No browser dependency is needed to generate the report.
+Run `python -m unittest discover -s tests -p test_inspector.py` for arithmetic and import checks. With local Playwright and Edge run `python tools/check_inspector.py --channel msedge` to exercise eleven views (the separate synthetic Paired decision case is omitted on imports), filters, narrow layout and offline navigation. No browser dependency is needed to generate the report.
 
 ## Mathematical evidence contract
 

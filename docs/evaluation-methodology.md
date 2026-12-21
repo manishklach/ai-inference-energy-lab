@@ -2,6 +2,59 @@
 
 After installation run `python -I tools/step_demo.py steps.json` and `python -I tools/audit_step.py steps.json`. Follow [scheduled stepping](traffic.md#scheduled-stepping) for schema, controls and the separate task-level boundary.
 
+## Should we spend longer on one answer?
+
+**Synthetic case v1 · Withhold.** One serial queue, one synthetic board meter and nine identical offers per arm. There is no hardware, model runtime, statistical sample or bill. All timestamps use one millisecond clock. Keep the existing policy and test extra work in isolation before spending a neighbor's remaining time.
+
+Run `python -I verification/inspector.py report.html` from a clean checkout and open **Paired decision**. Run `python -I verification/paired.py` for the [full input and replay](../verification/paired.py) in machine-readable form. Rebuild all four figures with [the renderer](../tools/draw_evidence.py) using `python -I tools/draw_evidence.py`. Check with `python -I tools/draw_evidence.py --check` and `python -m unittest discover -s tests -p test_paired.py`.
+
+### Can a valid integer be wrong?
+
+The instruction asks for one canonical signed integer. ASCII digits only, optional minus on nonzero values, no leading zeros or punctuation. Compare the parsed value directly against the reference. A valid negative control guards against a grader that silently removes signs. Count Q only for valid, correct answers with a normal stop by the absolute deadline. Missing answers and failed offers stay in N.
+
+![D returns minus six instead of six. B and C are correct controls. E is malformed.](queue-grade.svg)
+
+| ID | Arrival / due ms | Expected | Baseline → candidate | Client end ms |
+|---|---:|---:|---|---|
+| A | 0 / 180 | 9 | 8 → 9 | 50 → 130 |
+| B | 40 / 120 | 0 | 0 → 0 | 80 → 160 |
+| C | 60 / 210 | −2 | −2 → −2 | 110 → 190 |
+| D | 220 / 260 | 6 | 6 → −6 | 250 |
+| E | 260 / 310 | 4 | `4.` both | 290 |
+| F | 300 / 350 | 7 | 7 at token limit | 330 |
+| G | 360 / 445 | 1 | acknowledged cancellation | 390 |
+| H | 390 / 480 | 3 | 3 both | 450 |
+| I | 480 / 530 | 5 | client timeout | 530 |
+
+### Who pays for extra service?
+
+![A runs 80 ms longer. B moves past its deadline while C retains 20 ms.](queue-delay.svg)
+
+Wait = dispatch − arrival. Service = client end − dispatch. For candidate B, wait = 130 − 40 = 90 ms, service = 30 ms, latency = 120 ms. Headroom = due − end = −40 ms. Subtract scheduled arrival from first generated and first visible times to get 97 and 100 ms. The example assigns 5 ms of prefill, then 25 ms to client end. In a real system this remainder can include transport and synchronization.
+
+A gains one Q, B and D lose one each, net −1. Isolating the A–C queue gives zero net change. D is a separate semantic regression. C also waits 80 ms longer and finishes on time. Nearest-rank p95 over all nine client intervals is the ninth observation, 60 → 130 ms. These are scripted associations. To infer causation, vary A alone with repeated matched traffic and identical-policy controls.
+
+### When does stopping free capacity?
+
+![G ends at 390 ms, the slot reopens at 410 ms and H shows output at 420 ms. I has no release evidence.](queue-release.svg)
+
+G's server termination and cancellation coincide by construction. Recovery to slot release is 410 − 390 = 20 ms. To the next generated token it is 27 ms and to visible output 30 ms. I only has a client timeout. Backend work, release and hardware quiescence remain unknown. Verify each independently before claiming recovered capacity.
+
+### Can the apparent saving be trusted?
+
+![Both meters agree on 72.5 baseline joules. The candidate counter reads 62 J against 66 J integrated with a missing sample.](queue-meter.svg)
+
+Counter J = (end − start) mJ / 1000. For each consecutive watt pair, clip the interval to the requested boundary, interpolate the two edge powers and sum mean watts × clipped seconds. Require both edges, strictly increasing time, maximum gap ≤125 ms and |integral − counter| / counter ≤5% for both service and combined boundaries. These are illustrative acceptance limits, not a calibration uncertainty. The tail is the difference between cumulative readings.
+
+| Arm | Service counter / integral J | Tail counter J | Combined counter / integral J | Gap ms | Q/N | Q/s | Gross J/Q |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 60 / 60 | 12.5 | 72.5 / 72.5 | 100 | 4/9 | 5 | 18.125 |
+| Candidate | 50 / 54 | 12 | 62 / 66 | 200 | 3/9 | 3.75 | unavailable |
+
+Baseline service = (60700 − 700)/1000 = 60 J. Including 200 ms recovery adds 0.1 × 75 + 0.1 × 50 = 12.5 J. Candidate residuals are 4/50 = 8% and 4/62 ≈ 6.45%. The interpolation across a missing sample is diagnostic only. Include failed work and recovery in the same gross numerator. No request-specific joules can be recovered from this aggregate.
+
+At a hypothetical $1.80/h for 0.8 seconds, each arm costs $0.0004. Q/s = Q/0.8. Cost per million qualified = 10⁶ × cost/Q, or $100 → $133.33. Cost per million offered stays $44.44 with identical occupancy. Zero Q makes both J/Q and cost/Q undefined. Shorter decode or fewer tokens alone cannot support energy or cash savings.
+
 ## Six inference questions
 
 These short articles share a [synthetic request inspector](../verification/README.md#request-inspector). Reproduce the examples from the checkout root. The teaching cases deliberately separate observed timing, modeled alternatives and what a meter can establish.

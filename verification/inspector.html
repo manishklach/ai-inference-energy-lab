@@ -48,6 +48,7 @@ footer{font-size:13px;color:#465d70;padding-bottom:25px}
 <footer>Values inherit the source label of each run. Timing differences and ratios are derived. Imported labels are supplied by the analyst. This report cannot certify evidence or authorize deployment.</footer>
 </main>
 <script type="application/json" id="payload">REPORT_PAYLOAD</script>
+<script type="application/json" id="matched">MATCHED_PAYLOAD</script>
 <script>
 "use strict";
 const data=JSON.parse(document.querySelector('#payload').textContent), rows=data.requests, windows=data.windows||[];
@@ -149,13 +150,57 @@ case 9:body=advice(r)+panel('Economics · full run',`Window cost ${n(w.usd,' USD
 }
 return title+(view?chooser:'')+body
 }
+const matched=JSON.parse(document.getElementById('matched').textContent)
+if(matched)views.push('Paired decision')
+let filterPair='',caseId='B'
+function pairedDecision(){
+ const {arms,rows:offers}=matched
+ const show=v=>v==null?'—':esc(v)
+ const nav=r=>r?'<button data-jump="'+esc(r.id)+'">Request '+esc(r.id)+'</button>':'None'
+ const visible=offers.filter(r=>!filterPair||r.filters.includes(filterPair))
+ const item=visible.find(r=>r.id===caseId)||visible[0]
+ const pos=offers.indexOf(item)
+ const options=(list,val)=>list.map(v=>'<option value="'+esc(v)+'" '+(v===val?'selected':'')+'>'+esc(v||'All outcomes')+'</option>').join('')
+ const result=Object.values(arms).map((a,i)=>`<section>
+ <small>${i?'CANDIDATE':'BASELINE'} · synthetic</small>
+ <strong>${a.Q} of ${a.n} qualified</strong>
+ <p>${a.late} late peers · p95 ${a.p95} ms · ${a.goodput} Q/s</p>
+ <p>Gross counter ${a.meter.whole} J · integrated ${a.meter.full} J · max gap ${a.meter.gap} ms</p>
+ ${chip(a.JQ==null?'Unavailable · '+(a.meter.reasons.join(' + ')||'zero Q'):a.JQ+' J/Q · eligible',a.JQ==null?'warn':'qualified')}
+ <p>Scenario cost per million qualified · $${(a.usdQ*1e6).toFixed(2)}</p></section>`).join('')
+ const labels={start:'Dispatch',wait:'Queue wait',prefill:'Prefill',first:'First generated',visible:'First visible',decode:'Decode to client end',end:'Client end',headroom:'Headroom',release:'Slot released',generated:'Generated tokens',visible_tokens:'Visible tokens',value:'Output',valid:'Format valid',hit:'Correct',stop:'Termination',Q:'Qualified'}
+ const gained=offers.filter(r=>r.change.Q&&!r.base.Q).map(r=>r.id)
+ const lost=offers.filter(r=>r.base.Q&&!r.change.Q).map(r=>r.id)
+ return `<section><h1>Should we spend longer on A? ${chip('Withhold','warn')}</h1>
+ <p>Rescued ${gained.join(', ')} · lost ${lost.join(', ')}. Same arrivals. A delay after another request does not establish the cause.</p>
+ <small>Independent synthetic case · v1 · 600 ms service + 200 ms tail · $1.80/h assumed · all failures included</small></section>
+ <div class="grid">${result}</div>
+ <section><div class="row"><label>Outcome<select id="pf">${options(['',...new Set(offers.flatMap(r=>r.filters))],filterPair)}</select></label>
+ <label>Request<select id="pi">${options(visible.map(r=>r.id),item.id)}</select></label></div>
+ <h2>${item.id} · arrival ${item.at} ms · due ${item.due} ms · expected ${item.answer}</h2>
+ <p>Preceding ${nav(offers[pos-1])} &nbsp; Next ${nav(offers[pos+1])}</p>
+ <aside>Added wait ${item.change.wait-item.base.wait} ms · ${item.filters.join(' / ')}. A gap affects the whole run.</aside>
+ <div class="scroll"><table><thead><tr><th>Times in ms</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody>
+ ${Object.entries(labels).map(([k,v])=>`<tr><td>${v}</td><td>${show(item.base[k])}</td><td>${show(item.change[k])}</td></tr>`).join('')}</tbody></table></div>
+ <small>— No final output or token counts retained on abort. Timeout leaves server termination and release unknown. Cancellation G has server termination at client end and a separate release. No hardware quiescence signal.</small></section>`
+}
+document.addEventListener('change',e=>{
+ if(!['pf','pi'].includes(e.target.id))return
+ const id=e.target.id
+ if(id==='pf')filterPair=e.target.value
+ else caseId=e.target.value
+ render()
+ document.getElementById(id).focus()
+})
 function render(){
 $('nav').innerHTML=views.map((v,i)=>`<button data-view="${i}" class="${view===i?'active':''}" aria-pressed="${view===i}">${v}</button>`).join('')
-$('#content').innerHTML=report(selected())
+$('main>details').hidden=view===10
+$('#content').innerHTML=view===10?pairedDecision():report(selected())
 }
 document.addEventListener('click',e=>{
 const el=e.target.closest('button')
 if(!el)return
+if(el.dataset.jump){filterPair='';caseId=el.dataset.jump;render();$('#pi').focus();return}
 if(el.id==='reset')document.querySelectorAll('#filters input,#filters select').forEach(x=>x.value='')
 if(el.dataset.index!==undefined){
  const target=rows[+el.dataset.index]

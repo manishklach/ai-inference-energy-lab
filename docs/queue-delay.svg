@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>One rescue, one late peer, one delayed peer</title><desc>Milliseconds from first arrival · bars show service · vertical marker is B’s deadline. Other offers omitted.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">SYNTHETIC     /     MATCHED QUEUE     /     V1</text>
+<text x="36" y="82" font-size="29" fill="white">One rescue, one late peer, one delayed peer</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Milliseconds from first arrival · bars show service · vertical marker is B’s deadline. Other offers omitted.</text>
+<text x="36" y="173" font-size="17" fill="#c6d6e8">Baseline</text>
+<rect x="180.0" y="145" width="182.0" height="42" fill="#8bbcff" rx="5"/>
+<text x="190.0" y="172" font-size="16" fill="#101e32">A fail</text>
+<rect x="365.0" y="145" width="108.0" height="42" fill="#ffcd85" rx="5"/>
+<text x="375.0" y="172" font-size="16" fill="#101e32">B pass</text>
+<rect x="476.0" y="145" width="108.0" height="42" fill="#64e2ca" rx="5"/>
+<text x="486.0" y="172" font-size="16" fill="#101e32">C pass</text>
+<text x="36" y="256" font-size="17" fill="#c6d6e8">Candidate</text>
+<rect x="180.0" y="228" width="478.0" height="42" fill="#8bbcff" rx="5"/>
+<text x="190.0" y="255" font-size="16" fill="#101e32">A pass</text>
+<rect x="661.0" y="228" width="108.0" height="42" fill="#ffcd85" rx="5"/>
+<text x="671.0" y="255" font-size="16" fill="#101e32">B fail</text>
+<rect x="772.0" y="228" width="108.0" height="42" fill="#64e2ca" rx="5"/>
+<text x="782.0" y="255" font-size="16" fill="#101e32">C pass</text>
+<path d="M624.0 126 L624.0 288" stroke="white" stroke-width="2"/>
+<text x="610.0" y="118" font-size="15" fill="white">B due 120 ms</text>
+<text x="171.0" y="320" font-size="16" fill="#c6d6e8">0</text>
+<text x="282.0" y="320" font-size="16" fill="#c6d6e8">30</text>
+<text x="393.0" y="320" font-size="16" fill="#c6d6e8">60</text>
+<text x="504.0" y="320" font-size="16" fill="#c6d6e8">90</text>
+<text x="615.0" y="320" font-size="16" fill="#c6d6e8">120</text>
+<text x="726.0" y="320" font-size="16" fill="#c6d6e8">150</text>
+<text x="837.0" y="320" font-size="16" fill="#c6d6e8">180</text>
+<text x="948.0" y="320" font-size="16" fill="#c6d6e8">210</text>
+</g></svg>

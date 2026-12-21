@@ -54,6 +54,7 @@ def registry():
     units = {
         "lifecycle": "decision",
         "owned": "owned",
+        "paired": "paired",
         "peer": "decision",
         "scheduled": "schedule",
         "repair": "coding",
