@@ -4,6 +4,26 @@ Next evidence gate is one consented board window, followed by independent reprod
 
 Challenge the service result with equal arrivals, independent board metering, memory transaction counters and an AMD port that preserves its distinct measurement boundary. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).
 
+## Research program at a glance
+
+This is a **conceptual roadmap**, not a claim that the later stages have been achieved.
+
+```mermaid
+flowchart LR
+    A["1. Qualify physical measurement"] --> B["2. Characterize prefill, decode and idle"]
+    B --> C["3. Compare controlled power and scheduling policies"]
+    C --> D["4. Reproduce energy benefit"]
+    D --> E["5. Explore learned prediction"]
+    A -. "AMD / ROCm portability" .-> F["Cross-vendor evidence"]
+    B -. "Vision-language workloads" .-> G["Multimodal energy questions"]
+    F --> D
+    G --> C
+    C -- "Failed quality or meter gate" --> H["Withhold claim and diagnose"]
+    D -- "No repeatable benefit" --> H
+```
+
+See [the illustrated future energy-prediction study](future-energy-prediction.md) for how a small model might eventually support energy and performance decisions. This work remains exploratory and depends on trustworthy physical evidence.
+
 ## Predictive inference priorities
 
 1. [Forecast service time](evaluation-methodology.md#predicting-duration-before-dispatch) using only information observable before dispatch. Quantify underprediction on long generations and stale queue estimates.
