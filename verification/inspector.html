@@ -53,7 +53,7 @@ footer{font-size:13px;color:#465d70;padding-bottom:25px}
 const data=JSON.parse(document.querySelector('#payload').textContent), rows=data.requests, windows=data.windows||[];
 const $=s=>document.querySelector(s), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const views=['Overview','Models','Timeline','Neighbors','Power','Memory & I/O','Effort','Failures','Integrity','Next test'];
-const fields={model:'Model',family:'Task family',workload:'Traffic',hardware:'Hardware',outcome:'Outcome',status:'Meter status',source:'Evidence',run:'Run'};
+const fields={model:'Model',config:'Configuration',family:'Task family',workload:'Traffic',hardware:'Hardware',outcome:'Outcome',status:'Meter status',source:'Evidence',run:'Run'};
 const diff=(a,b)=>a==null||b==null?null:a-b, wait=r=>diff(r.start_ms,r.arrival_ms), lat=r=>diff(r.finish_ms,r.arrival_ms), service=r=>diff(r.finish_ms,r.start_ms), slack=r=>diff(r.deadline_ms,r.finish_ms), due=r=>diff(r.deadline_ms,r.arrival_ms), ok=r=>r.outcome==='qualified';
 const chip=(s,c='')=>`<span class="chip ${c}">${esc(s)}</span>`, missing=chip('Unavailable','missing'), source=r=>chip(r.source,r.source), grade=r=>chip(r.outcome,ok(r)?'qualified':'warn');
 const n=(a,u='')=>a==null||!Number.isFinite(a)?missing:Number(a.toFixed(4))+u, ms=a=>n(a,' ms'), q=rs=>rs.filter(ok).length;

@@ -59,7 +59,7 @@ with TemporaryDirectory() as temp, sync_playwright() as api:
     page.fill("#lat", "500")
     check("No matching requests")
     page.click("#reset")
-    for name in ["run", "model", "hardware", "family", "workload", "status", "source"]:
+    for name in ["run", "model", "config", "hardware", "family", "workload", "status", "source"]:
         page.select_option("#" + name, index=1)
         check("Model and configuration")
         page.click("#reset")
@@ -74,5 +74,5 @@ with TemporaryDirectory() as temp, sync_playwright() as api:
     assert not errors, errors
     browser.close()
     print(
-        "PASS · ten views, peer link, eight categorical filters, two numeric filters, narrow layout, no network"
+        "PASS · ten views, peer link, nine categorical filters, two numeric filters, narrow layout, no network"
     )
