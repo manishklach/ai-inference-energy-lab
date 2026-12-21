@@ -4,6 +4,8 @@ Next evidence gate is one consented board window, followed by independent reprod
 
 Challenge the service result with equal arrivals, independent board metering, memory transaction counters and an AMD port that preserves its distinct measurement boundary. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).
 
+We are also exploring an [evidence-driven autonomous research loop](autonomous-research-loop.md): a human-supervised process for planning experiments, preserving execution context, independently checking results, and selecting the next informative question. This is a proposed workflow, not a deployed or validated autonomous optimization system.
+
 ## Research program at a glance
 
 This is a **conceptual roadmap**, not a claim that the later stages have been achieved.
