@@ -169,8 +169,17 @@ def validate(data):
     return data
 
 
-def render(data):
+def render(data, *, paired=False):
+    case = None
+    if paired:
+        import runpy
+
+        pair = runpy.run_path(str(HERE / "paired.py"))
+        case = pair["report"](pair["fixture"]())
     page = (HERE / "inspector.html").read_text("utf8")
+    page = page.replace(
+        "MATCHED_PAYLOAD", json.dumps(case, allow_nan=False).replace("<", "\\u003c")
+    )
     return page.replace(
         "REPORT_PAYLOAD",
         json.dumps(validate(data), ensure_ascii=True, allow_nan=False).replace(
@@ -189,6 +198,6 @@ if __name__ == "__main__":
     payload = (
         fixture() if args.data is None else json.loads(args.data.read_text("utf-8-sig"))
     )
-    page = render(payload)
+    page = render(payload, paired=args.data is None)
     with args.output.open("x", encoding="utf8", newline="\n") as out:
         out.write(page)

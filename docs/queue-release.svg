@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Which resource became available?</title><desc>Times in ms · only G has a server termination record. Neither event proves the accelerator became idle.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">SYNTHETIC     /     MATCHED QUEUE     /     V1</text>
+<text x="36" y="82" font-size="29" fill="white">Which resource became available?</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Times in ms · only G has a server termination record. Neither event proves the accelerator became idle.</text>
+<rect x="45" y="142" width="178" height="97" fill="#64e2ca" rx="5"/>
+<text x="58" y="181" font-size="22" fill="#101e32">390 ms</text>
+<text x="58" y="215" font-size="16" fill="#101e32">G cancelled</text>
+<rect x="237" y="142" width="178" height="97" fill="#64e2ca" rx="5"/>
+<text x="250" y="181" font-size="22" fill="#101e32">410 ms</text>
+<text x="250" y="215" font-size="16" fill="#101e32">Slot released</text>
+<rect x="429" y="142" width="178" height="97" fill="#64e2ca" rx="5"/>
+<text x="442" y="181" font-size="22" fill="#101e32">417 ms</text>
+<text x="442" y="215" font-size="16" fill="#101e32">H first token</text>
+<rect x="621" y="142" width="178" height="97" fill="#64e2ca" rx="5"/>
+<text x="634" y="181" font-size="22" fill="#101e32">420 ms</text>
+<text x="634" y="215" font-size="16" fill="#101e32">H visible</text>
+<rect x="813" y="142" width="178" height="97" fill="#ffcd85" rx="5"/>
+<text x="826" y="181" font-size="22" fill="#101e32">530 ms</text>
+<text x="826" y="215" font-size="16" fill="#101e32">I timed out</text>
+<text x="45" y="302" font-size="18" fill="#ffcd85">I   /   backend termination unknown    ·    release unknown    ·    hardware idle unknown</text>
+</g></svg>
