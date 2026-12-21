@@ -2,7 +2,7 @@
 
 Our goal is to help operators deliver more correct, timely answers per joule and per dollar. A useful recommendation names the workload, identifies who waited longer, and shows which observation could overturn it.
 
-Connect the benchmark to a request-level diagnosis, then test a specific recommendation. Learn a policy only from independently validated interventions. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).
+Connect the benchmark to a request-level diagnosis, then test a specific recommendation. Learn a policy only from independently validated interventions. Our [future energy-prediction research](future-energy-prediction.md) explores whether a compact model trained on qualified private measurements could forecast power, energy and performance before a serving decision; it is a proposal, not a demonstrated capability. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).
 
 ![Service and energy decisions follow separate checks on the same inference trace.](inference-evidence.svg)
 
