@@ -232,6 +232,14 @@ Progress through observation, matched interventions, offline evaluation, simulat
 
 Record supported readings first. Freeze the task oracle, deadlines and assignment unit before comparing policies. Require repeated independent groups and overlap before estimating counterfactual performance. Test a simulator on unseen traces before using it for shadow recommendations. Any physical intervention requires separate authorization and restoration checks. The [Observatory](../tools/gpu-dvfs-observatory/README.md#offline-coverage) remains read-only.
 
+### Future research · a small model for reasoning budgets
+
+Can a small model predict when extra reasoning will turn a failed answer into a correct, on-time answer without pushing other requests past their deadlines? This is a proposed offline study. Current hardware experiments can proceed independently.
+
+Start when repeated runs under matched reasoning budgets include both gains and regressions across enough independent workload families to hold out entire families for evaluation. Train on permitted traces using only information available before dispatch, such as input length, queue depth and deadline. Keep repeated prompts together. Retain failures and exclude unresolved energy readings from energy estimates.
+
+Compare a simple rule, a statistical baseline and a small learned model on unseen workloads. Report qualified answers, neighboring deadline misses and joules per qualified answer including prediction overhead where measurable. If the model adds value, test its recommendations in shadow mode while the existing scheduler continues to make every decision.
+
 ## Model and runtime comparisons
 
 Compare fixed generation limits with explicitly selected effort levels under the same quality oracle. Measure marginal cost and peer delays before considering adaptive budgets. Compare dense and routed paths with [paired workloads](evaluation-methodology.md#reasoning-efficiency). Use the [I/O boundary map](evaluation-methodology.md#reading-an-io-trace) to select counters. Prioritize direct measurements of device transfers and recovery before inferring a hardware bottleneck.
