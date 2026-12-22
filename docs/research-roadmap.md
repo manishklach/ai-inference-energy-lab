@@ -183,7 +183,7 @@ The organizations below illustrate technical directions. These are proposed stud
 
 | Research opportunity | Access that would help | Decision we could test |
 |---|---|---|
-| [NVIDIA HGX B300](https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components) and an H200 reference | Reserved Blackwell Ultra time, first on one GPU and then on a dedicated multi-GPU node, with topology, telemetry and repeat windows | For a rights-cleared 70B-class dense model, where does longer context or increased concurrency change the preferred placement? Test a larger mixture-of-experts model separately, reporting active and total parameters, routing imbalance and collective traffic. |
+| [NVIDIA HGX B300](https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components) and an H200 reference | Reserved Blackwell Ultra time, first on one GPU and then on a dedicated multi-GPU node, with topology, telemetry and repeat windows | For a rights-cleared 70B-class dense model, where does longer context or increased concurrency change the preferred placement? See [MoE Intelligence](#moe-intelligence) for the related research question. |
 | [Cerebras WSE-3](https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine) | Partner-run workload or research system, placement description and synchronized system energy for all participating devices | How do on-chip SRAM residency, weight distribution and wafer-to-wafer communication change decode cost as model and KV working sets grow? Include separate prefill systems and transfers if used. |
 | [Broadcom](https://www.broadcom.com/info/ai/3point5d), [MediaTek](https://www.mediatek.com/products/data-center) and [Marvell](https://www.marvell.com/ai-data-center/custom-silicon.html) custom accelerator ecosystems | A willing design partner or system operator with an approved workload, compiler/runtime mapping and publishable measurements. A partner-hosted replay is welcome. | How do on-chip storage, external memory interfaces, chiplet links and kernel placement affect qualified work per joule? Evaluate each named system individually. A design partnership alone does not identify a benchmarkable processor. |
 | Independent measurement laboratory | Calibrated synchronized instrumentation at a documented board or whole-system boundary, with uncertainty and export rights | How small an effect can the deployed telemetry resolve? Which comparisons must remain open? |
@@ -226,6 +226,12 @@ Record supported readings first. Freeze the task oracle, deadlines and assignmen
 ## Model and runtime comparisons
 
 How do model and runtime choices affect answer quality, responsiveness and energy use? See the [public evaluation principles](evaluation-methodology.md#reasoning-efficiency).
+
+## MoE Intelligence
+
+**Open research question.** When can a mixture-of-experts (MoE) model deliver more correct, on-time answers per joule than a dense model?
+
+An MoE model uses a subset of its experts for each token. We want to understand when that selective use of computation translates into energy savings for the service as a whole, and how the answer varies across workloads and hardware.
 
 ## Research vision: learning to predict inference energy
 
