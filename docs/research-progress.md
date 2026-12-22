@@ -13,6 +13,28 @@
 **Synthetic reasoning replay.** [One better answer](evaluation-methodology.md#the-cost-of-one-better-answer) derives two deadline boundaries and checks 61 arrival patterns against closed-form queue delays. Run `python -m unittest discover -s tests -p test_neighbors.py` for four checks. This adds zero hardware observations. Physical effects and cross-device rankings remain open.
 
 
+### H200 service readiness and recovery
+
+**22 December 2026 · Physical observation, summary only.** In one H200 trial, every completed reply passed the format check. Some contained the wrong answer. Other requests timed out or expired in the queue. A separate attempt stopped during warm-up before scored inference began. Its outcome tells us about startup reliability and supplies no comparison score.
+
+The distinction matters for energy accounting. A service can look efficient if every well-formed reply earns credit. It can also look fast if the report drops requests that never finished. Keep all scheduled requests in the service report and count only correct, timely answers as useful work.
+
+```mermaid
+flowchart TD
+    A["Scheduled request"] --> B{"Reply received?"}
+    B -->|No| C["Record timeout or expiry"]
+    B -->|Yes| D{"Correct and on time?"}
+    D -->|No| E["Record error or missed deadline"]
+    D -->|Yes| F["Count one useful answer"]
+    C --> G["Keep the full energy window"]
+    E --> G
+    F --> G
+```
+
+**What the meter can tell us.** Two onboard readings broadly agreed on energy over longer windows. That agreement cannot establish the size of a brief spike or identify how much energy after a reply could be saved. The planned recovery comparison lacked a successful final reply in the required burst. No efficiency gain or hardware ranking follows.
+
+The underlying traces are private. The [synthetic recovery example](research-roadmap.md#power-management-and-recovery) illustrates the timing question independently and does not reproduce this trial.
+
 ### Burst traffic and first-token deadlines
 
 **18 December 2026 · Methods update.** Our scheduling investigation reached a physical first-token deadline miss during a serial control. The returned answer was correct and completed within its end-to-end deadline. Earlier work occupied nearly all the time available before dispatch. The run stopped before a complete energy measurement or a matched comparison. We cannot say whether batching would have recovered that request or saved energy.
@@ -130,6 +152,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `traffic` · RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `draft` · MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `throughput` · MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `readiness` · H200 · Valid format did not guarantee correct answers. | [Service readiness and recovery](#h200-service-readiness-and-recovery) | One serving trial and a separate startup failure. No matched recovery result or savings estimate. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `phase` · H200 · full prompt above one fixed-depth step, variable host preparation time, incomplete earlier comparison | [Phase](#phase-boundaries), [host](#memory-placement) and [coverage](#an-incomplete-comparison) summaries. No public raw replay. | Different operations and studies. No complete-answer or host-energy comparison. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `scheduled` · Synthetic scheduled control, 2/4, 20 simulated board J, 10 JQA | [Events and independent checks](traffic.md#scheduled-stepping) | One scripted queue | Public simulation | 17 Dec 2026 - local CPU replay | Public fixture, CPU testable |
 | `repair` · Synthetic repair, 8 whole-task JQT including 5 board J | [Data card and verifier](../examples/coding) | One constructed task | Public simulation | 17 Dec 2026 - local CPU replay | Public fixture, CPU testable |
