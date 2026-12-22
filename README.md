@@ -300,13 +300,11 @@ Our North Star is **more useful work per joule while meeting quality and latency
 
 **Can you help us measure where inference energy goes?** We welcome compute grants, independent measurement facilities and partner-run experiments. Our [hardware access plan](docs/research-roadmap.md#hardware-access-and-research-grants) explains what B300 time, wafer-scale SRAM systems and custom accelerators could establish. Follow [one energy spike](docs/silicon-intelligence.md#from-a-power-spike-to-a-testable-cause) or [replay the million-request calculation](docs/playbook/accelerators.md#one-million-requests).
 
-For an evaluation study, replication or cross-hardware collaboration, [open a research discussion as an issue](https://github.com/manishklach/ai-inference-energy-lab/issues/new). Describe the decision, workload, hardware and what result would change your mind. Use public examples only.
-
 ## Private evidence and access requests
 
-The private program includes RTX 3090, H200, B300 and MI300X experiments. Depending on the study, it includes benchmark manifests and controls, evaluation prompts, token IDs and delivery timestamps, sampled power and energy counters, runtime and debug logs, and correctness verifiers. For the MI300X study, for example, the lab retains the full next-token score vectors, the verifier patch, and the checksums needed to audit the result.
+**Interested in a joint evaluation?** [Start a research conversation](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20collaboration) with a brief, nonconfidential description of the decision you want to make. For example, “Would more GPU memory help our document service meet its deadlines?” A maintainer can follow up about scope and an appropriate private channel.
 
-To request data, open a public issue describing the hardware, workload, and measurements you are interested in. A short description is enough. Keep proprietary prompts and datasets out of the issue. [Request research data](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20data%20request)
+Public examples and reviewed summaries are available here. Underlying research datasets and proprietary methods remain private. Please leave prompts, logs, traces, customer information and attachments out of public issues. [Collaboration and access](docs/dataset-access.md)
 
 ## Contribute
 

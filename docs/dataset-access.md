@@ -1,7 +1,7 @@
 # Dataset access and research collaboration
 
-The underlying research datasets are private. A proposed collaboration starts with a purpose, requested hardware and fields, intended users, retention period and expected outputs. Describe whether the work involves internal evaluation, model training, publication or transfer to another party.
+The lab welcomes independent researchers, hardware partners and teams evaluating inference services. We publish selected findings and synthetic examples. Underlying datasets, internal tools and unpublished methods remain private.
 
-Maintainers review source provenance, workloads, third-party terms and possible infrastructure or customer identifiers. They can propose a narrower derived view, request additional permissions or decline access. Any grant must identify the approved version, recipient, storage boundary, permitted uses, deletion deadline and publication conditions. This page grants no access or license.
+[Open a collaboration inquiry](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20collaboration) with a nonconfidential question and the outcome you care about. A sentence or two is enough. Public issues are visible to everyone. Do not attach files or share private contact details, workloads, prompts, traces or logs.
 
-A reproducible collaboration returns code versions, dataset digests, split definitions, grading rules and limitations. Partners can propose replicated inference workloads, telemetry validation or compiler regression studies using the repository's established collaboration channels. Keep confidential data out of public issues.
+A maintainer can discuss whether a joint study makes sense and arrange a private channel before sensitive details are exchanged. An inquiry grants no data access, license or publication rights.

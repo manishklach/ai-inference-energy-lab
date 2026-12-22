@@ -50,4 +50,12 @@ For example, extend the [deadline replay](docs/traffic.md#what-did-a-joule-buy) 
 
 [Open an issue](https://github.com/manishklach/ai-inference-energy-lab/issues) with the command, package and Python versions, expected result, observed result and a minimal synthetic input. Include a failing regression case for fixes. For a PR, report tests, skips, measurement scope and remaining uncertainty. Keep frozen evidence intact. Propose a separately versioned protocol for a changed oracle or scientific threshold.
 
-Use material you have permission to share under the [MIT license](LICENSE). Exclude credentials, private prompts, unreviewed traces, provider logs and host identifiers. For security issues use private vulnerability reporting if available. Never put exploit details or secrets in a public issue. The [hardware validation guide](tools/gpu-dvfs-observatory/VALIDATION.md) describes separate, authorized tests. No hardware access is required for the steps above.
+### Before publishing
+
+Keep new research proposals at the level of the question, the operator benefit and the limits of the evidence. Use independently created synthetic examples. Do not copy or lightly disguise private observations in examples, screenshots, diagrams or tests.
+
+Review the full diff, including generated files, metadata, commit messages and the proposed PR description **before pushing a public branch**. Exclude research datasets, internal identifiers, unpublished experiments, implementation recipes, commercial terms, credentials and customer material. A public PR is already a disclosure. If permission is uncertain, keep the material private for review.
+
+Use material you have permission to share under the [MIT license](LICENSE). For security issues use private vulnerability reporting if available. Never put exploit details or secrets in a public issue.
+
+The [hardware validation guide](tools/gpu-dvfs-observatory/VALIDATION.md) describes separate, authorized tests. No hardware access is required for the steps above.
