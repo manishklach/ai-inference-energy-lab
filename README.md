@@ -29,6 +29,8 @@ python -I tools/useful_work_demo.py
 
 This example uses synthetic data. [The claim ledger](docs/research-progress.md#public-claim-ledger) distinguishes demonstrations from hardware evidence.
 
+**Two more ways to challenge a result** · [Which answers changed behind an unchanged score?](docs/research-roadmap.md#inference-correctness-and-energy) · [Does the ranking change after the last reply?](docs/research-roadmap.md#power-management-and-recovery)
+
 ## Explore the evidence
 
 | Question | Try it offline from the checkout |
