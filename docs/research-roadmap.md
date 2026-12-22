@@ -26,6 +26,45 @@ flowchart LR
 
 See [the illustrated future energy-prediction study](#research-vision-learning-to-predict-inference-energy) for how a small model might eventually support energy and performance decisions. This work remains exploratory and depends on trustworthy physical evidence.
 
+## EP19 prefix caching study
+
+**Proposed study.** EP19 asks which changes to an enterprise inference service deliver more correct, on-time answers per joule and per dollar. We plan to start with prefix caching because it gives us a specific prediction we can test. The more often requests share an opening sequence of tokens, the more work the server could avoid repeating.
+
+Imagine a team sending the same extraction rules with every invoice. The first invoice totals 120 dollars. The next totals 85 dollars. If the opening tokens match, the server can reuse the model’s stored attention state for those tokens, called the **key-value (KV) cache**. It still has to read the second invoice and compute its own answer.
+
+![The first request processes the rules and invoice A. Two alternative runs on invoice B either recompute the rules or reuse their cached state. Both must return 85 dollars.](ep19-prefix-cache.svg)
+
+The bottom two rows are alternatives for the same request. The amounts are illustrative. Reuse can reduce **prefill**, the work of processing input tokens before generation begins. Keeping that state in GPU memory can also crowd out other requests.
+
+### How we would decide
+
+1. **Replay the same traffic.** Hold the model, inputs, arrivals and deadlines fixed. Compare reuse disabled and enabled, counting the cost of filling the cache in the reuse run. Verify actual cache hits and repeat with unique prefixes as a control.
+2. **Challenge correctness.** Change an invoice amount, revise a rule and switch tenants. Reject stale answers or information crossing tenant boundaries. Check whether other requests wait longer or miss deadlines.
+3. **Find the break-even point.** Vary how often the instructions recur. Divide total board energy, including failed work and recovery, by the number of correct, on-time answers. Look for the lowest reuse count where the improvement repeats beyond measurement noise. Withhold the energy comparison when meters disagree beyond tolerance or no answers qualify.
+
+Report latency, energy and cost separately. Faster prefill can free capacity while a fixed rental bill stays the same. A promising result would need to hold up on fresh documents and a second workload, such as support requests sharing a policy.
+
+### From a trace to a recommendation
+
+The same approach applies to batching, model selection and stopping unwanted generation. Each study starts with a trace and ends with an operator decision.
+
+```mermaid
+flowchart TD
+    A["Replay an enterprise workload"] --> B["Trace delays and repeated work"]
+    B --> C["Change one serving decision"]
+    C --> D["Compare matched requests"]
+    D --> E{"Quality, deadlines and isolation preserved?"}
+    E -->|No| F["Reject and record the failure"]
+    E -->|Yes| G{"Energy benefit replicated?"}
+    G -->|No or unclear| H["Withhold savings claim"]
+    G -->|Yes| I["Report operating range and cost impact"]
+    F --> J["Choose the next test"]
+    H --> J
+    I --> J
+```
+
+[How we evaluate useful work](evaluation-methodology.md) · [What happens to neighboring requests](evaluation-methodology.md#should-we-spend-longer-on-one-answer) · [How we verify economic benefit](vision.md#how-we-will-verify-economic-benefit)
+
 ## Predictive inference priorities
 
 1. [Forecast service time](evaluation-methodology.md#predicting-duration-before-dispatch) using only information observable before dispatch. Quantify underprediction on long generations and stale queue estimates.

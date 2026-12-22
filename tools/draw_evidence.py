@@ -110,7 +110,34 @@ def operator_figures():
     yield "queue-meter",finish(p)
 
 
+def prefix_cache():
+    parts, label, box = canvas(
+        "EP19    /    PROPOSED EXPERIMENT",
+        "Same instructions, different invoices",
+        "Count the first fill. Check the new answer, the wait for other requests and the energy of the whole batch.",
+    )
+    for x, heading in [(224, "Shared instructions"), (568, "New input"), (814, "Fresh answer")]:
+        label(x, 126, heading, 16, muted)
+    for i, (action, item, amount, color) in enumerate([
+        ("Process rules", "Invoice A", "$120", blue),
+        ("Process rules again", "Invoice B", "$85", blue),
+        ("Reuse cached state", "Invoice B", "$85", mint),
+    ]):
+        y = 141 + i * 69
+        label(36, y + 32, ["First request", "Without reuse", "With reuse"][i], 19, "white")
+        for x, width, value, shade in [
+            (224, 291, action, color), (568, 193, item, amber), (814, 190, amount, "white")
+        ]:
+            box(x, y, width, 48, "#203653")
+            box(x, y, 5, 48, shade)
+            label(x + 18, y + 31, value, 19, shade)
+        for x in (528, 774):
+            label(x, y + 32, "→", 23, muted)
+    return finish(parts)
+
+
 def figures():
+    yield "ep19-prefix-cache", prefix_cache()
     yield from operator_figures()
     parts, label, box = canvas(
         "METER CHECK    /    SYNTHETIC",
