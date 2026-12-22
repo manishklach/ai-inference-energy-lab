@@ -136,7 +136,35 @@ def prefix_cache():
     return finish(parts)
 
 
+def paired_answers():
+    """Illustrative outcomes only. Each column is the same task in both rows."""
+    rows = ((True, True, False, True, True), (True, False, True, True, True))
+    parts, label, box = canvas(
+        "ENERGYEVAL    /    SYNTHETIC EXAMPLE",
+        "Same score. Which answers changed?",
+        "One answer regressed and another improved. Check each change before comparing speed or energy.",
+    )
+    for col, (old, new) in enumerate(zip(*rows)):
+        x = 185 + col * 135
+        label(x + 25, 132, f"Task {col + 1}", 18)
+        for j, correct in enumerate((old, new)):
+            y = 150 + j * 68
+            box(x, y, 119, 54, "#144747" if correct else "#563222")
+            label(x + 25, y + 34, "Correct" if correct else "Wrong", 18,
+                  mint if correct else amber)
+        change = "Same" if old == new else "Improved" if new else "Regressed"
+        shade = muted if old == new else mint if new else amber
+        label(x + (34 if old == new else 13), 311, change, 17, shade)
+    label(876, 132, "Correct", 18)
+    for j, row in enumerate(rows):
+        y = 185 + j * 68
+        label(36, y, ("Baseline", "Candidate")[j], 21, "white")
+        label(874, y, f"{sum(row)} / {len(row)}", 25, "white")
+    return finish(parts)
+
+
 def figures():
+    yield "paired-answers", paired_answers()
     yield "ep19-prefix-cache", prefix_cache()
     yield "hardware-advisor", tiles(
         "Which GPU fits this workload?",

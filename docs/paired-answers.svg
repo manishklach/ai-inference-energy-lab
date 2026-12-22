@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Same score. Which answers changed?</title><desc>One answer regressed and another improved. Check each change before comparing speed or energy.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">ENERGYEVAL    /    SYNTHETIC EXAMPLE</text>
+<text x="36" y="82" font-size="29" fill="white">Same score. Which answers changed?</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">One answer regressed and another improved. Check each change before comparing speed or energy.</text>
+<text x="210" y="132" font-size="18" fill="#c6d6e8">Task 1</text>
+<rect x="185" y="150" width="119" height="54" fill="#144747" rx="5"/>
+<text x="210" y="184" font-size="18" fill="#64e2ca">Correct</text>
+<rect x="185" y="218" width="119" height="54" fill="#144747" rx="5"/>
+<text x="210" y="252" font-size="18" fill="#64e2ca">Correct</text>
+<text x="219" y="311" font-size="17" fill="#c6d6e8">Same</text>
+<text x="345" y="132" font-size="18" fill="#c6d6e8">Task 2</text>
+<rect x="320" y="150" width="119" height="54" fill="#144747" rx="5"/>
+<text x="345" y="184" font-size="18" fill="#64e2ca">Correct</text>
+<rect x="320" y="218" width="119" height="54" fill="#563222" rx="5"/>
+<text x="345" y="252" font-size="18" fill="#ffcd85">Wrong</text>
+<text x="333" y="311" font-size="17" fill="#ffcd85">Regressed</text>
+<text x="480" y="132" font-size="18" fill="#c6d6e8">Task 3</text>
+<rect x="455" y="150" width="119" height="54" fill="#563222" rx="5"/>
+<text x="480" y="184" font-size="18" fill="#ffcd85">Wrong</text>
+<rect x="455" y="218" width="119" height="54" fill="#144747" rx="5"/>
+<text x="480" y="252" font-size="18" fill="#64e2ca">Correct</text>
+<text x="468" y="311" font-size="17" fill="#64e2ca">Improved</text>
+<text x="615" y="132" font-size="18" fill="#c6d6e8">Task 4</text>
+<rect x="590" y="150" width="119" height="54" fill="#144747" rx="5"/>
+<text x="615" y="184" font-size="18" fill="#64e2ca">Correct</text>
+<rect x="590" y="218" width="119" height="54" fill="#144747" rx="5"/>
+<text x="615" y="252" font-size="18" fill="#64e2ca">Correct</text>
+<text x="624" y="311" font-size="17" fill="#c6d6e8">Same</text>
+<text x="750" y="132" font-size="18" fill="#c6d6e8">Task 5</text>
+<rect x="725" y="150" width="119" height="54" fill="#144747" rx="5"/>
+<text x="750" y="184" font-size="18" fill="#64e2ca">Correct</text>
+<rect x="725" y="218" width="119" height="54" fill="#144747" rx="5"/>
+<text x="750" y="252" font-size="18" fill="#64e2ca">Correct</text>
+<text x="759" y="311" font-size="17" fill="#c6d6e8">Same</text>
+<text x="876" y="132" font-size="18" fill="#c6d6e8">Correct</text>
+<text x="36" y="185" font-size="21" fill="white">Baseline</text>
+<text x="874" y="185" font-size="25" fill="white">4 / 5</text>
+<text x="36" y="253" font-size="21" fill="white">Candidate</text>
+<text x="874" y="253" font-size="25" fill="white">4 / 5</text>
+</g></svg>

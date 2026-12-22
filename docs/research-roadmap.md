@@ -40,6 +40,32 @@ The question is whether the service can deliver more correct answers on time wit
 
 [Discuss a study](dataset-access.md) · [How we evaluate useful work](evaluation-methodology.md)
 
+## Inference correctness and energy
+
+**Can an optimization preserve the score and still break a task?** In this invented example, both services answer four of five questions correctly. The candidate fixes task 3 and gets a previously correct answer wrong on task 2. If task 2 matters more to the user, an unchanged score offers little reassurance.
+
+![Synthetic comparison. Both services score four out of five. Task 2 changes from correct to wrong, task 3 from wrong to correct, and the other answers stay correct.](paired-answers.svg)
+
+Three questions guide the next stage of research. Each has a different implication for an operator.
+
+| Question | Why it matters |
+|---|---|
+| Can a simpler method handle a well-defined task? | Count incorrect shortcuts and the cost of requests that still need a model. A lower call count alone cannot establish energy savings. |
+| Does reusing prior work preserve the answer? | Compare the same requests in both runs. Check the meaning of each answer even when its format is valid. |
+| How much energy does the system use after its last reply? | Keep the observation window the same for both services. Some work may continue after the client receives an answer. |
+
+### Power management and recovery
+
+A response tells us when the user received an answer. To learn when the hardware settled, we also need a comparable idle reference. Energy measured after the reply includes the cost of keeping the service available. Only a controlled comparison can tell us how much we could save.
+
+[Replay the synthetic recovery example](../verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner) with `python -I verification/recovery.py`. Service A uses 8 J less through the final reply. Over the full ten seconds, service B uses 24 J less. Both deliver two qualified answers.
+
+![Synthetic energy comparison. A uses 40 J before the final reply and 49 J afterward. B uses 48 J before and 17 J afterward.](figures/response-tail.svg)
+
+**What remains open.** Can we reproduce a benefit on physical hardware while preserving each required outcome and deadline? A fast polling loop can return the same reading many times. We need to understand the meter’s time resolution and the cost of observation before attributing energy to a short event.
+
+[Explore measurement limits](board-power-validation.md) · [Discuss a research collaboration](dataset-access.md)
+
 ## Predictive inference priorities
 
 Can operators anticipate when a workload will miss its service targets? We are interested in how well predictions hold up as traffic, models and hardware change.
