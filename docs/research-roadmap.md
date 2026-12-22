@@ -76,6 +76,8 @@ The proposed [EnergyPilot Hardware Advisor](product-roadmap.md#energypilot-hardw
 
 RTX 5090, H200 and AMD Instinct MI300X illustrate the range of systems of interest. A device name alone cannot predict the best choice for a workload. No comparative ranking is implied.
 
+**H200 research update · 22 December 2026.** [Read the service trial summary](research-progress.md#h200-service-readiness-and-recovery). The next comparison should separate startup time from steady service and check that the same workload finishes correctly before comparing recovery energy. The cost of startup still belongs in the total.
+
 ## AMD Instinct replication
 
 Would a finding on one platform hold on another? A fair comparison depends on equivalent work and comparable measurement boundaries. We welcome [independent replication proposals](dataset-access.md).
