@@ -69,6 +69,7 @@ def registry():
         "draft",
         "throughput",
         "phase",
+        "readiness",
     }
     entries = {}
     for row in section.strip().splitlines()[2:]:
