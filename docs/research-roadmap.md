@@ -71,6 +71,32 @@ flowchart TD
 2. Repeat matched low and extended effort across held-out workloads. Grade additional successes and displaced peers separately. Compare against fixed low effort before testing any adaptive action.
 3. Validate whether data movement is on the critical path. Capture copy spans in separate diagnostic passes, match load and initial state, then retest without profiling. Preserve missing counters and recovery periods.
 
+## Hardware Advisor experiments
+
+The [EnergyPilot Hardware Advisor](product-roadmap.md#energypilot-hardware-advisor) needs two kinds of evidence. First, does a change such as prefix reuse help on each device? Second, at what workload size does another configuration become a better choice?
+
+| Platform | Role in this phase | First question |
+|---|---|---|
+| NVIDIA RTX 5090 | Current EP19 baseline | When does [prefix reuse](#ep19-prefix-caching-study) offset the cost of filling and retaining the cache? |
+| NVIDIA H200 | Follow-up deferred pending compute allocation and approval | Does the same intervention help under longer contexts and more concurrent sessions? |
+| AMD Instinct MI300X | [Independent replication](#amd-instinct-replication) when capacity and approval permit | Does the result survive a change of runtime and accelerator? |
+
+### Proposed H200 tests
+
+Start with a workload that fits on both NVIDIA devices. Replay the same model revision, precision, prompt tokens, arrival schedule, grading rules and deadlines. Compare cache reuse against a cold control on each GPU before comparing devices. Record software versions, actual memory placement and which components each meter covers.
+
+| Study | What we would vary | Evidence to collect |
+|---|---|---|
+| H200-01 through 03 · Prefix and memory | Reuse count, working set and active sessions | Verified cache hits, key-value cache growth, evictions, repeated prefill and HBM traffic where observable |
+| H200-04 and 05 · Service capacity | Context length, batch size and burst intensity | Memory headroom, qualified throughput, queue delays and 95th-percentile latency |
+| H200-06 and 11 · Reasoning and recovery | GPT-OSS reasoning limits and controlled interruption | Correctness, backend termination, slot release and time to the next useful answer |
+| H200-07 and 08 · Model configuration | Dense and mixture-of-experts models, then matched precision variants of one model | Quality, device residency, throughput and energy under the same demand |
+| H200-09 · Measurement | Sampling cadence and initial power state | Clock transitions, observer overhead, energy counter and integrated power agreement |
+| H200-10 · Larger models | A 70B-class model or GPT-OSS-120B if the runtime and memory budget permit | Sustainable context and concurrency, including any offload or extra devices |
+| H200-12 · Operator decision | Demand, utilization and rental price | Cost and joules per qualified answer, replication uncertainty and the point where the choice changes |
+
+Keep larger-model capacity tests separate from matched comparisons. A different GPU also changes compute, kernels and scheduling, so a timing difference alone cannot isolate the effect of HBM versus GDDR memory. If measurement boundaries differ or [meters disagree](evaluation-methodology.md#when-meters-disagree), report service results separately and withhold the energy ranking.
+
 ## AMD Instinct replication
 
 **Proposed study.** Can two runtimes serve the same tasks correctly under the same deadlines, and which measurements support an energy comparison? Prior [MI300X drafting results](../README.md#findings-from-gpu-inference-lab) showed that verification choices affected both output parity and throughput. That study does not answer the energy question.
