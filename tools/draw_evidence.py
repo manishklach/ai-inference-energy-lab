@@ -138,6 +138,30 @@ def prefix_cache():
 
 def figures():
     yield "ep19-prefix-cache", prefix_cache()
+    yield "hardware-advisor", tiles(
+        "Which GPU fits this workload?",
+        [
+            (
+                "01   Describe demand",
+                "Model and context length",
+                "Bursts and shared prefixes",
+                "Quality and deadlines",
+            ),
+            (
+                "02   Test configurations",
+                "Replay matched requests",
+                "Check memory and delays",
+                "Verify energy readings",
+            ),
+            (
+                "03   Compare options",
+                "Capacity at tested loads",
+                "Cost per qualified answer",
+                "Uncertainty and limits",
+            ),
+        ],
+        "Proposed advisor  /  Count correct, on-time answers. Leave energy unranked when meters disagree.",
+    )
     yield from operator_figures()
     parts, label, box = canvas(
         "METER CHECK    /    SYNTHETIC",

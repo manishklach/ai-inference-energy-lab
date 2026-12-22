@@ -4,6 +4,8 @@ Our goal is to help operators deliver more correct, timely answers per joule and
 
 **[EP19 · When does prefix caching pay off?](research-roadmap.md#ep19-prefix-caching-study)** We plan to test whether reusing shared instructions saves energy across a batch of invoices while each customer still gets the right answer on time.
 
+The proposed [EnergyPilot Hardware Advisor](product-roadmap.md#energypilot-hardware-advisor) would use matched workload tests to help operators decide when to tune their existing GPU and when a larger accelerator is worth the cost.
+
 Connect the benchmark to a request-level diagnosis, then test a specific recommendation. Learn a policy only from independently validated interventions. Our [future energy-prediction research](research-roadmap.md#research-vision-learning-to-predict-inference-energy) explores whether a compact model trained on qualified private measurements could forecast power, energy and performance before a serving decision; it is a proposal, not a demonstrated capability. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).
 
 ![Service and energy decisions follow separate checks on the same inference trace.](inference-evidence.svg)

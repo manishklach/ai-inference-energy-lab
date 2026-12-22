@@ -8,6 +8,22 @@ Inspect who loses a deadline before changing the serving budget. Require evidenc
 
 Available in a checkout today, the [local inspector](../verification/README.md#request-inspector) links service outcomes to peer delays, meter boundaries and missing signals. The next decision is whether a forecast can warn an operator before the queue loses useful work. Require calibrated warnings on held-out traffic, documented false alarms and tested fallback before automating a change.
 
+## EnergyPilot Hardware Advisor
+
+**Proposed capability.** An operator has a queue of invoices to process before a deadline. Should they keep the current GPU, change the batch size, or rent a larger accelerator? The answer depends on how much context each request needs, how often prefixes repeat and how many requests arrive together.
+
+![The proposed advisor takes a workload description, compares measured configurations and reports where each option meets the service requirements.](hardware-advisor.svg)
+
+The advisor would start with the operator’s model, quality requirements, traffic pattern, latency target and rental prices. It would rule out configurations that run out of memory, return stale answers or miss service targets. Operators could compare the remaining options along three dimensions.
+
+- **Capacity.** GPU count, peak memory and headroom, precision, batch size and cache policy at a tested load.
+- **Efficiency.** Correct, on-time answers per second, joules per qualified answer and cost per million qualified answers, with setup and idle time included.
+- **Confidence.** The tested range of context lengths and concurrency, replication status and any missing measurements. If the evidence cannot separate two choices, suggest the smallest test that could.
+
+A larger GPU could finish a burst sooner yet cost more over a fixed rental period. The advisor would show where the preferred configuration changes as traffic grows. Any estimate beyond tested capacity would be labeled as a projection.
+
+[See the proposed hardware experiments](research-roadmap.md#hardware-advisor-experiments) · [How we verify economic benefit](vision.md#how-we-will-verify-economic-benefit)
+
 ## What must ship together?
 
 | Stage | Entry | Exit test | Excluded claim |
