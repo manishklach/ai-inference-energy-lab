@@ -54,6 +54,8 @@ Three questions guide the next stage of research. Each has a different implicati
 | Does reusing prior work preserve the answer? | Compare the same requests in both runs. Check the meaning of each answer even when its format is valid. |
 | How much energy does the system use after its last reply? | Keep the observation window the same for both services. Some work may continue after the client receives an answer. |
 
+**Next comparison.** The [H200 field note](research-progress.md#when-the-median-hides-slow-requests) shows why we need to follow the requests that still use the model. Compare their deadlines and latency separately from the overall median. Measure each service in its own equal-duration window and account for work moved to the host before estimating savings.
+
 ### Power management and recovery
 
 A response tells us when the user received an answer. To learn when the hardware settled, we also need a comparable idle reference. Energy measured after the reply includes the cost of keeping the service available. Only a controlled comparison can tell us how much we could save.

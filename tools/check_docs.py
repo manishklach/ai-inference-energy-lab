@@ -70,6 +70,7 @@ def registry():
         "throughput",
         "phase",
         "readiness",
+        "latency_mix",
     }
     entries = {}
     for row in section.strip().splitlines()[2:]:

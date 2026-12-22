@@ -163,7 +163,28 @@ def paired_answers():
     return finish(parts)
 
 
+def latency_mix():
+    from statistics import median
+
+    parts, label, box = canvas(
+        "SYNTHETIC EXAMPLE    /    10 REQUESTS PER SERVICE",
+        "The median falls while the slowest replies get slower",
+        "Each bar is one request. Both rows use the same scale. At a 100 ms deadline, A meets 10 of 10 and B meets 6 of 10.",
+    )
+    for row, (name, times) in enumerate((("A", [80] * 10), ("B", [5] * 6 + [120] * 4))):
+        y = 122 + 122 * row
+        label(36, y + 35, name, 24, "white")
+        for i, latency in enumerate(times):
+            x = 92 + i * 66
+            box(x, y + 60 - latency / 2, 52, latency / 2, mint if latency <= 100 else amber)
+            label(x + 5, y + 84, latency, 16)
+        label(790, y + 24, f"Median  {median(times):g} ms", 20, "white")
+        label(790, y + 55, f"Max       {max(times)} ms", 18)
+    return finish(parts)
+
+
 def figures():
+    yield "figures/latency-mix", latency_mix()
     yield "paired-answers", paired_answers()
     yield "ep19-prefix-cache", prefix_cache()
     yield "hardware-advisor", tiles(
