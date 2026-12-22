@@ -16,6 +16,8 @@ Both services answer all 12 requests correctly. Service B uses **20% less energy
 
 **Joules per qualified answer (JQA)** counts all energy in the measured window, including energy spent on late replies. A uses 120 J ÷ 12 = **10.00 JQA**. B uses 96 J ÷ 9 = **10.67 JQA**.
 
+[H200 field note](docs/research-progress.md#when-the-median-hides-slow-requests) · Why a faster median can hide slower replies for the requests that still need the model.
+
 ### Reproduce the example
 
 From the checkout root in a Python 3.10+ virtual environment, run

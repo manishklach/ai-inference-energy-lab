@@ -13,6 +13,22 @@
 **Synthetic reasoning replay.** [One better answer](evaluation-methodology.md#the-cost-of-one-better-answer) derives two deadline boundaries and checks 61 arrival patterns against closed-form queue delays. Run `python -m unittest discover -s tests -p test_neighbors.py` for four checks. This adds zero hardware observations. Physical effects and cross-device rankings remain open.
 
 
+### When the median hides slow requests
+
+**22 December 2026 · H200 field note · Summary only.** On a small set of structured tasks, a service that handled some requests without calling the model returned more correct answers on time and made fewer model calls. Its median latency fell sharply. The slowest replies still took about as long.
+
+Did the remaining model calls pay a latency penalty? An initial comparison suggested they did. When we compared the same requests at similar intervals between sends, the direction varied across repeated runs. Even two runs of the same policy differed. We cannot attribute the timing change to the routing decision.
+
+**Evidence limits.** The follow-up reused the same tasks. Only two rounds had confirmed receipt. We excluded an unconfirmed round. The policies shared a measurement window, so its energy total cannot tell us which policy used less. The traces remain private. No deployment recommendation or savings estimate follows.
+
+#### Try the arithmetic
+
+![Invented latencies in milliseconds. All ten A requests take 80 ms. Six B requests take 5 ms and four take 120 ms.](figures/latency-mix.svg)
+
+These **invented numbers** illustrate the risk of using one summary statistic. Sort each row and average the fifth and sixth times. The median drops from 80 to 5 ms, yet four replies now miss the 100 ms deadline. The physical trial above had different timings and no such deadline misses in the confirmed rounds.
+
+[Figure source](../tools/draw_evidence.py) · [Next comparison](research-roadmap.md#inference-correctness-and-energy)
+
 ### H200 service readiness and recovery
 
 **22 December 2026 · Physical observation, summary only.** In one H200 trial, every completed reply passed the format check. Some contained the wrong answer. Other requests timed out or expired in the queue. A separate attempt stopped during warm-up before scored inference began. Its outcome tells us about startup reliability and supplies no comparison score.
@@ -138,11 +154,11 @@ Reviewed **14 December 2026** against the linked public sources. That date appli
 
 The check column records the review of each linked historical source at [57db015](https://github.com/manishklach/ai-inference-energy-lab/tree/57db015ecb2296e548ec31d81a8f8c2a2e6de369). Observation dates remain unchanged. Reading a chart or summary cannot reverify the underlying recording. The [disclosure inventory](physical-review.md) still supplies no public physical replay. Independent physical replication would require new hardware observations. [Access requests](dataset-access.md) require separate review.
 
-Each row below was checked against the public tree at 03ade24 on 20 December 2026. The last column describes what can be challenged today. No earlier result is superseded. For fixtures use `python -m unittest discover -s tests` and the linked examples. Confidence is limited to fixture behavior or the cited description.
+The original rows were checked against the public tree at 03ade24 on 20 December 2026. Later entries carry their own review dates. The last column describes what can be challenged today. No earlier result is superseded. For fixtures use `python -m unittest discover -s tests` and the linked examples. Confidence is limited to fixture behavior or the cited description.
 
 Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, including source digests, replay commands and explicitly unavailable replays. Identifiers name claims, never placements. The peer example extends the prior review. Review new evidence before regenerating the lock with `python -I tools/check_docs.py --refresh`. Never use refresh to approve new evidence classes.
 
-| Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review at 03ade24 |
+| Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
 | `cache` · v0.4.0 synthetic cache lab · three slots qualify 3/4 with retention and 4/4 with rebuild. Four slots qualify 4/4 for both | [Walkthrough](playbook/agents.md#cache-lab) and [tests](../tests/test_memory.py) | Correctness assumed. Costs and slots are illustrative. No hardware or production ranking. | Public simulation | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |
 | `burst` · CPU burst fixture · 3 of 9 qualify, 5 late only, 1 wrong and late. 180 / 3 = 60 simulated J per qualified answer | [Replay inputs](../examples/traffic) and [independent checker](../tools/audit_traffic.py) | One simulated window including 48 J of idle tail. Service fails even when replay passes. | Public synthetic files | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |
@@ -152,6 +168,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `traffic` · RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `draft` · MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `throughput` · MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `latency_mix` · H200 · A lower median obscured variation in the remaining model calls. | [Latency field note](#when-the-median-hides-slow-requests) | Small repeated workload, incomplete follow-up, no energy ranking. The chart is synthetic. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `readiness` · H200 · Valid format did not guarantee correct answers. | [Service readiness and recovery](#h200-service-readiness-and-recovery) | One serving trial and a separate startup failure. No matched recovery result or savings estimate. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `phase` · H200 · full prompt above one fixed-depth step, variable host preparation time, incomplete earlier comparison | [Phase](#phase-boundaries), [host](#memory-placement) and [coverage](#an-incomplete-comparison) summaries. No public raw replay. | Different operations and studies. No complete-answer or host-energy comparison. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `scheduled` · Synthetic scheduled control, 2/4, 20 simulated board J, 10 JQA | [Events and independent checks](traffic.md#scheduled-stepping) | One scripted queue | Public simulation | 17 Dec 2026 - local CPU replay | Public fixture, CPU testable |
