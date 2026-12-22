@@ -156,7 +156,7 @@ Public coverage is methodological. The traffic fixture does not replay an agent.
 
 **Historical scoped snapshot.** See the [dataset access policy](dataset-access.md) for review requirements.
 
-Last available public snapshot at research revision `f8b6270` on 13 December 2026. This is a restricted-source aggregate, not a public replication or the lifetime size of the lab. Select rows referencing the memory-window collection or belonging to the host-buffer restoration series. Reject duplicate record IDs and check referenced source digests. Group by experiment prefix and allocation separately. Use distinct recorded model, hardware and workload labels. Retries and repeated samples do not create independent boards.
+Historical aggregate from 13 December 2026. Counts cover only the reviewed selection. Repeated samples and separate rentals do not establish independent hardware replication.
 
 | Unit | Included | Interpretation |
 |---|---:|---|
@@ -167,7 +167,9 @@ Last available public snapshot at research revision `f8b6270` on 13 December 202
 | Request rows | 100 | One separate experiment. Do not add windows to request counts |
 | Companion CPU trials | 72 | Six blocks of twelve processes on one EC2 host, outside the GPU totals |
 
-Independent recount requires access to the versioned research inventory. Its source matrix SHA-256 is `48a00422f14d036bfa1954085078449328d598794360ccb89c697e4dd83a4f4a`. The digest identifies bytes and conveys no permission to distribute them. See [access conditions](../README.md#private-evidence-and-access-requests).
+The underlying records are restricted. This summary supports public discussion, but an independent recount would require separate [access review](dataset-access.md).
+
+
 
 ## Five research findings
 
@@ -345,30 +347,8 @@ A future physical release needs approved source data, a pinned workload, actual 
 
 ### Measurement before optimization
 
-A lower reading from a power sensor does not establish lower inference energy. Before accepting a comparison, separately validate sampled-power integration, device energy counters, sample coverage, polling interference, clock alignment, thermal and P-state stability, and energy-window boundaries including idle tails.
-
-Use matched workloads and balanced order, with same-policy repeats to quantify noise. Keep quality, signed-number correctness, negative controls, first-token and completion deadlines, and peer queue effects fixed. Report **gross joules per qualified answer** only when both meter and qualification gates pass. If the denominator is zero or energy is invalid, withhold JQA. Never turn an invalid window into a positive claim by relaxing thresholds retrospectively.
-
-### Research questions
-
-| Track | Question | Evidence needed |
-|---|---|---|
-| Instrumentation | Does monitoring itself affect latency or energy readings? | Baseline, wake-only, and sensor-polling controls; matched repeats |
-| Idle and transitions | Where is energy spent across warmup, prefill, decode, queue gaps, and tails? | Aligned device/service boundaries and whole-window accounting |
-| Phase-aware power | Can supported clock or power settings reduce energy without hurting service? | Measured transition overhead, valid controls, quality and deadline gates |
-| Scheduling | Can batching or admission decisions improve useful work per joule? | Whole-queue results, including isolated requests and affected peers |
-| Cross-vendor | Can identical evaluation contracts run on NVIDIA and AMD? | Explicit device capabilities, equivalent workload definitions, telemetry validation |
-
-These are hypotheses, not product capabilities or validated savings. A negative or inconclusive result is a valid outcome.
+We are investigating how reliably energy observations reflect useful work. An apparent reduction needs to survive checks on measurement quality, service performance and repeatability. The [public examples](evaluation-methodology.md#when-meters-disagree) explain why uncertainty can prevent a recommendation.
 
 ### AMD readiness
 
-Prepare ROCm-compatible harnesses and telemetry capability checks while AMD Instinct hardware is unavailable. MI300X and MI325X are relevant targets for modern data-center inference. MI250X or MI210 may be useful for compatibility smoke tests, **not as substitutes for MI300X performance**. A provider listing is not proof of actual provisioning. Do not claim an NVIDIA-versus-AMD efficiency ranking until independently qualified physical evidence exists on both devices.
-
-### Claim and privacy boundary
-
-Classify findings as **verified**, **promising but unconfirmed**, **inconclusive/withheld**, **rejected**, **synthetic**, or **not tested**. Publish only reviewed methods, code, schemas, and synthetic demonstrations. Keep physical raw data, device fingerprints, private workloads, and unpublished optimization strategies private. Removing a release asset does not retroactively erase previously disclosed material.
-
-This update introduces **zero new public physical measurements** and makes **no numerical energy-saving, cost-saving, or learned-controller claim**.
-
-Related methods include [verification](../verification/README.md), [evaluation methodology](evaluation-methodology.md), [physical disclosure rules](physical-review.md).
+Cross-platform comparison remains an open research question. [Replication interests](research-roadmap.md#amd-instinct-replication) · [Research collaboration](dataset-access.md)

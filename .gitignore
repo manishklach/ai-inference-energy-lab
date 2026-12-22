@@ -18,3 +18,29 @@ dist/
 
 tools/gpu-dvfs-observatory/build/
 tools/gpu-dvfs-observatory/*.egg-info/
+
+# Keep local research and credentials out of public commits.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+*.tgz
+*.tar
+*.gz
+*.parquet
+*.arrow
+*.sqlite*
+*.safetensors
+*.gguf
+*.pt
+*.npy
+*.npz
+*.nsys-rep
+*.ncu-rep
+/datasets/
+/private/
+/artifacts/
+/checkpoints/

@@ -88,7 +88,7 @@ Start with the first article in each group. The remaining articles work through 
 
 ## Evidence access
 
-Detailed experimental evidence is maintained privately. Selected datasets may become available under separate research or commercial licensing arrangements. Eligibility, scope and permitted uses are reviewed per request. Describe the measurement domain and intended use without including confidential prompts or customer data. [Request research data](../../README.md#private-evidence-and-access-requests)
+Public examples illustrate the research questions. For independent replication or a joint evaluation, [contact the lab](../dataset-access.md) with a nonconfidential description of your goal.
 
 ## Evaluation workflows
 
