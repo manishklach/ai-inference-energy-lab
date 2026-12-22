@@ -1,18 +1,49 @@
 # AI Inference Power & Energy Lab
 
-**Why did four correct answers arrive late?** From the repository root run `python -I verification/inspector.py report.html` and open the file. Select **Inspect upstream requests** to trace the delay back through the queue. Then open **Paired decision** for a separate synthetic case. One rescue costs two qualifications. [Replay the nine offers](docs/evaluation-methodology.md#should-we-spend-longer-on-one-answer) · [Claim ledger](docs/research-progress.md#public-claim-ledger). Both work offline without a GPU.
+*More Intelligence per Watt — Measured, Verified, and Eventually Learned.*
 
-**Can you reproduce a joules-per-answer result?** [EnergyEval's CPU challenge](verification/README.md#one-window-challenge) takes nine scheduled requests through collection, integrity checks and independent replay. Tighten one deadline and see the same gross energy yield zero qualifying answers. The demonstration is synthetic. [Physical collection](docs/physical-review.md) awaits device consent.
+**How much energy does it take to deliver a correct AI answer on time?**
 
-**Try one deployment decision in 30 seconds.** From a checkout with Python 3.10+, run `python -I verification/decision.py`. The synthetic alternative uses one joule less but delays a peer by 75 ms. Expect **WITHHOLD** and exit 2. [Follow that request, change the evidence and inspect the cost](verification/README.md#trace-to-decision).
+[EnergyEval](verification/README.md) lets you replay inference requests, inspect missed deadlines and check the energy cost of useful work. Start with a synthetic example you can run on a CPU.
 
-**Can a meter change a decision?** [Two synthetic windows](docs/evaluation-methodology.md#when-meters-disagree) have a zero mean gap and both fail the measurement check. [Compare generation cost and memory traffic](docs/evaluation-methodology.md#reasoning-efficiency) before recommending a deployment.
+[Run the benchmark](#run-the-cpu-benchmark) · [Check the evidence](docs/research-progress.md#public-claim-ledger) · [Research roadmap](docs/research-roadmap.md) · [MoE Intelligence](docs/research-roadmap.md#moe-intelligence) · [Work with the lab](#work-with-the-lab)
 
-**Can a better answer hurt its neighbors?** Run `python -I verification/neighbors.py`, then add `--shift 25`. [Replay the queue](docs/evaluation-methodology.md#the-cost-of-one-better-answer) to see why higher accuracy can halve useful throughput in a synthetic workload.
+## Would you deploy the lower-energy service?
 
-**Explore expert routing.** Run `python -I verification/routing.py review.html` and open the file. [Inspect a missed deadline and audit the arithmetic](docs/silicon-intelligence.md#routing-and-service). All observations are synthetic.
+Both services answer all 12 requests correctly. Service B uses **20% less energy**, but three replies miss the 500 ms deadline. As a result, B uses **6.7% more energy per correct, on-time answer**.
 
-**15-minute review** · First 3 minutes, run the example above. By minute 8, run `python -I verification/decision.py explain --request peer` and inspect the [two timelines](verification/README.md#eight-operator-questions). By minute 12, [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Finish by checking the [claim ledger](docs/research-progress.md#public-claim-ledger). Which result can you verify from raw hardware bytes here? None yet.
+![Synthetic 500 ms deadline. A uses 120 J for 12 qualified answers at 10.00 J each. B uses 96 J for nine at 10.67 J each. Replies 10, 11 and 12 are late.](docs/figures/useful-work.svg)
+
+**Joules per qualified answer (JQA)** counts all energy in the measured window, including energy spent on late replies. A uses 120 J ÷ 12 = **10.00 JQA**. B uses 96 J ÷ 9 = **10.67 JQA**.
+
+### Reproduce the example
+
+From the checkout root in a Python 3.10+ virtual environment, run
+
+~~~sh
+python -m pip install .
+python -I tools/useful_work_demo.py
+~~~
+
+**Change one assumption.** [Rescore at 550 ms](verification/README.md#challenge-a-claim). Reply 10 now qualifies, so B uses 96 J ÷ 10 = **9.60 JQA**, 4% below A. Two replies are still late. The ranking changes, but B still fails the service requirement.
+
+This example uses synthetic data. [The claim ledger](docs/research-progress.md#public-claim-ledger) distinguishes demonstrations from hardware evidence.
+
+## Explore the evidence
+
+| Question | Try it offline from the checkout |
+|---|---|
+| Why did four correct answers arrive late? | Run `python -I verification/inspector.py report.html`. Open the file and select **Inspect upstream requests**. Use **Paired decision** for [a separate nine-offer case](docs/evaluation-methodology.md#should-we-spend-longer-on-one-answer). |
+| Can an independent reader verify the score? | [Replay the one-window challenge](verification/README.md#one-window-challenge), then tighten a deadline. See the [physical collection protocol](docs/physical-review.md) for the separate hardware requirements. |
+| Can saving energy delay another request? | Run `python -I verification/decision.py`. The synthetic alternative saves one joule and delays a peer by 75 ms. Expect **WITHHOLD** and exit code 2. [Inspect the decision](verification/README.md#trace-to-decision). |
+| Can improving one answer hurt its neighbors? | Run `python -I verification/neighbors.py`, then repeat with `--shift 25`. [Follow the queue](docs/evaluation-methodology.md#the-cost-of-one-better-answer). |
+| How does expert routing affect service? | Run `python -I verification/routing.py review.html`. Open the file and [inspect a synthetic missed deadline](docs/silicon-intelligence.md#routing-and-service). |
+| Could measurement change the verdict? | [Compare two disagreeing meters](docs/evaluation-methodology.md#when-meters-disagree), then run `python -I verification/recovery.py` to [include the energy after the last reply](verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner). |
+
+<details>
+<summary><strong>Review the decision and run the full CPU checks</strong></summary>
+
+Run `python -I verification/decision.py explain --request peer` and compare the [two timelines](verification/README.md#eight-operator-questions). Then [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Check the [claim ledger](docs/research-progress.md#public-claim-ledger) before drawing conclusions about physical hardware.
 
 For the full CPU review from a Git checkout with Python 3.10–3.12, install both distributions. The base benchmark needs no third-party dependencies. The review extra installs JSON Schema and Z3. The second path installs the Observatory package.
 
@@ -29,24 +60,9 @@ python -I tools/draw_decision.py --check
 
 The client supplies demand. Service and board observations meet at verification. The [CPU example](verification/decision.py) scripts the serving path. Live control is outside its scope.
 
-**More Intelligence per Watt — Measured, Verified, and Eventually Learned.**
+</details>
 
-How much energy does it take to deliver a correct AI answer on time? **[EnergyEval](verification/README.md)** lets you replay requests, check deadlines and audit the reported score. Our goal is to help teams design applications, models, serving software and accelerators around useful work under a power constraint.
-
-[Measurement Overhead](docs/research-roadmap.md#measurement-overhead) · [Scheduling Intelligence](docs/research-roadmap.md#scheduling-intelligence)
-
-[Silicon Intelligence](docs/silicon-intelligence.md) · [Vision and phased roadmap](docs/vision.md) · [Current priorities](docs/vision.md#current-priorities) · [Fault tolerance](docs/vision.md#fault-tolerance-and-recovery) · [Economic verification](docs/vision.md#how-we-will-verify-economic-benefit)
-
-**Synthetic CPU example · Would you deploy B?** Both services get all 12 answers right. B uses **20% less energy** but misses three deadlines. Each correct, on-time answer costs **6.7% more**.
-
-In a Python 3.10+ environment at the checkout root, install once and run offline.
-
-~~~sh
-python -m pip install .
-python -I tools/useful_work_demo.py
-~~~
-
-[Run and verify](verification/README.md#challenge-a-claim) · [Explore the research](docs/research-progress.md#public-claim-ledger) · [Collaborate](CONTRIBUTING.md#challenge-the-score)
+### Find your research question
 
 | Reader | Inspect | Open question |
 |---|---|---|
@@ -59,13 +75,9 @@ python -I tools/useful_work_demo.py
 
 **Implement your own check** · [Draft specification](verification/SPEC.md) · [Executable model and limits](verification/MODEL.md) · [Independent conformance kit](verification/README.md#implement-a-compatible-reader)
 
-![Synthetic 500 ms deadline. A uses 120 J for 12 qualified answers at 10.00 J each. B uses 96 J for nine at 10.67 J each. Replies 10, 11 and 12 are late.](docs/figures/useful-work.svg)
+[Research vision](docs/vision.md) · [Current priorities](docs/vision.md#current-priorities) · [Measurement overhead](docs/research-roadmap.md#measurement-overhead) · [Scheduling](docs/research-roadmap.md#scheduling-intelligence) · [Silicon](docs/silicon-intelligence.md) · [Fault tolerance](docs/vision.md#fault-tolerance-and-recovery) · [Economics](docs/vision.md#how-we-will-verify-economic-benefit)
 
-**JQA** means joules per qualified answer. The full window counts, even when a reply misses the deadline. [Rescore both services at 550 ms](verification/README.md#challenge-a-claim). Only reply 10 changes, putting B **4% lower** on JQA. B still fails service. The original verdict stands.
-
-**What happens after the last reply?** Run `python -I verification/recovery.py` to see a synthetic winner reverse when the full window counts. [Check the arithmetic and both board readers](verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner).
-
-[Can p95 pass while a request misses its deadline?](docs/traffic.md#when-the-queue-spends-the-deadline)
+[Generation cost and memory traffic](docs/evaluation-methodology.md#reasoning-efficiency) · [When p95 hides a missed deadline](docs/traffic.md#when-the-queue-spends-the-deadline) · [Challenge the score](CONTRIBUTING.md#challenge-the-score)
 
 ## Run the CPU benchmark
 
