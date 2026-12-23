@@ -41,6 +41,8 @@ python -I tools/useful_work_demo.py
 | Evaluate an optimization | [Efficiency playbook](docs/playbook/README.md) · [Power measurement](docs/board-power-validation.md) |
 | Understand the project | [Vision](docs/vision.md) · [Current capabilities](docs/product-capabilities.md) · [Publications](docs/publications/README.md) |
 
+**Where we test.** We use RunPod for physical GPU experiments and have configured Modal for serverless inference tests. [See what each environment can tell us](docs/research-progress.md#where-we-test).
+
 ## Findings from GPU Inference Lab
 
 **Hardware summaries** · These studies used different workloads and runtimes. The public examples cannot independently reproduce the underlying traces or rank the devices.
@@ -107,6 +109,7 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 | Does an improvement survive unfamiliar or messy inputs? | [EP26 · Evaluation](docs/research-roadmap.md#ep26-evaluation-intelligence) |
 | What failed, what survived and when did service recover? | [EP27 · Observability and recovery](docs/research-roadmap.md#ep27-inference-observability-and-recovery) |
 | When does reuse or routing change the result? | [Prefix caching](docs/research-roadmap.md#ep19-prefix-caching-study) · [Mixture of experts](docs/research-roadmap.md#moe-intelligence) |
+| Does skipping a model call free up GPU time? | [When to skip inference](docs/research-roadmap.md#when-can-we-skip-a-model-call) · [How to measure released capacity](docs/research-progress.md#does-skipping-a-call-free-up-the-gpu) |
 | Would different hardware help? | [Hardware Advisor](docs/product-roadmap.md#energypilot-hardware-advisor) · [Silicon Intelligence](docs/silicon-intelligence.md) |
 
 [Full research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Measurement overhead](docs/research-roadmap.md#measurement-overhead)
