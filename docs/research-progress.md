@@ -8,6 +8,40 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Where we test
+
+**Lab infrastructure · 23 December 2026**
+
+| Environment | Status | Research question |
+|---|---|---|
+| RunPod | We have run physical GPU experiments here. | How much energy does the board use while serving requests and waiting between bursts? |
+| Modal | Access is configured. Hardware measurements are pending. | When a burst ends, how long does the worker stay active, and what happens to the next request? |
+
+The [public replay](../verification/README.md#request-inspector) runs locally without a cloud account. We have no matched comparison between providers.
+
+### Does skipping a call free up the GPU?
+
+Imagine a service that finishes a burst sooner after skipping some model calls. What happens during the time it frees up?
+
+~~~mermaid
+flowchart TD
+    A["Same requests and deadlines"] --> B{"Did answer quality hold?"}
+    B -->|No| C["Report the changed answers"]
+    B -->|Yes| D{"What happened to the GPU?"}
+    D --> E["Stayed idle"]
+    D --> F["Served other requests"]
+    D --> G["Worker stopped"]
+    E --> H["Measure idle energy"]
+    F --> I["Count additional correct, timely answers"]
+    G --> J["Check billed time and next startup delay"]
+~~~
+
+**Illustrative example.** Two services each deliver 100 correct answers on time. One finishes in 8 seconds and the other in 5. If both keep a dedicated GPU for 10 seconds at the same fixed rate, the faster service frees 3 seconds for other work. Both pay for 10 seconds. To establish an energy difference, measure both over the full interval and account for work that moved to the CPU.
+
+For a serverless test, follow the next burst too. A worker that shuts down sooner may take longer to serve the next request. Record that delay against the original deadline and check the billing record separately. If power readings are unavailable, report timing and leave energy unresolved.
+
+[When can we skip a model call?](research-roadmap.md#when-can-we-skip-a-model-call) · [How to check board power](board-power-validation.md)
+
 ## What can you verify?
 
 **Synthetic reasoning replay.** [One better answer](evaluation-methodology.md#the-cost-of-one-better-answer) derives two deadline boundaries and checks 61 arrival patterns against closed-form queue delays. Run `python -m unittest discover -s tests -p test_neighbors.py` for four checks. This adds zero hardware observations. Physical effects and cross-device rankings remain open.
