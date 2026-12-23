@@ -6,6 +6,8 @@
 
 [EnergyEval](verification/README.md) lets you replay inference requests, inspect missed deadlines and check the energy cost of useful work. Start with a synthetic example you can run on a CPU.
 
+[v0.7.0 release notes](docs/RELEASE-0.7.0.md) · [Open the offline inspector guide](verification/README.md#request-inspector)
+
 [Run the benchmark](#run-the-cpu-benchmark) · [Check the evidence](docs/research-progress.md#public-claim-ledger) · [Research roadmap](docs/research-roadmap.md) · [MoE Intelligence](docs/research-roadmap.md#moe-intelligence) · [Work with the lab](#work-with-the-lab)
 
 ## Would you deploy the lower-energy service?

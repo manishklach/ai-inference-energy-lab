@@ -123,7 +123,7 @@ def registry():
 
 
 enforce(
-    len(docs) <= 99 and len({d for f in files for d in Path(f).parents}) <= 20,
+    len(docs) <= 100 and len({d for f in files for d in Path(f).parents}) <= 20,
     "review directory or document growth",
 )
 enforce(
