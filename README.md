@@ -1,91 +1,133 @@
 # AI Inference Power & Energy Lab
 
-*More Intelligence per Watt — Measured, Verified, and Eventually Learned.*
-
 **How much energy does it take to deliver a correct AI answer on time?**
 
-[EnergyEval](verification/README.md) lets you replay inference requests, inspect missed deadlines and check the energy cost of useful work. Start with a synthetic example you can run on a CPU.
+EnergyEval is an open benchmark for tracing inference requests, checking deadlines and measuring energy per useful answer. Try the examples on a CPU, then explore what the hardware studies found.
 
-[v0.7.0 release notes](docs/RELEASE-0.7.0.md) · [Open the offline inspector guide](verification/README.md#request-inspector)
+[Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md)
 
-[Run the benchmark](#run-the-cpu-benchmark) · [Check the evidence](docs/research-progress.md#public-claim-ledger) · [Research roadmap](docs/research-roadmap.md) · [MoE Intelligence](docs/research-roadmap.md#moe-intelligence) · [Work with the lab](#work-with-the-lab)
+![Synthetic comparison at 500 ms. A uses 120 J for 12 timely answers. B uses 96 J for nine timely answers. Replies 10, 11 and 12 miss the deadline.](docs/figures/deadline-comparison.svg)
 
-## Would you deploy the lower-energy service?
+Service B uses **20% less energy** but spends **6.7% more per correct, timely answer**. Divide the full window’s energy by the number of answers that qualify to get joules per qualified answer (JQA). A uses 120 ÷ 12 = **10.00 J** per qualified answer. B uses 96 ÷ 9 = **10.67 J**. Energy spent on late replies still counts.
 
-Both services answer all 12 requests correctly. Service B uses **20% less energy**, but three replies miss the 500 ms deadline. As a result, B uses **6.7% more energy per correct, on-time answer**.
+## Quick start
 
-![Synthetic 500 ms deadline. A uses 120 J for 12 qualified answers at 10.00 J each. B uses 96 J for nine at 10.67 J each. Replies 10, 11 and 12 are late.](docs/figures/useful-work.svg)
+Use Python 3.10+ in a virtual environment. The synthetic examples need no GPU, model weights or credentials.
 
-**Joules per qualified answer (JQA)** counts all energy in the measured window, including energy spent on late replies. A uses 120 J ÷ 12 = **10.00 JQA**. B uses 96 J ÷ 9 = **10.67 JQA**.
+~~~sh
+git clone https://github.com/manishklach/ai-inference-energy-lab.git
+cd ai-inference-energy-lab
+python -I verification/inspector.py report.html
+~~~
 
-**[EP25 · H200 findings](docs/research-progress.md#ep25-fewer-model-calls)** — More answers were correct and on time. Energy savings remain unverified. [Explore the EP26 roadmap](docs/research-roadmap.md#ep26-evaluation-intelligence).
+Open **report.html** in a browser. In **Overview**, select a late **XB** request, then open **Neighbors**. XB still takes 35 ms to process. The previous request delayed its start. [Follow the walkthrough](verification/README.md#request-inspector).
 
-**[EP27 · Observability, fault tolerance and recovery](docs/research-roadmap.md#ep27-inference-observability-and-recovery)** — Where did a slow request spend its time? Which work survived the interruption? How do we know service recovered?
-
-### Reproduce the example
-
-From the checkout root in a Python 3.10+ virtual environment, run
+To reproduce the chart above, run these commands from the same checkout.
 
 ~~~sh
 python -m pip install .
 python -I tools/useful_work_demo.py
 ~~~
 
-**Change one assumption.** [Rescore at 550 ms](verification/README.md#challenge-a-claim). Reply 10 now qualifies, so B uses 96 J ÷ 10 = **9.60 JQA**, 4% below A. Two replies are still late. The ranking changes, but B still fails the service requirement.
-
-This example uses synthetic data. [The claim ledger](docs/research-progress.md#public-claim-ledger) distinguishes demonstrations from hardware evidence.
-
-**Two more ways to challenge a result** · [Which answers changed behind an unchanged score?](docs/research-roadmap.md#inference-correctness-and-energy) · [Does the ranking change after the last reply?](docs/research-roadmap.md#power-management-and-recovery)
+**Try a different deadline.** [Rescore at 550 ms](verification/README.md#challenge-a-claim). One more reply qualifies. B now uses 9.60 J per qualified answer, beating A on energy while still missing two deadlines.
 
 ## Explore the evidence
 
-| Question | Try it offline from the checkout |
+| I want to… | Start here |
 |---|---|
-| Why did four correct answers arrive late? | Run `python -I verification/inspector.py report.html`. Open the file and select **Inspect upstream requests**. Use **Paired decision** for [a separate nine-offer case](docs/evaluation-methodology.md#should-we-spend-longer-on-one-answer). |
-| Can an independent reader verify the score? | [Replay the one-window challenge](verification/README.md#one-window-challenge), then tighten a deadline. See the [physical collection protocol](docs/physical-review.md) for the separate hardware requirements. |
-| Can saving energy delay another request? | Run `python -I verification/decision.py`. The synthetic alternative saves one joule and delays a peer by 75 ms. Expect **WITHHOLD** and exit code 2. [Inspect the decision](verification/README.md#trace-to-decision). |
-| Can improving one answer hurt its neighbors? | Run `python -I verification/neighbors.py`, then repeat with `--shift 25`. [Follow the queue](docs/evaluation-methodology.md#the-cost-of-one-better-answer). |
-| How does expert routing affect service? | Run `python -I verification/routing.py review.html`. Open the file and [inspect a synthetic missed deadline](docs/silicon-intelligence.md#routing-and-service). |
-| Could measurement change the verdict? | [Compare two disagreeing meters](docs/evaluation-methodology.md#when-meters-disagree), then run `python -I verification/recovery.py` to [include the energy after the last reply](verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner). |
+| Run a benchmark | [CPU examples](#run-the-cpu-benchmark) · [NVIDIA setup](docs/gpu-quickstart.md) |
+| Verify a result | [One-window challenge](verification/README.md#one-window-challenge) · [Evidence ledger](docs/research-progress.md#public-claim-ledger) |
+| Diagnose a slowdown | [Queueing](docs/traffic.md#when-the-queue-spends-the-deadline) · [GPU timeline](docs/kernel.md) · [Failure analysis](docs/gpu-failure-intelligence.md) |
+| Evaluate an optimization | [Efficiency playbook](docs/playbook/README.md) · [Power measurement](docs/board-power-validation.md) |
+| Understand the project | [Vision](docs/vision.md) · [Current capabilities](docs/product-capabilities.md) · [Publications](docs/publications/README.md) |
+
+## Findings from GPU Inference Lab
+
+**Hardware summaries** · These studies used different workloads and runtimes. The public examples cannot independently reproduce the underlying traces or rank the devices.
+
+| Study | What changed? | What to check |
+|---|---|---|
+| [H200 · Service quality](docs/research-progress.md#ep25-fewer-model-calls) | More correct answers arrived on time with fewer model calls. Energy savings remain unverified. | Check tail latency and meter coverage. |
+| [RTX 3090 · Traffic](docs/research-progress.md#public-claim-ledger) | Spacing requests increased board energy per completed answer. Bursts reduced that cost but made followers wait. | Include idle time and queue delay. |
+| [MI300X · Decoding](docs/research-progress.md#public-claim-ledger) | Changing how draft tokens were checked changed the answer on two prompts. | Verify the output before comparing speed. |
 
 <details>
-<summary><strong>Review the decision and run the full CPU checks</strong></summary>
+<summary><strong>RTX 3090 and MI300X · View charts, sample sizes and limitations</strong></summary>
 
-Run `python -I verification/decision.py explain --request peer` and compare the [two timelines](verification/README.md#eight-operator-questions). Then [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Check the [claim ledger](docs/research-progress.md#public-claim-ledger) before drawing conclusions about physical hardware.
+### RTX 3090 · What does idle time cost?
 
-For the full CPU review from a Git checkout with Python 3.10–3.12, install both distributions. The base benchmark needs no third-party dependencies. The review extra installs JSON Schema and Z3. The second path installs the Observatory package.
+![Median GPU-board joules per completed answer: 291.9 back-to-back, 318.4 evenly spaced, and 296.4 in bursts.](docs/traffic-energy.png)
 
-~~~sh
-python -m pip install ".[review]" ./tools/gpu-dvfs-observatory
-python -m pip check
-python -m unittest discover -s tests
-python -m unittest discover -s tools/gpu-dvfs-observatory
-python -I tools/check_docs.py
-python -I tools/draw_decision.py --check
-~~~
+A warmed Qwen3-0.6B worker answered the same nine requests in each 18-second window. Every answer reached 128 tokens and matched its control. Sending one request every two seconds used **9.1% more board energy per answer** than sending them back-to-back, with the idle tail included. Grouping three requests every six seconds brought energy close to the back-to-back result, but queued followers waited a median **612 ms** for their first token. Each schedule ran three times on one board.
 
-![Client to independent replay, with hardware and recovery boundaries](docs/decision-system.svg)
+### MI300X · When does speculative decoding change an answer?
 
-The client supplies demand. Service and board observations meet at verification. The [CPU example](verification/decision.py) scripts the serving path. Live control is outside its scope.
+![Code throughput in the instrumented MI300X experiment: target only 222.1 tok/s, GPU drafting 151.7, and GPU drafting with serial verification 97.6.](docs/verification-speed.png)
+
+In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 0.5B drafter. At code token 205 and prose token 133, two next-token scores were close enough that verifying several draft positions together reversed their ranking. Verifying one position at a time restored the target-only scores. Across CPU and GPU drafting, **all 12 patched answers matched all 512 target-only tokens**. Default verification matched 0 of 12. The graph shows the code prompt with GPU drafting, using medians from three instrumented runs. The exactness result covers these two prompts.
 
 </details>
 
-### Find your research question
+<details>
+<summary><strong>Evidence inventory · What was measured and what was excluded?</strong></summary>
 
-| Reader | Inspect | Open question |
-|---|---|---|
-| App or agent developer | [Repair replay](examples/coding) | [What does a verified task cost with retries?](docs/playbook/agents.md) |
-| Model researcher | [Exact oracle](tools/audit_useful_work.py) | [Will lower energy preserve held-out behavior and deadlines?](docs/playbook/models.md) |
-| Inference provider | [Scheduled traffic](docs/traffic.md) | [When does load break service?](docs/research-progress.md#offered-load) |
-| Runtime engineer | [Event replay](docs/kernel.md) | [Where does waiting occur?](docs/research-progress.md#reading-an-overlap-in-a-trace) |
-| Chip architect | [Kernel timeline](docs/kernel.md#reading-a-cuda-timeline) | [What can memory counters distinguish?](docs/playbook/accelerators.md) |
-| Operator | [Board inputs](docs/board-power-validation.md) | [What else is needed for facility sizing?](docs/product-roadmap.md#decisions-the-roadmap-should-support) |
+## Research at a Glance
 
-**Implement your own check** · [Draft specification](verification/SPEC.md) · [Executable model and limits](verification/MODEL.md) · [Independent conformance kit](verification/README.md#implement-a-compatible-reader)
+| Evidence | What it covers |
+|---|---|
+| Historical research | RTX 3090, H200, B300 and MI300X studies of startup, serving, memory and failures. There is no verified lifetime total here. |
+| [Audited selection, 13 December 2026](docs/research-progress.md#counting-the-research-subset) | **6 leases · 3 accelerator types · 2 checkpoints · 7 workload labels**. The inventory separates 70 window records from 100 request records and 72 CPU-only process trials. |
+| [Public replay](examples/traffic) | One pinned synthetic burst fixture. Additional [failure](docs/gpu-failure-intelligence.md), [kernel](docs/kernel.md) and [sensor](docs/gpu-dvfs-observatory.md) examples have distinct boundaries. None certifies a physical measurement. |
 
-[Research vision](docs/vision.md) · [Current priorities](docs/vision.md#current-priorities) · [Measurement overhead](docs/research-roadmap.md#measurement-overhead) · [Scheduling](docs/research-roadmap.md#scheduling-intelligence) · [Silicon](docs/silicon-intelligence.md) · [Fault tolerance](docs/vision.md#fault-tolerance-and-recovery) · [Economics](docs/vision.md#how-we-will-verify-economic-benefit)
+Of the 70 audited windows, **37 had internally consistent energy observations, 25 were invalid and 8 unavailable**. Consistency alone says nothing about answer quality. The [counting rules](docs/research-progress.md#counting-the-research-subset) separate these statuses from execution verdicts.
 
-[Generation cost and memory traffic](docs/evaluation-methodology.md#reasoning-efficiency) · [When p95 hides a missed deadline](docs/traffic.md#when-the-queue-spends-the-deadline) · [Challenge the score](CONTRIBUTING.md#challenge-the-score)
+<a id="research-findings"></a>
+
+## What We've Discovered
+
+**Historical observations · restricted evidence.** Each row answers a different question. Do not rank devices across these studies. The [evidence guide](docs/research-progress.md#five-research-findings) separates each observation from the public checks you can run.
+
+| Question | Observation and decision |
+|---|---|
+| When does idle time matter? | [RTX 3090](#findings-from-gpu-inference-lab) spacing raised median board energy per completed answer by 9.1% versus back-to-back arrivals (three windows per schedule on one board). Bursts reduced that cost but followers waited. Compare the whole window and user latency together. |
+| Can faster verification change output? | On [two MI300X prompts](#findings-from-gpu-inference-lab), parallel draft verification changed a close token choice. Serial checks restored exact output at a throughput cost. Check token IDs before celebrating speed. |
+| What does a decode step cost? | [H200 ENERGY-07](docs/research-progress.md#phase-boundaries) separated full prompt processing from one fixed-depth decode step. Prompt energy exceeded single-step energy on that placement. Neither unit prices a complete answer. |
+| Does buffer reuse remove all setup cost? | [Host initialization](docs/research-progress.md#memory-placement) varied with CPU thread count in H200 tests. Time setup and restoration separately before attributing a delay to GPU memory. |
+| When should we withhold a comparison? | [H200 ENERGY-06](docs/research-progress.md#an-incomplete-comparison) lost required diagnostic coverage before completing both orders. Keep the incomplete verdict. Under the [RTX traffic rules](docs/rtx-public-01.md), even a complete run with zero qualified answers has no ratio. |
+
+</details>
+
+## Research roadmap
+
+EnergyPilot is our research program for improving useful work per joule. The public tools support offline investigation. They do not control production GPUs.
+
+| Research question | Direction |
+|---|---|
+| Does an improvement survive unfamiliar or messy inputs? | [EP26 · Evaluation](docs/research-roadmap.md#ep26-evaluation-intelligence) |
+| What failed, what survived and when did service recover? | [EP27 · Observability and recovery](docs/research-roadmap.md#ep27-inference-observability-and-recovery) |
+| When does reuse or routing change the result? | [Prefix caching](docs/research-roadmap.md#ep19-prefix-caching-study) · [Mixture of experts](docs/research-roadmap.md#moe-intelligence) |
+| Would different hardware help? | [Hardware Advisor](docs/product-roadmap.md#energypilot-hardware-advisor) · [Silicon Intelligence](docs/silicon-intelligence.md) |
+
+[Full research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Measurement overhead](docs/research-roadmap.md#measurement-overhead)
+
+## Work With the Lab
+
+We welcome independent replication, compute grants and access to [measurement facilities and accelerators](docs/research-roadmap.md#hardware-access-and-research-grants).
+
+### Private evidence and access requests
+
+[Propose a collaboration](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20collaboration) with a brief, nonconfidential question. Keep prompts, logs, traces, customer data and attachments out of public issues. [Read the access policy](docs/dataset-access.md).
+
+### Contribute
+
+[Contributing guide](CONTRIBUTING.md) · [Challenge a score](CONTRIBUTING.md#challenge-the-score) · [MIT license](LICENSE)
+
+## Technical reference
+
+Expand a topic for commands, diagrams and review protocols.
+
+<details>
+<summary><strong>CPU benchmarks · Traffic, scheduling and coding</strong></summary>
 
 ## Run the CPU benchmark
 
@@ -124,15 +166,61 @@ Inspect `trial/plan.json`, `trace.json` and `report.json`. To replay on a second
 
 ![Synthetic request counts. Three qualified, five late only, one incorrect and late.](docs/qualification.svg)
 
-## Where We Fit in the AI Benchmark Ecosystem
+</details>
 
-We combine task verification with service deadlines and gross energy. A zero qualified count or unresolved energy makes JQA unavailable. [GPU Observatory](docs/gpu-dvfs-observatory.md) provides read-only diagnostics and offline fixtures. EnergyPilot is a [research direction](docs/product-roadmap.md) for testing future decisions against verified alternatives.
+<details>
+<summary><strong>Verification · Replay commands, independent readers and full test suite</strong></summary>
 
-In eval-driven development, the benchmark lifecycle covers versioned tasks, reproducible environments, agent trajectories and verifiers. [Harbor](https://docs.harborframework.com/) provides a framework for agent evaluations. [Terminal-Bench](https://www.tbench.ai/) tests agents on terminal tasks. [MLPerf Inference](https://github.com/mlcommons/inference) measures system performance under defined scenarios. These are reference points only. We claim no integration, compatibility, affiliation or endorsement.
+| Question | Try it offline from the checkout |
+|---|---|
+| Why did four correct answers arrive late? | Run `python -I verification/inspector.py report.html`. Open the file and select **Inspect upstream requests**. Use **Paired decision** for [a separate nine-offer case](docs/evaluation-methodology.md#should-we-spend-longer-on-one-answer). |
+| Can an independent reader verify the score? | [Replay the one-window challenge](verification/README.md#one-window-challenge), then tighten a deadline. See the [physical collection protocol](docs/physical-review.md) for the separate hardware requirements. |
+| Can saving energy delay another request? | Run `python -I verification/decision.py`. The synthetic alternative saves one joule and delays a peer by 75 ms. Expect **WITHHOLD** and exit code 2. [Inspect the decision](verification/README.md#trace-to-decision). |
+| Can improving one answer hurt its neighbors? | Run `python -I verification/neighbors.py`, then repeat with `--shift 25`. [Follow the queue](docs/evaluation-methodology.md#the-cost-of-one-better-answer). |
+| How does expert routing affect service? | Run `python -I verification/routing.py review.html`. Open the file and [inspect a synthetic missed deadline](docs/silicon-intelligence.md#routing-and-service). |
+| Could measurement change the verdict? | [Compare two disagreeing meters](docs/evaluation-methodology.md#when-meters-disagree), then run `python -I verification/recovery.py` to [include the energy after the last reply](verification/BOARD.md#when-does-stopping-at-the-final-reply-pick-the-wrong-winner). |
 
-Our [Playbook](#the-intelligence-efficiency-playbook) asks whether a performance-per-watt improvement survives a controlled comparison with fixed quality requirements and explicit measurement uncertainty.
+Run `python -I verification/decision.py explain --request peer` and compare the [two timelines](verification/README.md#eight-operator-questions). Then [challenge the result](verification/README.md#trace-to-decision) with a wrong digest. Check the [claim ledger](docs/research-progress.md#public-claim-ledger) before drawing conclusions about physical hardware.
 
-[Findings](#what-weve-discovered) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [Workload Atlas proposal](docs/research-roadmap.md#workload-atlas)
+For the full CPU review from a Git checkout with Python 3.10–3.12, install both distributions. The base benchmark needs no third-party dependencies. The review extra installs JSON Schema and Z3. The second path installs the Observatory package.
+
+~~~sh
+python -m pip install ".[review]" ./tools/gpu-dvfs-observatory
+python -m pip check
+python -m unittest discover -s tests
+python -m unittest discover -s tools/gpu-dvfs-observatory
+python -I tools/check_docs.py
+python -I tools/draw_decision.py --check
+~~~
+
+![Client to independent replay, with hardware and recovery boundaries](docs/decision-system.svg)
+
+The client supplies demand. Service and board observations meet at verification. The [CPU example](verification/decision.py) scripts the serving path. Live control is outside its scope.
+
+**Implement your own check** · [Draft specification](verification/SPEC.md) · [Executable model and limits](verification/MODEL.md) · [Independent conformance kit](verification/README.md#implement-a-compatible-reader)
+
+</details>
+
+<details>
+<summary><strong>GPU diagnostics · NVIDIA setup, RTX profiling and memory</strong></summary>
+
+## Run on an NVIDIA GPU
+
+The optional [Qwen burst harness](docs/gpu-quickstart.md) reports caller latency, throughput and optional board joules per **completed** answer. For strict qualification see the [scheduled RTX protocol](docs/rtx-public-01.md). No physical bundle ships here.
+
+## RTX execution profiling
+
+**Does a faster GPU trace mean more useful answers per joule?** A request can finish sooner while the board spends longer waiting for the next arrival. Our experimental RTX workflow checks both effects.
+
+| Question | What the lab checks |
+|---|---|
+| Where did time go? | Separate queueing, prompt processing, cached token steps and tool waits. Inspect kernel launches and memory copies in a separate diagnostic pass. |
+| Did observation change the result? | Compare matched runs with and without timing instrumentation. Keep the detailed profiler pass outside scored energy windows. |
+| Did useful work improve? | Verify exact outputs and deadlines, count late and failed requests, and compare eligible board energy across complete traffic windows. |
+
+[PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html) records execution events. The lab built the workflow that links those diagnostics to workload controls, qualification decisions and signed evidence replay. A gap in recorded GPU activity alone cannot identify its cause. Board readings cannot assign joules to individual kernels.
+
+**Public starting point** · [Inspect a synthetic kernel trace](examples/kernel/synthetic.json) with the [trace analyzer](energybench/kernel_trace.py). The RTX collector, experimental traces and physical results remain private. The synthetic example demonstrates analysis only.
 
 ## Memory Intelligence
 
@@ -150,30 +238,16 @@ After installation, choose a fresh output directory for each run and open `memor
 
 ![Synthetic last peer completion. The delay from retention disappears at four slots for this workload.](docs/memory-capacity.svg)
 
-## RTX execution profiling
+</details>
 
-**Does a faster GPU trace mean more useful answers per joule?** A request can finish sooner while the board spends longer waiting for the next arrival. Our experimental RTX workflow checks both effects.
+<details>
+<summary><strong>Board power · Meter disagreement and the reference simulation</strong></summary>
 
-| Question | What the lab checks |
-|---|---|
-| Where did time go? | Separate queueing, prompt processing, cached token steps and tool waits. Inspect kernel launches and memory copies in a separate diagnostic pass. |
-| Did observation change the result? | Compare matched runs with and without timing instrumentation. Keep the detailed profiler pass outside scored energy windows. |
-| Did useful work improve? | Verify exact outputs and deadlines, count late and failed requests, and compare eligible board energy across complete traffic windows. |
+## Can we trust the power reading?
 
-[PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html) records execution events. The lab built the workflow that links those diagnostics to workload controls, qualification decisions and signed evidence replay. A gap in recorded GPU activity alone cannot identify its cause. Board readings cannot assign joules to individual kernels.
+Two signals from one GPU can agree and still leave a scheduling decision unresolved. We ask three separate questions. **Is the run valid? How accurate is the meter? Can it resolve the difference between policies?**
 
-**Public starting point** · [Inspect a synthetic kernel trace](examples/kernel/synthetic.json) with the [trace analyzer](energybench/kernel_trace.py). The RTX collector, experimental traces and physical results remain private. The synthetic example demonstrates analysis only.
-
-## The Intelligence Efficiency Playbook
-
-[Start with a design decision](docs/playbook/README.md) or read the [ten guiding principles](docs/playbook/manifesto.md).
-
-- **AI labs** · [Model design](docs/playbook/models.md) — when do smaller weights or faster decoding change the answer?
-- **Chip designers** · [Accelerator architecture](docs/playbook/accelerators.md) — which bottleneck should the next design address?
-- **Operators** · [Inference systems](docs/playbook/systems.md) and [agentic AI](docs/playbook/agents.md) — when does batching or retaining state help users?
-- **Reviewers** · [Measurement and verification](docs/playbook/measurement.md) — could uncertainty reverse the decision?
-
-The [evidence index](docs/playbook/evidence.md) separates runnable demonstrations from restricted hardware findings and proposed tests.
+[BOARD-REF-01](#board-ref-01-synthetic-board-power-demo) shows how those decisions can differ. The [instrument comparison](docs/board-power-validation.md#instrument-comparison) covers NVIDIA PCAT and Yokogawa WT5000. [Shared laboratory access](docs/board-power-validation.md#funding-options) is the proposed first step. The physical study remains unfunded.
 
 ## BOARD-REF-01 synthetic board-power demo
 
@@ -222,33 +296,20 @@ flowchart LR
 
 The external reference must cover every energized input exactly once. Missing a feed makes the board measurement incomplete. [See the proposed RTX 3090 apparatus](docs/board-power-validation.md#measurement-architecture) · [Review the uncertainty and decision rule](docs/board-power-validation.md#decision-rule)
 
-## Why This Research Matters
+</details>
 
-A valid record can document a failing service. A verifier can reconstruct a deadline miss, but replaying the same bytes cannot establish physical accuracy. [Can monitoring itself change a score?](docs/research-progress.md#does-monitoring-change-the-score)
+<details>
+<summary><strong>Architecture · Benchmark ecosystem and research tools</strong></summary>
 
-## Research at a Glance
+## Where We Fit in the AI Benchmark Ecosystem
 
-| Evidence | What it covers |
-|---|---|
-| Historical research | RTX 3090, H200, B300 and MI300X studies of startup, serving, memory and failures. There is no verified lifetime total here. |
-| [Audited selection, 13 December 2026](docs/research-progress.md#counting-the-research-subset) | **6 leases · 3 accelerator types · 2 checkpoints · 7 workload labels**. The inventory separates 70 window records from 100 request records and 72 CPU-only process trials. |
-| [Public replay](examples/traffic) | One pinned synthetic burst fixture. Additional [failure](docs/gpu-failure-intelligence.md), [kernel](docs/kernel.md) and [sensor](docs/gpu-dvfs-observatory.md) examples have distinct boundaries. None certifies a physical measurement. |
+We combine task verification with service deadlines and gross energy. A zero qualified count or unresolved energy makes JQA unavailable. [GPU Observatory](docs/gpu-dvfs-observatory.md) provides read-only diagnostics and offline fixtures. EnergyPilot is a [research direction](docs/product-roadmap.md) for testing future decisions against verified alternatives.
 
-Of the 70 audited windows, **37 had internally consistent energy observations, 25 were invalid and 8 unavailable**. Consistency alone says nothing about answer quality. The [counting rules](docs/research-progress.md#counting-the-research-subset) separate these statuses from execution verdicts.
+In eval-driven development, the benchmark lifecycle covers versioned tasks, reproducible environments, agent trajectories and verifiers. [Harbor](https://docs.harborframework.com/) provides a framework for agent evaluations. [Terminal-Bench](https://www.tbench.ai/) tests agents on terminal tasks. [MLPerf Inference](https://github.com/mlcommons/inference) measures system performance under defined scenarios. These are reference points only. We claim no integration, compatibility, affiliation or endorsement.
 
-<a id="research-findings"></a>
+Our [Playbook](#the-intelligence-efficiency-playbook) asks whether a performance-per-watt improvement survives a controlled comparison with fixed quality requirements and explicit measurement uncertainty.
 
-## What We've Discovered
-
-**Historical observations · restricted evidence.** Each row answers a different question. Do not rank devices across these studies. The [evidence guide](docs/research-progress.md#five-research-findings) separates each observation from the public checks you can run.
-
-| Question | Observation and decision |
-|---|---|
-| When does idle time matter? | [RTX 3090](#findings-from-gpu-inference-lab) spacing raised median board energy per completed answer by 9.1% versus back-to-back arrivals (three windows per schedule on one board). Bursts reduced that cost but followers waited. Compare the whole window and user latency together. |
-| Can faster verification change output? | On [two MI300X prompts](#findings-from-gpu-inference-lab), parallel draft verification changed a close token choice. Serial checks restored exact output at a throughput cost. Check token IDs before celebrating speed. |
-| What does a decode step cost? | [H200 ENERGY-07](docs/research-progress.md#phase-boundaries) separated full prompt processing from one fixed-depth decode step. Prompt energy exceeded single-step energy on that placement. Neither unit prices a complete answer. |
-| Does buffer reuse remove all setup cost? | [Host initialization](docs/research-progress.md#memory-placement) varied with CPU thread count in H200 tests. Time setup and restoration separately before attributing a delay to GPU memory. |
-| When should we withhold a comparison? | [H200 ENERGY-06](docs/research-progress.md#an-incomplete-comparison) lost required diagnostic coverage before completing both orders. Keep the incomplete verdict. Under the [RTX traffic rules](docs/rtx-public-01.md), even a complete run with zero qualified answers has no ratio. |
+[Findings](#what-weve-discovered) · [Architecture](docs/platform-architecture.md) · [Capabilities](docs/product-capabilities.md) · [Roadmap](docs/product-roadmap.md) · [Workload Atlas proposal](docs/research-roadmap.md#workload-atlas)
 
 ## Research mission
 
@@ -284,54 +345,37 @@ Solid arrows follow the CPU example, including failure accounting inside the ser
 | What might explain a slowdown? | [Kernel replay](docs/kernel.md) · [GPU Observatory](tools/gpu-dvfs-observatory/README.md) | Synthetic overlaps and read-only NVIDIA/AMD sensors cannot establish HBM or L2 traffic. |
 | Can we reuse a trace? | [Evidence lifecycle](docs/scientific-data-platform.md) · [Dataset guides](docs/research-datasets.md) | Check provenance, rights and independence before reuse. |
 
-## Run on an NVIDIA GPU
+</details>
 
-The optional [Qwen burst harness](docs/gpu-quickstart.md) reports caller latency, throughput and optional board joules per **completed** answer. For strict qualification see the [scheduled RTX protocol](docs/rtx-public-01.md). No physical bundle ships here.
+<details>
+<summary><strong>Reading guide · Playbook and publications by audience</strong></summary>
 
-## Can we trust the power reading?
+### Find your research question
 
-Two signals from one GPU can agree and still leave a scheduling decision unresolved. We ask three separate questions. **Is the run valid? How accurate is the meter? Can it resolve the difference between policies?**
+| Reader | Inspect | Open question |
+|---|---|---|
+| App or agent developer | [Repair replay](examples/coding) | [What does a verified task cost with retries?](docs/playbook/agents.md) |
+| Model researcher | [Exact oracle](tools/audit_useful_work.py) | [Will lower energy preserve held-out behavior and deadlines?](docs/playbook/models.md) |
+| Inference provider | [Scheduled traffic](docs/traffic.md) | [When does load break service?](docs/research-progress.md#offered-load) |
+| Runtime engineer | [Event replay](docs/kernel.md) | [Where does waiting occur?](docs/research-progress.md#reading-an-overlap-in-a-trace) |
+| Chip architect | [Kernel timeline](docs/kernel.md#reading-a-cuda-timeline) | [What can memory counters distinguish?](docs/playbook/accelerators.md) |
+| Operator | [Board inputs](docs/board-power-validation.md) | [What else is needed for facility sizing?](docs/product-roadmap.md#decisions-the-roadmap-should-support) |
 
-[BOARD-REF-01](#board-ref-01-synthetic-board-power-demo) shows how those decisions can differ. The [instrument comparison](docs/board-power-validation.md#instrument-comparison) covers NVIDIA PCAT and Yokogawa WT5000. [Shared laboratory access](docs/board-power-validation.md#funding-options) is the proposed first step. The physical study remains unfunded.
+## The Intelligence Efficiency Playbook
 
-## Findings from GPU Inference Lab
+[Start with a design decision](docs/playbook/README.md) or read the [ten guiding principles](docs/playbook/manifesto.md).
 
-These are historical summaries. The open benchmark demonstrates the arrival patterns with a different workload. Its synthetic results cannot verify the historical measurements.
+- **AI labs** · [Model design](docs/playbook/models.md) — when do smaller weights or faster decoding change the answer?
+- **Chip designers** · [Accelerator architecture](docs/playbook/accelerators.md) — which bottleneck should the next design address?
+- **Operators** · [Inference systems](docs/playbook/systems.md) and [agentic AI](docs/playbook/agents.md) — when does batching or retaining state help users?
+- **Reviewers** · [Measurement and verification](docs/playbook/measurement.md) — could uncertainty reverse the decision?
 
-The figures below come from two studies in the private research program. The second uses a different runtime. Comparing their speeds would mix hardware, models and workloads.
-
-### RTX 3090 · What does idle time cost?
-
-![Median GPU-board joules per completed answer: 291.9 back-to-back, 318.4 evenly spaced, and 296.4 in bursts.](docs/traffic-energy.png)
-
-A warmed Qwen3-0.6B worker answered the same nine requests in each 18-second window. Every answer reached 128 tokens and matched its control. Sending one request every two seconds used **9.1% more board energy per answer** than sending them back-to-back, with the idle tail included. Grouping three requests every six seconds brought energy close to the back-to-back result, but queued followers waited a median **612 ms** for their first token. Each schedule ran three times on one board.
-
-### MI300X · When does speculative decoding change an answer?
-
-![Code throughput in the instrumented MI300X experiment: target only 222.1 tok/s, GPU drafting 151.7, and GPU drafting with serial verification 97.6.](docs/verification-speed.png)
-
-In a separate llama.cpp experiment, we used a quantized Qwen2.5-7B target and a 0.5B drafter. At code token 205 and prose token 133, two next-token scores were close enough that verifying several draft positions together reversed their ranking. Verifying one position at a time restored the target-only scores. Across CPU and GPU drafting, **all 12 patched answers matched all 512 target-only tokens**. Default verification matched 0 of 12. The graph shows the code prompt with GPU drafting, using medians from three instrumented runs. The exactness result covers these two prompts.
-
-## Research roadmap
-
-Our North Star is **more useful work per joule while meeting quality and latency requirements**. [See the next experiments](docs/research-roadmap.md#next-experiments) and [how feedback changes our priorities](docs/product-roadmap.md#how-feedback-changes-priorities). The public tools do not learn policies or control production GPUs.
-
-## Work With the Lab
-
-**Can you help us measure where inference energy goes?** We welcome compute grants, independent measurement facilities and partner-run experiments. Our [hardware access plan](docs/research-roadmap.md#hardware-access-and-research-grants) explains what B300 time, wafer-scale SRAM systems and custom accelerators could establish. Follow [one energy spike](docs/silicon-intelligence.md#from-a-power-spike-to-a-testable-cause) or [replay the million-request calculation](docs/playbook/accelerators.md#one-million-requests).
-
-## Private evidence and access requests
-
-**Interested in a joint evaluation?** [Start a research conversation](https://github.com/manishklach/ai-inference-energy-lab/issues/new?title=Research%20collaboration) with a brief, nonconfidential description of the decision you want to make. For example, “Would more GPU memory help our document service meet its deadlines?” A maintainer can follow up about scope and an appropriate private channel.
-
-Public examples and reviewed summaries are available here. Underlying research datasets and proprietary methods remain private. Please leave prompts, logs, traces, customer information and attachments out of public issues. [Collaboration and access](docs/dataset-access.md)
-
-## Contribute
-
-See [installation, test commands and review guidance](CONTRIBUTING.md). Start with the [traffic tests](tests) or [Observatory adapter tests](tools/gpu-dvfs-observatory/README.md). A small synthetic example that exposes a missed deadline or an unavailable sensor makes a useful regression test. Include the expected result and remove identifying data. See the [MIT license](LICENSE).
-
-Memory and HBM manufacturers, GPU clouds, server builders, infrastructure software teams and academic groups can help test which observations transfer across systems.
+The [evidence index](docs/playbook/evidence.md) separates runnable demonstrations from restricted hardware findings and proposed tests.
 
 ## Research publications
 
 For a first review, try [the five outcome categories](docs/autonomous-research.md), [overlapping events](docs/kernel.md) or [the limits of learning from human feedback](docs/autonomous-research.md#learning-readiness). The [inference energy series](docs/publications/README.md) covers board telemetry, useful-answer metrics, phase attribution, intermittent traffic, caching, verification, and datasets for accelerator design.
+
+</details>
+
+*More Intelligence per Watt — Measured, Verified, and Eventually Learned.*
