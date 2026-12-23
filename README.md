@@ -41,7 +41,7 @@ python -I tools/useful_work_demo.py
 | Evaluate an optimization | [Efficiency playbook](docs/playbook/README.md) · [Power measurement](docs/board-power-validation.md) |
 | Understand the project | [Vision](docs/vision.md) · [Current capabilities](docs/product-capabilities.md) · [Publications](docs/publications/README.md) |
 
-**Where we test.** We have run H200 experiments on RunPod and Modal and B300 experiments on Modal. [What replicated across environments?](docs/research-progress.md#where-we-test)
+**Where we test.** We tested A100 on RunPod, H200 on RunPod and Modal, and B300 on Modal. [What replicated across environments?](docs/research-progress.md#where-we-test)
 
 ## Findings from GPU Inference Lab
 
@@ -49,12 +49,40 @@ python -I tools/useful_work_demo.py
 
 | Study | What changed? | What to check |
 |---|---|---|
+| [A100 · Answer quality under load](#a100-study) | Selective model use improved timely accuracy on synthetic ledger questions. | Separate wrong numbers from missed answers. |
 | [B300 and H200 · Waiting in line](docs/research-progress.md#who-waits-less) | During short bursts, requests that still used the model waited less when other requests skipped it. | Compare the same requests and separate waiting time from execution time. |
 | [H200 · When does fallback help?](docs/research-progress.md#when-does-fallback-help) | Asking a model to handle unresolved requests recovered some answers and introduced errors. | Count wrong answers separately from unanswered requests. |
 | [H200 · Which answers changed?](docs/research-progress.md#which-answers-changed) | Simpler processing corrected some rule-based answers. A shared model error remained. | Compare the same requests before and after a change. |
 | [H200 · Service quality](docs/research-progress.md#ep25-fewer-model-calls) | More correct answers arrived on time with fewer model calls. Energy savings remain unverified. | Check tail latency and meter coverage. |
 | [RTX 3090 · Traffic](docs/research-progress.md#public-claim-ledger) | Spacing requests increased board energy per completed answer. Bursts reduced that cost but made followers wait. | Include idle time and queue delay. |
 | [MI300X · Decoding](docs/research-progress.md#public-claim-ledger) | Changing how draft tokens were checked changed the answer on two prompts. | Verify the output before comparing speed. |
+
+### A100 study
+
+**When should a service decline to give a number?** On a small set of synthetic ledger questions, a service that used the model only for some requests delivered more correct answers by the deadline under load than one that sent every request to the model. A more cautious approach gave fewer wrong numbers, but left more answerable questions unresolved.
+
+For example, a payment amount can appear in a ledger and still belong to the wrong department. The diagram shows how we score valid replies. Missing or malformed replies never earn credit.
+
+```mermaid
+flowchart TD
+    A[Ledger question] --> B{Valid response with a number?}
+    B -->|Yes| C{Correct amount for this department?}
+    B -->|No| D{Was abstention correct?}
+    C -->|Yes| E{Within deadline?}
+    C -->|No| F[Wrong number]
+    D -->|Yes| E
+    D -->|No| G[Missed answer]
+    E -->|Yes| H[Timely correct response]
+    E -->|No| I[Late response]
+    classDef good fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef error fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+    classDef missed fill:#fef3c7,stroke:#b45309,color:#78350f
+    class H good
+    class F error
+    class G,I missed
+```
+
+**Energy and scope · 23 December 2026 · Summary only.** In repeated runs on the same questions, selective model use reduced measured GPU energy per timely correct response during service. This comparison excludes host CPU energy and post-service recovery. Whole-system savings and performance on unfamiliar workloads remain open questions. The physical traces are private.
 
 <details>
 <summary><strong>RTX 3090 and MI300X · View charts, sample sizes and limitations</strong></summary>
