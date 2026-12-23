@@ -13,6 +13,24 @@
 **Synthetic reasoning replay.** [One better answer](evaluation-methodology.md#the-cost-of-one-better-answer) derives two deadline boundaries and checks 61 arrival patterns against closed-form queue delays. Run `python -m unittest discover -s tests -p test_neighbors.py` for four checks. This adds zero hardware observations. Physical effects and cross-device rankings remain open.
 
 
+### Which answers changed?
+
+**23 December 2026 · H200 field note · Summary only.** The [earlier study](#ep25-fewer-model-calls) found that a service could make fewer model calls and still deliver more correct answers on time. In a follow-up, we asked where the improvement came from.
+
+On a small synthetic workload run on an H200, both services met every deadline. For tasks with an explicit rule, simpler processing corrected some answers the model got wrong. For requests that both services sent to the model, the answers agreed, including a mistake. Agreement alone would have missed it.
+
+**What to check in your own evaluation.** Match requests by identity and grade each answer independently. Count three things separately.
+
+| Outcome | Question for the reviewer |
+|---|---|
+| Wrong → correct | Which tasks benefited from the change? |
+| Correct → wrong | Did an improvement elsewhere hide a regression? |
+| Wrong → wrong | What failure would survive either choice? |
+
+The comparison above covers rule-checkable answers. Judgment-based cases await independent review. The services differed in correctness, and checks on energy readings after replies did not consistently pass. The underlying traces are private. We cannot establish energy or cost savings at equal quality.
+
+[Try the synthetic example with equal scores](research-roadmap.md#inference-correctness-and-energy) · [Explore the next research question](research-roadmap.md#when-can-we-skip-a-model-call)
+
 ### EP25 Fewer model calls
 
 **H200 field note · Summary only.** Can a service make fewer model calls, return more correct answers and use less energy? The [previous comparison](#when-the-median-hides-slow-requests) could answer only the first two questions. In EP25 we measured each service separately on the same requests.
@@ -182,6 +200,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `traffic` · RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `draft` · MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `throughput` · MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `matched_answers` · H200 · Some rule-based answers improved while a shared error remained. | [Matched answers](#which-answers-changed) | Small synthetic workload on physical hardware. Judgment cases excluded from this observation. No equal-quality energy result. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `ep25` · H200 · Fewer calls and more correct, timely answers on familiar tasks. | [EP25 field note](#ep25-fewer-model-calls) | Separate service windows. Incomplete meter coverage and no host energy. No verified savings. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `latency_mix` · H200 · A lower median obscured variation in the remaining model calls. | [Latency field note](#when-the-median-hides-slow-requests) | Small repeated workload, incomplete follow-up, no energy ranking. The chart is synthetic. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `readiness` · H200 · Valid format did not guarantee correct answers. | [Service readiness and recovery](#h200-service-readiness-and-recovery) | One serving trial and a separate startup failure. No matched recovery result or savings estimate. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
