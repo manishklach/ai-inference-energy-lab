@@ -8,6 +8,14 @@ Inspect who loses a deadline before changing the serving budget. Require evidenc
 
 Available in a checkout today, the [local inspector](../verification/README.md#request-inspector) links service outcomes to peer delays, meter boundaries and missing signals. The next decision is whether a forecast can warn an operator before the queue loses useful work. Require calibrated warnings on held-out traffic, documented false alarms and tested fallback before automating a change.
 
+## Incident review
+
+**Proposed for [EP27](research-roadmap.md#ep27-inference-observability-and-recovery).** After an interruption, an operator should be able to tell which requests finished, which need attention and how much work was repeated. A partial trace should remain useful even if the run ended early.
+
+The proposed report would separate observed events, likely explanations and gaps in the evidence. For example, a timeout records when a client stopped waiting. It does not tell us whether the server stopped working. Before recommending a retry, the report should flag any request whose completion is uncertain.
+
+We plan to test the report on unfamiliar incidents and check whether it correctly identifies the affected requests, avoids false alarms and verifies that service resumed without missing or duplicate results.
+
 ## EnergyPilot Hardware Advisor
 
 **Proposed capability.** An operator has a queue of invoices to process before a deadline. Should they keep the current GPU, change the batch size, or rent a larger accelerator? The answer depends on how much context each request needs, how often prefixes repeat and how many requests arrive together.

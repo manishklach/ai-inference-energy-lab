@@ -18,6 +18,8 @@ Both services answer all 12 requests correctly. Service B uses **20% less energy
 
 **[EP25 · H200 findings](docs/research-progress.md#ep25-fewer-model-calls)** — More answers were correct and on time. Energy savings remain unverified. [Explore the EP26 roadmap](docs/research-roadmap.md#ep26-evaluation-intelligence).
 
+**[EP27 · Observability, fault tolerance and recovery](docs/research-roadmap.md#ep27-inference-observability-and-recovery)** — Where did a slow request spend its time? Which work survived the interruption? How do we know service recovered?
+
 ### Reproduce the example
 
 From the checkout root in a Python 3.10+ virtual environment, run
