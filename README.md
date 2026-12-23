@@ -41,7 +41,7 @@ python -I tools/useful_work_demo.py
 | Evaluate an optimization | [Efficiency playbook](docs/playbook/README.md) · [Power measurement](docs/board-power-validation.md) |
 | Understand the project | [Vision](docs/vision.md) · [Current capabilities](docs/product-capabilities.md) · [Publications](docs/publications/README.md) |
 
-**Where we test.** We use RunPod for physical GPU experiments and have configured Modal for serverless inference tests. [See what each environment can tell us](docs/research-progress.md#where-we-test).
+**Where we test.** We have run physical H200 inference experiments on RunPod and Modal. [What replicated across environments?](docs/research-progress.md#where-we-test).
 
 ## Findings from GPU Inference Lab
 
@@ -49,6 +49,7 @@ python -I tools/useful_work_demo.py
 
 | Study | What changed? | What to check |
 |---|---|---|
+| [H200 · When does fallback help?](docs/research-progress.md#when-does-fallback-help) | Asking a model to handle unresolved requests recovered some answers and introduced errors. | Count wrong answers separately from unanswered requests. |
 | [H200 · Which answers changed?](docs/research-progress.md#which-answers-changed) | Simpler processing corrected some rule-based answers. A shared model error remained. | Compare the same requests before and after a change. |
 | [H200 · Service quality](docs/research-progress.md#ep25-fewer-model-calls) | More correct answers arrived on time with fewer model calls. Energy savings remain unverified. | Check tail latency and meter coverage. |
 | [RTX 3090 · Traffic](docs/research-progress.md#public-claim-ledger) | Spacing requests increased board energy per completed answer. Bursts reduced that cost but made followers wait. | Include idle time and queue delay. |

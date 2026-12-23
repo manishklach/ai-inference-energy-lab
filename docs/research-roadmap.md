@@ -89,6 +89,11 @@ A useful result can also identify where an optimization fails. Those cases belon
 | Requests that still need a model | Preserve deadlines for those requests even if the overall median improves. |
 | Equivalent service quality | Measure work across the host and accelerator before estimating any savings. |
 
+The [fallback study](research-progress.md#when-does-fallback-help) raises two follow-up questions.
+
+- **Which requests benefit from a model?** Freeze fresh cases with corrections, unfamiliar wording and missing facts. Compare a simple program alone, a model alone and a service that asks the model only when the program cannot answer. Track recovered answers, new errors and justified refusals separately.
+- **Why might the remaining requests slow down?** Replay the same requests at the same model arrival times, then vary only the spacing. Reverse the order of the runs and check starting temperature and idle power. Report latency for the shared requests alongside the whole workload.
+
 A recommendation to keep a simple program is a useful result. [Read the EnergyPilot vision](vision.md#when-does-a-request-need-an-accelerator).
 
 ### Power management and recovery
