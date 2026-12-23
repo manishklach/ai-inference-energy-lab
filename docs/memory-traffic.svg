@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Same memory footprint, different traffic</title><desc>Each arrow represents one full read across the same interface in an equal time window. No energy is inferred.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">EP42   /   ILLUSTRATIVE EXAMPLE</text>
+<text x="36" y="82" font-size="29" fill="white">Same memory footprint, different traffic</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Each arrow represents one full read across the same interface in an equal time window. No energy is inferred.</text>
+<rect x="36" y="110" width="472" height="222" fill="#203653" rx="5"/>
+<text x="58" y="150" font-size="24" fill="#64e2ca">One read</text>
+<text x="58" y="183" font-size="18" fill="white">Memory holds one block</text>
+<rect x="60" y="209" width="80" height="96" fill="#14273f" rx="5"/>
+<rect x="73" y="223" width="54" height="68" fill="#8bbcff" rx="5"/>
+<text x="92" y="266" font-size="24" fill="#101e32">A</text>
+<path d="M149 257h148m-9 -6 9 6 -9 6" stroke="#64e2ca" stroke-width="3" fill="none"/>
+<text x="318" y="249" font-size="21" fill="#64e2ca">1 × block size</text>
+<text x="318" y="278" font-size="17" fill="#c6d6e8">Bytes read</text>
+<rect x="532" y="110" width="472" height="222" fill="#203653" rx="5"/>
+<text x="554" y="150" font-size="24" fill="#ffcd85">Repeated reads</text>
+<text x="554" y="183" font-size="18" fill="white">Memory holds one block</text>
+<rect x="556" y="209" width="80" height="96" fill="#14273f" rx="5"/>
+<rect x="569" y="223" width="54" height="68" fill="#8bbcff" rx="5"/>
+<text x="588" y="266" font-size="24" fill="#101e32">A</text>
+<path d="M645 224h148m-9 -6 9 6 -9 6" stroke="#ffcd85" stroke-width="3" fill="none"/>
+<path d="M645 246h148m-9 -6 9 6 -9 6" stroke="#ffcd85" stroke-width="3" fill="none"/>
+<path d="M645 268h148m-9 -6 9 6 -9 6" stroke="#ffcd85" stroke-width="3" fill="none"/>
+<path d="M645 290h148m-9 -6 9 6 -9 6" stroke="#ffcd85" stroke-width="3" fill="none"/>
+<text x="814" y="249" font-size="21" fill="#ffcd85">4 × block size</text>
+<text x="814" y="278" font-size="17" fill="#c6d6e8">Bytes read</text>
+</g></svg>

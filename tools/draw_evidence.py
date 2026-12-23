@@ -211,7 +211,62 @@ def deadline_comparison():
     return finish(parts)
 
 
+def memory_figures():
+    parts, label, box = canvas(
+        "MEMORY INTELLIGENCE   /   CONCEPTUAL ARCHITECTURE",
+        "Where can a second trip be avoided?",
+        "The path varies by device. A local hit can avoid an external read. Only a meter can tell us what happened to energy.",
+    )
+    box(300, 111, 704, 224, "#182c45")
+    label(322, 139, "ACCELERATOR", 15, blue)
+    for x, w, header, detail, color in [
+        (36, 184, "Host or peer", "Source data", muted),
+        (322, 192, "Device memory", "HBM or GDDR", blue),
+        (586, 184, "On-chip storage", "Cache or SRAM", mint),
+        (842, 140, "Compute", "Operations", mint),
+    ]:
+        box(x, 170, w, 92, "#203653")
+        box(x, 170, w, 4, color)
+        label(x + 12, 207, header, 19, "white")
+        label(x + 12, 239, detail, 16, color)
+    for x, end in [(220, 322), (514, 586), (770, 842)]:
+        parts.append(
+            f'<path d="M{x} 216H{end - 6}m-9 -7 9 7 -9 7" stroke="{blue}" stroke-width="3" fill="none"/>'
+        )
+    label(246, 201, "Link", 15)
+    parts.append(
+        f'<path d="M912 262V307H678V270l-7 9m7 -9 7 9" stroke="{mint}" stroke-width="3" fill="none"/>'
+    )
+    label(734, 296, "Local reuse", 17, mint)
+    yield "memory-path", finish(parts)
+
+    parts, label, box = canvas(
+        "EP42   /   ILLUSTRATIVE EXAMPLE",
+        "Same memory footprint, different traffic",
+        "Each arrow represents one full read across the same interface in an equal time window. No energy is inferred.",
+    )
+    for i, (title, count, color) in enumerate([
+        ("One read", 1, mint), ("Repeated reads", 4, amber)
+    ]):
+        x = 36 + 496 * i
+        box(x, 110, 472, 222, "#203653")
+        label(x + 22, 150, title, 24, color)
+        label(x + 22, 183, "Memory holds one block", 18, "white")
+        box(x + 24, 209, 80, 96, "#14273f")
+        box(x + 37, 223, 54, 68, blue)
+        label(x + 56, 266, "A", 24, ink)
+        for j in range(count):
+            y = 257 + 22 * j - 11 * (count - 1)
+            parts.append(
+                f'<path d="M{x + 113} {y}h148m-9 -6 9 6 -9 6" stroke="{color}" stroke-width="3" fill="none"/>'
+            )
+        label(x + 282, 249, f"{count} × block size", 21, color)
+        label(x + 282, 278, "Bytes read", 17)
+    yield "memory-traffic", finish(parts)
+
+
 def figures():
+    yield from memory_figures()
     yield "figures/deadline-comparison", deadline_comparison()
     yield "figures/latency-mix", latency_mix()
     yield "paired-answers", paired_answers()

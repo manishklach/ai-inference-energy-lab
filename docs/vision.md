@@ -93,6 +93,16 @@ Only after replication should these findings influence a serving policy. A propo
 
 See the [first five studies](research-roadmap.md#silicon-intelligence) and the [operator report](product-roadmap.md#silicon-intelligence).
 
+## Memory Intelligence
+
+**How much data must move for one correct answer to arrive on time?** Imagine two people sharing an inference server. Keeping the first person's conversation in memory can speed up their next reply. If that leaves too little space for the second person, a faster reply can come at the cost of a missed deadline.
+
+![Conceptual path from host memory through accelerator memory to local storage and compute. Local reuse can avoid another trip to device memory.](memory-path.svg)
+
+We want to trace that trade-off from the hardware to both people waiting for answers. During prompt processing, how much work can we reuse? During generation, how often must the accelerator fetch the same data again? We will judge changes across the full set of requests, including anyone left waiting.
+
+[Try the synthetic cache example](../README.md#memory-intelligence) · [Explore the architecture](playbook/accelerators.md#follow-one-tensor-through-the-hierarchy) · [See the proposed GPU and TPU study](research-roadmap.md#ep42-memory-intelligence)
+
 ## What counts as useful work
 
 Define the unit before running the test. A bounded model task may use one correct answer delivered within both deadlines. An agent workflow may require a verified final state across several model calls, tools and retries. Publish the task, grading rule, quality floor, service limits and offered work alongside the score.

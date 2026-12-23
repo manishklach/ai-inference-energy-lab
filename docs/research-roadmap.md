@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Current work** · [EP39 answer quality](#ep39-who-received-the-payment) and [EP40 energy accounting](#ep40-accounting-for-energy) have follow-up results. [EP41](#ep41-source-identity) is a proposed offline test.
+**Current work** · [EP39 answer quality](#ep39-who-received-the-payment) and [EP40 energy accounting](#ep40-accounting-for-energy) have follow-up results. [EP41](#ep41-source-identity) is a proposed offline test. [EP42](#ep42-memory-intelligence) asks how data movement affects an answer.
 
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
@@ -97,6 +97,31 @@ The [fallback study](research-progress.md#when-does-fallback-help) raises two fo
 - **Why might the remaining requests slow down?** Replay the same requests at the same model arrival times, then vary only the spacing. Reverse the order of the runs and check starting temperature and idle power. Report latency for the shared requests alongside the whole workload.
 
 A recommendation to keep a simple program is a useful result. [Read the EnergyPilot vision](vision.md#when-does-a-request-need-an-accelerator).
+
+### EP42 Memory Intelligence
+
+**Proposed after EP41 · GPU and TPU research.** Can we reduce the data moved per correct, timely answer without making other requests wait longer?
+
+![Illustration. Two workloads each hold one block in memory. One reads it once across the observed interface and the other reads it four times.](memory-traffic.svg)
+
+A memory snapshot can look identical in both cases. To distinguish them, we need to know which interface the data crossed and over what interval.
+
+| Question | Evidence needed |
+|---|---|
+| How much space did the workload occupy? | Bytes in use at a given time and peak occupancy over the run. |
+| How much data moved? | Bytes read and written across one named interface. |
+| How fast did it move? | Those bytes divided by elapsed seconds in the same window. |
+| Did it save energy? | Comparable energy readings with the same coverage, arrivals, quality checks and deadlines. A board meter covers more than memory. |
+
+#### TPU measurement
+
+**Exploratory · No TPU result reported here.** The first question is what a researcher can actually observe. Google's [TPU monitoring library](https://docs.cloud.google.com/tpu/docs/tpu-monitoring-library) describes high-bandwidth memory (HBM) usage and compute activity. The available metrics depend on the runtime. We will check their units and update intervals before interpreting short events.
+
+If a runtime exposes only memory occupancy and timing, we can study how much fits and how long requests take. Traffic and energy remain unknown. Even with a device energy reading, attributing joules to memory alone requires separate evidence.
+
+**What would count as progress?** Compare prompt processing and token generation separately, then check the whole service. Count traffic from failed and late requests too. Divide total bytes at the chosen interface by the number of correct, on-time answers. If none qualify, the ratio is undefined. Report energy separately wherever a meter supports it.
+
+[Memory measurement boundaries](publications/memory-boundaries.md) · [Accelerator architecture](playbook/accelerators.md#follow-one-tensor-through-the-hierarchy) · [Vision](vision.md#memory-intelligence)
 
 ### EP41 Source identity
 
