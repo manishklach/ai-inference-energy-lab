@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Where can a second trip be avoided?</title><desc>The path varies by device. A local hit can avoid an external read. Only a meter can tell us what happened to energy.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">MEMORY INTELLIGENCE   /   CONCEPTUAL ARCHITECTURE</text>
+<text x="36" y="82" font-size="29" fill="white">Where can a second trip be avoided?</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">The path varies by device. A local hit can avoid an external read. Only a meter can tell us what happened to energy.</text>
+<rect x="300" y="111" width="704" height="224" fill="#182c45" rx="5"/>
+<text x="322" y="139" font-size="15" fill="#8bbcff">ACCELERATOR</text>
+<rect x="36" y="170" width="184" height="92" fill="#203653" rx="5"/>
+<rect x="36" y="170" width="184" height="4" fill="#c6d6e8" rx="5"/>
+<text x="48" y="207" font-size="19" fill="white">Host or peer</text>
+<text x="48" y="239" font-size="16" fill="#c6d6e8">Source data</text>
+<rect x="322" y="170" width="192" height="92" fill="#203653" rx="5"/>
+<rect x="322" y="170" width="192" height="4" fill="#8bbcff" rx="5"/>
+<text x="334" y="207" font-size="19" fill="white">Device memory</text>
+<text x="334" y="239" font-size="16" fill="#8bbcff">HBM or GDDR</text>
+<rect x="586" y="170" width="184" height="92" fill="#203653" rx="5"/>
+<rect x="586" y="170" width="184" height="4" fill="#64e2ca" rx="5"/>
+<text x="598" y="207" font-size="19" fill="white">On-chip storage</text>
+<text x="598" y="239" font-size="16" fill="#64e2ca">Cache or SRAM</text>
+<rect x="842" y="170" width="140" height="92" fill="#203653" rx="5"/>
+<rect x="842" y="170" width="140" height="4" fill="#64e2ca" rx="5"/>
+<text x="854" y="207" font-size="19" fill="white">Compute</text>
+<text x="854" y="239" font-size="16" fill="#64e2ca">Operations</text>
+<path d="M220 216H316m-9 -7 9 7 -9 7" stroke="#8bbcff" stroke-width="3" fill="none"/>
+<path d="M514 216H580m-9 -7 9 7 -9 7" stroke="#8bbcff" stroke-width="3" fill="none"/>
+<path d="M770 216H836m-9 -7 9 7 -9 7" stroke="#8bbcff" stroke-width="3" fill="none"/>
+<text x="246" y="201" font-size="15" fill="#c6d6e8">Link</text>
+<path d="M912 262V307H678V270l-7 9m7 -9 7 9" stroke="#64e2ca" stroke-width="3" fill="none"/>
+<text x="734" y="296" font-size="17" fill="#64e2ca">Local reuse</text>
+</g></svg>

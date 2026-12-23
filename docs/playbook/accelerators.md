@@ -22,17 +22,9 @@ Use consistent operation counts and precision. The [Roofline model](evidence.md#
 
 ### Follow one tensor through the hierarchy
 
-~~~text
-Host DRAM or peer memory
-   ↕ PCIe or device fabric
-GDDR or HBM
-   ↕
-L2 cache
-   ↕
-Local caches or shared SRAM
-   ↕
-Registers and compute units
-~~~
+![Host or peer memory connects to device memory over a link. Reusing data in on-chip storage can avoid repeated external transfers.](../memory-path.svg)
+
+[Memory Intelligence vision](../vision.md#memory-intelligence) · [What a TPU can reveal](../research-roadmap.md#tpu-measurement)
 
 Conceptual data path. Actual cache routing and SRAM organization depend on the device. Registers keep short-lived values close to execution, but pressure can cause spills. Shared memory can stage reused tiles, but a large tile can limit resident workgroups. L1 and L2 reuse depends on locality and competing work. External capacity sets which model and KV sets fit. Sustained bandwidth sets a separate constraint once working sets stream.
 

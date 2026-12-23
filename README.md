@@ -143,6 +143,7 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 | Research question | Direction |
 |---|---|
 | Does the answer follow the evidence when rows move? | [EP41 · Source identity](docs/research-roadmap.md#ep41-source-identity) |
+| Can we move less data and still answer on time? | [EP42 · Memory Intelligence and TPU measurement](docs/research-roadmap.md#ep42-memory-intelligence) |
 | How can a service keep the answers it already gets right? | [EP39 · Who received the payment?](docs/research-roadmap.md#ep39-who-received-the-payment) |
 | Why did energy per useful answer fall? | [EP40 · Accounting for energy](docs/research-roadmap.md#ep40-accounting-for-energy) |
 | When does a model add value beyond a simpler program? | [EP36 · Finding and interpreting evidence](docs/research-roadmap.md#ep36-finding-and-interpreting-evidence) |
