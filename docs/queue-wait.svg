@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>The same work can start sooner</title><desc>Both runs take 40 ms to process the request. Only the time spent waiting changes.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">SYNTHETIC    /    ONE MATCHED REQUEST    /    MILLISECONDS</text>
+<text x="36" y="82" font-size="29" fill="white">The same work can start sooner</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Both runs take 40 ms to process the request. Only the time spent waiting changes.</text>
+<rect x="220" y="130" width="1" height="175" fill="#49617e" rx="5"/>
+<text x="214" y="119" font-size="16" fill="#c6d6e8">0</text>
+<rect x="360" y="130" width="1" height="175" fill="#49617e" rx="5"/>
+<text x="354" y="119" font-size="16" fill="#c6d6e8">20</text>
+<rect x="500" y="130" width="1" height="175" fill="#49617e" rx="5"/>
+<text x="494" y="119" font-size="16" fill="#c6d6e8">40</text>
+<rect x="640" y="130" width="1" height="175" fill="#49617e" rx="5"/>
+<text x="634" y="119" font-size="16" fill="#c6d6e8">60</text>
+<rect x="780" y="130" width="1" height="175" fill="#49617e" rx="5"/>
+<text x="774" y="119" font-size="16" fill="#c6d6e8">80</text>
+<rect x="920" y="130" width="1" height="175" fill="#49617e" rx="5"/>
+<text x="914" y="119" font-size="16" fill="#c6d6e8">100</text>
+<text x="36" y="181" font-size="18" fill="white">Reply at 100 ms</text>
+<rect x="220" y="149" width="420" height="50" fill="#ffcd85" rx="5"/>
+<rect x="640" y="149" width="280" height="50" fill="#64e2ca" rx="5"/>
+<text x="232" y="181" font-size="16" fill="#101e32">60 ms</text>
+<text x="656" y="181" font-size="16" fill="#101e32">40 ms</text>
+<text x="36" y="275" font-size="18" fill="white">Reply at 50 ms</text>
+<rect x="220" y="243" width="70" height="50" fill="#ffcd85" rx="5"/>
+<rect x="290" y="243" width="280" height="50" fill="#64e2ca" rx="5"/>
+<text x="232" y="275" font-size="16" fill="#101e32">10 ms</text>
+<text x="306" y="275" font-size="16" fill="#101e32">40 ms</text>
+<rect x="220" y="321" width="16" height="16" fill="#ffcd85" rx="5"/>
+<text x="245" y="335" font-size="16" fill="#c6d6e8">Queue wait</text>
+<rect x="415" y="321" width="16" height="16" fill="#64e2ca" rx="5"/>
+<text x="440" y="335" font-size="16" fill="#c6d6e8">Service time</text>
+</g></svg>

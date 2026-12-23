@@ -16,6 +16,24 @@
 
 Timing and idle power varied across runs. The hosts, drivers and thermal conditions also differed, so we cannot attribute those differences to the provider or rank the platforms. The physical traces remain private. The [public replay](../verification/README.md#request-inspector) runs locally without a cloud account.
 
+### Who waits less?
+
+**B300 and H200 · 23 December 2026 · Summary only.** In short bursts of synthetic requests, a service that sent every request to the model built up a queue. When simpler processing handled some requests, the ones that still went to the model spent less time waiting on both GPUs.
+
+We matched requests that used the model in both runs. This matters because adding fast replies to an average can make the whole service look faster even if the people waiting for model answers see no improvement.
+
+![Invented timing example. The same request waits 60 ms in one run and 10 ms in another. It takes 40 ms to process in both.](queue-wait.svg)
+
+**Reading the example.** In the illustration, a reply arrives 50 ms sooner because processing starts 50 ms earlier. The calculation is arrival-to-reply time = queue wait + service time. The numbers are invented. [Regenerate the figure](../tools/draw_evidence.py) with `python -I tools/draw_evidence.py`.
+
+The physical comparison used one board per GPU type and a service that handled one model request at a time. All requests met the deadline in these bursts. The experiments leave open how much sustained traffic the service can handle, whether it would prevent missed deadlines, and how much energy the whole system uses.
+
+### When a shorter queue hides a mistake
+
+**B300 and H200 · 23 December 2026 · Summary only.** On the B300, asking the model to take over unresolved requests helped on a familiar test set. On unfamiliar examples it introduced wrong answers without recovering any correct ones. In a separate H200 test, the model sometimes found the relevant statement but interpreted an increase as a decrease. A simpler program returned more correct answers than the version that also required model agreement.
+
+These results come from small, authored workloads. Repeated runs reuse the same examples. Differences in answer quality, incomplete host energy measurements and inconsistent agreement between power readings preclude a savings claim. [EP36](research-roadmap.md#ep36-finding-and-interpreting-evidence) will test whether model assistance helps on unfamiliar language while preserving correct answers.
+
 ### When does fallback help?
 
 **H200 follow-up · Summary only.** Suppose a service can answer some requests using explicit rules. For everything else, should it return no answer or ask a model? On a fresh set of synthetic requests, asking the model recovered some correct answers. It also produced wrong numbers more often than it recovered correct ones. Every request met its deadline. The policies differed in quality and power measurements after replies did not consistently agree, so energy savings remain unverified.
@@ -260,6 +278,8 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `traffic` · RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `draft` · MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `throughput` · MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `queue_wait` · B300 and H200 · Shared model requests waited less in short bursts. | [Matched requests](#who-waits-less) | Serial service on synthetic workloads. No capacity or hardware ranking. Timing illustration is synthetic. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `fallback_limits` · B300 and H200 · Model assistance introduced errors on unfamiliar inputs or suppressed correct answers. | [Limits of model assistance](#when-a-shorter-queue-hides-a-mistake) | Separate authored challenges. No general accuracy or savings estimate. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `matched_answers` · H200 · Some rule-based answers improved while a shared error remained. | [Matched answers](#which-answers-changed) | Small synthetic workload on physical hardware. Judgment cases excluded from this observation. No equal-quality energy result. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `ep25` · H200 · Fewer calls and more correct, timely answers on familiar tasks. | [EP25 field note](#ep25-fewer-model-calls) | Separate service windows. Incomplete meter coverage and no host energy. No verified savings. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `latency_mix` · H200 · A lower median obscured variation in the remaining model calls. | [Latency field note](#when-the-median-hides-slow-requests) | Small repeated workload, incomplete follow-up, no energy ranking. The chart is synthetic. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
