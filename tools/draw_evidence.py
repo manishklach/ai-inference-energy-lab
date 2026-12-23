@@ -183,7 +183,36 @@ def latency_mix():
     return finish(parts)
 
 
+def deadline_comparison():
+    """Illustrate the 500 ms fixture in tools/useful_work_demo.py."""
+    rows = (("A", 120, 12), ("B", 96, 9))
+    parts, label, box = canvas(
+        "ENERGYEVAL     /     SYNTHETIC EXAMPLE     ·     500 ms DEADLINE",
+        "Which service uses less energy per timely answer?",
+        "Every answer is correct. A delivers all 12 on time. B spends less energy but misses three deadlines.",
+    )
+    for x, title in ((36, "Service"), (186, "Energy"), (356, "12 replies in arrival order"), (789, "J per timely answer")):
+        label(x, 136, title, 19)
+    for i, (name, joules, count) in enumerate(rows):
+        y = 159 + 82 * i
+        box(30, y, 980, 68, "#1b304a")
+        label(64, y + 44, name, 29, "white")
+        label(186, y + 44, f"{joules} J", 26, "white")
+        for j in range(12):
+            x = 356 + j * 31
+            if j < count:
+                box(x, y + 15, 23, 38, mint)
+            else:
+                box(x, y + 15, 23, 38, amber)
+                parts.append(f'<path d="M{x+4} {y+47} l15 -26" stroke="{ink}" stroke-width="3"/>')
+        label(834, y + 45, f"{joules / count:.2f}", 31, mint if i == 0 else "white")
+    label(356, 338, "Solid = on time", 17, mint)
+    label(535, 338, "Slashed = late", 17, amber)
+    return finish(parts)
+
+
 def figures():
+    yield "figures/deadline-comparison", deadline_comparison()
     yield "figures/latency-mix", latency_mix()
     yield "paired-answers", paired_answers()
     yield "ep19-prefix-cache", prefix_cache()
