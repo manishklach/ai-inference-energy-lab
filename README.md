@@ -67,7 +67,9 @@ For example, a payment amount can appear in a ledger and still belong to the wro
 
 ```mermaid
 flowchart TD
-    A[Ledger question] --> B{Valid response with a number?}
+    A[Ledger question] --> V{Valid reply received?}
+    V -->|No| X[Failed request]
+    V -->|Yes| B{Contains a number?}
     B -->|Yes| C{Correct amount for this department?}
     B -->|No| D{Was abstention correct?}
     C -->|Yes| E{Within deadline?}
@@ -81,8 +83,10 @@ flowchart TD
     classDef missed fill:#fef3c7,stroke:#b45309,color:#78350f
     class H good
     class F error
-    class G,I missed
+    class G,I,X missed
 ```
+
+**CPU follow-up.** The service improved its score by declining more questions that lacked a definite answer. It returned the same number of correct amounts. [See how reversing two rows exposed a remaining error](docs/research-progress.md#did-the-service-find-more-correct-amounts).
 
 **Energy and scope · 23 December 2026 · Summary only.** On both boards, we measured fewer GPU joules per timely correct response during service. [See what repeated and why the ratio changed](docs/research-progress.md#which-results-repeated). This comparison excludes host CPU energy and post-service recovery. Whole-system savings and performance on unfamiliar workloads remain open questions. The physical traces are private.
 
@@ -138,6 +142,7 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 
 | Research question | Direction |
 |---|---|
+| Does the answer follow the evidence when rows move? | [EP41 · Source identity](docs/research-roadmap.md#ep41-source-identity) |
 | How can a service keep the answers it already gets right? | [EP39 · Who received the payment?](docs/research-roadmap.md#ep39-who-received-the-payment) |
 | Why did energy per useful answer fall? | [EP40 · Accounting for energy](docs/research-roadmap.md#ep40-accounting-for-energy) |
 | When does a model add value beyond a simpler program? | [EP36 · Finding and interpreting evidence](docs/research-roadmap.md#ep36-finding-and-interpreting-evidence) |

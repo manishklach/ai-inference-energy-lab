@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>How much did the tutor receive?</title><desc>The correct answer stays 45. Choosing the first row changes the answer from 45 to 80.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">SYNTHETIC    /    SOURCE IDENTITY    /    SAME QUESTION</text>
+<text x="36" y="82" font-size="29" fill="white">How much did the tutor receive?</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">The correct answer stays 45. Choosing the first row changes the answer from 45 to 80.</text>
+<text x="36" y="130" font-size="19" fill="white">Original order</text>
+<rect x="36" y="148" width="465" height="70" fill="#64e2ca" rx="5"/>
+<text x="54" y="191" font-size="16" fill="#101e32">Row 1</text>
+<text x="154" y="191" font-size="21" fill="#101e32">Tutor</text>
+<text x="438" y="191" font-size="24" fill="#101e32">45</text>
+<rect x="36" y="231" width="465" height="70" fill="#203653" rx="5"/>
+<text x="54" y="274" font-size="16" fill="#c6d6e8">Row 2</text>
+<text x="154" y="274" font-size="21" fill="#c6d6e8">Printer</text>
+<text x="438" y="274" font-size="24" fill="#c6d6e8">80</text>
+<text x="538" y="130" font-size="19" fill="white">Reversed order</text>
+<rect x="538" y="148" width="465" height="70" fill="#203653" rx="5"/>
+<text x="556" y="191" font-size="16" fill="#c6d6e8">Row 1</text>
+<text x="656" y="191" font-size="21" fill="#c6d6e8">Printer</text>
+<text x="940" y="191" font-size="24" fill="#c6d6e8">80</text>
+<rect x="538" y="231" width="465" height="70" fill="#64e2ca" rx="5"/>
+<text x="556" y="274" font-size="16" fill="#101e32">Row 2</text>
+<text x="656" y="274" font-size="21" fill="#101e32">Tutor</text>
+<text x="940" y="274" font-size="24" fill="#101e32">45</text>
+</g></svg>

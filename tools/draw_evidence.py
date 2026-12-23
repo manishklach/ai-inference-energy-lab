@@ -262,6 +262,23 @@ def figures():
         box(x, 321, 16, 16, color)
         label(x + 25, 335, text, 16)
     yield "queue-wait", finish(p)
+    p, label, box = canvas(
+        "SYNTHETIC    /    SOURCE IDENTITY    /    SAME QUESTION",
+        "How much did the tutor receive?",
+        "The correct answer stays 45. Choosing the first row changes the answer from 45 to 80.",
+    )
+    rows = [("Tutor", 45), ("Printer", 80)]
+    for x, heading, entries in [(36, "Original order", rows), (538, "Reversed order", rows[::-1])]:
+        label(x, 130, heading, 19, "white")
+        for i, (recipient, amount) in enumerate(entries):
+            y = 148 + 83 * i
+            target = recipient == "Tutor"
+            color = ink if target else muted
+            box(x, y, 465, 70, mint if target else "#203653")
+            label(x + 18, y + 43, f"Row {i + 1}", 16, color)
+            label(x + 118, y + 43, recipient, 21, color)
+            label(x + 402, y + 43, amount, 24, color)
+    yield "row-order", finish(p)
     yield from operator_figures()
     parts, label, box = canvas(
         "METER CHECK    /    SYNTHETIC",

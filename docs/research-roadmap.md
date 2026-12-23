@@ -1,6 +1,8 @@
 # Research roadmap
 
-Next evidence gate is one consented board window, followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
+**Current work** · [EP39 answer quality](#ep39-who-received-the-payment) and [EP40 energy accounting](#ep40-accounting-for-energy) have follow-up results. [EP41](#ep41-source-identity) is a proposed offline test.
+
+Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
 Challenge the service result with equal arrivals, independent board metering, memory transaction counters and an AMD port that preserves its distinct measurement boundary. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).
 
@@ -96,15 +98,27 @@ The [fallback study](research-progress.md#when-does-fallback-help) raises two fo
 
 A recommendation to keep a simple program is a useful result. [Read the EnergyPilot vision](vision.md#when-does-a-request-need-an-accelerator).
 
+### EP41 Source identity
+
+**Proposed · CPU only.** Can a service identify the right recipient when the order of the rows changes? In the [CPU follow-up](research-progress.md#did-the-service-find-more-correct-amounts), a higher score hid a persistent weakness in selecting the right amount.
+
+| Challenge | What a reliable answer should do |
+|---|---|
+| Same question, rows reversed | Follow the same recipient in either position. |
+| Different recipients, equal amounts | Identify the right source even when the number alone would pass. |
+| Missing or contradictory evidence | Decline explicitly and keep failures and timeouts separate. |
+
+We plan to test unfamiliar examples and report newly correct answers alongside previously correct answers lost. Speed and energy comparisons depend on showing that answer quality holds up.
+
 ### EP39 Who received the payment?
 
-**Initial CPU study complete · Further validation planned.** The [A100 and H100 study](research-progress.md#which-results-repeated) reproduced some of the same mistakes on both devices. Consider two invented requests. One asks about paying a trainer to teach staff. The other asks about paying staff to attend training. The words overlap, but the recipient changes.
+**Initial CPU study and internal follow-up complete.** The [A100 and H100 study](research-progress.md#which-results-repeated) reproduced some of the same mistakes on both devices. Consider two invented requests. One asks about paying a trainer to teach staff. The other asks about paying staff to attend training. The words overlap, but the recipient changes.
 
-Our first CPU study improved overall correctness on authored examples. A fresh run still missed a previously correct answer when a request timed out. The next test will use independently written examples and track each answer that changes. We will report wrong numbers, justified refusals, missed answers and timeouts separately. Deployment remains on hold.
+Our first CPU study improved overall correctness on authored examples. A fresh run still missed a previously correct answer when a request timed out. The [follow-up evaluation](research-progress.md#did-the-service-find-more-correct-amounts) tracked which answers changed and separated justified refusals from correct amounts. Deployment remains on hold.
 
 ### EP40 Accounting for energy
 
-**Planned · CPU analysis of existing measurements.** How much did energy use change, and how much did the service improve at answering on time?
+**Completed · Offline analysis of existing GPU measurements.** How much did energy use change, and how much did the service improve at answering on time?
 
 ```mermaid
 flowchart TD
@@ -121,15 +135,15 @@ flowchart TD
     class D,F useful
 ```
 
-We will replay existing traces at different loads, check meter coverage and compare service with idle and recovery periods. We will measure CPU overhead separately. Local CPU measurements cannot establish the total energy used by a different host. If no reply qualifies, the ratio is undefined.
+The [replay at different loads](research-progress.md#what-changed-the-energy-ratio) separates service energy, answer quality and deadline effects. We measured CPU timing overhead separately. Local CPU measurements cannot establish the total energy used by a different host. If no reply qualifies, the ratio is undefined.
 
 ### EP36 Finding and interpreting evidence
 
-**Planned study · H200 first, then B300 replication.** Can a model help a program answer unfamiliar questions without turning a justified refusal into a wrong answer? The [latest burst tests](research-progress.md#who-waits-less) show why we also need to track who benefits when a queue shrinks.
+**Completed study · H200 and B300.** Can a model help a program answer unfamiliar questions without turning a justified refusal into a wrong answer? The [latest burst tests](research-progress.md#who-waits-less) show why we also need to track who benefits when a queue shrinks.
 
 Consider an invented example. A report says a train arrived seven minutes earlier than expected. A system can find “seven minutes” and still report a delay. We want to distinguish finding the right passage, interpreting the direction of the change and calculating the answer.
 
-| Question | What we will compare |
+| Question | How to evaluate it |
 |---|---|
 | Does the model help? | Give the strongest simple program and the model-assisted service the same unfamiliar records. Count newly correct answers, lost correct answers and new errors separately. |
 | Can the service recognize uncertainty? | Include missing facts, corrections and contradictory statements. Score justified refusals separately from missed answers. |
