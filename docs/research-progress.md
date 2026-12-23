@@ -13,6 +13,20 @@
 **Synthetic reasoning replay.** [One better answer](evaluation-methodology.md#the-cost-of-one-better-answer) derives two deadline boundaries and checks 61 arrival patterns against closed-form queue delays. Run `python -m unittest discover -s tests -p test_neighbors.py` for four checks. This adds zero hardware observations. Physical effects and cross-device rankings remain open.
 
 
+### EP25 Fewer model calls
+
+**H200 field note · Summary only.** Can a service make fewer model calls, return more correct answers and use less energy? The [previous comparison](#when-the-median-hides-slow-requests) could answer only the first two questions. In EP25 we measured each service separately on the same requests.
+
+| Question | What we observed | What remains open |
+|---|---|---|
+| Did users get better answers? | The service making fewer model calls returned more correct answers on time. | The inputs were new examples of familiar tasks. Performance on unfamiliar tasks remains unknown. |
+| Was it faster? | Median latency fell, but the 95th percentile rose slightly. Both services met the deadline on every request. | Would the slowest requests still meet their deadlines under heavier traffic? |
+| Did it save energy? | The GPU energy counter read lower for that service in both comparisons. | A gap in the power trace and disagreement between readings after replies prevented verification. Host energy was outside the measurement. |
+
+**Why the distinction matters.** Joules per correct, timely answer can fall simply because more answers qualify. An operator also needs to know whether the whole system consumed less energy to serve the same workload. That question remains open.
+
+The underlying traces are private. This summary supports no estimate of cost savings or recommendation to deploy. [See what EP26 will test](research-roadmap.md#ep26-evaluation-intelligence).
+
 ### When the median hides slow requests
 
 **22 December 2026 · H200 field note · Summary only.** On a small set of structured tasks, a service that handled some requests without calling the model returned more correct answers on time and made fewer model calls. Its median latency fell sharply. The slowest replies still took about as long.
@@ -168,6 +182,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `traffic` · RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `draft` · MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `throughput` · MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `ep25` · H200 · Fewer calls and more correct, timely answers on familiar tasks. | [EP25 field note](#ep25-fewer-model-calls) | Separate service windows. Incomplete meter coverage and no host energy. No verified savings. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `latency_mix` · H200 · A lower median obscured variation in the remaining model calls. | [Latency field note](#when-the-median-hides-slow-requests) | Small repeated workload, incomplete follow-up, no energy ranking. The chart is synthetic. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `readiness` · H200 · Valid format did not guarantee correct answers. | [Service readiness and recovery](#h200-service-readiness-and-recovery) | One serving trial and a separate startup failure. No matched recovery result or savings estimate. | Summary only | 22 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `phase` · H200 · full prompt above one fixed-depth step, variable host preparation time, incomplete earlier comparison | [Phase](#phase-boundaries), [host](#memory-placement) and [coverage](#an-incomplete-comparison) summaries. No public raw replay. | Different operations and studies. No complete-answer or host-energy comparison. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |

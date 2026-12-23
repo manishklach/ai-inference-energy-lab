@@ -54,7 +54,29 @@ Three questions guide the next stage of research. Each has a different implicati
 | Does reusing prior work preserve the answer? | Compare the same requests in both runs. Check the meaning of each answer even when its format is valid. |
 | How much energy does the system use after its last reply? | Keep the observation window the same for both services. Some work may continue after the client receives an answer. |
 
-**Next comparison.** The [H200 field note](research-progress.md#when-the-median-hides-slow-requests) shows why we need to follow the requests that still use the model. Compare their deadlines and latency separately from the overall median. Measure each service in its own equal-duration window and account for work moved to the host before estimating savings.
+### EP26 Evaluation Intelligence
+
+**Research roadmap · Open questions.** [EP25](research-progress.md#ep25-fewer-model-calls) tested new examples of familiar tasks. EP26 asks whether an optimization still helps when the task changes, the input is messy or a mistake has greater consequences.
+
+```mermaid
+flowchart TD
+    A["Compare the same requests"] --> B{"Correct and on time?"}
+    B -->|No| C["Review errors and missed deadlines"]
+    B -->|Yes| D{"Is energy coverage complete?"}
+    D -->|No| E["Report service results only"]
+    D -->|Yes| F["Check repeatability and uncertainty"]
+    F --> G["Assess energy and cost separately"]
+```
+
+| Research priority | What would make the result useful? |
+|---|---|
+| Test unfamiliar inputs | Compare clean and messy versions of the same task. Record when a previously correct answer becomes wrong. |
+| Check the cost of mistakes | Distinguish a wrong answer from a justified request for review. Use stricter criteria when an error has serious consequences. |
+| Check service reliability | Report missed deadlines and the slowest replies separately for requests that still need a model. |
+| Check the measurement | Test whether monitoring changes performance. Account for energy used by the host as well as the accelerator. |
+| Test economic value | Establish whether the service can handle more useful work on the same hardware or reduce actual operating costs. |
+
+A useful result can also identify where an optimization fails. Those cases belong in future evaluations so that a better average cannot hide a new failure.
 
 ### Power management and recovery
 
