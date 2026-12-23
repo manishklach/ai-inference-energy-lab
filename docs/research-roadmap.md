@@ -96,6 +96,33 @@ The [fallback study](research-progress.md#when-does-fallback-help) raises two fo
 
 A recommendation to keep a simple program is a useful result. [Read the EnergyPilot vision](vision.md#when-does-a-request-need-an-accelerator).
 
+### EP39 Who received the payment?
+
+**Initial CPU study complete · Further validation planned.** The [A100 and H100 study](research-progress.md#which-results-repeated) reproduced some of the same mistakes on both devices. Consider two invented requests. One asks about paying a trainer to teach staff. The other asks about paying staff to attend training. The words overlap, but the recipient changes.
+
+Our first CPU study improved overall correctness on authored examples. A fresh run still missed a previously correct answer when a request timed out. The next test will use independently written examples and track each answer that changes. We will report wrong numbers, justified refusals, missed answers and timeouts separately. Deployment remains on hold.
+
+### EP40 Accounting for energy
+
+**Planned · CPU analysis of existing measurements.** How much did energy use change, and how much did the service improve at answering on time?
+
+```mermaid
+flowchart TD
+    A[Matched service windows] --> B[GPU board joules]
+    A --> C[All requests]
+    C --> D[Correct and on time]
+    C --> E[Late, wrong or missing]
+    B --> F[Joules per timely correct reply]
+    D --> F
+    E --> G[Report separately]
+    classDef energy fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef useful fill:#dcfce7,stroke:#15803d,color:#14532d
+    class B energy
+    class D,F useful
+```
+
+We will replay existing traces at different loads, check meter coverage and compare service with idle and recovery periods. We will measure CPU overhead separately. Local CPU measurements cannot establish the total energy used by a different host. If no reply qualifies, the ratio is undefined.
+
 ### EP36 Finding and interpreting evidence
 
 **Planned study · H200 first, then B300 replication.** Can a model help a program answer unfamiliar questions without turning a justified refusal into a wrong answer? The [latest burst tests](research-progress.md#who-waits-less) show why we also need to track who benefits when a queue shrinks.
