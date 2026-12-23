@@ -240,6 +240,28 @@ def figures():
         ],
         "Proposed advisor  /  Count correct, on-time answers. Leave energy unranked when meters disagree.",
     )
+    p, label, box = canvas(
+        "SYNTHETIC    /    ONE MATCHED REQUEST    /    MILLISECONDS",
+        "The same work can start sooner",
+        "Both runs take 40 ms to process the request. Only the time spent waiting changes.",
+    )
+    origin, scale, service = 220, 7, 40
+    for t in range(0, 101, 20):
+        x = origin + t * scale
+        box(x, 130, 1, 175, "#49617e")
+        label(x - 6, 119, t, 16)
+    for y, wait in [(149, 60), (243, 10)]:
+        start = origin + wait * scale
+        end = wait + service
+        label(36, y + 32, f"Reply at {end} ms", 18, "white")
+        box(origin, y, start - origin, 50, amber)
+        box(start, y, service * scale, 50, mint)
+        label(origin + 12, y + 32, f"{wait} ms", 16, ink)
+        label(start + 16, y + 32, f"{service} ms", 16, ink)
+    for x, color, text in [(220, amber, "Queue wait"), (415, mint, "Service time")]:
+        box(x, 321, 16, 16, color)
+        label(x + 25, 335, text, 16)
+    yield "queue-wait", finish(p)
     yield from operator_figures()
     parts, label, box = canvas(
         "METER CHECK    /    SYNTHETIC",

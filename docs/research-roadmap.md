@@ -96,6 +96,21 @@ The [fallback study](research-progress.md#when-does-fallback-help) raises two fo
 
 A recommendation to keep a simple program is a useful result. [Read the EnergyPilot vision](vision.md#when-does-a-request-need-an-accelerator).
 
+### EP36 Finding and interpreting evidence
+
+**Planned study · H200 first, then B300 replication.** Can a model help a program answer unfamiliar questions without turning a justified refusal into a wrong answer? The [latest burst tests](research-progress.md#who-waits-less) show why we also need to track who benefits when a queue shrinks.
+
+Consider an invented example. A report says a train arrived seven minutes earlier than expected. A system can find “seven minutes” and still report a delay. We want to distinguish finding the right passage, interpreting the direction of the change and calculating the answer.
+
+| Question | What we will compare |
+|---|---|
+| Does the model help? | Give the strongest simple program and the model-assisted service the same unfamiliar records. Count newly correct answers, lost correct answers and new errors separately. |
+| Can the service recognize uncertainty? | Include missing facts, corrections and contradictory statements. Score justified refusals separately from missed answers. |
+| Who benefits during a burst? | Match arrivals and deadlines. Check waiting and processing time separately for requests that use the model in both runs. |
+| Does the result repeat? | Repeat the same comparison on the second GPU. Use different examples to test generalization. |
+
+An improvement must preserve correct answers and avoid new wrong numbers. We will assess energy separately where service quality and measurement coverage allow a fair comparison. [How we evaluate fallback](research-progress.md#when-does-fallback-help)
+
 ### Power management and recovery
 
 A response tells us when the user received an answer. To learn when the hardware settled, we also need a comparable idle reference. Energy measured after the reply includes the cost of keeping the service available. Only a controlled comparison can tell us how much we could save.

@@ -41,7 +41,7 @@ python -I tools/useful_work_demo.py
 | Evaluate an optimization | [Efficiency playbook](docs/playbook/README.md) · [Power measurement](docs/board-power-validation.md) |
 | Understand the project | [Vision](docs/vision.md) · [Current capabilities](docs/product-capabilities.md) · [Publications](docs/publications/README.md) |
 
-**Where we test.** We have run physical H200 inference experiments on RunPod and Modal. [What replicated across environments?](docs/research-progress.md#where-we-test).
+**Where we test.** We have run H200 experiments on RunPod and Modal and B300 experiments on Modal. [What replicated across environments?](docs/research-progress.md#where-we-test)
 
 ## Findings from GPU Inference Lab
 
@@ -49,6 +49,7 @@ python -I tools/useful_work_demo.py
 
 | Study | What changed? | What to check |
 |---|---|---|
+| [B300 and H200 · Waiting in line](docs/research-progress.md#who-waits-less) | During short bursts, requests that still used the model waited less when other requests skipped it. | Compare the same requests and separate waiting time from execution time. |
 | [H200 · When does fallback help?](docs/research-progress.md#when-does-fallback-help) | Asking a model to handle unresolved requests recovered some answers and introduced errors. | Count wrong answers separately from unanswered requests. |
 | [H200 · Which answers changed?](docs/research-progress.md#which-answers-changed) | Simpler processing corrected some rule-based answers. A shared model error remained. | Compare the same requests before and after a change. |
 | [H200 · Service quality](docs/research-progress.md#ep25-fewer-model-calls) | More correct answers arrived on time with fewer model calls. Energy savings remain unverified. | Check tail latency and meter coverage. |
@@ -107,6 +108,7 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 
 | Research question | Direction |
 |---|---|
+| When does a model add value beyond a simpler program? | [EP36 · Finding and interpreting evidence](docs/research-roadmap.md#ep36-finding-and-interpreting-evidence) |
 | Does an improvement survive unfamiliar or messy inputs? | [EP26 · Evaluation](docs/research-roadmap.md#ep26-evaluation-intelligence) |
 | What failed, what survived and when did service recover? | [EP27 · Observability and recovery](docs/research-roadmap.md#ep27-inference-observability-and-recovery) |
 | When does reuse or routing change the result? | [Prefix caching](docs/research-roadmap.md#ep19-prefix-caching-study) · [Mixture of experts](docs/research-roadmap.md#moe-intelligence) |
