@@ -71,6 +71,7 @@ def registry():
         "phase",
         "readiness",
         "latency_mix",
+        "ep25",
     }
     entries = {}
     for row in section.strip().splitlines()[2:]:
