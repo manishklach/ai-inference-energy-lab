@@ -73,6 +73,8 @@ def registry():
         "latency_mix",
         "matched_answers",
         "selective_service",
+        "answer_mix",
+        "energy_accounting",
         "queue_wait",
         "fallback_limits",
         "ep25",

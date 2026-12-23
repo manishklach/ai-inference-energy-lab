@@ -16,6 +16,31 @@
 
 Timing and idle power varied across runs. The hosts, drivers and thermal conditions also differed, so we cannot attribute those differences to the provider or rank the platforms. The physical traces remain private. The [public replay](../verification/README.md#request-inspector) runs locally without a cloud account.
 
+### Did the service find more correct amounts?
+
+**EP39 follow-up · CPU evaluation · Summary only.** We recorded predictions on new synthetic examples before revealing the answer key. The same lab managed both steps. Several policies shared one stream of model responses.
+
+The revised service kept every amount the baseline got right. Its entire score gain came from correctly declining questions with insufficient evidence. Under the study deadline, every correct reply from the revised service was a refusal. Timeouts counted as failures.
+
+Some replies changed when we swapped the order of two rows without changing the question. The example below illustrates why an amount can appear in the record and still be wrong.
+
+![Invented example. A tutor receives 45 and a printer receives 80. The correct payment to the tutor stays 45 when the rows swap.](row-order.svg)
+
+**Try the check.** A system that always takes the first row gets the first layout right by accident. Swap the rows and it returns 80. Now give both parties the same amount. The number alone can no longer tell you whether the service chose the tutor. [EP41 will test that distinction](research-roadmap.md#ep41-source-identity).
+
+### What changed the energy ratio?
+
+**EP40 · Replay of earlier A100 and H100 measurements · Summary only.** We revisited the [same GPU study](#which-results-repeated) at different arrival rates. The CPU evaluation above used a different workload and supplies no new GPU measurements.
+
+**Board joules per timely correct reply** = (board joules per offered request) ÷ (fraction of offers answered correctly and on time). The ratio is undefined when no answer qualifies.
+
+| At this load | What mattered in the recorded service windows |
+|---|---|
+| Lighter traffic | More correct answers accounted for most of the improvement in the ratio. Board energy per offer fell too. |
+| Heaviest tested traffic | Queueing pushed some correct answers past the deadline. Their energy still counted, which widened the gap between the services. |
+
+The comparison covers the GPU during service. The audit examined recovery separately. A separate CPU timing test measured part of the monitoring overhead on a different machine. It cannot supply the missing host joules. These observations leave total energy savings and customer costs unresolved.
+
 ### Which results repeated?
 
 **EP37 · A100 and H100 on RunPod · 23 December 2026 · Summary only**
@@ -30,7 +55,7 @@ We compared two ways of handling the same synthetic requests. One sent every eli
 
 A missed deadline still consumes energy. We include that energy in the numerator and count only timely correct replies in the denominator. A drop in the ratio can therefore exceed the drop in electricity used during service.
 
-**Limits.** Repeated questions test consistency. They give little evidence about unfamiliar tasks. The runs used serial serving, temperatures varied, and the board readings shared instrumentation. Host energy and post-service recovery remain unresolved. These observations cannot establish a hardware ranking, whole-system savings or lower bills. Physical traces remain private.
+**Limits.** Repeated questions test consistency. They give little evidence about unfamiliar tasks. The runs used serial serving, temperatures varied, and the board readings shared instrumentation. The service ratio excludes host energy and the separate recovery interval. These observations cannot establish a hardware ranking, whole-system savings or lower bills. Physical traces remain private.
 
 [EP39 examines recurring answer errors](research-roadmap.md#ep39-who-received-the-payment) · [EP40 examines energy attribution](research-roadmap.md#ep40-accounting-for-energy)
 
@@ -50,7 +75,7 @@ The physical comparison used one board per GPU type and a service that handled o
 
 **B300 and H200 · 23 December 2026 · Summary only.** On the B300, asking the model to take over unresolved requests helped on a familiar test set. On unfamiliar examples it introduced wrong answers without recovering any correct ones. In a separate H200 test, the model sometimes found the relevant statement but interpreted an increase as a decrease. A simpler program returned more correct answers than the version that also required model agreement.
 
-These results come from small, authored workloads. Repeated runs reuse the same examples. Differences in answer quality, incomplete host energy measurements and inconsistent agreement between power readings preclude a savings claim. [EP36](research-roadmap.md#ep36-finding-and-interpreting-evidence) will test whether model assistance helps on unfamiliar language while preserving correct answers.
+These results come from small, authored workloads. Repeated runs reuse the same examples. Differences in answer quality, incomplete host energy measurements and inconsistent agreement between power readings preclude a savings claim. The [EP36 study](research-roadmap.md#ep36-finding-and-interpreting-evidence) explored when a simpler program could find the evidence itself.
 
 ### When does fallback help?
 
@@ -296,6 +321,8 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `traffic` · RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `draft` · MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `throughput` · MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `answer_mix` · CPU · More justified refusals raised the score while correct amounts stayed constant. | [Answer mix](#did-the-service-find-more-correct-amounts) | Internally blinded synthetic cases with shared model responses. Illustration uses invented values. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `energy_accounting` · A100 and H100 · Correctness and deadline misses both influenced service joules per timely correct reply. | [Energy accounting](#what-changed-the-energy-ratio) | Reanalysis of the same board observations. No new GPU runs or host energy. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `selective_service` · A100 and H100 · Selective model use improved timely correctness under load and lowered service board joules per timely correct reply on repeated inputs. | [Matched observations](#which-results-repeated) | Synthetic serial workload. No device ranking or whole-system savings claim. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `queue_wait` · B300 and H200 · Shared model requests waited less in short bursts. | [Matched requests](#who-waits-less) | Serial service on synthetic workloads. No capacity or hardware ranking. Timing illustration is synthetic. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `fallback_limits` · B300 and H200 · Model assistance introduced errors on unfamiliar inputs or suppressed correct answers. | [Limits of model assistance](#when-a-shorter-queue-hides-a-mistake) | Separate authored challenges. No general accuracy or savings estimate. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
