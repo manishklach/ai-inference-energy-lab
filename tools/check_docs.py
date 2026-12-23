@@ -71,6 +71,7 @@ def registry():
         "phase",
         "readiness",
         "latency_mix",
+        "matched_answers",
         "ep25",
     }
     entries = {}

@@ -47,6 +47,7 @@ python -I tools/useful_work_demo.py
 
 | Study | What changed? | What to check |
 |---|---|---|
+| [H200 · Which answers changed?](docs/research-progress.md#which-answers-changed) | Simpler processing corrected some rule-based answers. A shared model error remained. | Compare the same requests before and after a change. |
 | [H200 · Service quality](docs/research-progress.md#ep25-fewer-model-calls) | More correct answers arrived on time with fewer model calls. Energy savings remain unverified. | Check tail latency and meter coverage. |
 | [RTX 3090 · Traffic](docs/research-progress.md#public-claim-ledger) | Spacing requests increased board energy per completed answer. Bursts reduced that cost but made followers wait. | Include idle time and queue delay. |
 | [MI300X · Decoding](docs/research-progress.md#public-claim-ledger) | Changing how draft tokens were checked changed the answer on two prompts. | Verify the output before comparing speed. |

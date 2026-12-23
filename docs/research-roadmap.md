@@ -78,6 +78,19 @@ flowchart TD
 
 A useful result can also identify where an optimization fails. Those cases belong in future evaluations so that a better average cannot hide a new failure.
 
+### When can we skip a model call?
+
+**Open question.** If an ordinary program can handle an entire task reliably, how much does adding a model help? The [matched-answer study](research-progress.md#which-answers-changed) motivates a comparison with the simplest working alternative.
+
+| Proposed test | What would count as progress? |
+|---|---|
+| Clear instructions and unfamiliar formats | Preserve correct answers when the layout changes. |
+| Missing or contradictory information | Recognize when the service should ask for clarification instead of guessing. |
+| Requests that still need a model | Preserve deadlines for those requests even if the overall median improves. |
+| Equivalent service quality | Measure work across the host and accelerator before estimating any savings. |
+
+A recommendation to keep a simple program is a useful result. [Read the EnergyPilot vision](vision.md#when-does-a-request-need-an-accelerator).
+
 ### Power management and recovery
 
 A response tells us when the user received an answer. To learn when the hardware settled, we also need a comparable idle reference. Energy measured after the reply includes the cost of keeping the service available. Only a controlled comparison can tell us how much we could save.
