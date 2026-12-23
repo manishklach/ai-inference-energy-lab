@@ -32,6 +32,20 @@ Our goal is to give the engineer a reproducible answer. Show which tasks succeed
 
 The [capability map](product-capabilities.md) records what works today. This document proposes priorities and the evidence required to advance. The [research roadmap](research-roadmap.md) describes the studies and the [product roadmap](product-roadmap.md) tracks dependencies.
 
+## When does a request need an accelerator?
+
+We envision **EnergyPilot as an inference intelligence layer** that helps an operator choose how to serve a request and verify the outcome. The first question is whether the task needs a model at all.
+
+Consider an invoice service. Reading a field with a fixed definition might take a simple rule. Interpreting an ambiguous description might need a model or a person. A useful recommendation should explain what the simpler method can safely handle, where it should defer and how the change affects everyone waiting for service.
+
+| Decision | Evidence an operator should expect |
+|---|---|
+| Can we use a simpler method? | Test unfamiliar inputs and identify previously correct answers that became wrong. |
+| Does the service still meet its commitments? | Check deadlines separately for requests that still need the model. Include failures and retries. |
+| Is the change worth adopting? | Compare equivalent work across the host and accelerator. Show whether usable capacity grew or a bill actually fell. |
+
+The [public H200 summary](research-progress.md#ep25-fewer-model-calls) illustrates why fewer calls alone cannot answer the last question. Our next research questions concern [unfamiliar tasks](research-roadmap.md#ep26-evaluation-intelligence) and [reliable recovery](research-roadmap.md#ep27-inference-observability-and-recovery). Production recommendations and verified economic benefits remain open goals.
+
 ## From diagnosis to prediction
 
 ![Proposed inference decision path, memory hierarchy and offline evaluation](predictive-path.svg)
