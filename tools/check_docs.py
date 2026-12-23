@@ -72,6 +72,7 @@ def registry():
         "readiness",
         "latency_mix",
         "matched_answers",
+        "selective_service",
         "queue_wait",
         "fallback_limits",
         "ep25",

@@ -16,6 +16,24 @@
 
 Timing and idle power varied across runs. The hosts, drivers and thermal conditions also differed, so we cannot attribute those differences to the provider or rank the platforms. The physical traces remain private. The [public replay](../verification/README.md#request-inspector) runs locally without a cloud account.
 
+### Which results repeated?
+
+**EP37 · A100 and H100 on RunPod · 23 December 2026 · Summary only**
+
+We compared two ways of handling the same synthetic requests. One sent every eligible question to the model. The other used the model selectively. We kept the arrival schedule and deadline the same within each comparison.
+
+| Question | What we observed on both boards |
+|---|---|
+| Did more useful answers arrive? | Under the heaviest tested load, selective model use delivered more correct replies by the deadline. The size of the improvement differed across runs. |
+| Did the answers improve? | On the repeated question set, the selective approach answered more questions correctly overall. It also returned the same wrong numbers on both devices. |
+| What changed the energy ratio? | In the repeated service windows, the selective approach used less GPU board energy **and** delivered more timely correct replies. Both changes lowered joules per useful answer. |
+
+A missed deadline still consumes energy. We include that energy in the numerator and count only timely correct replies in the denominator. A drop in the ratio can therefore exceed the drop in electricity used during service.
+
+**Limits.** Repeated questions test consistency. They give little evidence about unfamiliar tasks. The runs used serial serving, temperatures varied, and the board readings shared instrumentation. Host energy and post-service recovery remain unresolved. These observations cannot establish a hardware ranking, whole-system savings or lower bills. Physical traces remain private.
+
+[EP39 examines recurring answer errors](research-roadmap.md#ep39-who-received-the-payment) · [EP40 examines energy attribution](research-roadmap.md#ep40-accounting-for-energy)
+
 ### Who waits less?
 
 **B300 and H200 · 23 December 2026 · Summary only.** In short bursts of synthetic requests, a service that sent every request to the model built up a queue. When simpler processing handled some requests, the ones that still went to the model spent less time waiting on both GPUs.
@@ -278,6 +296,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `traffic` · RTX 3090 traffic · 291.9, 318.4 and 296.4 board J per completed answer for back-to-back, spaced and burst traffic. Spacing adds 9.1%. Burst followers wait 612 ms median to first token. | [Published chart and description](../README.md#findings-from-gpu-inference-lab). Check the rounded contrast as 100 × (318.4 / 291.9 − 1). | Three 18 s windows per schedule on one board, nine requests each, 128 output tokens each. Idle included. No qualification or independent accuracy claim. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `draft` · MI300X drafting · 0/12 exact by default, 12/12 with serial checks, 512 tokens each. Close choices at code position 205 and prose 133. | [Token comparison](../README.md#findings-from-gpu-inference-lab). Raw token replay unavailable publicly. | Two prompts with repeated CPU and GPU drafting. Exactness is relative to target-only output. | Summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `throughput` · MI300X code · 222.1 target-only, 151.7 GPU drafting, 97.6 serial verification, in tokens/s | [Throughput chart](../README.md#findings-from-gpu-inference-lab). Public comparison of medians only. | Three instrumented runs on the code prompt. No energy or cross-model ranking. | Chart and summary only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |
+| `selective_service` · A100 and H100 · Selective model use improved timely correctness under load and lowered service board joules per timely correct reply on repeated inputs. | [Matched observations](#which-results-repeated) | Synthetic serial workload. No device ranking or whole-system savings claim. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `queue_wait` · B300 and H200 · Shared model requests waited less in short bursts. | [Matched requests](#who-waits-less) | Serial service on synthetic workloads. No capacity or hardware ranking. Timing illustration is synthetic. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `fallback_limits` · B300 and H200 · Model assistance introduced errors on unfamiliar inputs or suppressed correct answers. | [Limits of model assistance](#when-a-shorter-queue-hides-a-mistake) | Separate authored challenges. No general accuracy or savings estimate. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |
 | `matched_answers` · H200 · Some rule-based answers improved while a shared error remained. | [Matched answers](#which-answers-changed) | Small synthetic workload on physical hardware. Judgment cases excluded from this observation. No equal-quality energy result. | Summary only | 23 Dec 2026 - public text only | Scope checked, no public raw replay |

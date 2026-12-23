@@ -41,7 +41,7 @@ python -I tools/useful_work_demo.py
 | Evaluate an optimization | [Efficiency playbook](docs/playbook/README.md) · [Power measurement](docs/board-power-validation.md) |
 | Understand the project | [Vision](docs/vision.md) · [Current capabilities](docs/product-capabilities.md) · [Publications](docs/publications/README.md) |
 
-**Where we test.** We tested A100 on RunPod, H200 on RunPod and Modal, and B300 on Modal. [What replicated across environments?](docs/research-progress.md#where-we-test)
+**Where we test.** We tested A100 and H100 on RunPod, H200 on RunPod and Modal, and B300 on Modal. [What replicated across environments?](docs/research-progress.md#where-we-test)
 
 ## Findings from GPU Inference Lab
 
@@ -49,7 +49,7 @@ python -I tools/useful_work_demo.py
 
 | Study | What changed? | What to check |
 |---|---|---|
-| [A100 · Answer quality under load](#a100-study) | Selective model use improved timely accuracy on synthetic ledger questions. | Separate wrong numbers from missed answers. |
+| [A100 and H100 · Answer quality under load](docs/research-progress.md#which-results-repeated) | On both GPUs, more correct replies arrived on time when fewer requests needed the model. | Separate wrong numbers from missed answers. |
 | [B300 and H200 · Waiting in line](docs/research-progress.md#who-waits-less) | During short bursts, requests that still used the model waited less when other requests skipped it. | Compare the same requests and separate waiting time from execution time. |
 | [H200 · When does fallback help?](docs/research-progress.md#when-does-fallback-help) | Asking a model to handle unresolved requests recovered some answers and introduced errors. | Count wrong answers separately from unanswered requests. |
 | [H200 · Which answers changed?](docs/research-progress.md#which-answers-changed) | Simpler processing corrected some rule-based answers. A shared model error remained. | Compare the same requests before and after a change. |
@@ -57,9 +57,11 @@ python -I tools/useful_work_demo.py
 | [RTX 3090 · Traffic](docs/research-progress.md#public-claim-ledger) | Spacing requests increased board energy per completed answer. Bursts reduced that cost but made followers wait. | Include idle time and queue delay. |
 | [MI300X · Decoding](docs/research-progress.md#public-claim-ledger) | Changing how draft tokens were checked changed the answer on two prompts. | Verify the output before comparing speed. |
 
-### A100 study
+<a id="a100-study"></a>
 
-**When should a service decline to give a number?** On a small set of synthetic ledger questions, a service that used the model only for some requests delivered more correct answers by the deadline under load than one that sent every request to the model. A more cautious approach gave fewer wrong numbers, but left more answerable questions unresolved.
+### A100 and H100 study
+
+**When should a service decline to give a number?** We repeated the same synthetic ledger questions on an A100 and an H100. Under load, selective model use delivered more correct replies on time on both GPUs. It also repeated the same wrong answers. A more cautious approach gave fewer wrong numbers but left more answerable questions unresolved.
 
 For example, a payment amount can appear in a ledger and still belong to the wrong department. The diagram shows how we score valid replies. Missing or malformed replies never earn credit.
 
@@ -82,7 +84,7 @@ flowchart TD
     class G,I missed
 ```
 
-**Energy and scope · 23 December 2026 · Summary only.** In repeated runs on the same questions, selective model use reduced measured GPU energy per timely correct response during service. This comparison excludes host CPU energy and post-service recovery. Whole-system savings and performance on unfamiliar workloads remain open questions. The physical traces are private.
+**Energy and scope · 23 December 2026 · Summary only.** On both boards, we measured fewer GPU joules per timely correct response during service. [See what repeated and why the ratio changed](docs/research-progress.md#which-results-repeated). This comparison excludes host CPU energy and post-service recovery. Whole-system savings and performance on unfamiliar workloads remain open questions. The physical traces are private.
 
 <details>
 <summary><strong>RTX 3090 and MI300X · View charts, sample sizes and limitations</strong></summary>
@@ -136,6 +138,8 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 
 | Research question | Direction |
 |---|---|
+| How can a service keep the answers it already gets right? | [EP39 · Who received the payment?](docs/research-roadmap.md#ep39-who-received-the-payment) |
+| Why did energy per useful answer fall? | [EP40 · Accounting for energy](docs/research-roadmap.md#ep40-accounting-for-energy) |
 | When does a model add value beyond a simpler program? | [EP36 · Finding and interpreting evidence](docs/research-roadmap.md#ep36-finding-and-interpreting-evidence) |
 | Does an improvement survive unfamiliar or messy inputs? | [EP26 · Evaluation](docs/research-roadmap.md#ep26-evaluation-intelligence) |
 | What failed, what survived and when did service recover? | [EP27 · Observability and recovery](docs/research-roadmap.md#ep27-inference-observability-and-recovery) |
