@@ -12,12 +12,38 @@
 
 **Lab infrastructure · 23 December 2026**
 
-| Environment | Status | Research question |
-|---|---|---|
-| RunPod | We have run physical GPU experiments here. | How much energy does the board use while serving requests and waiting between bursts? |
-| Modal | Access is configured. Hardware measurements are pending. | When a burst ends, how long does the worker stay active, and what happens to the next request? |
+**H200 replication · Summary only.** We repeated a small, fixed set of synthetic requests on RunPod and Modal. On the requests completed in both environments, the answers matched, including the same mistakes. Repeating the same inputs checks reproducibility. To test whether the approach works more broadly, we need unfamiliar inputs.
 
-The [public replay](../verification/README.md#request-inspector) runs locally without a cloud account. We have no matched comparison between providers.
+Timing and idle power varied across runs. The hosts, drivers and thermal conditions also differed, so we cannot attribute those differences to the provider or rank the platforms. The physical traces remain private. The [public replay](../verification/README.md#request-inspector) runs locally without a cloud account.
+
+### When does fallback help?
+
+**H200 follow-up · Summary only.** Suppose a service can answer some requests using explicit rules. For everything else, should it return no answer or ask a model? On a fresh set of synthetic requests, asking the model recovered some correct answers. It also produced wrong numbers more often than it recovered correct ones. Every request met its deadline. The policies differed in quality and power measurements after replies did not consistently agree, so energy savings remain unverified.
+
+A second comparison revealed a timing issue. We compared sending every request to the model with handling some requests by rule first. The requests that reached the model in both runs returned the same answers, but took longer in the second run. We tested one execution order. Request spacing and changes in hardware state could both affect timing. The [next experiment](research-roadmap.md#when-can-we-skip-a-model-call) needs to separate those effects.
+
+**Try the decision with ten invented requests.** Each needs a number. The service initially leaves all ten unanswered. The counts below are illustrative and independent of the hardware study.
+
+~~~mermaid
+flowchart TD
+    A["10 unanswered requests"] --> B["Ask the model"]
+    B --> C["3 correct answers"]
+    B --> D["2 wrong answers"]
+    B --> E["5 still unanswered"]
+    C --> F["0 loss units"]
+    D --> G["2 × cost of a wrong answer"]
+    E --> H["5 × cost of a missed answer"]
+~~~
+
+Give each missed answer a cost of one unit. The original service loses 10 units. With fallback, the loss is 5 + 2 × the cost of a wrong answer.
+
+| Cost of one wrong answer | Loss with fallback | Better choice in this example |
+|---|---|---|
+| 1 unit | 7 units | Ask the model |
+| 2.5 units | 10 units | Tie |
+| 4 units | 13 units | Leave the requests unanswered |
+
+The answers stayed the same across all three rows. Only the consequences changed. In a real evaluation, agree on those consequences before looking at the scores. Count a justified refusal separately from a missed answer. This example excludes compute costs and makes no estimate of customer savings.
 
 ### Does skipping a call free up the GPU?
 
