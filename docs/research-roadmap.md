@@ -144,7 +144,34 @@ Which hardware observations can help explain where time and energy go? [Hardware
 
 ## Diagnostics and fault tolerance
 
-Can a service recover from an interruption while preserving correct results? We are interested in the impact on users, including requests that fail or wait longer.
+### EP27 Inference observability and recovery
+
+**Planned research.** A user waits a minute for an answer. Did the request spend that minute in a queue, waiting for the model to load, generating tokens or recovering from an interruption? We want to show how much of the wait each stage explains and where the evidence runs out.
+
+```mermaid
+flowchart TD
+    A["Slow or interrupted request"] --> B["Reconstruct the timeline"]
+    B --> C{"Enough evidence to explain the delay?"}
+    C -->|Yes| D["Identify the affected stage"]
+    C -->|No| E["Mark unexplained time and missing signals"]
+    D --> F["Check affected requests after recovery"]
+    E --> F
+    F --> G{"Correct service restored?"}
+    G -->|Yes| H["Measure time to recovery and lost work"]
+    G -->|Unclear or no| I["Keep the incident open"]
+```
+
+| Question | What we plan to measure |
+|---|---|
+| Where did the time go? | Queue wait, startup, time to first token, generation, retries and unexplained time. Count overlapping intervals only once. |
+| Did a fault interrupt service? | Time to detection, requests delayed or lost, and completed work preserved. Keep false alarms visible. |
+| Did recovery work? | Time from detection to verified restoration, correct replies within deadline, and missing or duplicate results. Include unresolved incidents in the report. |
+| What did the interruption cost? | Repeated work, extra compute time and energy attributable to failure or recovery. Report shared energy separately when individual costs cannot be isolated. |
+| Can we trust the diagnosis? | Trace coverage, missing readings and the [overhead of monitoring](#measurement-overhead). Distinguish an observed delay from its suspected cause. |
+
+**An example of the accounting.** In a hypothetical 60-second request, suppose the recorded stages cover 45 distinct seconds after removing overlap. The unexplained share is (60 − 45) ÷ 60 = **25%**. The missing 15 seconds remain unassigned until further evidence explains them.
+
+Recovery of service and [return to idle power](#power-management-and-recovery) answer different questions. A restarted process can still miss deadlines. A service can deliver correct answers while its hardware remains busy. [See the proposed incident report](product-roadmap.md#incident-review).
 
 ## Open questions by research area
 
