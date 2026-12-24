@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 318" role="img" aria-labelledby="t d">
+<title id="t">Preparing the A100 cost more than it saved in service</title>
+<desc id="d">Both processes qualified 48 answers. Control consumed 3556.748 joules. Prepared service with recovery consumed 3516.247 joules plus 1177.875 joules of preparation including its recovery.</desc>
+<rect width="820" height="318" rx="16" fill="#f4f7fa"/>
+<g font-family="system-ui, sans-serif" fill="#122d42">
+<text x="28" y="39" font-size="23" font-weight="700">A100 · 48 correct, timely answers on each side</text>
+<text x="28" y="68" font-size="16">Board energy in joules · one process pair · five seconds of recovery per window</text>
+<g transform="translate(130 98)">
+<text x="-102" y="29" font-size="17">Control</text>
+<rect width="426.80976" height="44" fill="#176884"/>
+<text x="213.40488" y="28" fill="white" text-anchor="middle" font-size="17">3556.7</text>
+
+<text x="438.80976" y="29" font-size="17" font-weight="700">3556.7 J</text></g>
+<g transform="translate(130 163)">
+<text x="-102" y="29" font-size="17">Prepared</text>
+<rect width="421.94964" height="44" fill="#176884"/>
+<text x="210.97482" y="28" fill="white" text-anchor="middle" font-size="17">3516.2</text>
+<rect x="421.94964" width="141.345" height="44" fill="#f4bf64"/><text x="492.6221399999999" y="28" text-anchor="middle" font-size="17">+1177.9</text>
+<text x="575.29464" y="29" font-size="17" font-weight="700">4694.1 J</text></g>
+<rect x="130" y="227" width="15" height="15" fill="#176884"/><text x="154" y="240" font-size="15">Service and recovery</text>
+<rect x="364" y="227" width="15" height="15" fill="#f4bf64"/><text x="388" y="240" font-size="15">Preparation and recovery</text>
+<text x="28" y="285" font-size="18" font-weight="600">Including preparation added 1,137.4 J relative to control.</text>
+</g></svg>

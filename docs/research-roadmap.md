@@ -1,6 +1,6 @@
 # Research roadmap
 
-**24 December 2026** · [Can a warm-up predict the next burst?](#can-a-warm-up-predict-the-next-burst) We reviewed seven GPU allocations and found a deadline failure even after earlier bursts succeeded. [CPU follow-ups](#ep41-source-identity) also tested whether a service keeps the answers it already gets right.
+**24 December 2026** · [Where did the pause go?](#where-did-the-pause-go) A100, H100 and H200 follow-ups show why we count work done before a service opens. [Earlier warm-up tests](#can-a-warm-up-predict-the-next-burst) and [CPU studies](#ep41-source-identity) explain how we score each answer.
 
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
@@ -131,9 +131,51 @@ On a separate A100, two warm-up bursts preceded a perfect first service window. 
 
 The extra 818 J includes the transition into service. Both totals end before recovery. Each condition ran once, in fixed order, with different starting clocks and utilization. We cannot attribute the difference to warm-up alone or claim energy savings.
 
-**Next test · EP50.** Can a service decide how many requests to admit together while preserving each correct, timely answer? Compare the same arrivals, count preparation and recovery, and check whether a pause simply moves to the next burst. Only offline preparation is reported here.
+**Evidence access** · EP49 reuses earlier observations. The physical results here and below are summaries. Raw traces are private and independent hardware replication remains open.
 
-**Evidence access** · Summary only. EP49 reused existing observations. No public raw replay or independent hardware replication is available for this comparison.
+### Where did the pause go?
+
+**Preparing a service can move a long wait ahead of the first user request.** To see whether that helps, we counted correct answers within two seconds of scheduled arrival and charged the preparation work to the same service. We used repeated, uncached Qwen3-4B requests in groups of four. Preparation requests earned no credit.
+
+#### Can one successful burst establish readiness?
+
+In EP50, the A100 missed every deadline in one 16-request window, met all 16 in the next, then met only eight when the service allowed four requests in flight again. The H100 guard kept its first service traffic timely on a separate allocation. EP51 replayed the existing observations to ask whether waiting for two successes would help.
+
+EP52 tested both rules on one fresh A100. Each policy received eight scored windows in the primary comparison. The remaining five windows are outside this comparison.
+
+| Dispatch policy | Correct and timely out of 128 | Board J per timely correct answer |
+|---|---:|---:|
+| One at a time | 128 | 83.61 |
+| Require one successful window | 128 | 81.21 |
+| Require two successful windows | 128 | 82.80 |
+| Always allow four | 100 | 104.51 |
+
+Both rules delivered the same number of useful answers. The stricter rule used 204.642 J more across those windows. Board totals include five seconds of recovery per window and exclude startup and conditioning. The policies shared runtime history. Only one comparison where the rules chose different concurrency levels matched starting conditions.
+
+#### What changed when we counted preparation?
+
+EP53 compared neighboring server processes on one allocation per GPU. Each side offered 48 service requests across three windows. The prepared side also ran a separate preparation window. A100 completed both process orders. H100 and H200 completed one each.
+
+| Process comparison | Prepared, timely and correct | Control, timely and correct | What limits the comparison? |
+|---|---:|---:|---|
+| A100, prepared first | 36 | 48 | Preparation missed the intended request pattern. Starting states differed. |
+| A100, control first | 48 | 48 | Starting states differed. Preparation raised total energy. |
+| H100, control first | 48 | 28 | The control recovery readings disagreed. Process order could explain the service difference. |
+| H200, prepared first | 48 | 48 | Preparation recovery readings disagreed. Starting states differed. |
+
+![Second A100 pair. The prepared process used 3,516.2 J for service and recovery plus 1,177.9 J for preparation and its recovery. Control used 3,556.7 J.](a100-preparation-cost.svg)
+
+For the second A100 pair, service and recovery alone appeared to save 40.501 J. Including preparation changed the difference to **1,137.374 J more** (3,516.247 + 1,177.875 − 3,556.748). Both sides exclude shared initialization and process startup. This observation cannot establish a general cost difference.
+
+Across all 50 windows, including preparation and extra service windows, 48 passed both meter checks. Recovery readings differed by 5.35% on H100 and 12.18% on H200, beyond the 5% limit. We withheld affected totals. None of the four comparisons met all service, starting-state, energy and cost requirements.
+
+#### What was the server doing during the pauses?
+
+In EP53, six intervals between server log updates exceeded one second. All six coincided with the first appearance of a particular sequence of token lengths on that allocation. **Only six of 145 first appearances were slow.** None of the 1,249 repeats exceeded one second. We counted ordered lists separately per allocation, including preparation. These patterns become visible during execution, too late to use directly for admission.
+
+During the corresponding pauses in token delivery, the server accumulated roughly one CPU-second per second of elapsed time. Median sampled GPU utilization was zero, although some samples showed activity. The logs measure when messages arrived. They cannot identify the active CPU function, establish compilation or measure a GPU kernel.
+
+The next test should randomize fresh versus reused caches across new processes and record host stacks and CUDA calls in separate diagnostic runs. Repeat without tracing to quantify observer overhead. Keep the same arrival schedule and verify which request patterns actually occurred.
 
 ### EP42 Memory Intelligence
 
