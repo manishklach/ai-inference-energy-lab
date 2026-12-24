@@ -152,7 +152,7 @@ The extra 818 J includes the transition into service. Both totals end before rec
 
 The earlier A100 and Hopper log patterns also appeared during fast T4 updates. The long T4 pause occurred elsewhere in the logs. A shared cause remains unproven. A useful follow-up would compare fresh and reused cache directories on another host, charging cache creation to the full lifecycle.
 
-**Evidence access** · Aggregate research observations only. Raw data and runtime artifacts are excluded. No further Kaggle experiments are planned while we clarify permitted use.
+**Evidence access** · Aggregate research observations only. Raw data and runtime artifacts are excluded.
 
 ### Where did the pause go?
 
