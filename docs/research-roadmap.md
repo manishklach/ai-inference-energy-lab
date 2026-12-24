@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Latest studies** · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Proposed CPU challenge](#ep65-where-does-a-model-add-value)
+**Latest studies** · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
 
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
@@ -40,18 +40,49 @@ Each method saw the same 48 inputs three times. Two cycles spaced bursts 750 ms 
 
 ### EP65 Where does a model add value?
 
-**Proposed CPU study.** Freeze the rules, prompt, model, routing policy and deadlines before revealing independently written documents. Split by author and document family. Keep paraphrases, row swaps and value changes from the same history together. Reserve a final set that nobody uses for tuning.
+**EP65 · CPU · Summary only.** The frozen rules sent all 16 new synthetic documents to review. Twelve had a definite answer and four required review. The documents came from the same author, so independent testing remains open.
 
-| Challenge | What the test should distinguish |
-|---|---|
-| New layouts and wording | A familiar fact in a different place versus a genuinely unfamiliar instruction |
-| Exceptions and indirect references | An answer supported by specific evidence versus a plausible guess |
-| Conflicting records | A conflict resolved by a stated authority or time rule versus a case requiring review |
-| Missing or ambiguous evidence | A justified null versus a request for clarification, an incorrect action or a timeout |
+Direct Qwen and the rules-first route each sent 15 to review and incorrectly blocked one. An independent check caught the unsupported block and sent that case to review too. **No model route recovered a correct resolution, even without a deadline.** All 48 model calls across the three routes returned proposals after two seconds. Faster hardware alone would leave the interpretation errors unresolved.
 
-Compare frozen rules alone, a tuned direct model and a combined route. Include a positive control where unfamiliar wording reaches the model. If an unknown phrase always exits to review before inference, the experiment cannot measure the value of semantic interpretation. Allow the model to propose evidence on unfamiliar wording. Check the quoted source, scope and allowed action separately. Use independent reference labels and adjudicate disagreements before scoring. Keep all actions simulated.
+### Can a recovered answer still be used?
 
-Count the cases the combined route recovers beyond the rules, the correct decisions it loses and the wrong actions it introduces. Report review volume, timeouts, latency and CPU work by family. Score semantic correctness separately from the deadline so slow inference remains visible. Defer hardware replication until a new family shows useful coverage without unsafe actions or lost correct decisions. A small clean panel cannot certify safety.
+**EP66–68 · Local CPU simulations.** A worker saved a proposal, then checked the current approval again before acting. When acknowledgements went missing, a receiver that recognized repeat deliveries suppressed 12 duplicates. Each of 13 eligible requests had one simulated effect. In a control without that protection, a lost acknowledgement caused two effects.
+
+After simultaneous process failures, all three responses that had reached durable storage came back unchanged. All three had expired. A recovery report should show separately whether the answer survived, whether permission still held and whether the original deadline passed.
+
+### When does a retry help?
+
+**EP69–72 · CPU · Separate synthetic panels.** Reusing the computation for shared instructions cut median latency from 2,978 to 1,196 ms across eight clean requests in EP69. Correct classifications fell from six to five. Could we spot the requests that needed a fresh pass?
+
+- In EP70, selective recomputation matched a full pass on all 16 records. Both were right on only 11. Agreement with the baseline can preserve its errors.
+- In EP71, a similarity test took longer than ordinary reuse for the same coverage.
+- In EP72, the service retried when the two leading first-token scores were close. The original two-second clock kept running.
+
+![EP72. Six of 15 eligible actions qualified with reuse, three with selective retries and zero with unconditional retries.](figures/retry-deadline.svg)
+
+| EP72 policy | Model calls | Correct labels out of 18 | Verified on time out of 15 eligible | Total time |
+|---|---:|---:|---:|---:|
+| Reuse shared instructions | 18 | 9 | 6 | 25.45 s |
+| Retry when scores are close | 21 | 7 | 3 | 31.19 s |
+| Always run a second, full pass | 36 | 7 | 0 | 72.23 s |
+
+All policies started with a cached prompt. The median covers all 18 requests. An action qualified only if the recipient and signed amount were correct and verified within two seconds. The three blocks of six include preparation in total time. Call counts exclude preparation and totals exclude common server startup. All actions were simulated.
+
+**Decision.** Retire this retry trigger. One retry corrected an answer too late, one replaced a correct answer with review and one kept a case in review. The policies also saw different cache histories. The three late retries and the three lost timely actions overlap on only two records. The next question is whether reuse itself can change a decision.
+
+### Can a runtime setting change the answer?
+
+**EP73–75 · Qwen3-4B Q4_K_M on one CPU setup · Summary only.** In EP73, changing the preceding request changed the classification of two selected documents even though the target tokens stayed fixed. Preparing the shared instructions separately removed that dependence in both examples. Another case still regressed against a full pass.
+
+EP74 showed why scores alone can mislead. Building the same prefix with additional text changed scores on all 12 fresh documents. **Zero answers changed.** Each pass got eight right.
+
+EP75 held the 68-token input fixed and changed the microbatch limit, the maximum number of tokens the runtime could process together in one step. We compared preparing the 44 shared tokens alone with preparing all 68 and keeping the first 44. Each setting ran twice in opposite orders.
+
+![Correct classifications per pass on six documents. At microbatch limits of 63, 64 and 65, standalone preparation scored three each time. Joint preparation scored three, one and one.](figures/prefix-decisions.svg)
+
+At 64, two correct classifications became requests for review. In a follow-up on those two examples, we exchanged the retained and remaining portions of the saved state. Across eight calls on a fixed server, the answer followed the retained portion every time.
+
+**What operators can check.** Replay the same requests under both settings and inspect each changed decision against a reference answer. Record which cases move to review. These selected cases establish no universal threshold, kernel cause or safe deployment setting. The studies do not measure GPU energy or production costs. The underlying traces remain private.
 
 ## When is a restarted worker ready?
 
