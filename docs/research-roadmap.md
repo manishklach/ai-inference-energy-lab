@@ -1,6 +1,6 @@
 # Research roadmap
 
-**24 December 2026** · [Where did the pause go?](#where-did-the-pause-go) A100, H100 and H200 follow-ups show why we count work done before a service opens. [Earlier warm-up tests](#can-a-warm-up-predict-the-next-burst) and [CPU studies](#ep41-source-identity) explain how we score each answer.
+**24 December 2026** · [T4 restart measurements on Kaggle](#how-fast-did-the-t4-server-restart) · [Where did the pause go?](#where-did-the-pause-go) A100, H100 and H200 follow-ups show why we count work done before a service opens. [Earlier warm-up tests](#can-a-warm-up-predict-the-next-burst) and [CPU studies](#ep41-source-identity) explain how we score each answer.
 
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
@@ -132,6 +132,27 @@ On a separate A100, two warm-up bursts preceded a perfect first service window. 
 The extra 818 J includes the transition into service. Both totals end before recovery. Each condition ran once, in fixed order, with different starting clocks and utilization. We cannot attribute the difference to warm-up alone or claim energy savings.
 
 **Evidence access** · EP49 reuses earlier observations. The physical results here and below are summaries. Raw traces are private and independent hardware replication remains open.
+
+### How fast did the T4 server restart?
+
+**On one NVIDIA T4 in a Kaggle notebook, the median time from server launch to the first successful health check fell from 74.607 seconds to 1.569 seconds when we reused a populated CUDA driver cache.** The difference was 73.038 seconds per restart in this test. We measured process restarts on the same host, with two observations per condition.
+
+| EP55 process in run order | Health check reached | Correct out of 24 | Correct within 2 s |
+|---|---:|---:|---:|
+| Empty cache 1 | 74.442 s | 16 | 12 |
+| Reused cache 1 | 1.576 s | 24 | 24 |
+| Reused cache 2 | 1.562 s | 24 | 24 |
+| Empty cache 2 | 74.772 s | 16 | 12 |
+
+**What counted.** We ran Qwen3-4B Q4_K_M with llama.cpp b13547, CUDA 12.8 and prompt caching disabled. Each process served six bursts of four synthetic numeric requests with 512 input tokens each. The next burst waited for the previous clients to finish. We counted an exact answer within two seconds of each burst's scheduled start. Each empty-cache process had eight read errors and four late correct answers. All 48 reused-cache offers qualified.
+
+**What the 47.55× ratio means.** Divide the two median health-check times. A separate seed process populated the cache and took 74.171 seconds just to reach its health check. Its inference work and two profiling runs are excluded from the four scored restarts. The last three bursts had similar median durations across processes (1.10–1.16 seconds). We did not measure streaming time to first token, energy or a reduction in the bill.
+
+**A smaller test asked a different question.** In a separate Kaggle T4 session, EP54 compared eight pairs of synthetic CUDA trials after context initialization. Median host time for module loading, function lookup and a register query was 15.856 ms with a fresh cache and 0.148 ms with reuse. This timing excludes inference. Neither study directly counted cache hits.
+
+The earlier A100 and Hopper log patterns also appeared during fast T4 updates. The long T4 pause occurred elsewhere in the logs. A shared cause remains unproven. A useful follow-up would compare fresh and reused cache directories on another host, charging cache creation to the full lifecycle.
+
+**Evidence access** · Aggregate research observations only. Raw data and runtime artifacts are excluded. No further Kaggle experiments are planned while we clarify permitted use.
 
 ### Where did the pause go?
 
