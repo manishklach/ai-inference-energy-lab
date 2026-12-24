@@ -2,6 +2,21 @@
 
 Our goal is to help operators deliver more correct, timely answers per joule and per dollar. A useful recommendation names the workload, identifies who waited longer, and shows which observation could overturn it.
 
+## Choosing between rules, a model and review
+
+A service handling an order has three options. Apply a known rule, ask a model to interpret the evidence, or send the case for review. A missing fact should stay unresolved. A correct refusal, a request for review and an expired request have different consequences for the customer.
+
+The [A100 routing study](research-roadmap.md#when-can-rules-handle-the-whole-task) gives us a useful limit. When a verifier already needs a dictionary covering every valid phrase, the same dictionary may be enough to answer directly. [The next CPU test](research-roadmap.md#ep65-where-does-a-model-add-value) asks whether a model can recover correct answers beyond those rules without losing correct decisions elsewhere.
+
+| Operator decision | What we would verify before recommending a change |
+|---|---|
+| Admit traffic after a restart | Measure the first correct response under load and the backlog after later bursts. Include the cost of preparing the worker. |
+| Wait for another request | Track which urgent jobs wait longer and whether a user can still cancel before dispatch. |
+| Retry after failure | Preserve request identity. Verify that a retry cannot repeat a completed action, even if the acknowledgment was lost. |
+| Send fewer calls to a model | Count correct decisions gained and lost, wrong actions, review work and deadlines. Measure released capacity before claiming savings. |
+
+**When to stop an investigation.** Keep a result open if the missing evidence could change the recommendation. Name the control or hardware that would resolve it. When another run would leave the decision unchanged, move to a different workload. A useful outcome can be a recommendation to keep the simpler method.
+
 **[EP19 · When does prefix caching pay off?](research-roadmap.md#ep19-prefix-caching-study)** We plan to test whether reusing shared instructions saves energy across a batch of invoices while each customer still gets the right answer on time.
 
 The proposed [EnergyPilot Hardware Advisor](product-roadmap.md#energypilot-hardware-advisor) would use matched workload tests to help operators decide when to tune their existing GPU and when a larger accelerator is worth the cost.

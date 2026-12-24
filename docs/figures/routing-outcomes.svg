@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-labelledby="title desc">
+  <title id="title">Which requests needed a model?</title>
+  <desc id="desc">In one repeated set of 48 synthetic requests, direct Qwen gave 10 correct and 38 wrong responses. Rules with a model check gave 25 correct and sent 23 for review. Expanded rules alone gave 48 correct. The rules and vocabulary were designed together.</desc>
+  <rect width="920" height="380" rx="18" fill="#f4f7fa"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#142f46">
+    <text x="30" y="39" font-size="15" letter-spacing="1.7" font-weight="bold" fill="#446079">A100  /  EP64     •     48 SYNTHETIC REQUESTS PER METHOD</text>
+    <text x="30" y="82" font-size="30" font-weight="bold">Which requests needed a model?</text>
+    <text x="30" y="114" font-size="18">The rules covered every phrase in this test. Unfamiliar language remains open.</text>
+    <g transform="translate(30 142)">
+      <text y="27" font-size="18" font-weight="bold">Direct Qwen</text>
+      <rect x="235" width="130" height="40" fill="#08766b"/>
+      <text x="300" y="27" text-anchor="middle" fill="white" font-size="19" font-weight="bold">10</text>
+      <rect x="365" width="494" height="40" fill="#ad4637"/>
+      <text x="612" y="27" text-anchor="middle" fill="white" font-size="19" font-weight="bold">38</text>
+    </g>
+    <g transform="translate(30 198)">
+      <text y="27" font-size="18" font-weight="bold">Rules + model check</text>
+      <rect x="235" width="325" height="40" fill="#08766b"/>
+      <text x="397.5" y="27" text-anchor="middle" fill="white" font-size="19" font-weight="bold">25</text>
+      <rect x="560" width="299" height="40" fill="#edbd62"/>
+      <text x="709.5" y="27" text-anchor="middle" fill="#362d1a" font-size="19" font-weight="bold">23</text>
+    </g>
+    <g transform="translate(30 254)">
+      <text y="27" font-size="18" font-weight="bold">Expanded rules</text>
+      <rect x="235" width="624" height="40" fill="#08766b"/>
+      <text x="547" y="27" text-anchor="middle" fill="white" font-size="19" font-weight="bold">48</text>
+    </g>
+    <rect x="30" y="327" width="16" height="16" rx="3" fill="#08766b"/><text x="55" y="341" font-size="17">Correct within 2 seconds</text>
+    <rect x="330" y="327" width="16" height="16" rx="3" fill="#ad4637"/><text x="355" y="341" font-size="17">Wrong answer</text>
+    <rect x="552" y="327" width="16" height="16" rx="3" fill="#edbd62"/><text x="577" y="341" font-size="17">Sent for review</text>
+  </g>
+</svg>
