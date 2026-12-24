@@ -8,6 +8,8 @@ Challenge the service result with equal arrivals, independent board metering, me
 
 We are also exploring an [evidence-driven autonomous research loop](#autonomous-research-loop). We propose a human-supervised process for planning experiments, preserving execution context, independently checking results, and selecting the next informative question. Deployment and validation remain open.
 
+[Accelerator scenarios and TPU test sequence](#accelerator-scenario-coverage)
+
 ## Research program at a glance
 
 This is a **conceptual roadmap**, not a claim that the later stages have been achieved.
@@ -360,11 +362,62 @@ These sources describe their authors’ tools or methods. They establish neither
 
 The public Atlas is a research design. A scenario can be an observed workload, a pending comparison or a future hypothesis. Only a scoped physical record can populate a physical result. The [claim ledger](research-progress.md#public-claim-ledger) identifies what visitors can actually reproduce. Agent-style tasks imply no official AgentX compatibility.
 
-The Atlas separates two questions. The **Captured Evidence Matrix** asks what ran and what verification supports. A failed trial can have verified records and still supply no usable energy estimate. The **Pending Scenario Matrix** asks which comparison to run next, which controls it needs and what would invalidate it. The goal is physical GPU measurement with auditable task outcomes. The following families describe proposed coverage.
+The Atlas separates two questions. The **Captured Evidence Matrix** asks what ran and what verification supports. A failed trial can have verified records and still supply no usable energy estimate. The **Pending Scenario Matrix** asks which comparison to run next, which controls it needs and what would invalidate it. The goal is physical accelerator measurement with auditable task outcomes. The following families describe proposed coverage.
 
 - **Agentic inference.** Grow context over multiple turns with high prefix reuse. Vary tool pauses, sub-agent bursts and concurrent sessions. Compare KV retention, recomputation and memory offloading.
 - **GPU execution.** Compare kernel launches, fusion and persistent execution. Investigate SRAM locality, L1/L2 reuse, memory bandwidth, PCIe transfers and idle gaps with supported counters. Allocation size alone cannot establish traffic.
 - **Inference efficiency.** Separate prefill and decode. Vary scheduling, batching, quantization or speculative decoding one at a time. Record thermal behavior, power-state transitions and dynamic voltage and frequency scaling (DVFS).
+
+### Accelerator scenario coverage
+
+**Planned comparisons.** Each row defines a test to run or extend. A test on one stack leaves the other stacks open. Start with one representative workload per family. Reuse existing traces for scoring and schedule checks before renting hardware.
+
+| Order | Scenario | Change one thing | What could overturn the result? |
+|---|---|---|---|
+| 1 | Cold start and shape changes | Repeat A, introduce B, return to A | Compilation or transfer time charged only to one arm |
+| 1 | Interactive chat | Short prompt with short versus long generation | Slow token gaps hidden by throughput |
+| 1 | Long context and retrieval | Move the same evidence from start to middle to end | Fast answers that cite the wrong source |
+| 1 | Shared prefixes | Replay the same inputs with reuse disabled and enabled | Cache misses, eviction or a slower unrelated request |
+| 1 | Bursts and continuous batching | Fixed arrivals, one versus four in flight | Timeouts, queued work or a pause after warm-up |
+| 1 | Idle and resume | Sweep gaps between identical requests | Wake-up delay or energy outside the service window |
+| 2 | Agents and tools | Replay tool waits, cancellation and resumption | Stale state, duplicate actions or retained memory |
+| 2 | Embeddings and reranking | Vary batch size on a fixed corpus | Lower recall at k or slower tail latency |
+| 2 | Vision and language | Change image resolution for the same question | Lost visual details or excluded preprocessing |
+| 2 | Reasoning and speculative decoding | Compare decoding policies at a fixed answer criterion | Rejected drafts or extra tokens consume the gain |
+| 2 | Precision and quantization | Change one supported format on the same model | Accuracy loss or conversion overhead |
+| 2 | Mixture of experts | Balanced versus concentrated routing | Expert imbalance, dropped tokens or transfer stalls |
+| 2 | Memory and host transfers | Resident versus streamed inputs at equal work | Host copies dominate or HBM capacity is mistaken for traffic |
+| 2 | Mixed tenants | Add background batch work to interactive traffic | One tenant monopolizes service or misses deadlines |
+| 2 | Fault recovery | Inject a controlled cancellation or worker restart in isolation | Late duplicate output, abandoned work or incomplete recovery |
+| 3 | Distributed inference | One versus multiple devices at fixed total load | Collective waits or idle replicas erase the benefit |
+| 3 | Split prefill and decode | Compare colocated and separated workers | KV transfer, network queuing or missing device energy |
+| 3 | Training and fine-tuning | Fixed update batch with and without checkpointing | Lower validation quality or uncounted recovery work |
+
+**Order 1** uses a single accelerator where possible. **Order 2** requires a suitable model, runtime or isolated test environment. **Order 3** needs dedicated access or a partner. A row can be designed and priced while execution remains deferred.
+
+~~~mermaid
+flowchart TD
+    A["Freeze inputs, arrival times and answer checks"] --> B["Replay scoring and failures offline"]
+    B --> C["Run one device with native telemetry"]
+    C --> D["Check outputs and timing"]
+    D --> E["Report service results with missing metrics marked"]
+    D --> F["Validate electrical scope and time coverage"]
+    F --> G["Report energy only for supported windows"]
+~~~
+
+#### TPU comparison sequence
+
+| Test | Minimum evidence | Reporting boundary |
+|---|---|---|
+| TPU-01 · Inventory | Device kind, topology, JAX and libtpu versions, available metrics, units and update periods | Missing readings stay unknown |
+| TPU-02 · Shape reuse | Synchronize inputs, separate lowering, compilation and completed execution, then check values after returning to the first shape | A matrix operation tests the runtime only |
+| TPU-03 · Inference | Same model revision, tokenizer, inputs, output limits, arrival trace and answer checks as a GPU run | Report precision, padding and runtime differences alongside results |
+| TPU-04 · Load | Repeat short, long and mixed requests under fixed arrivals and vary idle gaps | Include missed deadlines and recovery, keep compilation visible |
+| TPU-05 · Scaling | Record mesh, sharding, per-chip work and collective time on multiple chips | Defer until multi-chip access is available |
+
+Use the [TPU monitoring library](https://docs.cloud.google.com/tpu/docs/tpu-monitoring-library) to discover metrics on each runtime. Its default five-second duty-cycle interval can span multiple requests. A snapshot cannot locate a short stall. Follow [JAX timing guidance](https://docs.jax.dev/en/latest/benchmarking.html) for asynchronous dispatch and collect [XProf traces](https://docs.jax.dev/en/latest/profiling.html) in separate diagnostic runs with a tracing-off control.
+
+For each scenario track NVIDIA CUDA, AMD ROCm and Google TPU separately. Record planned, offline checked, attempted, measured or independently repeated, with an evidence link for each advance. Mark unsupported features separately. Report time to first token, token gaps, end-to-end latency, failures and correct answers per second where applicable. Only compare energy over equivalent electrical boundaries with validated readings. Leave joules per timely correct answer undefined when no answer qualifies or energy is unavailable.
 
 ### From embedded systems to accelerators
 
