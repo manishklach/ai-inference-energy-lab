@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" role="img" aria-labelledby="title desc">
+<title id="title">Two correct answers switched to review</title>
+<desc id="desc">The standalone prefix scored three of six at all three microbatch limits. The joint build scored three, one and one.</desc>
+<rect x="0" y="0" width="920" height="370" rx="18" fill="#f4f7fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="30" y="38" fill="#446079" text-anchor="start" font-size="16" font-weight="700">EP75    /    CPU     •     CORRECT CLASSIFICATIONS PER PASS</text>
+<text x="30" y="82" fill="#142f46" text-anchor="start" font-size="30" font-weight="700">Two correct answers switched to review</text>
+<text x="30" y="123" fill="#142f46" text-anchor="start" font-size="17" font-weight="700">How the prefix was built</text>
+<text x="431" y="123" fill="#446079" text-anchor="middle" font-size="18" font-weight="700">Cap 63</text>
+<text x="30" y="167" fill="#142f46" text-anchor="start" font-size="21" font-weight="700">On its own</text>
+<text x="30" y="191" fill="#142f46" text-anchor="start" font-size="17" font-weight="400">44 tokens</text>
+<rect x="345" y="138" width="172" height="68" rx="6" fill="#dcefea"/>
+<text x="431" y="182" fill="#08766b" text-anchor="middle" font-size="28" font-weight="700">3 / 6</text>
+<text x="30" y="246" fill="#142f46" text-anchor="start" font-size="21" font-weight="700">With more text</text>
+<text x="30" y="270" fill="#142f46" text-anchor="start" font-size="17" font-weight="400">68 tokens, then keep 44</text>
+<rect x="345" y="217" width="172" height="68" rx="6" fill="#dcefea"/>
+<text x="431" y="261" fill="#08766b" text-anchor="middle" font-size="28" font-weight="700">3 / 6</text>
+<text x="616" y="123" fill="#446079" text-anchor="middle" font-size="18" font-weight="700">Cap 64</text>
+<rect x="530" y="138" width="172" height="68" rx="6" fill="#dcefea"/>
+<text x="616" y="182" fill="#08766b" text-anchor="middle" font-size="28" font-weight="700">3 / 6</text>
+<rect x="530" y="217" width="172" height="68" rx="6" fill="#fae6cf"/>
+<text x="616" y="261" fill="#88450a" text-anchor="middle" font-size="28" font-weight="700">1 / 6</text>
+<text x="801" y="123" fill="#446079" text-anchor="middle" font-size="18" font-weight="700">Cap 65</text>
+<rect x="715" y="138" width="172" height="68" rx="6" fill="#dcefea"/>
+<text x="801" y="182" fill="#08766b" text-anchor="middle" font-size="28" font-weight="700">3 / 6</text>
+<rect x="715" y="217" width="172" height="68" rx="6" fill="#fae6cf"/>
+<text x="801" y="261" fill="#88450a" text-anchor="middle" font-size="28" font-weight="700">1 / 6</text>
+<rect x="30" y="309" width="860" height="1" rx="6" fill="#c1d1de"/>
+<text x="30" y="343" fill="#142f46" text-anchor="start" font-size="17" font-weight="400">Same six synthetic documents at each microbatch limit. Both passes agreed on every class.</text>
+</g>
+</svg>

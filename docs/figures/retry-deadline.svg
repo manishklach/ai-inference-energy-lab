@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" role="img" aria-labelledby="title desc">
+<title id="title">The fastest median hid three missed deadlines</title>
+<desc id="desc">Reuse qualified six actions, selective retries three and unconditional retries zero. Each group had 15 eligible actions.</desc>
+<rect x="0" y="0" width="920" height="370" rx="18" fill="#f4f7fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="30" y="38" fill="#446079" text-anchor="start" font-size="16" font-weight="700">EP72    /    CPU     •     18 SYNTHETIC REQUESTS PER POLICY</text>
+<text x="30" y="82" fill="#142f46" text-anchor="start" font-size="30" font-weight="700">The fastest median hid three missed deadlines</text>
+<text x="30" y="126" fill="#142f46" text-anchor="start" font-size="17" font-weight="700">Policy</text>
+<text x="254" y="126" fill="#142f46" text-anchor="start" font-size="17" font-weight="700">Median latency</text>
+<text x="500" y="126" fill="#142f46" text-anchor="start" font-size="17" font-weight="700">Verified within 2 seconds</text>
+<text x="30" y="168" fill="#142f46" text-anchor="start" font-size="19" font-weight="700">Reuse</text>
+<rect x="254" y="149" width="34.333333333333336" height="23" rx="3" fill="#385b95"/>
+<text x="470" y="168" fill="#385b95" text-anchor="end" font-size="19" font-weight="400">1,030 ms</text>
+<text x="888" y="168" fill="#08766b" text-anchor="end" font-size="20" font-weight="700">6 / 15</text>
+<rect x="500" y="147" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="520" y="147" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="540" y="147" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="560" y="147" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="580" y="147" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="600" y="147" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="620" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="640" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="660" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="680" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="700" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="720" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="740" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="760" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="780" y="147" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<text x="30" y="223" fill="#142f46" text-anchor="start" font-size="19" font-weight="700">Retry if uncertain</text>
+<rect x="254" y="204" width="32.43333333333333" height="23" rx="3" fill="#385b95"/>
+<text x="470" y="223" fill="#385b95" text-anchor="end" font-size="19" font-weight="400">973 ms</text>
+<text x="888" y="223" fill="#08766b" text-anchor="end" font-size="20" font-weight="700">3 / 15</text>
+<rect x="500" y="202" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="520" y="202" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="540" y="202" width="16" height="27" rx="3" fill="#08766b"/>
+<rect x="560" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="580" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="600" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="620" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="640" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="660" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="680" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="700" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="720" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="740" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="760" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="780" y="202" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<text x="30" y="278" fill="#142f46" text-anchor="start" font-size="19" font-weight="700">Always retry</text>
+<rect x="254" y="259" width="115.8" height="23" rx="3" fill="#385b95"/>
+<text x="470" y="278" fill="#385b95" text-anchor="end" font-size="19" font-weight="400">3,474 ms</text>
+<text x="888" y="278" fill="#08766b" text-anchor="end" font-size="20" font-weight="700">0 / 15</text>
+<rect x="500" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="520" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="540" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="560" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="580" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="600" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="620" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="640" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="660" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="680" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="700" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="720" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="740" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="760" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="780" y="257" width="16" height="27" rx="3" fill="#d3dfe8"/>
+<rect x="30" y="309" width="860" height="1" rx="6" fill="#c1d1de"/>
+<text x="30" y="343" fill="#142f46" text-anchor="start" font-size="17" font-weight="400">Each green mark counts one correct, verified action. All three selective retries ran late.</text>
+</g>
+</svg>

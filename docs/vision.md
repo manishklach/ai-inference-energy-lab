@@ -6,7 +6,9 @@ Our goal is to help operators deliver more correct, timely answers per joule and
 
 A service handling an order has three options. Apply a known rule, ask a model to interpret the evidence, or send the case for review. A missing fact should stay unresolved. A correct refusal, a request for review and an expired request have different consequences for the customer.
 
-The [A100 routing study](research-roadmap.md#when-can-rules-handle-the-whole-task) gives us a useful limit. When a verifier already needs a dictionary covering every valid phrase, the same dictionary may be enough to answer directly. [The next CPU test](research-roadmap.md#ep65-where-does-a-model-add-value) asks whether a model can recover correct answers beyond those rules without losing correct decisions elsewhere.
+The [A100 routing study](research-roadmap.md#when-can-rules-handle-the-whole-task) gives us a useful limit. When a verifier already needs a dictionary covering every valid phrase, the same dictionary may be enough to answer directly. On [16 unfamiliar documents](research-roadmap.md#ep65-where-does-a-model-add-value), the model recovered no correct resolutions. An independent check caught one mistaken block.
+
+**What an operator should see before a rollout.** We want a read-only report that compares two configurations on the same requests. Lead with the decision and the cases that changed. Show correct answers delivered on time, new errors, reviews and duplicates. Include preparation and recovery in the cost, mark missing energy measurements explicitly and name the condition for reverting the change. In the [retry study](research-roadmap.md#when-does-a-retry-help), three lost timely actions would have stopped a rollout despite a lower median. This report is a product goal.
 
 | Operator decision | What we would verify before recommending a change |
 |---|---|

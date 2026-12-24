@@ -6,11 +6,19 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md)
 
+## Would you ship the faster result?
+
+![CPU study with 15 eligible actions per policy. Reuse took 1,030 ms at the median and qualified six actions. Selective retries took 973 ms and qualified three. Always retrying took 3,474 ms and qualified none.](docs/figures/retry-deadline.svg)
+
+**We would keep automatic retries off.** On one CPU, we tried asking the model again when its top choices were close. The median fell by 57 ms, yet all three retries missed the original deadline. Across the same 18 synthetic requests, total time rose from 25.45 to 31.19 seconds, including preparation and excluding server startup.
+
+Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
+
 ## When does inference help?
 
 ![A100 study of 48 synthetic requests. Direct Qwen answered 10 correctly and 38 incorrectly. Rules with a model check answered 25 correctly and sent 23 for review. Expanded rules answered all 48 correctly.](docs/figures/routing-outcomes.svg)
 
-**The combined approach avoided wrong answers but deferred three cases that direct Qwen got right.** Compared with direct Qwen, the combined approach kept seven correct answers and gained 18 others on this fixed set. The rules and vocabulary were designed together. [See the A100 comparison](docs/research-roadmap.md#when-can-rules-handle-the-whole-task) and [the proposed test on unfamiliar language](docs/research-roadmap.md#ep65-where-does-a-model-add-value).
+**The combined approach avoided wrong answers but deferred three cases that direct Qwen got right.** Compared with direct Qwen, the combined approach kept seven correct answers and gained 18 others on this fixed set. The rules and vocabulary were designed together. [See the A100 comparison](docs/research-roadmap.md#when-can-rules-handle-the-whole-task) and [what happened on 16 unfamiliar documents](docs/research-roadmap.md#ep65-where-does-a-model-add-value).
 
 | What we observed | Why it matters |
 |---|---|
