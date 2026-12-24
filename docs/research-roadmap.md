@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Current work** · [EP39 answer quality](#ep39-who-received-the-payment) and [EP40 energy accounting](#ep40-accounting-for-energy) have follow-up results. [EP41](#ep41-source-identity) is a proposed offline test. [EP42](#ep42-memory-intelligence) asks how data movement affects an answer.
+**24 December 2026** · [Can a warm-up predict the next burst?](#can-a-warm-up-predict-the-next-burst) We reviewed seven GPU allocations and found a deadline failure even after earlier bursts succeeded. [CPU follow-ups](#ep41-source-identity) also tested whether a service keeps the answers it already gets right.
 
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
@@ -98,9 +98,46 @@ The [fallback study](research-progress.md#when-does-fallback-help) raises two fo
 
 A recommendation to keep a simple program is a useful result. [Read the EnergyPilot vision](vision.md#when-does-a-request-need-an-accelerator).
 
+### Can a warm-up predict the next burst?
+
+**A successful warm-up did not guarantee timely service.** On one A100, all four warm-up answers were correct. The first four service requests also passed. The next four timed out and the last eight returned correct answers too late. On an H100, a later window missed 12 deadlines after earlier four-way service had succeeded.
+
+EP49 rechecked saved observations from EP45–48 on A100, H100, H200 and RTX 5090. Each window offered Qwen3-4B four bursts of four requests, two seconds apart. The deadline was two seconds from scheduled arrival, including queueing. A timeout past the deadline counts as a miss. An on-time answer still has to pass the answer check.
+
+~~~mermaid
+flowchart TD
+    W["230 service windows · 3,680 requests"] --> S["One request in flight at a time"]
+    W --> C["Up to four requests in flight"]
+    S --> A["105 windows without a miss"]
+    C --> B["118 windows without a miss"]
+    C --> D["7 windows with 92 missed deadlines"]
+    style D fill:#fff1d6,stroke:#b45309,color:#713500
+~~~
+
+The misses clustered in a few windows. The RTX 5090 run had none in either mode. Allocations differed in hardware, run order and instrumentation. Prompt wording changed after EP45. These counts describe the sample and cannot rank GPUs or establish that serial service is preferable.
+
+#### What does warm-up cost?
+
+On a separate A100, two warm-up bursts preceded a perfect first service window. Counting the time and board energy before admission changes the comparison.
+
+| First service window in EP48 | Fresh process with warm-up | Restart without warm-up |
+|---|---:|---:|
+| Correct within deadline | 16 of 16 | 4 of 16 |
+| Time spent before admission on probes and transitions | 9.491 s | 0 s |
+| Board energy during service | 896 J | 1,037 J |
+| Board energy including probes and transitions | 1,714 J | 1,037 J |
+
+The extra 818 J includes the transition into service. Both totals end before recovery. Each condition ran once, in fixed order, with different starting clocks and utilization. We cannot attribute the difference to warm-up alone or claim energy savings.
+
+**Next test · EP50.** Can a service decide how many requests to admit together while preserving each correct, timely answer? Compare the same arrivals, count preparation and recovery, and check whether a pause simply moves to the next burst. Only offline preparation is reported here.
+
+**Evidence access** · Summary only. EP49 reused existing observations. No public raw replay or independent hardware replication is available for this comparison.
+
 ### EP42 Memory Intelligence
 
-**Proposed after EP41 · GPU and TPU research.** Can we reduce the data moved per correct, timely answer without making other requests wait longer?
+**GPU and TPU research proposal.** This heading preserves the original roadmap link. The CPU study numbered EP42 is covered [below](#ep41-source-identity). EP45 measured logical transfer rates in separate copy tests. Inference traffic and energy attributable to memory alone remain unknown.
+
+Can we reduce the data moved per correct, timely answer without making other requests wait longer?
 
 ![Illustration. Two workloads each hold one block in memory. One reads it once across the observed interface and the other reads it four times.](memory-traffic.svg)
 
@@ -125,7 +162,7 @@ If a runtime exposes only memory occupancy and timing, we can study how much fit
 
 ### EP41 Source identity
 
-**Proposed · CPU only.** Can a service identify the right recipient when the order of the rows changes? In the [CPU follow-up](research-progress.md#did-the-service-find-more-correct-amounts), a higher score hid a persistent weakness in selecting the right amount.
+**CPU follow-ups · EP41–44.** Can a service identify the right recipient when the order of the rows changes? In the [CPU follow-up](research-progress.md#did-the-service-find-more-correct-amounts), a higher score hid a persistent weakness in selecting the right amount.
 
 | Challenge | What a reliable answer should do |
 |---|---|
@@ -133,7 +170,9 @@ If a runtime exposes only memory occupancy and timing, we can study how much fit
 | Different recipients, equal amounts | Identify the right source even when the number alone would pass. |
 | Missing or contradictory evidence | Decline explicitly and keep failures and timeouts separate. |
 
-We plan to test unfamiliar examples and report newly correct answers alongside previously correct answers lost. Speed and energy comparisons depend on showing that answer quality holds up.
+EP41 reduced sensitivity to row order but lost some previously correct answers. In EP42, checking conflicting evidence still lost one previously correct number. EP43 and EP44 tested which instruction applied when a payment was suspended, released or cancelled. A structured record can state exactly when a hold expires. A message in ordinary language can leave the scope uncertain.
+
+These internal CPU tests support further evaluation on independently written examples. They establish neither safe use on free text nor a reduction in energy use. Summary only, with no public raw replay.
 
 ### EP39 Who received the payment?
 
