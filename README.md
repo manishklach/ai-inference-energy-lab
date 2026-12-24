@@ -33,6 +33,8 @@ python -I tools/useful_work_demo.py
 
 ## Explore the evidence
 
+**What can I check myself?** The [replay guide](verification/README.md#check-the-evidence-coverage) separates runnable examples from hardware summaries. The one-window challenge uses synthetic data. We have yet to publish a physical capture that lets readers recompute board joules per correct, on-time answer.
+
 | I want to… | Start here |
 |---|---|
 | Run a benchmark | [CPU examples](#run-the-cpu-benchmark) · [NVIDIA setup](docs/gpu-quickstart.md) |

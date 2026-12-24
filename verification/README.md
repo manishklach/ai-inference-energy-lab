@@ -1,5 +1,28 @@
 # EnergyEval verification kit
 
+## Check the evidence coverage
+
+Start with the [public claim ledger](../docs/research-progress.md#public-claim-ledger). Each row describes what a reader can inspect. From a Git checkout, run the following commands at the repository root. Use a fresh output path for the JSON file.
+
+~~~sh
+python -I tools/check_docs.py --registry > review-claims.json
+python -c "import json; rows=json.load(open('review-claims.json'))['entries']; print('Rows with checks:',sum(bool(r['replay']) for r in rows.values()),'of',len(rows)); print(*[k for k,r in rows.items() if r['replay']],sep=', ')"
+~~~
+
+At the [23 December review snapshot](https://github.com/manishklach/ai-inference-energy-lab/tree/1a55e5dd950a426aa4a094b9589a43ed6c951199), 8 of 24 rows had runnable checks. All eight concern simulated or synthetic examples. The count is by claim. Some claims share a test command.
+
+| What you can inspect | What it establishes | What remains open |
+|---|---|---|
+| [One-window challenge](#one-window-challenge) | Recompute a synthetic score and reject a changed input. | No physical collection or electrical calibration. |
+| [Trace to decision](#trace-to-decision) | Test why a small apparent benefit can be withheld. | The example does not predict noise on a new device. |
+| [Hardware summaries](../docs/research-progress.md#which-results-repeated) | Read the conditions, observations and limits. | The underlying time series are unavailable for public replay. |
+
+A source digest identifies the file named in the registry. For a summary, the digest covers the published text. It cannot authenticate an undisclosed measurement. A missing replay command means the registry offers no executable check for that claim.
+
+**Physical evidence standard.** To check a comparison, a reader needs a frozen protocol and oracle, the same arrivals for both policies, timed board readings, every offered request including failures, and repeated runs of the unchanged policy. Those repetitions show how much the result can move without an optimization. Include the declared idle and recovery intervals. If no answer qualifies, report the count and leave joules per qualified answer undefined.
+
+Recomputing a score from the same files checks the calculation. Independent physical replication requires another operator to collect new measurements. Neither procedure alone calibrates a board sensor against an electrical reference.
+
 ## Request inspector
 
 From the checkout root with Python 3.10+, generate a self-contained report and open it in a browser.
@@ -34,7 +57,7 @@ For service membership, clipping, counter resolution, nulls and uncertainty see 
 
 ## One window challenge
 
-ENERGYEVAL-PUBLIC-01 is the public name of OWNED-BOARD-01. Use [revision 2](owned.json) for new work. The following synthetic exercise needs a current checkout and a fresh Python environment. Linux or macOS shell, Python 3.11 tested. The replay alone requires only the standard library.
+ENERGYEVAL-PUBLIC-01 is the public name of OWNED-BOARD-01. [Revision 2](owned.json) specifies a single 18-second descriptive window with one request at a time. It cannot establish an improvement over another policy. A comparative study needs a separate preregistered protocol. The following synthetic exercise needs a current checkout and a fresh Python environment. Linux or macOS shell, Python 3.11 tested. The replay alone requires only the standard library.
 
 ~~~sh
 python -m pip install .
