@@ -1,6 +1,6 @@
 # Research roadmap
 
-**24 December 2026** · [T4 restart measurements on Kaggle](#how-fast-did-the-t4-server-restart) · [Where did the pause go?](#where-did-the-pause-go) A100, H100 and H200 follow-ups show why we count work done before a service opens. [Earlier warm-up tests](#can-a-warm-up-predict-the-next-burst) and [CPU studies](#ep41-source-identity) explain how we score each answer.
+**Latest studies** · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Proposed CPU challenge](#ep65-where-does-a-model-add-value)
 
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
@@ -9,6 +9,69 @@ Challenge the service result with equal arrivals, independent board metering, me
 We are also exploring an [evidence-driven autonomous research loop](#autonomous-research-loop). We propose a human-supervised process for planning experiments, preserving execution context, independently checking results, and selecting the next informative question. Deployment and validation remain open.
 
 [Accelerator scenarios and TPU test sequence](#accelerator-scenario-coverage)
+
+## When can rules handle the whole task?
+
+**EP63–64 · CPU and A100 · Summary only.** A synthetic order named a recipient and described two events. The service had to choose the right account, respect holds and cancellations, and return a signed amount or a justified null. Sending a case for review earned no credit. No real payments were involved.
+
+On CPU, a small set of rules answered 12 of 16 requests correctly within two seconds. The policy sent the other four to the model. One of those four produced a correct answer, late. Direct Qwen made 16 calls with no correct answer by the deadline. The model ran serially. A socket timeout did not enforce the intended total time limit, so a separate longer run checked completion. Both runs agreed on the timely counts.
+
+### What did the model contribute on A100?
+
+EP64 repeated 48 cases on one A100 40 GB. The set combined 16 earlier cases and 32 variations of eight histories. It included 28 numeric answers and 20 cases where the right response was null. The rule dictionary and test language were designed together.
+
+![Outcomes per set of 48. Direct Qwen got 10 right and 38 wrong. The combined method got 25 right and referred 23. Expanded rules got 48 right.](figures/routing-outcomes.svg)
+
+For example, a worker was due −15 units after a freeze was lifted. Direct Qwen selected 45 from the supplier account. The combined method sent the case for review. The expanded rules returned −15.
+
+The combined method answered 20 cases directly. For 28 others, it asked Qwen to identify the events and checked the proposed codes against the text. Five passed. The remaining 23 went to review, including three cases where direct Qwen had returned the right answer. The expanded rules could interpret every accepted phrase on their own.
+
+| Three complete cycles | Model calls | Correct within 2 s | Wrong | Review | Board joules per timely correct answer |
+|---|---:|---:|---:|---:|---:|
+| Direct Qwen3-4B Q4_K_M | 144 | 30 | 114 | 0 | 134.89 |
+| Rules with model check | 84 | 75 | 0 | 69 | 39.91 |
+| Expanded rules alone | 0 | 144 | 0 | 0 | 17.61 |
+
+Each method saw the same 48 inputs three times. Two cycles spaced bursts 750 ms apart and one used 400 ms. The model ran in one serial slot. Time starts at scheduled release. A fourth cycle stopped before the rules-only window, so its two completed windows are excluded from this table. The planned 250 ms comparison did not run.
+
+**Energy boundary.** Divide total board energy from first release through recovery by the timely correct count. The model stayed loaded on the GPU even when the CPU handled every decision. Board energy excludes host work, startup and the cost of human review. Whole-window readings agreed within 1%, but one recovery segment differed by 6.79%. We cannot claim isolated recovery savings, equivalent quality or a lower bill.
+
+**What could break the result?** Swapping ledger rows changed direct model correctness in four of 16 new pairs. Conversely, a phrase outside the dictionary can send the case straight to review. The current model check can reject an interpretation only after the rules recognize the language. This test cannot show whether a model can resolve unfamiliar language.
+
+### EP65 Where does a model add value?
+
+**Proposed CPU study.** Freeze the rules, prompt, model, routing policy and deadlines before revealing independently written documents. Split by author and document family. Keep paraphrases, row swaps and value changes from the same history together. Reserve a final set that nobody uses for tuning.
+
+| Challenge | What the test should distinguish |
+|---|---|
+| New layouts and wording | A familiar fact in a different place versus a genuinely unfamiliar instruction |
+| Exceptions and indirect references | An answer supported by specific evidence versus a plausible guess |
+| Conflicting records | A conflict resolved by a stated authority or time rule versus a case requiring review |
+| Missing or ambiguous evidence | A justified null versus a request for clarification, an incorrect action or a timeout |
+
+Compare frozen rules alone, a tuned direct model and a combined route. Include a positive control where unfamiliar wording reaches the model. If an unknown phrase always exits to review before inference, the experiment cannot measure the value of semantic interpretation. Allow the model to propose evidence on unfamiliar wording. Check the quoted source, scope and allowed action separately. Use independent reference labels and adjudicate disagreements before scoring. Keep all actions simulated.
+
+Count the cases the combined route recovers beyond the rules, the correct decisions it loses and the wrong actions it introduces. Report review volume, timeouts, latency and CPU work by family. Score semantic correctness separately from the deadline so slow inference remains visible. Defer hardware replication until a new family shows useful coverage without unsafe actions or lost correct decisions. A small clean panel cannot certify safety.
+
+## When is a restarted worker ready?
+
+**EP56–58 · Three separate A100 studies.** A successful health check can arrive before the worker can serve its first customer. Different hardware variants, timeouts and preparation procedures limit comparisons across studies.
+
+| Study | Observation | Decision |
+|---|---|---|
+| EP56 · 40 GB | A cached restart passed a health check in 2.03 s, then all 16 requests timed out. A completed full warm-up delivered 16 of 16 on time. | Test a representative burst before admitting traffic. |
+| EP57 · 80 GB | With longer preparation timeouts and completion checks, six processes delivered 96 of 96 timely correct service answers in total. Reusing a fully seeded cache delivered the first correct answer in 2.50 and 3.01 s from launch. | Count the seed run before estimating a restart benefit. |
+| EP58 · 40 GB | Both four-request probes passed. The first burst finished sooner, but one probed process missed eight later deadlines. Neither probe reduced total board energy against its paired direct restart. | Keep direct restart as the comparison. Check later bursts as well as the first. |
+
+**Open question.** The earlier stalls remain unexplained. Use a new hardware run when aligned CPU and GPU traces could distinguish causes that lead to different fixes. The [T4 restart experiment](#how-fast-did-the-t4-server-restart) used a different workload and cannot settle that question.
+
+### What can go wrong while waiting for a batch?
+
+- **EP59 · Archived logs.** A retrospective warning found nine long three-request intervals among 1,826 decision points. We chose the warning after seeing the records. It has no prospective accuracy estimate.
+- **EP60–61 · CPU simulations.** Waiting briefly for a fourth request passed the initial deadline test. A later urgent arrival exposed a missed deadline. A reservation protected the simulated workload only while the upstream handoff promise held.
+- **EP62 · Threaded CPU test.** Across 384 schedules per method, taking already prepared work reduced initial batches of three from 351 to 163. Accepted cancellations fell from 96 to 61. In 35 races, work started before a cancellation that immediate dispatch had honored. Those extra completions earn no benefit credit. The test ran arithmetic jobs on one host. It measured no GPU throughput or energy.
+
+These study summaries report internal experiments. Raw traces remain private. No production routing or scheduling recommendation follows from these tests.
 
 ## Research program at a glance
 

@@ -6,6 +6,23 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md)
 
+## When does inference help?
+
+![A100 study of 48 synthetic requests. Direct Qwen answered 10 correctly and 38 incorrectly. Rules with a model check answered 25 correctly and sent 23 for review. Expanded rules answered all 48 correctly.](docs/figures/routing-outcomes.svg)
+
+**The combined approach avoided wrong answers but deferred three cases that direct Qwen got right.** Compared with direct Qwen, the combined approach kept seven correct answers and gained 18 others on this fixed set. The rules and vocabulary were designed together. [See the A100 comparison](docs/research-roadmap.md#when-can-rules-handle-the-whole-task) and [the proposed test on unfamiliar language](docs/research-roadmap.md#ep65-where-does-a-model-add-value).
+
+| What we observed | Why it matters |
+|---|---|
+| **74.607 s to 1.569 s for a successful health check.** | On [one T4 host](docs/research-roadmap.md#how-fast-did-the-t4-server-restart), reusing a populated CUDA cache shortened restart time. These medians exclude the seed run. |
+| **A health check passed in 2.03 seconds. All 16 service requests timed out.** | On one [A100 restart](docs/research-roadmap.md#when-is-a-restarted-worker-ready), the server could respond to a health check before it could handle a burst. |
+| **A faster handoff cost 35 cancellations.** | In a [threaded CPU test](docs/research-roadmap.md#what-can-go-wrong-while-waiting-for-a-batch), taking ready work earlier left less time to cancel it. |
+| **A 40.5 J saving became a 1,137.4 J increase.** | Counting preparation reversed the result for [one A100 comparison](docs/research-roadmap.md#what-changed-when-we-counted-preparation). Both sides delivered 48 correct answers on time. |
+
+These are study summaries. The [verification kit](verification/README.md) explains what readers can independently check. The example below uses synthetic data.
+
+### How we count useful work
+
 ![Synthetic comparison at 500 ms. A uses 120 J for 12 timely answers. B uses 96 J for nine timely answers. Replies 10, 11 and 12 miss the deadline.](docs/figures/deadline-comparison.svg)
 
 Service B uses **20% less energy** but spends **6.7% more per correct, timely answer**. Divide the full window’s energy by the number of answers that qualify to get joules per qualified answer (JQA). A uses 120 ÷ 12 = **10.00 J** per qualified answer. B uses 96 ÷ 9 = **10.67 J**. Energy spent on late replies still counts.
@@ -144,6 +161,7 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 
 | Research question | Direction |
 |---|---|
+| When should a service use rules, a model or human review? | [EP65 · Unfamiliar language](docs/research-roadmap.md#ep65-where-does-a-model-add-value) |
 | Does the answer follow the evidence when rows move? | [EP41 · Source identity](docs/research-roadmap.md#ep41-source-identity) |
 | Can we move less data and still answer on time? | [EP42 · Memory Intelligence and TPU measurement](docs/research-roadmap.md#ep42-memory-intelligence) |
 | How can a service keep the answers it already gets right? | [EP39 · Who received the payment?](docs/research-roadmap.md#ep39-who-received-the-payment) |
