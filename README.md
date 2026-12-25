@@ -14,7 +14,7 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
 
-**Can a model explain the measurements?** All 72 cached requests met the deadline. Only 28 passed verification. [See where an assistant misread the results and what model, runtime and chip designers could test next](docs/evidence-quality.md).
+**Can a model explain the measurements?** All 72 cached requests met the deadline. Only 28 passed verification. [See where an assistant misread the results and what model, runtime and chip designers could test next](docs/research-roadmap.md#when-a-correct-table-leads-to-a-wrong-explanation).
 
 ## When does inference help?
 
