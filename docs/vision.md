@@ -69,6 +69,33 @@ The [public H200 summary](research-progress.md#ep25-fewer-model-calls) illustrat
 
 Before spending another token, estimate how long service might take and whose deadline is exposed. After service, measure which tasks improved, which regressed and which neighboring requests paid for the change. The [offline inspector](../verification/README.md#request-inspector) lets a researcher challenge the diagnosis. Predictive routing in production remains a research objective.
 
+## Learning from inference outcomes
+
+**Research direction · proposed, not a validated capability.** Can an inference service learn better operating decisions from its own measured outcomes? We propose comparing fixed policies, supervised prediction, reinforcement learning and bounded iterative policy improvement. The goal is more correct, timely work per joule, not a higher training score alone.
+
+```mermaid
+flowchart TD
+    A[Measured inference outcomes] --> B[Offline prediction and candidate policies]
+    B --> C[Replay and controlled evaluation]
+    C --> D{Independent acceptance gate}
+    D -->|Pass| E[Candidate for controlled physical validation]
+    D -->|Fail| F[Retain baseline and record failure]
+    E --> G[New measured evidence]
+    G --> A
+    F --> A
+```
+
+| Research question | Proposed test |
+|---|---|
+| Can historical observations predict service behavior? | Compare simple baselines on held-out workloads and hardware placements; report uncertainty and missing measurement coverage. |
+| Does a learned policy outperform fixed decisions? | Compare equivalent arrivals, quality requirements and resource budgets; include failed and late work. |
+| Does iterative improvement generalize? | Freeze evaluation criteria and holdouts before training; compare successive candidates against unchanged baselines. |
+| Does a recommendation save physical energy? | Validate with matched physical windows, explicit meter boundaries and recovery costs; do not infer energy from latency alone. |
+
+Reinforcement learning and bounded recursive improvement are research hypotheses, not claims of autonomous self-improvement. The learning process must not change its independent evaluator, ground truth, final holdouts, permissions or spending controls. Account for training and evaluation costs separately from serving costs. Repeated tuning against a holdout invalidates its independence.
+
+Begin with historical replay and offline analysis. Physical validation and any intervention require separate authorization and evidence gates. Production deployment remains on hold; no energy-saving percentage or generalization result is claimed here.
+
 ## Current priorities
 
 A good decision must account for everyone sharing a queue. The [synthetic reasoning experiment](evaluation-methodology.md#the-cost-of-one-better-answer) shows how a quality gain for one task can displace useful work elsewhere. Our target is to verify both the gain and its cost to neighboring requests under unchanged demand.
