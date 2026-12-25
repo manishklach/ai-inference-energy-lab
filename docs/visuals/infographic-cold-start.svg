@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf5-title inf5-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="inf5-title">Cold starts and service readiness</title>
+  <desc id="inf5-desc">A health check can pass before a worker can serve inference. Readiness is not the same as correctness under load. Conceptual illustration.</desc>
+  <defs>
+    <linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Cold start → ready → serving</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">A passing health check does not mean inference is ready on time.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="260" height="120" rx="10" fill="url(#h)"/>
+    <text x="30" y="38" fill="white" font-size="15" font-weight="700">Cold start</text>
+    <text x="30" y="64" fill="rgba(255,255,255,0.9)" font-size="12">weights load, KV empty</text>
+    <text x="30" y="90" fill="rgba(255,255,255,0.9)" font-size="12">highest latency, first reply</text>
+    <rect x="300" y="0" width="260" height="120" rx="10" fill="url(#s)"/>
+    <text x="330" y="38" fill="white" font-size="15" font-weight="700">Health check passes</text>
+    <text x="330" y="64" fill="rgba(255,255,255,0.9)" font-size="12">server responds to ping</text>
+    <text x="330" y="90" fill="rgba(255,255,255,0.9)" font-size="12">not yet serving bursts</text>
+    <rect x="600" y="0" width="260" height="120" rx="10" fill="url(#f)"/>
+    <text x="630" y="38" fill="white" font-size="15" font-weight="700">Serving under load</text>
+    <text x="630" y="64" fill="rgba(255,255,255,0.9)" font-size="12">queue builds, deadlines missed</text>
+    <text x="630" y="90" fill="rgba(255,255,255,0.9)" font-size="12">correctness still checked</text>
+  </g>
+  <g transform="translate(60 240)">
+    <rect x="0" y="0" width="780" height="66" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="20" y="26" fill="#991b1b" font-size="14" font-weight="700">Readiness ≠ service quality</text>
+    <text x="20" y="48" fill="#991b1b" font-size="13">One observed restart answered a health check while all 16 burst requests timed out.</text>
+    <text x="20" y="64" fill="#991b1b" font-size="13">Measure first correct response under load, not the health endpoint alone.</text>
+  </g>
+</svg>

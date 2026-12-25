@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="fl3-title fl3-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="fl3-title">Long-term research roadmap</title>
+  <desc id="fl3-desc">Phased research milestones from trustworthy measurement to verified optimization and learning. Each phase has an exit criterion; no claim advances without evidence.</desc>
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2937"/><stop offset="100%" stop-color="#4b5563"/></linearGradient>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Research roadmap — five phases</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Establish trustworthy measurement → diagnose → verify one optimization → portability → learn.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="170" height="56" rx="8" fill="url(#p)"/>
+    <text x="22" y="28" fill="white" font-size="14" font-weight="700">Phase 1</text>
+    <text x="22" y="46" fill="rgba(255,255,255,0.9)" font-size="12">trustworthy measurement</text>
+    <rect x="210" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="232" y="28" fill="#111827" font-size="14" font-weight="700">Phase 2</text>
+    <text x="232" y="46" fill="#6b7280" font-size="12">diagnose waste and faults</text>
+    <rect x="420" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="442" y="28" fill="#111827" font-size="14" font-weight="700">Phase 3</text>
+    <text x="442" y="46" fill="#6b7280" font-size="12">verify one optimization</text>
+    <rect x="630" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="652" y="28" fill="#111827" font-size="14" font-weight="700">Phase 4</text>
+    <text x="652" y="46" fill="#6b7280" font-size="12">portability and value</text>
+    <rect x="840" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="862" y="28" fill="#111827" font-size="14" font-weight="700">Phase 5</text>
+    <text x="862" y="46" fill="#6b7280" font-size="12">learn from experiments</text>
+    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
+      <line x1="170" y1="28" x2="210" y2="28"/><line x1="380" y1="28" x2="420" y2="28"/><line x1="590" y1="28" x2="630" y2="28"/><line x1="800" y1="28" x2="840" y2="28"/>
+    </g>
+  </g>
+  <g transform="translate(60 180)">
+    <rect x="0" y="0" width="780" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#111827" font-size="14" font-weight="700">Exit criteria (representative)</text>
+    <text x="20" y="52" fill="#6b7280" font-size="13">P1: a second reviewer replays the verdict and reproduces a rejection.</text>
+    <text x="20" y="76" fill="#6b7280" font-size="13">P2: reviewers reproduce the symptom and test the proposed explanation.</text>
+    <text x="20" y="100" fill="#6b7280" font-size="13">P3: correctness, deadlines and reliability preserved; benefit exceeds uncertainty.</text>
+    <text x="380" y="52" fill="#6b7280" font-size="13">P4: an independent team reproduces within declared scope.</text>
+    <text x="380" y="76" fill="#6b7280" font-size="13">P5: improved verified decisions per research cost, no rise in false approvals.</text>
+  </g>
+  <g transform="translate(60 320)">
+    <rect x="0" y="0" width="780" height="34" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="20" y="22" fill="#991b1b" font-size="13">Autonomous control, fleet savings and hosted deployment remain on hold pending evidence.</text>
+  </g>
+</svg>

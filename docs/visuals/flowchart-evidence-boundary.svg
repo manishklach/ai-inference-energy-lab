@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="fl5-title fl5-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="fl5-title">Evidence boundary check</title>
+  <desc id="fl5-desc">Before comparing two runs, confirm the measurement boundary is the same. Coverage gaps and incompatible boundaries lead to a withheld comparison.</desc>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Is the comparison eligible?</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Same boundary, matched work, complete coverage — or withhold.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="260" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="30" y="28" fill="#111827" font-size="15" font-weight="700">Same energy boundary?</text>
+    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
+      <line x1="260" y1="28" x2="340" y2="28"/><path d="M340 28 L330 21 L340 28 L330 35" fill="#6b7280"/>
+      <line x1="130" y1="70" x2="130" y2="120"/><path d="M130 120 L123 110 L130 120 L137 110" fill="#6b7280"/>
+    </g>
+    <rect x="360" y="0" width="220" height="56" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="370" y="28" fill="#991b1b" font-size="14" font-weight="700">No → withhold</text>
+    <text x="370" y="46" fill="#991b1b" font-size="12">incompatible boundary</text>
+    <rect x="0" y="130" width="260" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="10" y="152" fill="#111827" font-size="15" font-weight="700">Meter coverage complete?</text>
+    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
+      <line x1="260" y1="158" x2="340" y2="158"/><path d="M340 158 L330 151 L340 158 L330 165" fill="#6b7280"/>
+      <line x1="130" y1="200" x2="130" y2="250"/><path d="M130 250 L123 240 L130 250 L137 240" fill="#6b7280"/>
+    </g>
+    <rect x="360" y="130" width="220" height="56" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="370" y="152" fill="#991b1b" font-size="14" font-weight="700">No → withhold</text>
+    <text x="370" y="170" fill="#991b1b" font-size="12">gap in required coverage</text>
+    <rect x="0" y="260" width="260" height="56" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <text x="30" y="282" fill="#14532d" font-size="15" font-weight="700">Yes → proceed</text>
+    <text x="30" y="300" fill="#15803d" font-size="12">matched windows, both orders</text>
+  </g>
+  <g transform="translate(400 260)">
+    <rect x="0" y="0" width="260" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="20" y="22" fill="#111827" font-size="14" font-weight="700">Control moves as much?</text>
+    <text x="20" y="42" fill="#6b7280" font-size="12">yes → attribution uncertain</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img" aria-labelledby="hero-title hero-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="hero-title">More Intelligence per Watt — founding vision</title>
+  <desc id="hero-desc">An electricity meter beside an answer. The goal: more correct, timely answers for each joule consumed. Conceptual illustration, not a measurement.</desc>
+  <defs>
+    <linearGradient id="inkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111827"/><stop offset="100%" stop-color="#374151"/></linearGradient>
+    <linearGradient id="wattGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="6"/><feOffset dx="0" dy="4" result="offsetblur"/><feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="offsetblur"/></feMerge></filter>
+  </defs>
+  <!-- meter body -->
+  <g transform="translate(90 90)">
+    <rect x="0" y="0" width="260" height="170" rx="22" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+    <rect x="0" y="0" width="260" height="52" rx="22" fill="url(#wattGrad)"/>
+    <rect x="0" y="52" width="260" height="16" fill="#ffffff"/>
+    <text x="20" y="36" fill="white" font-size="21" font-weight="700">Board energy</text>
+    <text x="20" y="56" fill="#dcfce7" font-size="14">joules, sampled across the full window</text>
+    <rect x="24" y="96" width="212" height="4" fill="#f3f4f6" rx="2"/>
+    <rect x="24" y="96" width="126" height="4" fill="#059669" rx="2"/>
+    <text x="24" y="122" fill="#374151" font-size="15">Qualified answers</text>
+    <text x="24" y="148" fill="#374151" font-size="13" font-weight="600">correct · on time</text>
+    <text x="200" y="148" fill="#6b7280" font-size="13" text-anchor="end">÷ joules</text>
+    <text x="24" y="178" fill="#6b7280" font-size="13">Joules per qualified answer (JQA)</text>
+    <text x="24" y="202" fill="#6b7280" font-size="13">failed work and idle time stay inside the boundary</text>
+    <rect x="24" y="224" width="70" height="24" rx="6" fill="#1f2937"/>
+    <text x="59" y="242" fill="white" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="0.5">JQA</text>
+  </g>
+  <!-- answer glyph -->
+  <g transform="translate(430 60)">
+    <rect x="0" y="0" width="170" height="200" rx="16" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="24" y="28" width="122" height="10" rx="4" fill="#d1d5db"/>
+    <rect x="24" y="52" width="90" height="8" rx="3" fill="#d1d5db"/>
+    <rect x="24" y="72" width="60" height="8" rx="3" fill="#e5e7eb"/>
+    <circle cx="145" cy="44" r="10" fill="#2563eb"/>
+    <text x="145" y="48" fill="white" font-size="12" font-weight="700" text-anchor="middle">A</text>
+    <text x="24" y="120" fill="#374151" font-size="15" font-weight="600">One answer</text>
+    <text x="24" y="144" fill="#6b7280" font-size="13">deadline · correctness · energy</text>
+    <line x1="24" y1="164" x2="146" y2="164" stroke="#e5e7eb" stroke-width="2"/>
+    <text x="24" y="190" fill="#2563eb" font-size="14" font-weight="600">measured</text>
+    <text x="24" y="216" fill="#2563eb" font-size="14" font-weight="600">verified</text>
+  </g>
+  <!-- plus / equals -->
+  <g transform="translate(620 140)" font-size="40" fill="#374151" font-weight="800">
+    <text x="0" y="0" text-anchor="middle">÷</text>
+  </g>
+  <!-- result -->
+  <g transform="translate(680 90)">
+    <rect x="0" y="0" width="180" height="170" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <rect x="0" y="0" width="180" height="52" rx="22" fill="url(#wattGrad)"/>
+    <text x="20" y="36" fill="white" font-size="21" font-weight="700">More per joule</text>
+    <text x="20" y="56" fill="#dcfce7" font-size="14">intelligence, not just tokens</text>
+    <text x="24" y="110" fill="#1f2937" font-size="28" font-weight="800">correct answers</text>
+    <text x="24" y="142" fill="#059669" font-size="20" font-weight="700">per joule</text>
+    <text x="24" y="176" fill="#6b7280" font-size="13">goal, not a claimed result</text>
+    <rect x="24" y="202" width="132" height="26" rx="6" fill="#1f2937"/>
+    <text x="90" y="222" fill="white" font-size="15" font-weight="700" text-anchor="middle">Vision</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="360" y1="175" x2="420" y2="175"/><path d="M420 175 L410 168 L420 175 L410 182" fill="#6b7280"/>
+    <line x1="600" y1="175" x2="670" y2="175"/><path d="M670 175 L660 168 L670 175 L660 182" fill="#6b7280"/>
+  </g>
+</svg>

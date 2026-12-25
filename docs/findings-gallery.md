@@ -1,0 +1,160 @@
+# Research findings gallery
+
+**AI Inference Power & Energy Lab**
+**All figures reproduce numbers already published in this public repository.** No private traces, no fabricated curves, no new experiments. Graphs are generated from [`tools/viz/public_evidence.json`](tools/viz/public_evidence.json) by [`tools/viz/generate_graphs.py`](tools/viz/generate_graphs.py).
+
+Each finding answers four questions:
+
+- **What did we observe?** — the public number.
+- **Why does it matter?** — the decision it informs.
+- **What did we establish?** — the scoped conclusion, with limits.
+- **What remains unsolved?** — the open question.
+
+Every quantitative graph identifies its source, units, measurement boundary, sample size and scientific limitations inline.
+
+---
+
+## Gallery
+
+### 1. RTX 3090 traffic — what does idle time cost?
+
+![RTX 3090 board energy per completed answer by schedule](visuals/graphs/graph-rtt3090-traffic.png)
+
+| Question | Answer |
+|---|---|
+| What did we observe? | Median board joules per completed answer: 291.9 back-to-back, 318.4 evenly spaced, 296.4 in bursts. One board, three 18 s windows per schedule, nine requests of 128 tokens each, idle tail included. Spacing raised the median by 9.1%. Burst followers waited a median 612 ms to first token. |
+| Why does it matter? | Idle time and batching both shift cost; the cheaper schedule per answer may make followers wait. |
+| What did we establish? | On one board, for one workload, spacing increased board energy per completed answer while bursts cut that cost but added queue delay. |
+| What remains unsolved? | No qualification, no independent accuracy claim, one board only. Cannot rank devices or set a fleet policy. |
+
+**Source:** README.md · Findings from GPU Inference Lab · RTX 3090. [Public claim ledger — traffic](docs/research-progress.md#public-claim-ledger).
+
+---
+
+### 2. MI300X speculative decoding — does verification change the answer?
+
+![MI300X code-prompt throughput by method](visuals/graphs/graph-mi300x-throughput.png)
+
+![MI300X exactness: answers matching target-only tokens](visuals/graphs/graph-mi300x-exactness.png)
+
+| Question | Answer |
+|---|---|
+| What did we observe? | Code-prompt throughput (medians of 3 instrumented runs): target-only 222.1 tok/s, GPU drafting 151.7 tok/s, GPU drafting with serial verification 97.6 tok/s. Exactness: default verification 0 of 12 patched answers matched all 512 target-only tokens; serial verification 12 of 12. Close choices at code position 205 and prose position 133. |
+| Why does it matter? | Faster verification can change a close token choice. Serial checks restored exact output at a throughput cost. |
+| What did we establish? | On two prompts, serial verification preserved target-only tokens; default did not. Throughput and exactness move in opposite directions. |
+| What remains unsolved? | Two prompts only. No energy measurement accompanies throughput. No cross-model or cross-device ranking. Exactness is relative to target-only output. |
+
+**Source:** README.md · Findings from GPU Inference Lab · MI300X. [Public claim ledger — draft](docs/research-progress.md#public-claim-ledger).
+
+---
+
+### 3. CPU burst fixture — how many answers qualify?
+
+![CPU burst fixture — nine-request outcome breakdown](visuals/graphs/graph-burst-qualification.png)
+
+| Question | Answer |
+|---|---|
+| What did we observe? | Nine synthetic requests in an 18 s window at simulated 10 W board draw: 3 correct and timely, 5 correct but late, 1 wrong and late. Gross energy 180 simulated J including a 48 J idle tail (final 4.8 s). |
+| Why does it matter? | Late and wrong work consumes energy but does not qualify. Efficiency must divide by qualified answers, not completions. |
+| What did we establish? | `180 J ÷ 3 qualified = 60 simulated J per qualified answer`, for this one synthetic fixture. |
+| What remains unsolved? | Simulated power throughout; service fails by design even when replay passes. One window; no physical observation. |
+
+**Source:** README.md · Run the CPU benchmark. `python -I tools/audit_traffic.py examples/traffic`. [Public claim ledger — burst](docs/research-progress.md#public-claim-ledger).
+
+---
+
+### 4. Deadline sensitivity — how much does 2 ms cost?
+
+![Illustrative first-token deadline sensitivity of JQA](visuals/graphs/graph-deadline-sensitivity.png)
+
+| Question | Answer |
+|---|---|
+| What did we observe? | Illustrative arithmetic holding gross energy at 100 J. First-token times 410, 450, 480, 499 ms → 4 of 4 timely, 25.00 JQA. Times 410, 450, 480, 501 ms → 3 of 4 timely, ≈33.33 JQA. One request crossing the 500 ms inclusive deadline moves the ratio by a third. |
+| Why does it matter? | Service is a distribution over deadlines, not a single speed. A tiny deadline crossing materially changes efficiency. |
+| What did we establish? | JQA is highly sensitive to the deadline boundary when gross energy is fixed. |
+| What remains unsolved? | Illustrative only; does not establish why latency changed. Gross energy held at 100 J to isolate the denominator. Not a measurement. |
+
+**Source:** docs/research-progress.md · Does monitoring change the score?
+
+---
+
+### 5. Research inventory — what was measured?
+
+![Audited inventory — counts by category](visuals/graphs/graph-gpu-inventory.png)
+
+![Inventory — window verdicts and energy status](visuals/graphs/graph-inventory-summary.png)
+
+| Question | Answer |
+|---|---|
+| What did we observe? | Reviewed selection dated 13 December 2026: 6 leases, 3 GPU types (RTX 3090, H200, MI300X), 2 checkpoints, 7 workload labels, 100 request rows, 72 CPU trials. Of 70 window records: 6 pass, 56 fail, 8 warmup. Energy status of the same 70: 37 consistent, 25 invalid, 8 unavailable. |
+| Why does it matter? | Defines the scope of public discussion and what can (and cannot) be challenged. |
+| What did we establish? | The counted subset and its counting rules; consistency is not calibration or qualification. |
+| What remains unsolved? | Not a census; no program-wide counts of boards, qualified answers, calibrated measurements or independent replications. Underlying records restricted. |
+
+**Source:** docs/research-progress.md · Counting the research subset.
+
+---
+
+### 6. Owned deadline cliff — one millisecond moves 9/9 to 0/9
+
+![Owned synthetic fixture — qualification vs. deadline](visuals/graphs/graph-owned-deadline.png)
+
+| Question | Answer |
+|---|---|
+| What did we observe? | Scripted fixture: 9/9 requests qualify at a 400 ms deadline; 0/9 qualify at 399 ms. |
+| Why does it matter? | Qualification rules and deadlines must be prespecified; a millisecond can move the ratio from full to zero. |
+| What did we establish? | Deadline sensitivity is extreme in this scripted case. |
+| What remains unsolved? | Scripted times and energy, no physical evidence. Illustrates a principle, not a hardware behavior. |
+
+**Source:** docs/research-progress.md · Public claim ledger (owned).
+
+---
+
+### 7. Runnable public synthetic controls
+
+![Energy per qualified unit across CPU examples](visuals/graphs/graph-synthetic-controls.png)
+
+| Example | Qualified | Energy | Ratio |
+|---|---|---|---|
+| Serial traffic (burst fixture) | 3 of 9 | 180 simulated J | 60 JQA |
+| Scheduled stepping | 2 of 4 | 20 simulated J | 10 JQA |
+| Coding task | 1 verified task | 8 JQT (incl. 5 board J) | 8 JQT |
+
+| Question | Answer |
+|---|---|
+| What did we observe? | Three runnable CPU controls, each with a different workload and energy boundary. |
+| Why does it matter? | Readers can reproduce the arithmetic and challenge the verifier without a GPU. |
+| What did we establish? | Reproducible simulated ratios for three fixtures. |
+| What remains unsolved? | All simulated; scores cannot rank hardware or establish physical savings. |
+
+**Source:** README.md · Run the CPU benchmark. [Public claim ledger — scheduled, repair](docs/research-progress.md#public-claim-ledger).
+
+---
+
+## How to reproduce
+
+All graphs are generated from machine-readable public evidence:
+
+```sh
+python tools/viz/generate_graphs.py
+```
+
+The script reads [`tools/viz/public_evidence.json`](tools/viz/public_evidence.json) and writes PNGs to `docs/visuals/graphs/`. Each figure embeds its source, units, boundary, sample size and limitations.
+
+---
+
+## Limitations (gallery-wide)
+
+- Every number is drawn from public summaries or synthetic fixtures in this repository.
+- No private traces are used; no new experiments were run.
+- Historical hardware summaries used different workloads, runtimes and boundaries. Do not rank devices across them.
+- Consistency, agreement or reproducibility of a fixture does not establish meter accuracy, calibration or a physical effect.
+- Where evidence is insufficient, material is presented as illustration or future research direction, not a result.
+
+---
+
+## Related
+
+- [Technical publication library](docs/blog/) — eight publication-candidate drafts.
+- [Public claim ledger](docs/research-progress.md#public-claim-ledger) — the machine-readable source of record.
+- [Verification](docs/publications/verification.md) — independent replay and eligibility.

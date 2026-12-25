@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf2-title inf2-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="inf2-title">GPU compute, memory, I/O and energy</title>
+  <desc id="inf2-desc">Four resource demands on an accelerator during inference. Energy is the integral of power over the full window. Conceptual illustration, not measured data.</desc>
+  <defs>
+    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="p3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
+    <linearGradient id="p4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">GPU resources during one request</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Compute · memory · I/O · energy — tracked separately because they constrain different choices.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="200" height="120" rx="10" fill="url(#p1)"/>
+    <text x="30" y="40" fill="white" font-size="16" font-weight="700">Compute</text>
+    <text x="30" y="66" fill="rgba(255,255,255,0.9)" font-size="12">matmul · attention · steps</text>
+    <text x="30" y="86" fill="rgba(255,255,255,0.9)" font-size="12">energy per token step</text>
+    <rect x="240" y="0" width="200" height="120" rx="10" fill="url(#p2)"/>
+    <text x="270" y="40" fill="white" font-size="16" font-weight="700">Memory</text>
+    <text x="270" y="66" fill="rgba(255,255,255,0.9)" font-size="12">weights · KV cache · activations</text>
+    <text x="270" y="86" fill="rgba(255,255,255,0.9)" font-size="12">capacity and residency</text>
+    <rect x="480" y="0" width="200" height="120" rx="10" fill="url(#p3)"/>
+    <text x="510" y="40" fill="white" font-size="16" font-weight="700">I/O</text>
+    <text x="510" y="66" fill="rgba(255,255,255,0.9)" font-size="12">host↔device · PCIe · transfers</text>
+    <text x="510" y="86" fill="rgba(255,255,255,0.9)" font-size="12">bytes moved, not bytes stored</text>
+    <rect x="720" y="0" width="200" height="120" rx="10" fill="url(#p4)"/>
+    <text x="750" y="40" fill="white" font-size="16" font-weight="700">Energy</text>
+    <text x="750" y="66" fill="rgba(255,255,255,0.9)" font-size="12">power × time, full window</text>
+    <text x="750" y="86" fill="rgba(255,255,255,0.9)" font-size="12">joules per qualified answer</text>
+  </g>
+  <g transform="translate(60 240)">
+    <rect x="0" y="0" width="780" height="66" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#111827" font-size="14" font-weight="700">Energy is not any single resource</text>
+    <text x="20" y="54" fill="#6b7280" font-size="13">A board can be power-limited, memory-bound or I/O-bound at different moments. The gross window total counts all of them once.</text>
+  </g>
+</svg>

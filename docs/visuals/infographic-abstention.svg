@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf9-title inf9-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="inf9-title">Uncertainty and abstention</title>
+  <desc id="inf9-desc">A justified refusal is different from a missed answer. Abstention avoids wrong answers at the cost of unresolved questions. Conceptual illustration.</desc>
+  <defs>
+    <linearGradient id="a1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="a2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="a3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Answer, decline, or miss</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Three distinct outcomes, three different costs.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="260" height="120" rx="10" fill="url(#a1)"/>
+    <text x="30" y="38" fill="white" font-size="15" font-weight="700">Answered</text>
+    <text x="30" y="64" fill="rgba(255,255,255,0.9)" font-size="12">correct + on time</text>
+    <text x="30" y="90" fill="rgba(255,255,255,0.9)" font-size="12">qualifies</text>
+    <rect x="300" y="0" width="260" height="120" rx="10" fill="url(#a2)"/>
+    <text x="330" y="38" fill="white" font-size="15" font-weight="700">Abstained</text>
+    <text x="330" y="64" fill="rgba(255,255,255,0.9)" font-size="12">insufficient evidence</text>
+    <text x="330" y="90" fill="rgba(255,255,255,0.9)" font-size="12">justified refusal</text>
+    <rect x="600" y="0" width="260" height="120" rx="10" fill="url(#a3)"/>
+    <text x="630" y="38" fill="white" font-size="15" font-weight="700">Missed</text>
+    <text x="630" y="64" fill="rgba(255,255,255,0.9)" font-size="12">no reply or wrong</text>
+    <text x="630" y="90" fill="rgba(255,255,255,0.9)" font-size="12">does not qualify</text>
+  </g>
+  <g transform="translate(60 240)">
+    <rect x="0" y="0" width="780" height="66" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="20" y="26" fill="#14532d" font-size="14" font-weight="700">Count a refusal separately from a miss</text>
+    <text x="20" y="48" fill="#15803d" font-size="13">Abstention is a decision with a cost, not missing data. Agree on consequences before scoring.</text>
+  </g>
+</svg>

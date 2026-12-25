@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="hero4-title hero4-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="hero4-title">Observe → Understand → Predict → Optimize → Verify</title>
+  <desc id="hero4-desc">The research loop: observe inference behavior, understand causes, predict outcomes, optimize under constraints, and verify independently. Conceptual research direction.</desc>
+  <defs>
+    <linearGradient id="step" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2937"/><stop offset="100%" stop-color="#4b5563"/></linearGradient>
+    <marker id="cyc" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6b7280"/></marker>
+  </defs>
+  <text x="30" y="36" fill="#111827" font-size="22" font-weight="800">The research loop</text>
+  <text x="30" y="62" fill="#6b7280" font-size="14">Observe · Understand · Predict · Optimize · Verify — then feed evidence back in.</text>
+  <g transform="translate(60 100)">
+    <g transform="translate(0 0)">
+      <rect x="0" y="0" width="150" height="70" rx="10" fill="url(#step)"/>
+      <text x="22" y="32" fill="white" font-size="16" font-weight="800">Observe</text>
+      <text x="22" y="56" fill="#d1d5db" font-size="12">telemetry, traces, meters</text>
+    </g>
+    <g transform="translate(180 0)">
+      <rect x="0" y="0" width="150" height="70" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+      <text x="22" y="32" fill="#111827" font-size="16" font-weight="800">Understand</text>
+      <text x="22" y="56" fill="#6b7280" font-size="12">cause, boundary, limits</text>
+    </g>
+    <g transform="translate(360 0)">
+      <rect x="0" y="0" width="150" height="70" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+      <text x="22" y="32" fill="#111827" font-size="16" font-weight="800">Predict</text>
+      <text x="22" y="56" fill="#6b7280" font-size="12">outcome before spending tokens</text>
+    </g>
+    <g transform="translate(540 0)">
+      <rect x="0" y="0" width="150" height="70" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+      <text x="22" y="32" fill="#111827" font-size="16" font-weight="800">Optimize</text>
+      <text x="22" y="56" fill="#6b7280" font-size="12">deadline, quality, joules</text>
+    </g>
+    <g transform="translate(720 0)">
+      <rect x="0" y="0" width="150" height="70" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+      <text x="22" y="32" fill="#111827" font-size="16" font-weight="800">Verify</text>
+      <text x="22" y="56" fill="#6b7280" font-size="12">independent replay, replay gate</text>
+    </g>
+    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#cyc)">
+      <line x1="150" y1="35" x2="180" y2="35"/>
+      <line x1="330" y1="35" x2="360" y2="35"/>
+      <line x1="510" y1="35" x2="540" y2="35"/>
+      <line x1="690" y1="35" x2="720" y2="35"/>
+    </g>
+  </g>
+  <!-- loop back arrow -->
+  <g transform="translate(870 135)">
+    <path d="M0 0 Q40 0 40 35" stroke="#6b7280" stroke-width="3" fill="none"/>
+    <path d="M40 35 L32 28 L40 35 L32 42" fill="#6b7280"/>
+  </g>
+  <g transform="translate(60 200)">
+    <rect x="0" y="0" width="820" height="96" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#14532d" font-size="14" font-weight="700">Verification closes the loop</text>
+    <text x="20" y="50" fill="#15803d" font-size="13">An independent reader replays the same trace and checks the verdict without trusting the service.</text>
+    <text x="20" y="72" fill="#15803d" font-size="13">Predictive routing and learned policies remain research objectives — not deployed capabilities.</text>
+    <text x="20" y="92" fill="#6b7280" font-size="12">Every claim states its evidence, boundary and limitation before it is acted on.</text>
+  </g>
+</svg>

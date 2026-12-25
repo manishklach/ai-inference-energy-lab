@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="inf1-title inf1-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="inf1-title">Anatomy of AI inference</title>
+  <desc id="inf1-desc">A request flows through input, model, KV cache, compute and output. Energy is spent across all stages; telemetry measures the board, not each part. Conceptual illustration.</desc>
+  <defs>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2937"/><stop offset="100%" stop-color="#4b5563"/></linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Anatomy of one inference answer</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Stages where time and energy go — not a measured breakdown.</text>
+  <g transform="translate(40 90)">
+    <!-- input -->
+    <rect x="0" y="0" width="150" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="22" y="28" fill="#111827" font-size="14" font-weight="700">Input</text>
+    <text x="22" y="50" fill="#374151" font-size="12">prompt + parameters</text>
+    <text x="22" y="72" fill="#6b7280" font-size="12">tokenized, batched</text>
+    <text x="22" y="96" fill="#6b7280" font-size="12">I/O + memory</text>
+    <!-- model -->
+    <rect x="180" y="0" width="150" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="180" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="202" y="28" fill="#111827" font-size="14" font-weight="700">Model weights</text>
+    <text x="202" y="50" fill="#374151" font-size="12">loaded once, reused</text>
+    <text x="202" y="72" fill="#6b7280" font-size="12">HBM resident</text>
+    <text x="202" y="96" fill="#6b7280" font-size="12">compute-bound</text>
+    <!-- KV cache -->
+    <rect x="360" y="0" width="150" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="360" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="382" y="28" fill="#111827" font-size="14" font-weight="700">KV cache</text>
+    <text x="382" y="50" fill="#374151" font-size="12">reused prefix state</text>
+    <text x="382" y="72" fill="#6b7280" font-size="12">grows per token</text>
+    <text x="382" y="96" fill="#6b7280" font-size="12">memory-bound</text>
+    <!-- compute -->
+    <rect x="540" y="0" width="150" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="540" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="562" y="28" fill="#111827" font-size="14" font-weight="700">Compute</text>
+    <text x="562" y="50" fill="#374151" font-size="12">matmul + attention</text>
+    <text x="562" y="72" fill="#6b7280" font-size="12">token by token</text>
+    <text x="562" y="96" fill="#6b7280" font-size="12">energy per step</text>
+    <!-- output -->
+    <rect x="720" y="0" width="150" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="720" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="742" y="28" fill="#111827" font-size="14" font-weight="700">Output</text>
+    <text x="742" y="50" fill="#374151" font-size="12">generated tokens</text>
+    <text x="742" y="72" fill="#6b7280" font-size="12">checked against</text>
+    <text x="742" y="96" fill="#6b7280" font-size="12">oracle + deadline</text>
+    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arr)">
+      <line x1="150" y1="60" x2="180" y2="60"/>
+      <line x1="330" y1="60" x2="360" y2="60"/>
+      <line x1="510" y1="60" x2="540" y2="60"/>
+      <line x1="690" y1="60" x2="720" y2="60"/>
+    </g>
+  </g>
+  <!-- energy note -->
+  <g transform="translate(40 240)">
+    <rect x="0" y="0" width="820" height="86" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+    <text x="20" y="26" fill="#1e3a5c" font-size="14" font-weight="700">Where energy goes</text>
+    <text x="20" y="48" fill="#334155" font-size="13">Board power samples the whole GPU — input, weights, KV cache, compute and output together.</text>
+    <text x="20" y="70" fill="#334155" font-size="13">Telemetry cannot assign joules to one stage; matched windows and independent replay attribute change.</text>
+    <text x="20" y="94" fill="#64748b" font-size="12">Conceptual model. Energy values are not measured here.</text>
+  </g>
+</svg>

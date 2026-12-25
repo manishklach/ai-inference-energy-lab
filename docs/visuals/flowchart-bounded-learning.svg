@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="fl1-title fl1-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="fl1-title">Bounded learning and recursive improvement</title>
+  <desc id="fl1-desc">A proposed research loop: measured outcomes inform offline policies, which pass an independent acceptance gate before controlled validation. Research direction, not a deployed capability.</desc>
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2937"/><stop offset="100%" stop-color="#4b5563"/></linearGradient>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Proposed bounded learning loop</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Historical replay → candidate policy → controlled evaluation → acceptance gate → validation → new evidence.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="200" height="56" rx="8" fill="url(#n)"/>
+    <text x="30" y="28" fill="white" font-size="14" font-weight="700">Measured outcomes</text>
+    <text x="30" y="46" fill="rgba(255,255,255,0.9)" font-size="12">offline replay</text>
+    <rect x="240" y="0" width="200" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="270" y="28" fill="#111827" font-size="14" font-weight="700">Candidate policies</text>
+    <text x="270" y="46" fill="#6b7280" font-size="12">fixed, supervised, RL, bounded</text>
+    <rect x="480" y="0" width="200" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="510" y="28" fill="#111827" font-size="14" font-weight="700">Controlled evaluation</text>
+    <text x="510" y="46" fill="#6b7280" font-size="12">matched arrivals and budget</text>
+    <rect x="720" y="0" width="200" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="750" y="28" fill="#111827" font-size="14" font-weight="700">Acceptance gate</text>
+    <text x="750" y="46" fill="#6b7280" font-size="12">independent reviewer</text>
+    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
+      <line x1="200" y1="28" x2="240" y2="28"/><line x1="440" y1="28" x2="480" y2="28"/><line x1="680" y1="28" x2="720" y2="28"/>
+    </g>
+  </g>
+  <g transform="translate(60 180)">
+    <rect x="0" y="0" width="200" height="56" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="30" y="28" fill="#991b1b" font-size="14" font-weight="700">Pass → validation</text>
+    <text x="30" y="46" fill="#991b1b" font-size="12">controlled physical test</text>
+    <rect x="240" y="0" width="200" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="270" y="28" fill="#111827" font-size="14" font-weight="700">Fail → retain baseline</text>
+    <text x="270" y="46" fill="#6b7280" font-size="12">record the failure</text>
+    <rect x="480" y="0" width="200" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="510" y="28" fill="#111827" font-size="14" font-weight="700">New evidence</text>
+    <text x="510" y="46" fill="#6b7280" font-size="12">feeds back to outcomes</text>
+    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
+      <line x1="720" y1="28" x2="720" y2="180"/><path d="M720 180 L713 170 L720 180 L727 170" fill="#6b7280"/>
+      <line x1="720" y1="180" x2="200" y2="180"/><path d="M200 180 L207 170 L200 180 L193 170" fill="#6b7280"/>
+      <line x1="200" y1="180" x2="200" y2="95"/><path d="M200 95 L207 103 L200 95 L193 103" fill="#6b7280"/>
+    </g>
+  </g>
+  <g transform="translate(60 270)">
+    <rect x="0" y="0" width="780" height="90" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#111827" font-size="14" font-weight="700">Bounds that keep learning safe</text>
+    <text x="20" y="52" fill="#6b7280" font-size="13">The learner must not change its independent evaluator, ground truth, final holdouts, permissions or spending controls.</text>
+    <text x="20" y="76" fill="#6b7280" font-size="13">Training and evaluation costs are counted separately from serving costs. Repeated tuning against a holdout invalidates its independence.</text>
+  </g>
+</svg>

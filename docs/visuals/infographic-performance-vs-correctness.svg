@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf6-title inf6-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="inf6-title">Performance versus correctness</title>
+  <desc id="inf6-desc">Faster decoding can change the answer. A late correct answer and a fast wrong answer are different outcomes; energy per qualified answer only counts correct, on-time replies. Conceptual illustration.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Speed is not usefulness</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Three outcomes for the same energy window.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="260" height="130" rx="10" fill="url(#g)"/>
+    <text x="30" y="40" fill="white" font-size="16" font-weight="700">Correct · on time</text>
+    <text x="30" y="70" fill="rgba(255,255,255,0.9)" font-size="13">qualifies</text>
+    <text x="30" y="92" fill="rgba(255,255,255,0.9)" font-size="13">counts in JQA</text>
+    <rect x="300" y="0" width="260" height="130" rx="10" fill="url(#m)"/>
+    <text x="330" y="40" fill="white" font-size="16" font-weight="700">Correct · late</text>
+    <text x="330" y="70" fill="rgba(255,255,255,0.9)" font-size="13">misses deadline</text>
+    <text x="330" y="92" fill="rgba(255,255,255,0.9)" font-size="13">energy still counts</text>
+    <rect x="600" y="0" width="260" height="130" rx="10" fill="url(#r)"/>
+    <text x="630" y="40" fill="white" font-size="16" font-weight="700">Wrong · on time</text>
+    <text x="630" y="70" fill="rgba(255,255,255,0.9)" font-size="13">fast but incorrect</text>
+    <text x="630" y="92" fill="rgba(255,255,255,0.9)" font-size="13">does not qualify</text>
+  </g>
+  <g transform="translate(60 250)">
+    <rect x="0" y="0" width="780" height="60" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="20" y="26" fill="#111827" font-size="14" font-weight="700">Only correct, on-time answers qualify</text>
+    <text x="20" y="48" fill="#6b7280" font-size="13">A faster wrong answer wastes the same joules. Qualification requires both correctness and the deadline.</text>
+  </g>
+</svg>

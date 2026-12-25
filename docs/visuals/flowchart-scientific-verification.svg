@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="fl2-title fl2-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="fl2-title">Independent scientific verification</title>
+  <desc id="fl2-desc">A claim is verified by independent replay of the same trace without trusting the service. Coverage, accuracy and resolution are three separate questions.</desc>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Three questions before a claim</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Is the run valid? How accurate is the meter? Can it resolve the difference between policies?</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="260" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="22" y="36" fill="#111827" font-size="15" font-weight="700">1. Is the run valid?</text>
+    <text x="22" y="62" fill="#374151" font-size="12">coverage, boundaries, digest</text>
+    <text x="22" y="88" fill="#374151" font-size="12">replay passes the pin</text>
+    <rect x="300" y="0" width="260" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="300" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="322" y="36" fill="#111827" font-size="15" font-weight="700">2. How accurate is the meter?</text>
+    <text x="322" y="62" fill="#374151" font-size="12">reference vs. counter vs. samples</text>
+    <text x="322" y="88" fill="#374151" font-size="12">agreement ≠ accuracy</text>
+    <rect x="600" y="0" width="260" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="600" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
+    <text x="622" y="36" fill="#111827" font-size="15" font-weight="700">3. Can it resolve policies?</text>
+    <text x="622" y="62" fill="#374151" font-size="12">matched windows, both orders</text>
+    <text x="622" y="88" fill="#374151" font-size="12">withhold if control moves as much</text>
+  </g>
+  <g transform="translate(60 240)">
+    <rect x="0" y="0" width="780" height="66" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#14532d" font-size="14" font-weight="700">Independent reader, same trace</text>
+    <text x="20" y="50" fill="#15803d" font-size="13">No claim advances until a separate reviewer reproduces the verdict from public evidence.</text>
+  </g>
+</svg>

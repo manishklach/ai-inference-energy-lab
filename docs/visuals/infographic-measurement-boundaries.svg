@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf8-title inf8-desc" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="inf8-title">Physical energy measurement boundaries</title>
+  <desc id="inf8-desc">Board, host, rack and facility measurements answer different questions. The gross window counts each interval once; overlapping intervals are not double-counted. Conceptual illustration.</desc>
+  <defs>
+    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2937"/><stop offset="100%" stop-color="#4b5563"/></linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient>
+    <linearGradient id="b3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+  </defs>
+  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Which boundary answers your question</text>
+  <text x="30" y="58" fill="#6b7280" font-size="13">Overlapping intervals belong in the gross total once.</text>
+  <g transform="translate(60 95)">
+    <rect x="0" y="0" width="260" height="120" rx="10" fill="url(#b1)"/>
+    <text x="30" y="38" fill="white" font-size="15" font-weight="700">Board</text>
+    <text x="30" y="64" fill="rgba(255,255,255,0.9)" font-size="12">GPU rails + aux feeds</text>
+    <text x="30" y="90" fill="rgba(255,255,255,0.9)" font-size="12">excludes CPU and facility</text>
+    <rect x="300" y="0" width="260" height="120" rx="10" fill="url(#b2)"/>
+    <text x="330" y="38" fill="white" font-size="15" font-weight="700">Host</text>
+    <text x="330" y="64" fill="rgba(255,255,255,0.9)" font-size="12">CPU + memory + GPU</text>
+    <text x="330" y="90" fill="rgba(255,255,255,0.9)" font-size="12">whole-system view</text>
+    <rect x="600" y="0" width="260" height="120" rx="10" fill="url(#b3)"/>
+    <text x="630" y="38" fill="white" font-size="15" font-weight="700">Facility</text>
+    <text x="630" y="64" fill="rgba(255,255,255,0.9)" font-size="12">rack + cooling + power</text>
+    <text x="630" y="90" fill="rgba(255,255,255,0.9)" font-size="12">billing scope</text>
+  </g>
+  <g transform="translate(60 240)">
+    <rect x="0" y="0" width="780" height="66" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
+    <text x="20" y="26" fill="#111827" font-size="14" font-weight="700">Count each interval once</text>
+    <text x="20" y="48" fill="#6b7280" font-size="13">A tail already inside the window is a diagnostic slice, not added energy. Match boundaries before comparing two runs.</text>
+  </g>
+</svg>
