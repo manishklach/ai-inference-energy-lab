@@ -27,9 +27,9 @@ Two onboard readings can broadly agree over long windows and still miss a brief 
 
 ## 4. Visual
 
-![Three questions before a claim](visuals/flowchart-scientific-verification.svg)
+![Three questions before a claim](../visuals/flowchart-scientific-verification.svg)
 
-![Physical measurement validation](visuals/flowchart-physical-validation.svg)
+![Physical measurement validation](../visuals/flowchart-physical-validation.svg)
 
 ## 5. What we do not claim
 
@@ -40,12 +40,12 @@ Two onboard readings can broadly agree over long windows and still miss a brief 
 
 ## References (public, in this repository)
 
-- [Independent verification](docs/publications/verification.md).
-- [One-window challenge](verification/README.md#one-window-challenge).
-- [Board-power validation](docs/board-power-validation.md).
-- [Public claim ledger](docs/research-progress.md#public-claim-ledger).
-- [Evidence lifecycle](docs/scientific-data-platform.md).
-- [Three layers of truth](docs/publications/three-layers-of-truth.md).
+- [Independent verification](../publications/verification.md).
+- [One-window challenge](../../verification/README.md#one-window-challenge).
+- [Board-power validation](../board-power-validation.md).
+- [Public claim ledger](../research-progress.md#public-claim-ledger).
+- [Evidence lifecycle](../scientific-data-platform.md).
+- [Three layers of truth](../publications/three-layers-of-truth.md).
 
 ---
 

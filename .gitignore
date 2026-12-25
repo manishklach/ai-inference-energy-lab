@@ -4,6 +4,8 @@ __pycache__/
 *.jsonl
 *.log
 *.txt
+# Machine-readable public evidence used by reproducible graphs is intentionally tracked.
+!tools/viz/public_evidence.json
 traces/
 results/
 evals/

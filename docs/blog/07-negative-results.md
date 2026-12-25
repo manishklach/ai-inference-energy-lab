@@ -49,12 +49,12 @@ All of these are scoped summaries or synthetic illustrations; none supports a ge
 
 ## References (public, in this repository)
 
-- [An incomplete comparison](docs/research-progress.md#an-incomplete-comparison).
-- [MI300X decoding summary](README.md#findings-from-gpu-inference-lab).
-- [RTX 3090 traffic summary](README.md#findings-from-gpu-inference-lab).
-- [Public claim ledger — owned, draft, traffic](docs/research-progress.md#public-claim-ledger).
-- [When to withhold a comparison](docs/research-progress.md#when-to-withhold-a-comparison).
-- [Failure or missing evidence](docs/publications/failure-or-missing-evidence.md).
+- [An incomplete comparison](../research-progress.md#an-incomplete-comparison).
+- [MI300X decoding summary](../../README.md#findings-from-gpu-inference-lab).
+- [RTX 3090 traffic summary](../../README.md#findings-from-gpu-inference-lab).
+- [Public claim ledger — owned, draft, traffic](../research-progress.md#public-claim-ledger).
+- [When to withhold a comparison](../research-progress.md#when-to-withhold-a-comparison).
+- [Failure or missing evidence](../publications/failure-or-missing-evidence.md).
 
 ---
 

@@ -1,7 +1,7 @@
 # Research findings gallery
 
 **AI Inference Power & Energy Lab**
-**All figures reproduce numbers already published in this public repository.** No private traces, no fabricated curves, no new experiments. Graphs are generated from [`tools/viz/public_evidence.json`](tools/viz/public_evidence.json) by [`tools/viz/generate_graphs.py`](tools/viz/generate_graphs.py).
+**All figures reproduce numbers already published in this public repository.** No private traces, no fabricated curves, no new experiments. Graphs are generated from [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) by [`../tools/viz/generate_graphs.py`](../tools/viz/generate_graphs.py).
 
 Each finding answers four questions:
 
@@ -27,7 +27,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 | What did we establish? | On one board, for one workload, spacing increased board energy per completed answer while bursts cut that cost but added queue delay. |
 | What remains unsolved? | No qualification, no independent accuracy claim, one board only. Cannot rank devices or set a fleet policy. |
 
-**Source:** README.md · Findings from GPU Inference Lab · RTX 3090. [Public claim ledger — traffic](docs/research-progress.md#public-claim-ledger).
+**Source:** README.md · Findings from GPU Inference Lab · RTX 3090. [Public claim ledger — traffic](research-progress.md#public-claim-ledger).
 
 ---
 
@@ -44,7 +44,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 | What did we establish? | On two prompts, serial verification preserved target-only tokens; default did not. Throughput and exactness move in opposite directions. |
 | What remains unsolved? | Two prompts only. No energy measurement accompanies throughput. No cross-model or cross-device ranking. Exactness is relative to target-only output. |
 
-**Source:** README.md · Findings from GPU Inference Lab · MI300X. [Public claim ledger — draft](docs/research-progress.md#public-claim-ledger).
+**Source:** README.md · Findings from GPU Inference Lab · MI300X. [Public claim ledger — draft](research-progress.md#public-claim-ledger).
 
 ---
 
@@ -59,7 +59,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 | What did we establish? | `180 J ÷ 3 qualified = 60 simulated J per qualified answer`, for this one synthetic fixture. |
 | What remains unsolved? | Simulated power throughout; service fails by design even when replay passes. One window; no physical observation. |
 
-**Source:** README.md · Run the CPU benchmark. `python -I tools/audit_traffic.py examples/traffic`. [Public claim ledger — burst](docs/research-progress.md#public-claim-ledger).
+**Source:** README.md · Run the CPU benchmark. `python -I tools/audit_traffic.py examples/traffic`. [Public claim ledger — burst](research-progress.md#public-claim-ledger).
 
 ---
 
@@ -74,7 +74,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 | What did we establish? | JQA is highly sensitive to the deadline boundary when gross energy is fixed. |
 | What remains unsolved? | Illustrative only; does not establish why latency changed. Gross energy held at 100 J to isolate the denominator. Not a measurement. |
 
-**Source:** docs/research-progress.md · Does monitoring change the score?
+**Source:** research-progress.md · Does monitoring change the score?
 
 ---
 
@@ -91,7 +91,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 | What did we establish? | The counted subset and its counting rules; consistency is not calibration or qualification. |
 | What remains unsolved? | Not a census; no program-wide counts of boards, qualified answers, calibrated measurements or independent replications. Underlying records restricted. |
 
-**Source:** docs/research-progress.md · Counting the research subset.
+**Source:** research-progress.md · Counting the research subset.
 
 ---
 
@@ -106,7 +106,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 | What did we establish? | Deadline sensitivity is extreme in this scripted case. |
 | What remains unsolved? | Scripted times and energy, no physical evidence. Illustrates a principle, not a hardware behavior. |
 
-**Source:** docs/research-progress.md · Public claim ledger (owned).
+**Source:** research-progress.md · Public claim ledger (owned).
 
 ---
 
@@ -127,7 +127,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 | What did we establish? | Reproducible simulated ratios for three fixtures. |
 | What remains unsolved? | All simulated; scores cannot rank hardware or establish physical savings. |
 
-**Source:** README.md · Run the CPU benchmark. [Public claim ledger — scheduled, repair](docs/research-progress.md#public-claim-ledger).
+**Source:** README.md · Run the CPU benchmark. [Public claim ledger — scheduled, repair](research-progress.md#public-claim-ledger).
 
 ---
 
@@ -136,10 +136,10 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 All graphs are generated from machine-readable public evidence:
 
 ```sh
-python tools/viz/generate_graphs.py
+python ../tools/viz/generate_graphs.py
 ```
 
-The script reads [`tools/viz/public_evidence.json`](tools/viz/public_evidence.json) and writes PNGs to `docs/visuals/graphs/`. Each figure embeds its source, units, boundary, sample size and limitations.
+The script reads [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) and writes PNGs to `docs/visuals/graphs/`. Each figure embeds its source, units, boundary, sample size and limitations.
 
 ---
 
@@ -155,6 +155,6 @@ The script reads [`tools/viz/public_evidence.json`](tools/viz/public_evidence.js
 
 ## Related
 
-- [Technical publication library](docs/blog/) — eight publication-candidate drafts.
-- [Public claim ledger](docs/research-progress.md#public-claim-ledger) — the machine-readable source of record.
-- [Verification](docs/publications/verification.md) — independent replay and eligibility.
+- [Technical publication library](blog/) — eight publication-candidate drafts.
+- [Public claim ledger](research-progress.md#public-claim-ledger) — the machine-readable source of record.
+- [Verification](publications/verification.md) — independent replay and eligibility.

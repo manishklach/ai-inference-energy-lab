@@ -20,9 +20,9 @@ A faster decoder that changes a close token choice has not improved efficiency; 
 
 ## 2. Public evidence: throughput vs. exactness
 
-![MI300X code-prompt throughput by verification method](visuals/graphs/graph-mi300x-throughput.png)
+![MI300X code-prompt throughput by verification method](../visuals/graphs/graph-mi300x-throughput.png)
 
-![MI300X exactness: answers matching all target-only tokens](visuals/graphs/graph-mi300x-exactness.png)
+![MI300X exactness: answers matching all target-only tokens](../visuals/graphs/graph-mi300x-exactness.png)
 
 On the MI300X code prompt (medians from three instrumented runs), target-only throughput was 222.1 tok/s, GPU drafting 151.7 tok/s, and GPU drafting with serial verification 97.6 tok/s. Serial verification is slowest, yet it is the only mode in which all 12 patched answers matched all 512 target-only tokens; default verification matched 0 of 12. Close token choices at code position 205 and prose position 133 reversed ranking under parallel verification and were restored by serial checks.
 
@@ -32,7 +32,7 @@ Limits: two prompts only. Exactness is relative to target-only output. No energy
 
 ## 3. Late answers still consume energy
 
-![CPU burst fixture outcome breakdown](visuals/graphs/graph-burst-qualification.png)
+![CPU burst fixture outcome breakdown](../visuals/graphs/graph-burst-qualification.png)
 
 The serial CPU burst fixture ran nine synthetic requests. Three qualified (correct and on time), five were correct but late, and one was wrong and late. Gross energy was 180 simulated J over 18 s, including a 48 J idle tail. The five late correct answers and the one wrong late answer consumed energy but did not qualify.
 
@@ -54,12 +54,12 @@ A 2 ms change in one first-token time (499 → 501 ms across a 500 ms inclusive 
 
 ## References (public, in this repository)
 
-- [MI300X decoding summary](README.md#findings-from-gpu-inference-lab).
-- [RTX 3090 traffic summary](README.md#findings-from-gpu-inference-lab).
-- [CPU burst fixture](README.md#run-the-cpu-benchmark).
-- [Public claim ledger](docs/research-progress.md#public-claim-ledger) — throughput, draft, burst and illustrative deadline measures.
-- [Performance versus correctness visual](visuals/infographic-performance-vs-correctness.svg).
-- [Inference request lifecycle visual](visuals/hero-inference-lifecycle.svg).
+- [MI300X decoding summary](../../README.md#findings-from-gpu-inference-lab).
+- [RTX 3090 traffic summary](../../README.md#findings-from-gpu-inference-lab).
+- [CPU burst fixture](../../README.md#run-the-cpu-benchmark).
+- [Public claim ledger](../research-progress.md#public-claim-ledger) — throughput, draft, burst and illustrative deadline measures.
+- [Performance versus correctness visual](../visuals/infographic-performance-vs-correctness.svg).
+- [Inference request lifecycle visual](../visuals/hero-inference-lifecycle.svg).
 
 ---
 

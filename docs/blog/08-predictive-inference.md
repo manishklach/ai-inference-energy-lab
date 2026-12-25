@@ -35,9 +35,9 @@ The public summaries that motivate this direction — selective model use improv
 
 ## 4. Visual
 
-![Predict before you serve](visuals/infographic-predictive-intelligence.svg)
+![Predict before you serve](../visuals/infographic-predictive-intelligence.svg)
 
-![Bounded learning loop](visuals/flowchart-bounded-learning.svg)
+![Bounded learning loop](../visuals/flowchart-bounded-learning.svg)
 
 ## 5. What we do not claim
 
@@ -48,11 +48,11 @@ The public summaries that motivate this direction — selective model use improv
 
 ## References (public, in this repository)
 
-- [Learning from inference outcomes](docs/vision.md#learning-from-inference-outcomes).
-- [Prediction boundaries](docs/publications/prediction-boundaries.md).
-- [Reinforcement learning and inference energy](docs/publications/rl-inference-energy.md).
-- [Public claim ledger](docs/research-progress.md#public-claim-ledger).
-- [Research roadmap](docs/research-roadmap.md).
+- [Learning from inference outcomes](../vision.md#learning-from-inference-outcomes).
+- [Prediction boundaries](../publications/prediction-boundaries.md).
+- [Reinforcement learning and inference energy](../publications/rl-inference-energy.md).
+- [Public claim ledger](../research-progress.md#public-claim-ledger).
+- [Research roadmap](../research-roadmap.md).
 
 ---
 

@@ -32,9 +32,9 @@ A fast health check with a long first-token time under load is a readiness failu
 
 ## 4. Visual
 
-![Cold start → ready → serving under load](visuals/infographic-cold-start.svg)
+![Cold start → ready → serving under load](../visuals/infographic-cold-start.svg)
 
-![Cold start versus serving readiness decision](visuals/flowchart-cold-start-readiness.svg)
+![Cold start versus serving readiness decision](../visuals/flowchart-cold-start-readiness.svg)
 
 ## 5. What we do not claim
 
@@ -45,10 +45,10 @@ A fast health check with a long first-token time under load is a readiness failu
 
 ## References (public, in this repository)
 
-- [H200 service readiness and recovery](docs/research-progress.md#h200-service-readiness-and-recovery).
-- [Public claim ledger — readiness](docs/research-progress.md#public-claim-ledger).
-- [Fault tolerance and recovery](docs/vision.md#fault-tolerance-and-recovery).
-- [Evaluation principles](docs/evaluation-principles.md).
+- [H200 service readiness and recovery](../research-progress.md#h200-service-readiness-and-recovery).
+- [Public claim ledger — readiness](../research-progress.md#public-claim-ledger).
+- [Fault tolerance and recovery](../vision.md#fault-tolerance-and-recovery).
+- [Evaluation principles](../evaluation-principles.md).
 
 ---
 

@@ -33,9 +33,9 @@ The arithmetic shows reuse can lower per-task energy, but only under fixed assum
 
 ## 3. Decision
 
-![KV cache: build, extend, retain or evict](visuals/infographic-kv-cache.svg)
+![KV cache: build, extend, retain or evict](../visuals/infographic-kv-cache.svg)
 
-![Cache retention decision flowchart](visuals/flowchart-cache-decision.svg)
+![Cache retention decision flowchart](../visuals/flowchart-cache-decision.svg)
 
 A service should retain when the prefix repeats and a slot is available; evict when slot pressure threatens a peer's deadline. Prime each comparison arm separately, and include misses and residency. An exact cache hit can still require a copy; timing alone cannot apportion traffic among HBM, L2 and SRAM.
 
@@ -48,11 +48,11 @@ A service should retain when the prefix repeats and a slot is available; evict w
 
 ## References (public, in this repository)
 
-- [Cache lab walkthrough](docs/playbook/agents.md#cache-lab).
-- [Memory boundaries](docs/publications/memory-boundaries.md).
-- [Prefix caching](docs/publications/prefix-caching.md).
-- [Public claim ledger — cache](docs/research-progress.md#public-claim-ledger).
-- [Memory intelligence](README.md#memory-intelligence).
+- [Cache lab walkthrough](../playbook/agents.md#cache-lab).
+- [Memory boundaries](../publications/memory-boundaries.md).
+- [Prefix caching](../publications/prefix-caching.md).
+- [Public claim ledger — cache](../research-progress.md#public-claim-ledger).
+- [Memory intelligence](../../README.md#memory-intelligence).
 
 ---
 

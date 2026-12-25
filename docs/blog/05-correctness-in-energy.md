@@ -11,9 +11,9 @@ Energy optimization that ignores correctness rewards fast wrong answers. A late 
 
 An answer qualifies only when it is correct (passes an output oracle) and on time (meets both the first-token and completion deadlines). Everything else — late correct, wrong on time, wrong and late, timed out — does not qualify, yet its energy still counts in the gross window.
 
-![Qualification gate decision flowchart](visuals/flowchart-qualification-gate.svg)
+![Qualification gate decision flowchart](../visuals/flowchart-qualification-gate.svg)
 
-![Performance versus correctness outcomes](visuals/infographic-performance-vs-correctness.svg)
+![Performance versus correctness outcomes](../visuals/infographic-performance-vs-correctness.svg)
 
 Optimizing for energy per token or per second can select a fast wrong answer over a slower correct one. Optimizing for energy per completed answer can select a late correct answer that missed its deadline. Neither is useful work.
 
@@ -46,11 +46,11 @@ A justified refusal is not a missed answer. When evidence is insufficient, absta
 
 ## References (public, in this repository)
 
-- [CPU burst fixture](README.md#run-the-cpu-benchmark).
-- [MI300X decoding summary](README.md#findings-from-gpu-inference-lab).
-- [Public claim ledger — burst, draft](docs/research-progress.md#public-claim-ledger).
-- [Uncertainty and abstention visual](visuals/infographic-abstention.svg).
-- [Evaluation principles](docs/evaluation-principles.md).
+- [CPU burst fixture](../../README.md#run-the-cpu-benchmark).
+- [MI300X decoding summary](../../README.md#findings-from-gpu-inference-lab).
+- [Public claim ledger — burst, draft](../research-progress.md#public-claim-ledger).
+- [Uncertainty and abstention visual](../visuals/infographic-abstention.svg).
+- [Evaluation principles](../evaluation-principles.md).
 
 ---
 

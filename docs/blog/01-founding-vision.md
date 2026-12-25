@@ -25,7 +25,7 @@ All figures below reproduce numbers already published in this repository. None i
 
 ### Figure 1 — CPU burst fixture (synthetic)
 
-![Joules per qualified answer for the CPU burst fixture](visuals/graphs/graph-burst-qualification.png)
+![Joules per qualified answer for the CPU burst fixture](../visuals/graphs/graph-burst-qualification.png)
 
 Nine synthetic requests in an 18 s window at a simulated 10 W board draw. Three qualify (correct and on time), five are correct but late, one is wrong and late. Gross energy is 180 simulated J, including a 48 J idle tail in the final 4.8 s.
 
@@ -35,7 +35,7 @@ This is a scripted fixture used to test the verifier. The service fails by desig
 
 ### Figure 2 — Deadline sensitivity (illustrative)
 
-![First-token deadline sensitivity of JQA](visuals/graphs/graph-deadline-sensitivity.png)
+![First-token deadline sensitivity of JQA](../visuals/graphs/graph-deadline-sensitivity.png)
 
 Holding gross energy at 100 J, moving one request's first-token time from 499 ms to 501 ms (across a 500 ms inclusive deadline) drops timely-correct answers from 4 of 4 to 3 of 4 and raises JQA from 25.00 to ≈33.33 J. A 2 ms change moves the ratio by a third. This is illustrative arithmetic: it isolates the denominator but does not establish why latency changed.
 
@@ -64,11 +64,11 @@ More intelligence per watt is a goal, not a demonstrated outcome. Advancing it r
 
 ## References (public, in this repository)
 
-- [Public claim ledger](docs/research-progress.md#public-claim-ledger) — burst, traffic, draft, inventory and owned measures.
-- [Run the CPU benchmark](README.md#run-the-cpu-benchmark) — executable serial traffic fixture.
-- [Joules per qualified answer visual](visuals/hero-joules-per-answer.svg).
-- [Measurement boundary visual](visuals/infographic-measurement-boundaries.svg).
-- [Verification](docs/publications/verification.md) — independent replay and eligibility.
+- [Public claim ledger](../research-progress.md#public-claim-ledger) — burst, traffic, draft, inventory and owned measures.
+- [Run the CPU benchmark](../../README.md#run-the-cpu-benchmark) — executable serial traffic fixture.
+- [Joules per qualified answer visual](../visuals/hero-joules-per-answer.svg).
+- [Measurement boundary visual](../visuals/infographic-measurement-boundaries.svg).
+- [Verification](../publications/verification.md) — independent replay and eligibility.
 
 ---
 
