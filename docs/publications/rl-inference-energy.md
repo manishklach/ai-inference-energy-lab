@@ -2,6 +2,14 @@
 
 A serving team can increase the batch limit, wait for another arrival, or dispatch immediately. Which choice produces more correct answers within the deadline for a given energy budget? A trace can show what the server did. Answering what another policy would have achieved requires a comparison with support for that alternative.
 
+## When is learning worth testing?
+
+First ask how much a different choice could help. For each independent comparison, let a hypothetical scheduler inspect all recorded outcomes and pick the best eligible action. Compare that optimistic score with the best fixed rule. In the [CPU routing study](../research-roadmap.md#could-a-learned-router-beat-a-fixed-rule), the two tied at the original deadline. A more complex learner could not improve that score with those choices.
+
+A different question arises when available memory changes between bursts. Could a scheduler use the free memory and request deadlines it sees before dispatch to choose a batch size? Compare it with a simple rule that already responds to both signals. Count the time spent deciding. Keep unseen workloads separate. Where a choice changes the next queue or cache, evaluate the whole sequence instead of combining unrelated outcomes.
+
+A contextual bandit learns from the immediate outcome of a chosen action. [Bounded recursive self-improvement](../vision.md#learning-from-inference-outcomes) would add a separate step in which successive policies propose changes under an unchanged independent evaluation. That remains a research proposal.
+
 ## Define one decision before training a policy
 
 Use a scheduling opportunity as the decision instant. Immediately before it, record the pending request IDs and ages, deadline slack, free capacity, known cache residency, feasible actions and policy revision. Record when each field became available. A counter read that completes after dispatch cannot be an input to that dispatch. Keep unavailable fields explicitly unknown.
