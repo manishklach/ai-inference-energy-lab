@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Similar peaks, earlier drop with selective serving</title><desc>Time from burst start in seconds. Each point averages a 100 ms interval. This view omits startup and shutdown.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">A100    /    QWEN3-4B    /    MEAN BOARD POWER    /    8 RUNS PER POLICY</text>
+<text x="36" y="82" font-size="29" fill="white">Similar peaks, earlier drop with selective serving</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Time from burst start in seconds. Each point averages a 100 ms interval. This view omits startup and shutdown.</text>
+<rect x="241" y="112" width="152" height="192" fill="#203653" rx="5"/>
+<text x="21" y="309.0" font-size="14" fill="#c6d6e8">0 W</text>
+<path d="M89 304.0H1001" stroke="#425671"/>
+<text x="21" y="261.0" font-size="14" fill="#c6d6e8">50 W</text>
+<path d="M89 256.0H1001" stroke="#425671"/>
+<text x="21" y="213.0" font-size="14" fill="#c6d6e8">100 W</text>
+<path d="M89 208.0H1001" stroke="#425671"/>
+<text x="21" y="165.0" font-size="14" fill="#c6d6e8">150 W</text>
+<path d="M89 160.0H1001" stroke="#425671"/>
+<text x="21" y="117.0" font-size="14" fill="#c6d6e8">200 W</text>
+<path d="M89 112.0H1001" stroke="#425671"/>
+<text x="83" y="330" font-size="16" fill="#c6d6e8">-1</text>
+<text x="235" y="330" font-size="16" fill="#c6d6e8">0</text>
+<path d="M241 112V304" stroke="#c6d6e8" stroke-dasharray="4 4"/>
+<text x="124" y="141" font-size="15" fill="#c6d6e8">Burst starts →</text>
+<text x="387" y="330" font-size="16" fill="#c6d6e8">1</text>
+<text x="539" y="330" font-size="16" fill="#c6d6e8">2</text>
+<text x="691" y="330" font-size="16" fill="#c6d6e8">3</text>
+<text x="843" y="330" font-size="16" fill="#c6d6e8">4</text>
+<text x="995" y="330" font-size="16" fill="#c6d6e8">5</text>
+<polyline points="96.6,239.10 111.8,239.01 127.0,239.01 142.2,239.01 157.4,239.01 172.6,239.01 187.8,239.10 203.0,239.10 218.2,239.10 233.4,239.10 248.6,238.91 263.8,231.90 279.0,199.65 294.2,185.34 309.4,158.37 324.6,148.29 339.8,135.04 355.0,124.96 370.2,123.14 385.4,142.72 400.6,135.52 415.8,127.55 431.0,139.17 446.2,141.76 461.4,134.46 476.6,176.90 491.8,209.15 507.0,219.04 522.2,219.71 537.4,219.71 552.6,220.00 567.8,220.10 583.0,220.19 598.2,220.19 613.4,220.29 628.6,220.29 643.8,220.19 659.0,220.29 674.2,220.29 689.4,220.38 704.6,220.38 719.8,220.77 735.0,225.38 750.2,230.27 765.4,236.03 780.6,238.14 795.8,238.43 811.0,238.53 826.2,238.62 841.4,238.53 856.6,238.62 871.8,238.53 887.0,238.62 902.2,238.62 917.4,238.72 932.6,238.72 947.8,238.72 963.0,238.72 978.2,238.72 993.4,238.72" fill="none" stroke="#ffcd85" stroke-width="3.5"/>
+<path d="M658 142h38" stroke="#ffcd85" stroke-width="4"/>
+<text x="709" y="147" font-size="17" fill="#ffcd85">Serial   /   188.4 W peak</text>
+<polyline points="96.6,239.10 111.8,239.10 127.0,239.10 142.2,239.10 157.4,239.10 172.6,239.01 187.8,239.01 203.0,239.01 218.2,239.10 233.4,239.10 248.6,238.82 263.8,234.59 279.0,205.31 294.2,186.50 309.4,172.00 324.6,172.00 339.8,140.61 355.0,123.42 370.2,119.01 385.4,137.92 400.6,147.23 415.8,168.54 431.0,192.35 446.2,204.83 461.4,218.08 476.6,220.10 491.8,220.19 507.0,220.29 522.2,220.38 537.4,220.29 552.6,220.38 567.8,220.38 583.0,220.48 598.2,220.58 613.4,220.67 628.6,220.58 643.8,220.58 659.0,221.34 674.2,222.88 689.4,225.28 704.6,231.14 719.8,237.18 735.0,238.53 750.2,238.72 765.4,238.72 780.6,238.72 795.8,238.72 811.0,238.72 826.2,238.72 841.4,238.82 856.6,238.82 871.8,238.82 887.0,238.82 902.2,238.82 917.4,238.82 932.6,238.91 947.8,238.82 963.0,238.82 978.2,238.82 993.4,238.82" fill="none" stroke="#64e2ca" stroke-width="3.5" stroke-dasharray="7 4"/>
+<path d="M658 176h38" stroke="#64e2ca" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="709" y="181" font-size="17" fill="#64e2ca">Selective   /   192.7 W peak</text>
+</g></svg>

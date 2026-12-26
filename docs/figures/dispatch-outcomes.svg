@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Always allowing four in flight cost 28 timely answers</title><desc>Board energy includes five seconds of recovery per window. One device, shared run history. Startup excluded.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">A100    /    EP52    /    8 WINDOWS PER POLICY    /    128 REQUESTS EACH</text>
+<text x="36" y="82" font-size="29" fill="white">Always allowing four in flight cost 28 timely answers</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Board energy includes five seconds of recovery per window. One device, shared run history. Startup excluded.</text>
+<text x="36" y="125" font-size="16" fill="#c6d6e8">Dispatch policy</text>
+<text x="368" y="125" font-size="16" fill="#c6d6e8">Correct within deadline</text>
+<text x="701" y="125" font-size="16" fill="#c6d6e8">Board J per timely correct answer</text>
+<text x="36" y="166" font-size="17" fill="white">One at a time</text>
+<rect x="368" y="150" width="210" height="19" fill="#304461" rx="5"/>
+<rect x="368" y="150" width="210.0" height="19" fill="#64e2ca" rx="5"/>
+<text x="591" y="166" font-size="17" fill="#64e2ca">128</text>
+<rect x="701" y="150" width="167.22" height="19" fill="#ffcd85" rx="5"/>
+<text x="927" y="166" font-size="17" fill="#ffcd85">83.61</text>
+<text x="36" y="215" font-size="17" fill="white">Require one successful window</text>
+<rect x="368" y="199" width="210" height="19" fill="#304461" rx="5"/>
+<rect x="368" y="199" width="210.0" height="19" fill="#64e2ca" rx="5"/>
+<text x="591" y="215" font-size="17" fill="#64e2ca">128</text>
+<rect x="701" y="199" width="162.42" height="19" fill="#ffcd85" rx="5"/>
+<text x="927" y="215" font-size="17" fill="#ffcd85">81.21</text>
+<text x="36" y="264" font-size="17" fill="white">Require two successful windows</text>
+<rect x="368" y="248" width="210" height="19" fill="#304461" rx="5"/>
+<rect x="368" y="248" width="210.0" height="19" fill="#64e2ca" rx="5"/>
+<text x="591" y="264" font-size="17" fill="#64e2ca">128</text>
+<rect x="701" y="248" width="165.6" height="19" fill="#ffcd85" rx="5"/>
+<text x="927" y="264" font-size="17" fill="#ffcd85">82.80</text>
+<text x="36" y="313" font-size="17" fill="white">Always allow four</text>
+<rect x="368" y="297" width="210" height="19" fill="#304461" rx="5"/>
+<rect x="368" y="297" width="164.0625" height="19" fill="#64e2ca" rx="5"/>
+<text x="591" y="313" font-size="17" fill="#64e2ca">100</text>
+<rect x="701" y="297" width="209.02" height="19" fill="#ffcd85" rx="5"/>
+<text x="927" y="313" font-size="17" fill="#ffcd85">104.51</text>
+</g></svg>

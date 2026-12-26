@@ -82,7 +82,7 @@ python -I tools/useful_work_demo.py
 
 ![All 92 late requests clustered in seven four-way windows across four GPU types. Each row is a separate allocation.](docs/figures/inference-windows.svg)
 
-[Explore the deadline clusters](docs/research-progress.md#where-did-deadlines-slip) · [Why two RTX energy readings diverged](docs/research-progress.md#can-two-readings-agree-for-the-wrong-reason) · [What 20 model calls added on CPU](docs/research-progress.md#did-the-model-add-a-verified-answer)
+[Power during a burst](docs/research-progress.md#which-requests-benefited-from-skipping-inference) · [Concurrency and energy per answer](docs/research-roadmap.md#can-one-successful-burst-establish-readiness) · [Explore the deadline clusters](docs/research-progress.md#where-did-deadlines-slip) · [Why two RTX energy readings diverged](docs/research-progress.md#can-two-readings-agree-for-the-wrong-reason) · [What 20 model calls added on CPU](docs/research-progress.md#did-the-model-add-a-verified-answer)
 
 **Hardware summaries** · These studies used different workloads and runtimes. The public examples cannot independently reproduce the underlying traces or rank the devices.
 

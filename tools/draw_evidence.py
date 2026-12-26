@@ -434,7 +434,66 @@ def study_charts():
     yield "figures/fallback-value", finish(parts)
 
 
+def power_and_dispatch():
+    data = (DOC / "research-progress.md").read_text(encoding="utf8")
+    lines = data.split("~~~text\nEP87 mean watts", 1)[1].splitlines()[1:3]
+    parts, label, box = canvas(
+        "A100    /    QWEN3-4B    /    MEAN BOARD POWER    /    8 RUNS PER POLICY",
+        "Similar peaks, earlier drop with selective serving",
+        "Time from burst start in seconds. Each point averages a 100 ms interval. This view omits startup and shutdown.",
+    )
+    box(241, 112, 152, 192, "#203653")
+    for tick in (0, 50, 100, 150, 200):
+        y = 304 - .96 * tick
+        label(21, y + 5, f"{tick} W", 14)
+        parts.append(f'<path d="M89 {y}H1001" stroke="#425671"/>')
+    for sec in range(-1, 6):
+        x = 241 + 152 * sec
+        label(x - 6, 330, str(sec), 16)
+        if sec == 0:
+            parts.append(f'<path d="M{x} 112V304" stroke="{muted}" stroke-dasharray="4 4"/>')
+            label(x - 117, 141, "Burst starts →", 15)
+    for i, (name, color) in enumerate([("Serial", amber), ("Selective", mint)]):
+        tag, *values = lines[i].split()
+        watts = list(map(float, values))
+        if tag != name or len(watts) != 60 or not all(0 <= w <= 200 for w in watts):
+            raise ValueError("Check EP87 power series")
+        coords = " ".join(f"{96.6 + j * 15.2:.1f},{304 - .96 * w:.2f}" for j, w in enumerate(watts))
+        dash = ' stroke-dasharray="7 4"' if i else ""
+        parts.append(f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="3.5"{dash}/>')
+        y = 142 + 34 * i
+        parts.append(f'<path d="M658 {y}h38" stroke="{color}" stroke-width="4"{dash}/>')
+        label(709, y + 5, f"{name}   /   {max(watts):.1f} W peak", 17, color)
+    yield "figures/burst-power", finish(parts)
+
+    roadmap = (DOC / "research-roadmap.md").read_text(encoding="utf8")
+    table = roadmap.split("| Dispatch policy | Correct and timely out of 128 |", 1)[1]
+    rows = [line.strip("|").split("|") for line in table.splitlines()[2:6]]
+    parts, label, box = canvas(
+        "A100    /    EP52    /    8 WINDOWS PER POLICY    /    128 REQUESTS EACH",
+        "Always allowing four in flight cost 28 timely answers",
+        "Board energy includes five seconds of recovery per window. One device, shared run history. Startup excluded.",
+    )
+    label(36, 125, "Dispatch policy", 16)
+    label(368, 125, "Correct within deadline", 16)
+    label(701, 125, "Board J per timely correct answer", 16)
+    counts = []
+    for i, (name, n, energy) in enumerate(rows):
+        y = 150 + 49 * i
+        counts.append(int(n))
+        label(36, y + 16, name.strip(), 17, "white")
+        box(368, y, 210, 19, "#304461")
+        box(368, y, int(n) * 210 / 128, 19, mint)
+        label(591, y + 16, str(int(n)), 17, mint)
+        box(701, y, float(energy) * 2, 19, amber)
+        label(927, y + 16, energy.strip(), 17, amber)
+    if counts != [128, 128, 128, 100]:
+        raise ValueError("Revisit EP52 headline")
+    yield "figures/dispatch-outcomes", finish(parts)
+
+
 def figures():
+    yield from power_and_dispatch()
     yield from study_charts()
     yield "figures/a100-paired-energy", paired_energy()
     yield "figures/coverage-by-group", coverage()
