@@ -354,8 +354,8 @@ def graph_gpu_inventory():
 # ---------------------------------------------------------------------------
 def graph_owned():
     m = next(x for x in DATA["measures"] if x["id"] == "owned")
-    labels = ["Deadline 400 ms", "Deadline 399 ms"]
-    values = [9, 0]
+    labels = [f"Deadline {ms} ms" for ms in m["deadline_ms"]]
+    values = m["qualified"]
     colors = [GREEN, RED]
     fig, ax = fig_ax(
         "Owned synthetic fixture — qualification vs. deadline",
@@ -389,7 +389,10 @@ def graph_owned():
 # ---------------------------------------------------------------------------
 def graph_synthetic_controls():
     labels = ["Serial traffic\n(burst fixture)", "Scheduled stepping", "Coding task (JQT)"]
-    values = [60, 10, 8]
+    items = {row["id"]: row for row in DATA["measures"]}
+    m = items["controls"]
+    values = [items["burst"]["joules_per_qualified_answer"],
+              m["scheduled_board_j"] / m["scheduled_qualified"], m["coding_jqt"]]
     colors = [BLUE, GREEN, AMBER]
     fig, ax = fig_ax(
         "Runnable public synthetic controls — energy per qualified unit",
@@ -400,7 +403,7 @@ def graph_synthetic_controls():
         ax.text(
             b.get_x() + b.get_width() / 2,
             v + 1,
-            f"{v} J",
+            f"{v:g} J",
             ha="center",
             fontsize=12,
             fontweight="bold",

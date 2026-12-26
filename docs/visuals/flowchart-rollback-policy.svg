@@ -1,40 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="fl9-title fl9-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="fl9-title">Candidate policy rollback</title>
-  <desc id="fl9-desc">A proposed change is tested reversibly. If it degrades service, restore the baseline, retain the failed interval and verify state before retrying.</desc>
-  <defs>
-    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Test a change reversibly</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Baseline → candidate → gate → roll back on degradation.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="260" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="30" y="28" fill="#111827" font-size="15" font-weight="700">Run candidate</text>
-    <text x="30" y="46" fill="#6b7280" font-size="12">one reversible change</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="260" y1="28" x2="340" y2="28"/><path d="M340 28 L330 21 L340 28 L330 35" fill="#6b7280"/>
-      <line x1="130" y1="70" x2="130" y2="120"/><path d="M130 120 L123 110 L130 120 L137 110" fill="#6b7280"/>
-    </g>
-    <rect x="360" y="0" width="220" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="370" y="28" fill="#111827" font-size="15" font-weight="700">Acceptance gate</text>
-    <text x="370" y="46" fill="#6b7280" font-size="12">correctness, deadline, reliability</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="580" y1="28" x2="660" y2="28"/><path d="M660 28 L650 21 L660 28 L650 35" fill="#6b7280"/>
-      <line x1="580" y1="70" x2="580" y2="120"/><path d="M580 120 L573 110 L580 120 L587 110" fill="#6b7280"/>
-    </g>
-    <rect x="680" y="0" width="220" height="56" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
-    <text x="690" y="28" fill="#14532d" font-size="14" font-weight="700">Pass → adopt</text>
-    <text x="690" y="46" fill="#15803d" font-size="12">benefit exceeds uncertainty</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="900" y1="28" x2="900" y2="140"/><path d="M900 140 L893 130 L900 140 L907 130" fill="#6b7280"/>
-      <line x1="900" y1="140" x2="260" y2="140"/><path d="M260 140 L267 130 L260 140 L253 130" fill="#6b7280"/>
-    </g>
-    <rect x="0" y="150" width="260" height="56" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="30" y="172" fill="#991b1b" font-size="14" font-weight="700">Fail → restore baseline</text>
-    <text x="30" y="190" fill="#991b1b" font-size="12">retain failed interval, verify state</text>
-  </g>
-  <g transform="translate(400 150)">
-    <rect x="0" y="0" width="260" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="20" y="22" fill="#111827" font-size="14" font-weight="700">Record rollback cost</text>
-    <text x="20" y="42" fill="#6b7280" font-size="12">shadow run records without changing service</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">When should a trial stop?</title><desc id="desc">Proposed rollout procedure   •   Keep the original configuration available. Limit exposure Test a small workload under explicit limits. Compare Track correctness, deadlines, failures and energy. Restore Revert on a failed check. Review the evidence before expanding.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">When should a trial stop?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Proposed rollout procedure   •   Keep the original configuration available.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Limit exposure</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Test a small workload</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">under explicit limits.</text>
+<path d="M322 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Compare</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Track correctness,</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">deadlines, failures and</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">energy.</text>
+<path d="M630 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Restore</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Revert on a failed check.</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">Review the evidence</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">before expanding.</text>
+</g></svg>

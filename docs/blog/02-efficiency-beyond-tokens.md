@@ -1,7 +1,7 @@
 # Why AI Inference Efficiency Is More Than Tokens per Second
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review.
+**Status:** Research draft for technical review.
 
 ## Abstract
 
@@ -60,7 +60,3 @@ A 2 ms change in one first-token time (499 → 501 ms across a 500 ms inclusive 
 - [Public claim ledger](../research-progress.md#public-claim-ledger) — throughput, draft, burst and illustrative deadline measures.
 - [Performance versus correctness visual](../visuals/infographic-performance-vs-correctness.svg).
 - [Inference request lifecycle visual](../visuals/hero-inference-lifecycle.svg).
-
----
-
-*This draft is a publication candidate and expresses no claim beyond the public evidence cited.*

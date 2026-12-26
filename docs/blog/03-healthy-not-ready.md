@@ -1,7 +1,7 @@
 # A Healthy Inference Server Is Not Necessarily Ready
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review.
+**Status:** Research draft for technical review.
 
 ## Abstract
 
@@ -49,7 +49,3 @@ A fast health check with a long first-token time under load is a readiness failu
 - [Public claim ledger — readiness](../research-progress.md#public-claim-ledger).
 - [Fault tolerance and recovery](../vision.md#fault-tolerance-and-recovery).
 - [Evaluation principles](../evaluation-principles.md).
-
----
-
-*This draft is a publication candidate and expresses no claim beyond the public evidence cited.*

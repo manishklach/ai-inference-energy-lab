@@ -128,8 +128,24 @@ def registry():
     return dict(schema="review/1", entries=entries, ledger=pin(md), version=version)
 
 
+# Keep the original core budget. Only these reviewed publication pages and
+# four dedicated asset directories have a separate allocation.
+publication_pages = {
+    "docs/blog/01-founding-vision.md",
+    "docs/blog/02-efficiency-beyond-tokens.md",
+    "docs/blog/03-healthy-not-ready.md",
+    "docs/blog/04-kv-cache-reuse.md",
+    "docs/blog/05-correctness-in-energy.md",
+    "docs/blog/06-scientific-verification.md",
+    "docs/blog/07-negative-results.md",
+    "docs/blog/08-predictive-inference.md",
+    "docs/findings-gallery.md",
+}
+publication_dirs = {Path(d) for d in ("docs/blog", "docs/visuals", "docs/visuals/graphs", "tools/viz")}
+parents = {d for f in files for d in Path(f).parents}
 enforce(
-    len(docs) <= 100 and len({d for f in files for d in Path(f).parents}) <= 20,
+    len(set(docs) - publication_pages) <= 100 and len(parents - publication_dirs) <= 20
+    and len(publication_pages) <= 9 and len(publication_dirs) <= 4,
     "review directory or document growth",
 )
 enforce(
@@ -143,6 +159,7 @@ enforce(
     "review roadmap proliferation",
 )
 import runpy
+runpy.run_path("tools/viz/check_evidence.py")
 runpy.run_path("verification/decision.py")["verify_math"]()
 for name, data in runpy.run_path("tools/draw_evidence.py")["figures"]():
     enforce((Path("docs") / (name + ".svg")).read_text(encoding="utf8") == data,

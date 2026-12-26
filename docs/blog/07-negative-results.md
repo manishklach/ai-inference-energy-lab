@@ -1,7 +1,7 @@
 # Learning from Negative Results in Inference Research
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review.
+**Status:** Research draft for technical review.
 
 ## Abstract
 
@@ -29,7 +29,7 @@ Three schedules on one board showed spacing raised median board energy per compl
 
 ### Owned deadline cliff
 
-A synthetic fixture qualified 9/9 at a 400 ms deadline and 0/9 at 399 ms. One millisecond moves the ratio from full qualification to zero. This illustrates why deadlines must be prespecified, not that deadlines cause failures in general.
+A synthetic fixture qualified 9/9 at a 400 ms deadline and 0/9 at 399 ms. At zero qualifying replies, joules per qualified answer is undefined. This illustrates why deadlines must be prespecified, not that deadlines cause failures in general.
 
 All of these are scoped summaries or synthetic illustrations; none supports a general negative claim.
 
@@ -55,7 +55,3 @@ All of these are scoped summaries or synthetic illustrations; none supports a ge
 - [Public claim ledger — owned, draft, traffic](../research-progress.md#public-claim-ledger).
 - [When to withhold a comparison](../research-progress.md#when-to-withhold-a-comparison).
 - [Failure or missing evidence](../publications/failure-or-missing-evidence.md).
-
----
-
-*This draft is a publication candidate and expresses no claim beyond the public evidence cited.*

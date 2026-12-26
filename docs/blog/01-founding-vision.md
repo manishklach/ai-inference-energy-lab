@@ -1,7 +1,7 @@
 # More Intelligence per Watt: Our Founding Vision
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review. Not a commercial claim.
+**Status:** Research draft for technical review. Not a commercial claim.
 
 ## Abstract
 

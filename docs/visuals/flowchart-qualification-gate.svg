@@ -1,41 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="fl4-title fl4-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="fl4-title">Qualification gate</title>
-  <desc id="fl4-desc">An answer qualifies only when it is correct and on time. Late correct answers, wrong answers and misses do not qualify; their energy still counts in the gross window.</desc>
-  <defs>
-    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Does one answer qualify?</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Correctness and the deadline are two separate checks.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="260" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="30" y="28" fill="#111827" font-size="15" font-weight="700">Reply received?</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="260" y1="28" x2="320" y2="28"/><path d="M320 28 L310 21 L320 28 L310 35" fill="#6b7280"/>
-    </g>
-    <rect x="340" y="0" width="220" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="350" y="28" fill="#111827" font-size="14" font-weight="700">No → timeout / expiry</text>
-    <text x="350" y="46" fill="#6b7280" font-size="12">record, keep energy window</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="130" y1="70" x2="130" y2="130"/><path d="M130 130 L123 120 L130 130 L137 120" fill="#6b7280"/>
-    </g>
-    <rect x="0" y="140" width="260" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="10" y="162" fill="#111827" font-size="15" font-weight="700">Yes → correct and on time?</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="260" y1="168" x2="340" y2="168"/><path d="M340 168 L330 161 L340 168 L330 175" fill="#6b7280"/>
-    </g>
-    <rect x="360" y="140" width="220" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="370" y="162" fill="#111827" font-size="14" font-weight="700">No → error / missed</text>
-    <text x="370" y="180" fill="#6b7280" font-size="12">late or wrong answer</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="130" y1="210" x2="130" y2="270"/><path d="M130 270 L123 260 L130 270 L137 260" fill="#6b7280"/>
-    </g>
-    <rect x="0" y="280" width="260" height="56" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
-    <text x="30" y="302" fill="#14532d" font-size="15" font-weight="700">Yes → qualifies</text>
-    <text x="30" y="320" fill="#15803d" font-size="12">count one useful answer</text>
-  </g>
-  <g transform="translate(400 280)">
-    <rect x="0" y="0" width="280" height="56" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="20" y="22" fill="#991b1b" font-size="14" font-weight="700">All paths keep the window</text>
-    <text x="20" y="42" fill="#991b1b" font-size="12">failed and late work stay inside gross energy</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Does the answer qualify?</title><desc id="desc">All energy stays in the window, including work on failed and late replies. Reply received? Exclude missing and expired replies from the count. Correct and timely? Check the reference answer and both deadlines. Count once Count a qualifying request once, even after retries.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Does the answer qualify?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">All energy stays in the window, including work on failed and late replies.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Reply received?</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Exclude missing and</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">expired replies from the</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">count.</text>
+<path d="M322 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Correct and timely?</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Check the reference</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">answer and both</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">deadlines.</text>
+<path d="M630 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Count once</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Count a qualifying</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">request once, even after</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">retries.</text>
+</g></svg>

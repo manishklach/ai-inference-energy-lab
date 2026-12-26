@@ -1,36 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf10-title inf10-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="inf10-title">Predictive inference intelligence</title>
-  <desc id="inf10-desc">Before spending tokens, estimate service time, energy and deadline exposure. A research direction — not a validated capability. Conceptual illustration.</desc>
-  <defs>
-    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient>
-    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
-    <linearGradient id="p3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
-    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Predict before you serve</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Estimate latency, energy and whose deadline is exposed — then verify.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="260" height="120" rx="10" fill="url(#p1)"/>
-    <text x="30" y="38" fill="white" font-size="15" font-weight="700">Observe history</text>
-    <text x="30" y="64" fill="rgba(255,255,255,0.9)" font-size="12">past arrivals and outcomes</text>
-    <text x="30" y="90" fill="rgba(255,255,255,0.9)" font-size="12">offline replay only</text>
-    <rect x="300" y="0" width="260" height="120" rx="10" fill="url(#p2)"/>
-    <text x="330" y="38" fill="white" font-size="15" font-weight="700">Predict outcome</text>
-    <text x="330" y="64" fill="rgba(255,255,255,0.9)" font-size="12">latency · energy · deadline</text>
-    <text x="330" y="90" fill="rgba(255,255,255,0.9)" font-size="12">with uncertainty bands</text>
-    <rect x="600" y="0" width="260" height="120" rx="10" fill="url(#p3)"/>
-    <text x="630" y="38" fill="white" font-size="15" font-weight="700">Decide route</text>
-    <text x="630" y="64" fill="rgba(255,255,255,0.9)" font-size="12">rule, model or review</text>
-    <text x="630" y="90" fill="rgba(255,255,255,0.9)" font-size="12">abstain when unsure</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="260" y1="60" x2="300" y2="60"/>
-      <line x1="560" y1="60" x2="600" y2="60"/>
-    </g>
-  </g>
-  <g transform="translate(60 240)">
-    <rect x="0" y="0" width="780" height="66" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="20" y="26" fill="#991b1b" font-size="14" font-weight="700">Research hypothesis, not a product</text>
-    <text x="20" y="48" fill="#991b1b" font-size="13">No predictive accuracy, autonomous optimization or commercial savings is claimed without public evidence.</text>
-    <text x="20" y="64" fill="#991b1b" font-size="13">Validation requires independent replay and matched physical windows.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">What could we predict before service?</title><desc id="desc">Research proposal   •   The system would advise an operator before any action. Observe Use only information available at admission. Estimate Forecast delay and energy within the measured domain. Abstain Keep the baseline when the workload is unfamiliar.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">What could we predict before service?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Research proposal   •   The system would advise an operator before any action.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Observe</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Use only information</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">available at admission.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Estimate</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Forecast delay and energy</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">within the measured</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">domain.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Abstain</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Keep the baseline when</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">the workload is</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">unfamiliar.</text>
+</g></svg>

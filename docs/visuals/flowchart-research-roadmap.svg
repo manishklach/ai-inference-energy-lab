@@ -1,43 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="fl3-title fl3-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="fl3-title">Long-term research roadmap</title>
-  <desc id="fl3-desc">Phased research milestones from trustworthy measurement to verified optimization and learning. Each phase has an exit criterion; no claim advances without evidence.</desc>
-  <defs>
-    <linearGradient id="p" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2937"/><stop offset="100%" stop-color="#4b5563"/></linearGradient>
-    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Research roadmap — five phases</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Establish trustworthy measurement → diagnose → verify one optimization → portability → learn.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="170" height="56" rx="8" fill="url(#p)"/>
-    <text x="22" y="28" fill="white" font-size="14" font-weight="700">Phase 1</text>
-    <text x="22" y="46" fill="rgba(255,255,255,0.9)" font-size="12">trustworthy measurement</text>
-    <rect x="210" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="232" y="28" fill="#111827" font-size="14" font-weight="700">Phase 2</text>
-    <text x="232" y="46" fill="#6b7280" font-size="12">diagnose waste and faults</text>
-    <rect x="420" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="442" y="28" fill="#111827" font-size="14" font-weight="700">Phase 3</text>
-    <text x="442" y="46" fill="#6b7280" font-size="12">verify one optimization</text>
-    <rect x="630" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="652" y="28" fill="#111827" font-size="14" font-weight="700">Phase 4</text>
-    <text x="652" y="46" fill="#6b7280" font-size="12">portability and value</text>
-    <rect x="840" y="0" width="170" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="862" y="28" fill="#111827" font-size="14" font-weight="700">Phase 5</text>
-    <text x="862" y="46" fill="#6b7280" font-size="12">learn from experiments</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="170" y1="28" x2="210" y2="28"/><line x1="380" y1="28" x2="420" y2="28"/><line x1="590" y1="28" x2="630" y2="28"/><line x1="800" y1="28" x2="840" y2="28"/>
-    </g>
-  </g>
-  <g transform="translate(60 180)">
-    <rect x="0" y="0" width="780" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="20" y="28" fill="#111827" font-size="14" font-weight="700">Exit criteria (representative)</text>
-    <text x="20" y="52" fill="#6b7280" font-size="13">P1: a second reviewer replays the verdict and reproduces a rejection.</text>
-    <text x="20" y="76" fill="#6b7280" font-size="13">P2: reviewers reproduce the symptom and test the proposed explanation.</text>
-    <text x="20" y="100" fill="#6b7280" font-size="13">P3: correctness, deadlines and reliability preserved; benefit exceeds uncertainty.</text>
-    <text x="380" y="52" fill="#6b7280" font-size="13">P4: an independent team reproduces within declared scope.</text>
-    <text x="380" y="76" fill="#6b7280" font-size="13">P5: improved verified decisions per research cost, no rise in false approvals.</text>
-  </g>
-  <g transform="translate(60 320)">
-    <rect x="0" y="0" width="780" height="34" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="20" y="22" fill="#991b1b" font-size="13">Autonomous control, fleet savings and hosted deployment remain on hold pending evidence.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">What comes before optimization?</title><desc id="desc">Research direction   •   Each stage needs evidence before the next one. Measure Record the full window and identify wasted work. Verify Replay a candidate change and check for regressions. Learn Use independent cases to test whether the benefit transfers.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">What comes before optimization?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Research direction   •   Each stage needs evidence before the next one.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Measure</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Record the full window</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">and identify wasted work.</text>
+<path d="M322 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Verify</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Replay a candidate change</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">and check for</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">regressions.</text>
+<path d="M630 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Learn</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Use independent cases to</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">test whether the benefit</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">transfers.</text>
+</g></svg>

@@ -1,7 +1,7 @@
 # Why Scientific Verification Matters in AI Infrastructure
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review.
+**Status:** Research draft for technical review.
 
 ## Abstract
 
@@ -46,7 +46,3 @@ Two onboard readings can broadly agree over long windows and still miss a brief 
 - [Public claim ledger](../research-progress.md#public-claim-ledger).
 - [Evidence lifecycle](../scientific-data-platform.md).
 - [Three layers of truth](../publications/three-layers-of-truth.md).
-
----
-
-*This draft is a publication candidate and expresses no claim beyond the public evidence cited.*

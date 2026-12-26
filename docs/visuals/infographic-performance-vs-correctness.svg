@@ -1,30 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf6-title inf6-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="inf6-title">Performance versus correctness</title>
-  <desc id="inf6-desc">Faster decoding can change the answer. A late correct answer and a fast wrong answer are different outcomes; energy per qualified answer only counts correct, on-time replies. Conceptual illustration.</desc>
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
-    <linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
-    <linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Speed is not usefulness</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Three outcomes for the same energy window.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="260" height="130" rx="10" fill="url(#g)"/>
-    <text x="30" y="40" fill="white" font-size="16" font-weight="700">Correct · on time</text>
-    <text x="30" y="70" fill="rgba(255,255,255,0.9)" font-size="13">qualifies</text>
-    <text x="30" y="92" fill="rgba(255,255,255,0.9)" font-size="13">counts in JQA</text>
-    <rect x="300" y="0" width="260" height="130" rx="10" fill="url(#m)"/>
-    <text x="330" y="40" fill="white" font-size="16" font-weight="700">Correct · late</text>
-    <text x="330" y="70" fill="rgba(255,255,255,0.9)" font-size="13">misses deadline</text>
-    <text x="330" y="92" fill="rgba(255,255,255,0.9)" font-size="13">energy still counts</text>
-    <rect x="600" y="0" width="260" height="130" rx="10" fill="url(#r)"/>
-    <text x="630" y="40" fill="white" font-size="16" font-weight="700">Wrong · on time</text>
-    <text x="630" y="70" fill="rgba(255,255,255,0.9)" font-size="13">fast but incorrect</text>
-    <text x="630" y="92" fill="rgba(255,255,255,0.9)" font-size="13">does not qualify</text>
-  </g>
-  <g transform="translate(60 250)">
-    <rect x="0" y="0" width="780" height="60" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="20" y="26" fill="#111827" font-size="14" font-weight="700">Only correct, on-time answers qualify</text>
-    <text x="20" y="48" fill="#6b7280" font-size="13">A faster wrong answer wastes the same joules. Qualification requires both correctness and the deadline.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Which responses are useful?</title><desc id="desc">Every attempt consumes resources. Only one of these outcomes qualifies. Correct and timely Count the verified answer once. Correct but late Keep its energy in the total. Record a deadline miss. Wrong but fast Keep its energy in the total. Record a quality failure.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Which responses are useful?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Every attempt consumes resources. Only one of these outcomes qualifies.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Correct and timely</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Count the verified answer</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">once.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Correct but late</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Keep its energy in the</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">total. Record a deadline</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">miss.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Wrong but fast</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Keep its energy in the</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">total. Record a quality</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">failure.</text>
+</g></svg>

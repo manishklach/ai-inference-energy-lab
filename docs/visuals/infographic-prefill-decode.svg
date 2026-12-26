@@ -1,33 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf3-title inf3-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="inf3-title">Prefill and decode</title>
-  <desc id="inf3-desc">Prefill processes the whole prompt once to build the KV cache; decode generates one token per step, reusing the cache. Energy differs between phases; neither prices a complete answer. Conceptual illustration.</desc>
-  <defs>
-    <linearGradient id="pA" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient>
-    <linearGradient id="pB" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
-    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Prefill builds, decode walks</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Two phases of one answer. Phase energy is not whole-answer energy.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="380" height="120" rx="10" fill="url(#pA)"/>
-    <text x="30" y="36" fill="white" font-size="16" font-weight="700">Prefill — once</text>
-    <text x="30" y="62" fill="rgba(255,255,255,0.9)" font-size="12">entire prompt at once</text>
-    <text x="30" y="82" fill="rgba(255,255,255,0.9)" font-size="12">builds KV cache positions</text>
-    <text x="30" y="104" fill="rgba(255,255,255,0.9)" font-size="12">one large compute burst</text>
-    <rect x="440" y="0" width="380" height="120" rx="10" fill="url(#pB)"/>
-    <text x="470" y="36" fill="white" font-size="16" font-weight="700">Decode — per token</text>
-    <text x="470" y="62" fill="rgba(255,255,255,0.9)" font-size="12">one token per step</text>
-    <text x="470" y="82" fill="rgba(255,255,255,0.9)" font-size="12">reuses KV cache</text>
-    <text x="470" y="104" fill="rgba(255,255,255,0.9)" font-size="12">repeats until EOS</text>
-  </g>
-  <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-    <line x1="380" y1="155" x2="440" y2="155"/><path d="M440 155 L430 148 L440 155 L430 162" fill="#6b7280"/>
-  </g>
-  <g transform="translate(60 210)">
-    <rect x="0" y="0" width="780" height="90" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
-    <text x="20" y="26" fill="#1e3a5c" font-size="14" font-weight="700">Why phases are reported separately</text>
-    <text x="20" y="48" fill="#334155" font-size="13">Prompt energy can exceed a single decode step, while a full answer sums many steps plus prefill.</text>
-    <text x="20" y="70" fill="#334155" font-size="13">Comparing only one phase misprices an answer. Report prompt and step energy under the same boundary.</text>
-    <text x="20" y="92" fill="#64748b" font-size="12">Conceptual model — no measured phase values are shown.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Why measure the two phases separately?</title><desc id="desc">The same response length can hide very different prompt costs. Prefill Process input tokens and prepare the initial state. Decode Generate successive tokens using the evolving cache. Compare Report first-token delay and completion time separately.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Why measure the two phases separately?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">The same response length can hide very different prompt costs.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Prefill</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Process input tokens and</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">prepare the initial</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">state.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Decode</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Generate successive</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">tokens using the evolving</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">cache.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Compare</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Report first-token delay</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">and completion time</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">separately.</text>
+</g></svg>

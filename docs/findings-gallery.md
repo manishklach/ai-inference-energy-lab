@@ -10,7 +10,7 @@ Each finding answers four questions:
 - **What did we establish?** — the scoped conclusion, with limits.
 - **What remains unsolved?** — the open question.
 
-Every quantitative graph identifies its source, units, measurement boundary, sample size and scientific limitations inline.
+The charts and tables describe the inputs and limits of each comparison.
 
 ---
 
@@ -22,9 +22,9 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 
 | Question | Answer |
 |---|---|
-| What did we observe? | Median board joules per completed answer: 291.9 back-to-back, 318.4 evenly spaced, 296.4 in bursts. One board, three 18 s windows per schedule, nine requests of 128 tokens each, idle tail included. Spacing raised the median by 9.1%. Burst followers waited a median 612 ms to first token. |
+| What did we observe? | Median board joules per completed answer: 291.9 back-to-back, 318.4 evenly spaced, 296.4 in bursts. One board, three 18 s windows per schedule, nine requests of 128 tokens each, idle tail included. Even spacing raised the median by 9.1% relative to back-to-back requests. Burst followers waited a median 612 ms to first token. |
 | Why does it matter? | Idle time and batching both shift cost; the cheaper schedule per answer may make followers wait. |
-| What did we establish? | On one board, for one workload, spacing increased board energy per completed answer while bursts cut that cost but added queue delay. |
+| What did we establish? | Bursts used less board energy per completed answer than even spacing and more than back-to-back traffic. Followers in a burst also waited in the queue. |
 | What remains unsolved? | No qualification, no independent accuracy claim, one board only. Cannot rank devices or set a fleet policy. |
 
 **Source:** README.md · Findings from GPU Inference Lab · RTX 3090. [Public claim ledger — traffic](research-progress.md#public-claim-ledger).
@@ -118,7 +118,7 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 |---|---|---|---|
 | Serial traffic (burst fixture) | 3 of 9 | 180 simulated J | 60 JQA |
 | Scheduled stepping | 2 of 4 | 20 simulated J | 10 JQA |
-| Coding task | 1 verified task | 8 JQT (incl. 5 board J) | 8 JQT |
+| Coding task | 1 verified task | 8 simulated J (incl. 5 board J) | 8 JQT |
 
 | Question | Answer |
 |---|---|
@@ -133,10 +133,10 @@ Every quantitative graph identifies its source, units, measurement boundary, sam
 
 ## How to reproduce
 
-All graphs are generated from machine-readable public evidence:
+From the repository root, with Matplotlib 3.10.8 and NumPy 2.3.5 installed, regenerate the charts from the public evidence file.
 
 ```sh
-python ../tools/viz/generate_graphs.py
+python -I tools/viz/generate_graphs.py
 ```
 
 The script reads [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) and writes PNGs to `docs/visuals/graphs/`. Each figure embeds its source, units, boundary, sample size and limitations.

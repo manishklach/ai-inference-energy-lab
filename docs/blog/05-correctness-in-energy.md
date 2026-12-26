@@ -1,11 +1,11 @@
 # Why Correctness Must Be Part of Energy Optimization
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review.
+**Status:** Research draft for technical review.
 
 ## Abstract
 
-Energy optimization that ignores correctness rewards fast wrong answers. A late correct answer and a fast wrong answer consumed the same joules, but only one qualifies. This draft argues that correctness and deadlines must be part of the efficiency objective, using the public burst fixture and the MI300X exactness result. It reports no savings and no ranking.
+Energy optimization that ignores correctness rewards fast wrong answers. A late correct answer and a fast wrong answer both consume energy. Neither qualifies. This draft argues that correctness and deadlines must be part of the efficiency objective, using the public burst fixture and the MI300X exactness result. It reports no savings and no ranking.
 
 ## 1. The qualification gate
 
@@ -51,7 +51,3 @@ A justified refusal is not a missed answer. When evidence is insufficient, absta
 - [Public claim ledger — burst, draft](../research-progress.md#public-claim-ledger).
 - [Uncertainty and abstention visual](../visuals/infographic-abstention.svg).
 - [Evaluation principles](../evaluation-principles.md).
-
----
-
-*This draft is a publication candidate and expresses no claim beyond the public evidence cited.*

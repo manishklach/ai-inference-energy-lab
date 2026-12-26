@@ -1,7 +1,7 @@
 # Toward Predictive Inference Intelligence
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review.
+**Status:** Research draft for technical review.
 
 ## Abstract
 
@@ -53,7 +53,3 @@ The public summaries that motivate this direction — selective model use improv
 - [Reinforcement learning and inference energy](../publications/rl-inference-energy.md).
 - [Public claim ledger](../research-progress.md#public-claim-ledger).
 - [Research roadmap](../research-roadmap.md).
-
----
-
-*This draft is a publication candidate and expresses no claim beyond the public evidence cited.*

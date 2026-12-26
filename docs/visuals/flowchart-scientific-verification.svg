@@ -1,31 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="fl2-title fl2-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="fl2-title">Independent scientific verification</title>
-  <desc id="fl2-desc">A claim is verified by independent replay of the same trace without trusting the service. Coverage, accuracy and resolution are three separate questions.</desc>
-  <defs>
-    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="20" font-weight="800">Three questions before a claim</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Is the run valid? How accurate is the meter? Can it resolve the difference between policies?</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="260" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <rect x="0" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
-    <text x="22" y="36" fill="#111827" font-size="15" font-weight="700">1. Is the run valid?</text>
-    <text x="22" y="62" fill="#374151" font-size="12">coverage, boundaries, digest</text>
-    <text x="22" y="88" fill="#374151" font-size="12">replay passes the pin</text>
-    <rect x="300" y="0" width="260" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <rect x="300" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
-    <text x="322" y="36" fill="#111827" font-size="15" font-weight="700">2. How accurate is the meter?</text>
-    <text x="322" y="62" fill="#374151" font-size="12">reference vs. counter vs. samples</text>
-    <text x="322" y="88" fill="#374151" font-size="12">agreement ≠ accuracy</text>
-    <rect x="600" y="0" width="260" height="120" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <rect x="600" y="0" width="6" height="120" rx="10" fill="#2563eb"/>
-    <text x="622" y="36" fill="#111827" font-size="15" font-weight="700">3. Can it resolve policies?</text>
-    <text x="622" y="62" fill="#374151" font-size="12">matched windows, both orders</text>
-    <text x="622" y="88" fill="#374151" font-size="12">withhold if control moves as much</text>
-  </g>
-  <g transform="translate(60 240)">
-    <rect x="0" y="0" width="780" height="66" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
-    <text x="20" y="28" fill="#14532d" font-size="14" font-weight="700">Independent reader, same trace</text>
-    <text x="20" y="50" fill="#15803d" font-size="13">No claim advances until a separate reviewer reproduces the verdict from public evidence.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Three checks before a claim</title><desc id="desc">A reproducible calculation can still depend on a faulty measurement. Workload Can a reader reproduce the arrivals and verdicts? Meter Does an independent reading support the energy value? Policy Does the result hold across matched runs in both orders?</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Three checks before a claim</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">A reproducible calculation can still depend on a faulty measurement.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Workload</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Can a reader reproduce</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">the arrivals and</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">verdicts?</text>
+<path d="M322 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Meter</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Does an independent</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">reading support the</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">energy value?</text>
+<path d="M630 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Policy</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Does the result hold</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">across matched runs in</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">both orders?</text>
+</g></svg>

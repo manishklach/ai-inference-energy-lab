@@ -1,7 +1,7 @@
 # The Hidden Complexity of KV Cache Reuse
 
 **AI Inference Power & Energy Lab · Technical publication draft**
-**Status:** Publication candidate — pending independent review.
+**Status:** Research draft for technical review.
 
 ## Abstract
 
@@ -53,7 +53,3 @@ A service should retain when the prefix repeats and a slot is available; evict w
 - [Prefix caching](../publications/prefix-caching.md).
 - [Public claim ledger — cache](../research-progress.md#public-claim-ledger).
 - [Memory intelligence](../../README.md#memory-intelligence).
-
----
-
-*This draft is a publication candidate and expresses no claim beyond the public evidence cited.*

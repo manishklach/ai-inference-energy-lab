@@ -93,8 +93,17 @@
       "name": "Owned deadline sensitivity — synthetic",
       "source_file": "docs/research-progress.md#public-claim-ledger",
       "kind": "scripted times and energy, no physical evidence",
-      "values": {"at_400_ms": "9/9 qualify", "at_399_ms": "0/9 qualify"},
+      "qualified": [9, 0], "deadline_ms": [400, 399], "offered": 9,
       "limit": "Scripted. One millisecond moves the ratio from full to zero qualification."
+    },
+    {
+      "id": "controls",
+      "source_file": "docs/research-progress.md#public-claim-ledger",
+      "kind": "synthetic examples with different denominators",
+      "scheduled_board_j": 20,
+      "scheduled_qualified": 2,
+      "coding_jqt": 8,
+      "coding_board_j": 5
     }
   ]
 }

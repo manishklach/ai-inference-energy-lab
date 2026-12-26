@@ -1,36 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf7-title inf7-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="inf7-title">Reliability and fault tolerance</title>
-  <desc id="inf7-desc">Failures, retries and recovery all sit inside the gross energy window. Power recovery and service recovery are separate concerns. Conceptual illustration.</desc>
-  <defs>
-    <linearGradient id="f1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
-    <linearGradient id="f2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
-    <linearGradient id="f3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
-    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Failures stay inside the boundary</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Timeout, wrong answer, retry and recovery all consume energy.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="260" height="120" rx="10" fill="url(#f1)"/>
-    <text x="30" y="38" fill="white" font-size="15" font-weight="700">Failed attempt</text>
-    <text x="30" y="64" fill="rgba(255,255,255,0.9)" font-size="12">timeout or error</text>
-    <text x="30" y="90" fill="rgba(255,255,255,0.9)" font-size="12">energy counted once</text>
-    <rect x="300" y="0" width="260" height="120" rx="10" fill="url(#f2)"/>
-    <text x="330" y="38" fill="white" font-size="15" font-weight="700">Retry</text>
-    <text x="330" y="64" fill="rgba(255,255,255,0.9)" font-size="12">re-issued request</text>
-    <text x="330" y="90" fill="rgba(255,255,255,0.9)" font-size="12">preserve identity</text>
-    <rect x="600" y="0" width="260" height="120" rx="10" fill="url(#f3)"/>
-    <text x="630" y="38" fill="white" font-size="15" font-weight="700">Recovery</text>
-    <text x="630" y="64" fill="rgba(255,255,255,0.9)" font-size="12">first correct reply</text>
-    <text x="630" y="90" fill="rgba(255,255,255,0.9)" font-size="12">sustained restoration</text>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#ar)">
-      <line x1="260" y1="60" x2="300" y2="60"/>
-      <line x1="560" y1="60" x2="600" y2="60"/>
-    </g>
-  </g>
-  <g transform="translate(60 240)">
-    <rect x="0" y="0" width="780" height="66" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="20" y="26" fill="#991b1b" font-size="14" font-weight="700">Power recovery ≠ service recovery</text>
-    <text x="20" y="48" fill="#991b1b" font-size="13">A board can idle while a worker crashes; a service can stay healthy while the board stays warm.</text>
-    <text x="20" y="64" fill="#991b1b" font-size="13">Give each its own reference, clock and verdict.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">What does recovery cost?</title><desc id="desc">Keep the original request identity and deadline across all attempts. Failure Record work completed before interruption. Retry Recheck permission and suppress duplicate effects. Recovery Count a correct reply once and include all attempts in energy.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">What does recovery cost?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Keep the original request identity and deadline across all attempts.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Failure</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Record work completed</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">before interruption.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Retry</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Recheck permission and</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">suppress duplicate</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">effects.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Recovery</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Count a correct reply</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">once and include all</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">attempts in energy.</text>
+</g></svg>

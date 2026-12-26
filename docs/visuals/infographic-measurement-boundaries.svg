@@ -1,30 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="inf8-title inf8-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="inf8-title">Physical energy measurement boundaries</title>
-  <desc id="inf8-desc">Board, host, rack and facility measurements answer different questions. The gross window counts each interval once; overlapping intervals are not double-counted. Conceptual illustration.</desc>
-  <defs>
-    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2937"/><stop offset="100%" stop-color="#4b5563"/></linearGradient>
-    <linearGradient id="b2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient>
-    <linearGradient id="b3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
-  </defs>
-  <text x="30" y="32" fill="#111827" font-size="21" font-weight="800">Which boundary answers your question</text>
-  <text x="30" y="58" fill="#6b7280" font-size="13">Overlapping intervals belong in the gross total once.</text>
-  <g transform="translate(60 95)">
-    <rect x="0" y="0" width="260" height="120" rx="10" fill="url(#b1)"/>
-    <text x="30" y="38" fill="white" font-size="15" font-weight="700">Board</text>
-    <text x="30" y="64" fill="rgba(255,255,255,0.9)" font-size="12">GPU rails + aux feeds</text>
-    <text x="30" y="90" fill="rgba(255,255,255,0.9)" font-size="12">excludes CPU and facility</text>
-    <rect x="300" y="0" width="260" height="120" rx="10" fill="url(#b2)"/>
-    <text x="330" y="38" fill="white" font-size="15" font-weight="700">Host</text>
-    <text x="330" y="64" fill="rgba(255,255,255,0.9)" font-size="12">CPU + memory + GPU</text>
-    <text x="330" y="90" fill="rgba(255,255,255,0.9)" font-size="12">whole-system view</text>
-    <rect x="600" y="0" width="260" height="120" rx="10" fill="url(#b3)"/>
-    <text x="630" y="38" fill="white" font-size="15" font-weight="700">Facility</text>
-    <text x="630" y="64" fill="rgba(255,255,255,0.9)" font-size="12">rack + cooling + power</text>
-    <text x="630" y="90" fill="rgba(255,255,255,0.9)" font-size="12">billing scope</text>
-  </g>
-  <g transform="translate(60 240)">
-    <rect x="0" y="0" width="780" height="66" rx="10" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-    <text x="20" y="26" fill="#111827" font-size="14" font-weight="700">Count each interval once</text>
-    <text x="20" y="48" fill="#6b7280" font-size="13">A tail already inside the window is a diagnostic slice, not added energy. Match boundaries before comparing two runs.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Which energy does the meter see?</title><desc id="desc">Use one consistent measurement boundary for both sides of a comparison. Board Accelerator telemetry covers the device within its meter scope. Host The server also draws power for CPUs, memory and storage. Facility Cooling and power delivery add costs beyond the server.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Which energy does the meter see?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Use one consistent measurement boundary for both sides of a comparison.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Board</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Accelerator telemetry</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">covers the device within</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">its meter scope.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Host</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">The server also draws</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">power for CPUs, memory</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">and storage.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Facility</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Cooling and power</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">delivery add costs beyond</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">the server.</text>
+</g></svg>

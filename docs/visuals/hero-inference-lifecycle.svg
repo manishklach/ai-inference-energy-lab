@@ -1,54 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="hero3-title hero3-desc" font-family="Segoe UI, system-ui, sans-serif">
-  <title id="hero3-title">The inference request lifecycle</title>
-  <desc id="hero3-desc">From arrival to answer, each stage consumes time and energy. Read-only telemetry can observe the stages but cannot assign board joules to individual kernels. Conceptual illustration.</desc>
-  <defs>
-    <linearGradient id="stage" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient>
-    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
-  </defs>
-  <text x="30" y="36" fill="#111827" font-size="22" font-weight="800">Inference request lifecycle</text>
-  <text x="30" y="62" fill="#6b7280" font-size="14">One burst of requests moves through queue, prefill, decode and reply.</text>
-  <g transform="translate(40 100)">
-    <text x="0" y="-12" fill="#111827" font-size="15" font-weight="700">Stages a request passes through</text>
-    <g transform="translate(0 18)">
-      <rect x="0" y="0" width="150" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-      <rect x="0" y="0" width="6" height="56" rx="8" fill="#2563eb"/>
-      <text x="22" y="22" fill="#111827" font-size="14" font-weight="700">Arrival</text>
-      <text x="22" y="42" fill="#6b7280" font-size="12">deadline clock starts</text>
-      <rect x="180" y="0" width="150" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-      <rect x="180" y="0" width="6" height="56" rx="8" fill="#2563eb"/>
-      <text x="202" y="22" fill="#111827" font-size="14" font-weight="700">Queue wait</text>
-      <text x="202" y="42" fill="#6b7280" font-size="12">held for a batch slot</text>
-      <rect x="360" y="0" width="150" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-      <rect x="360" y="0" width="6" height="56" rx="8" fill="#2563eb"/>
-      <text x="382" y="22" fill="#111827" font-size="14" font-weight="700">Prefill</text>
-      <text x="382" y="42" fill="#6b7280" font-size="12">prompt → KV cache</text>
-      <rect x="540" y="0" width="150" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-      <rect x="540" y="0" width="6" height="56" rx="8" fill="#2563eb"/>
-      <text x="562" y="22" fill="#111827" font-size="14" font-weight="700">Decode</text>
-      <text x="562" y="42" fill="#6b7280" font-size="12">token by token</text>
-      <rect x="720" y="0" width="150" height="56" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1.5"/>
-      <rect x="720" y="0" width="6" height="56" rx="8" fill="#2563eb"/>
-      <text x="742" y="22" fill="#111827" font-size="14" font-weight="700">Reply</text>
-      <text x="742" y="42" fill="#6b7280" font-size="12">deadline met or missed</text>
-    </g>
-    <g stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arr)">
-      <line x1="150" y1="28" x2="180" y2="28"/>
-      <line x1="330" y1="28" x2="360" y2="28"/>
-      <line x1="510" y1="28" x2="540" y2="28"/>
-      <line x1="690" y1="28" x2="720" y2="28"/>
-    </g>
-  </g>
-  <!-- timing note -->
-  <g transform="translate(40 210)">
-    <rect x="0" y="0" width="820" height="86" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
-    <text x="20" y="28" fill="#1e3a5c" font-size="14" font-weight="700">What the clock shows vs. what the meter sees</text>
-    <text x="20" y="50" fill="#334155" font-size="13">First-token time and inter-token gaps come from the caller's clock.</text>
-    <text x="20" y="72" fill="#334155" font-size="13">Board joules are measured across the whole window — queue, work, failures and idle together.</text>
-    <text x="20" y="92" fill="#64748b" font-size="12">A faster trace does not equal fewer joules per correct, on-time answer.</text>
-  </g>
-  <!-- energy cannot be assigned -->
-  <g transform="translate(40 310)" font-size="13">
-    <text x="0" y="18" fill="#6b7280">Board energy cannot be apportioned to individual kernels from telemetry alone.</text>
-    <text x="0" y="38" fill="#6b7280">Use matched windows and independent replay before attributing a change.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Where did the request wait?</title><desc id="desc">Start the clock at the scheduled arrival. Stop the energy meter only after recovery. Queue Record when the worker can admit the request. Process Time the prompt, first token and final reply separately. Verify Check the answer and both deadlines. Include recovery.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Where did the request wait?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Start the clock at the scheduled arrival. Stop the energy meter only after recovery.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Queue</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Record when the worker</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">can admit the request.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Process</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Time the prompt, first</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">token and final reply</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">separately.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Verify</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Check the answer and both</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">deadlines. Include</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">recovery.</text>
+</g></svg>

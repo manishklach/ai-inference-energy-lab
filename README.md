@@ -4,11 +4,11 @@
 
 EnergyEval is an open benchmark for tracing inference requests, checking deadlines and measuring energy per useful answer. Try the examples on a CPU, then explore what the hardware studies found.
 
-![More Intelligence per Watt — founding vision](docs/visuals/hero-more-intelligence-per-watt.svg)
+![Include idle time and retries in board energy, then divide by correct answers delivered on time.](docs/visuals/hero-more-intelligence-per-watt.svg)
 
 *The goal: more correct, timely answers for each joule consumed. Conceptual illustration, not a measurement.*
 
-[Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md) · [Technical publication library](docs/blog/)
+[Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
 ## Would you ship the faster result?
 
