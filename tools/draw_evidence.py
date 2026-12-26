@@ -303,7 +303,52 @@ def coverage():
     return finish(parts)
 
 
+def paired_energy():
+    """Read rounded paired reductions from the public results table."""
+    import re
+    from statistics import mean
+
+    source = (DOC / "research-progress.md").read_text(encoding="utf8")
+    rows = re.findall(
+        r"^\| P(\d+) \| (Serial|Selective) \| (\d+\.\d{3})% \| (\d+\.\d{3})% \|$",
+        source, re.M,
+    )
+    if [r[0] for r in rows] != list("12345678") or sum(r[1] == "Serial" for r in rows) != 4:
+        raise ValueError("Check EP87 pair order and balance")
+    series = [[float(r[i]) for r in rows] for i in (2, 3)]
+    means = [f"{mean(values):.2f}%" for values in series]
+    ledger, = (s for s in source.splitlines() if s.startswith("| `burst_coverage`"))
+    if " and ".join(means) not in ledger or any(not 0 < v <= 10 for vs in series for v in vs):
+        raise ValueError("Review EP87 chart scale, means and conclusion")
+    parts, label, box = canvas(
+        "INFERENCE    /    A100    /    QWEN3-4B    /    BOARD ENERGY SAVED VS SERIAL",
+        "Selective serving used less energy in all eight pairs",
+        "Same 16 requests repeated on one GPU. All extra correct answers came from controls. Host energy excluded.",
+    )
+    for tick in range(0, 11, 2):
+        y = 302 - tick * 19
+        label(30, y + 5, f"{tick}%", 15)
+        parts.append(f'<path d="M73 {y}H747" stroke="#38516c"/>')
+    box(769, 108, 237, 224, "#1c304b")
+    label(791, 138, "MEAN REDUCTION", 15)
+    for i, (values, color, name) in enumerate(zip(series, (mint, amber), ("● Energy counter", "◆ Integrated power"))):
+        label(790, 184 + 87 * i, means[i], 35, color)
+        label(791, 209 + 87 * i, name, 17)
+        points = [(115 + j * 84, 302 - 19 * v) for j, v in enumerate(values)]
+        coords = " ".join(f"{x},{y:.2f}" for x, y in points)
+        parts.append(f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="3"/>')
+        for j, (x, y) in enumerate(points):
+            title = f"<title>P{j+1} · {name} · {values[j]:.3f}%</title>"
+            if i:
+                parts.append(f'<path d="M{x} {y-7:.2f}l7 7 -7 7 -7 -7Z" fill="{color}">{title}</path>')
+            else:
+                parts.append(f'<circle cx="{x}" cy="{y:.2f}" r="5" fill="{color}">{title}</circle>')
+                label(x - 11, 327, f"P{j+1}", 16)
+    return finish(parts)
+
+
 def figures():
+    yield "figures/a100-paired-energy", paired_energy()
     yield "figures/coverage-by-group", coverage()
     yield from memory_figures()
     yield "figures/deadline-comparison", deadline_comparison()

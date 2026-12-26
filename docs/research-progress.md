@@ -133,6 +133,26 @@ For a serverless test, follow the next burst too. A worker that shuts down soone
 
 **EP87 · One A100, Qwen3-4B Q4_K_M · Summary only.** We sent the same 16 requests together in eight pairs of runs, reversing which policy ran first. Serial serving sent every request to the model. Selective serving answered some exact formats locally and checked model proposals against the source. Only a correct number delivered within two seconds counted. A referral for review earned no numeric credit, even when review was the right decision.
 
+![A100 board energy fell in all eight pairs, averaging 5.80% by counter and 6.78% by integrated power.](figures/a100-paired-energy.svg)
+
+<details>
+<summary>Read the eight paired reductions and execution order</summary>
+
+Each point compares two runs of the same burst. Positive values mean selective serving used less board energy. The lines follow execution order across primary pairs, skipping two calibration pairs. They do not represent continuous power samples or successive model versions.
+
+| Pair | Ran first | Energy counter | Integrated power |
+|---|---|---:|---:|
+| P1 | Serial | 5.691% | 7.952% |
+| P2 | Selective | 5.781% | 5.330% |
+| P3 | Selective | 6.179% | 7.505% |
+| P4 | Serial | 7.039% | 8.680% |
+| P5 | Selective | 5.353% | 4.842% |
+| P6 | Serial | 4.776% | 6.938% |
+| P7 | Serial | 4.540% | 5.364% |
+| P8 | Selective | 7.015% | 7.653% |
+
+</details>
+
 ![Serial delivered 24 timely correct numbers on controls and zero on reserved requests. Selective delivered 48 on controls and zero on reserved requests.](figures/coverage-by-group.svg)
 
 Each group contained six answerable records and two that required review. Across eight repeats that gave 48 opportunities for a correct number in each group. Both policies deferred every reserved request. Neither returned a wrong number or missed a deadline. A fast referral can still leave the user's question unanswered.
@@ -336,7 +356,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
-| `burst_coverage` · A100 EP87 · 8 repeats, 6 numeric targets per group per repeat. Serial and selective timely counts on controls 24 and 48, reserved 0 and 0. Mean board reductions 5.80% and 6.78%. | [Study](#which-requests-benefited-from-skipping-inference) · [Group comparison](figures/coverage-by-group.svg) | Same cases, one board, no host energy. RTX 5090 EP92 stopped before scoring. | Chart and summary only | 26 Dec 2026 - public text and chart only | Scope checked, no public raw replay |
+| `burst_coverage` · A100 EP87 · 8 repeats, 6 numeric targets per group per repeat. Serial and selective timely counts on controls 24 and 48, reserved 0 and 0. Mean board reductions 5.80% and 6.78%. | [Study](#which-requests-benefited-from-skipping-inference) · [Energy by pair](figures/a100-paired-energy.svg) · [Group comparison](figures/coverage-by-group.svg) | Same cases, one board, no host energy. RTX 5090 EP92 stopped before scoring. | Chart and summary only | 26 Dec 2026 - public text and chart only | Scope checked, no public raw replay |
 | `cache` · v0.4.0 synthetic cache lab · three slots qualify 3/4 with retention and 4/4 with rebuild. Four slots qualify 4/4 for both | [Walkthrough](playbook/agents.md#cache-lab) and [tests](../tests/test_memory.py) | Correctness assumed. Costs and slots are illustrative. No hardware or production ranking. | Public simulation | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |
 | `burst` · CPU burst fixture · 3 of 9 qualify, 5 late only, 1 wrong and late. 180 / 3 = 60 simulated J per qualified answer | [Replay inputs](../examples/traffic) and [independent checker](../tools/audit_traffic.py) | One simulated window including 48 J of idle tail. Service fails even when replay passes. | Public synthetic files | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |
 | `protocol` · Scheduled RTX protocols · 500 ms first token, 1,000 ms completion, nine 18 s windows, 10% internal agreement gate. Optional 4 s guard outside scoring. | [Frozen plan](rtx-public-01.md) and [guard](rtx-public-03.md). Inspect the rules and code. | Design constants only. The guard cannot rescue a failed window. | Public protocols only | 17 Dec 2026 - public text only | Scope checked, no public raw replay |

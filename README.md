@@ -76,6 +76,10 @@ python -I tools/useful_work_demo.py
 
 ## Findings from GPU Inference Lab
 
+![A100 board energy fell in all eight pairs, averaging 5.80% by counter and 6.78% by integrated power.](docs/figures/a100-paired-energy.svg)
+
+**What did 32 fewer model calls buy us?** Timely correct answers rose from 24 to 48 across 128 requests per policy. Both policies sent every reserved case for review. [See the run order, readings and answer breakdown](docs/research-progress.md#which-requests-benefited-from-skipping-inference).
+
 **Hardware summaries** · These studies used different workloads and runtimes. The public examples cannot independently reproduce the underlying traces or rank the devices.
 
 | Study | What changed? | What to check |
