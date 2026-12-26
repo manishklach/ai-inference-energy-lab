@@ -647,6 +647,23 @@ Use the [TPU monitoring library](https://docs.cloud.google.com/tpu/docs/tpu-moni
 
 For each scenario track NVIDIA CUDA, AMD ROCm and Google TPU separately. Record planned, offline checked, attempted, measured or independently repeated, with an evidence link for each advance. Mark unsupported features separately. Report time to first token, token gaps, end-to-end latency, failures and correct answers per second where applicable. Only compare energy over equivalent electrical boundaries with validated readings. Leave joules per timely correct answer undefined when no answer qualifies or energy is unavailable.
 
+### Inference under resource constraints
+
+**Proposed experiments.** Start with a familiar task. Summarize the same document on a quiet laptop, then repeat during a simulated video call. Keep the answer checks, arrival times and deadlines fixed. Check video frame deadlines too. A fast summary that freezes the call fails the test.
+
+| Question | Change one condition | Watch for |
+|---|---|---|
+| How much memory does the next turn need? | Lower the memory available to the inference process in steps, with a fixed swap policy. | Peak resident memory, cache growth, paging, rejected requests and out-of-memory exits |
+| Can another app keep up? | Introduce a bounded synthetic load, first CPU work, then memory traffic, then storage activity in separate runs. | Time to first token, pauses between tokens, missed deadlines in both apps and recovery after the load stops |
+| Does the energy budget last? | Give each policy the same task stream and energy allowance. Count startup, service, idle time and recovery. | Correct answers delivered on time, unfinished work and total energy at the same measurement boundary |
+| Can two users share an accelerator? | Add a second synthetic workload on a test GPU. Vary its memory footprint separately from its compute demand. | Device memory, queue delay, throughput and correct answers for each user |
+
+A 12 GB phone and a 16 GB laptop describe installed capacity. Record what the system and other apps already use. A process limit on a laptop can reproduce memory pressure, but it cannot establish phone performance or battery life. Report host RAM and GPU memory separately where they are distinct. Count shared allocations once.
+
+Run identical controls first to measure natural variation. Then alternate quiet and loaded trials in both orders. Keep enough memory available for the host, stop the synthetic load if the device becomes unresponsive and retain failed trials. Repeat on a physical device before making a device-specific claim.
+
+[Why a skipped call may leave the GPU idle](research-progress.md#does-skipping-a-call-free-up-the-gpu) · [How we check a power reading](board-power-validation.md)
+
 ### From embedded systems to accelerators
 
 An older embedded power-management question still applies. Does a lower-power state save enough during an idle interval to justify its transition time and wake-up cost? For inference, test that question against deadlines and the next arrival. Read clocks and supported state indicators before proposing any DVFS intervention.
