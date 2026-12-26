@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 376" role="img" aria-labelledby="title desc">
+<title id="title">How many answers beat five seconds?</title>
+<desc id="desc">Full input took 727.1 seconds in total with zero correct answers on time, six correct late and six failures. Selected input took 154.3 seconds with four correct on time, four correct late and four failures.</desc>
+<rect width="840" height="376" rx="16" fill="#f4f7fb"/>
+<g font-family="Arial, sans-serif" fill="#152e45">
+<text x="30" y="40" font-size="26" font-weight="bold">Same model, same 12 questions, shorter input</text>
+<text x="30" y="69" font-size="17">Qwen3-4B · Laptop CPU · Synthetic records · Five-second deadline</text>
+<text x="30" y="110" font-size="18" font-weight="bold">Total monitored time across 12 calls</text>
+<text x="30" y="143" font-size="18">Full packet</text>
+<rect x="184" y="124" width="510" height="23" rx="4" fill="#35598d"/>
+<text x="706" y="143" font-size="18" font-weight="bold">727.1 s</text>
+<text x="30" y="179" font-size="18">Selected input</text>
+<rect x="184" y="160" width="108.2" height="23" rx="4" fill="#35598d"/>
+<text x="304" y="179" font-size="18" font-weight="bold">154.3 s</text>
+<path d="M30 204H810" stroke="#c4cfda"/>
+<text x="30" y="235" font-size="18" font-weight="bold">Answer quality</text>
+<text x="276" y="235" text-anchor="middle" font-size="17">Correct on time</text>
+<text x="486" y="235" text-anchor="middle" font-size="17">Correct but late</text>
+<text x="696" y="235" text-anchor="middle" font-size="17">Wrong or incomplete</text>
+<text x="30" y="276" font-size="18">Full packet</text>
+<text x="276" y="276" font-weight="bold" text-anchor="middle" font-size="20">0</text>
+<rect x="199" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="212" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="225" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="238" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="251" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="264" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="277" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="290" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="303" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="316" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="329" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="342" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/>
+<text x="486" y="276" font-weight="bold" text-anchor="middle" font-size="20">6</text>
+<rect x="409" y="286" width="10" height="10" rx="2" fill="#ae630c"/><rect x="422" y="286" width="10" height="10" rx="2" fill="#ae630c"/><rect x="435" y="286" width="10" height="10" rx="2" fill="#ae630c"/><rect x="448" y="286" width="10" height="10" rx="2" fill="#ae630c"/><rect x="461" y="286" width="10" height="10" rx="2" fill="#ae630c"/><rect x="474" y="286" width="10" height="10" rx="2" fill="#ae630c"/><rect x="487" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="500" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="513" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="526" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="539" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="552" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/>
+<text x="696" y="276" font-weight="bold" text-anchor="middle" font-size="20">6</text>
+<rect x="619" y="286" width="10" height="10" rx="2" fill="#80476c"/><rect x="632" y="286" width="10" height="10" rx="2" fill="#80476c"/><rect x="645" y="286" width="10" height="10" rx="2" fill="#80476c"/><rect x="658" y="286" width="10" height="10" rx="2" fill="#80476c"/><rect x="671" y="286" width="10" height="10" rx="2" fill="#80476c"/><rect x="684" y="286" width="10" height="10" rx="2" fill="#80476c"/><rect x="697" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="710" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="723" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="736" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="749" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="762" y="286" width="10" height="10" rx="2" fill="#d8e0eb"/>
+<text x="30" y="331" font-size="18">Selected input</text>
+<text x="276" y="331" font-weight="bold" text-anchor="middle" font-size="20">4</text>
+<rect x="199" y="341" width="10" height="10" rx="2" fill="#007763"/><rect x="212" y="341" width="10" height="10" rx="2" fill="#007763"/><rect x="225" y="341" width="10" height="10" rx="2" fill="#007763"/><rect x="238" y="341" width="10" height="10" rx="2" fill="#007763"/><rect x="251" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="264" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="277" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="290" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="303" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="316" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="329" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="342" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/>
+<text x="486" y="331" font-weight="bold" text-anchor="middle" font-size="20">4</text>
+<rect x="409" y="341" width="10" height="10" rx="2" fill="#ae630c"/><rect x="422" y="341" width="10" height="10" rx="2" fill="#ae630c"/><rect x="435" y="341" width="10" height="10" rx="2" fill="#ae630c"/><rect x="448" y="341" width="10" height="10" rx="2" fill="#ae630c"/><rect x="461" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="474" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="487" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="500" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="513" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="526" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="539" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="552" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/>
+<text x="696" y="331" font-weight="bold" text-anchor="middle" font-size="20">4</text>
+<rect x="619" y="341" width="10" height="10" rx="2" fill="#80476c"/><rect x="632" y="341" width="10" height="10" rx="2" fill="#80476c"/><rect x="645" y="341" width="10" height="10" rx="2" fill="#80476c"/><rect x="658" y="341" width="10" height="10" rx="2" fill="#80476c"/><rect x="671" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="684" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="697" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="710" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="723" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="736" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="749" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/><rect x="762" y="341" width="10" height="10" rx="2" fill="#d8e0eb"/>
+</g>
+</svg>
