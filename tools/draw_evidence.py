@@ -1,4 +1,4 @@
-"""Render independently specified teaching examples using only the standard library."""
+"""Render teaching examples and published summaries using only the standard library."""
 
 from pathlib import Path
 from html import escape
@@ -265,7 +265,46 @@ def memory_figures():
     yield "memory-traffic", finish(parts)
 
 
+def coverage():
+    """Plot published aggregate counts only. The underlying traces stay private."""
+    import re
+
+    lines = (DOC / "research-progress.md").read_text(encoding="utf8").splitlines()
+    row, = (line.split("|")[1] for line in lines if line.startswith("| `burst_coverage`"))
+    match = re.search(
+        r"(\d+) repeats, (\d+) numeric targets per group per repeat. "
+        r"Serial and selective timely counts on controls (\d+) and (\d+), reserved (\d+) and (\d+)\.",
+        row,
+    )
+    if not match:
+        raise ValueError("Review the burst coverage ledger entry")
+    repeats, targets, a, b, c, d = map(int, match.groups())
+    total = repeats * targets
+    if not total or not (a < b <= total and c == d == 0):
+        raise ValueError("Review the chart conclusion against the ledger")
+    parts, label, box = canvas(
+        "A100    /    TIMELY CORRECT NUMBERS    /    SINGLE DEVICE",
+        "All of the extra answers came from controls",
+        f"Each group repeats {targets} answerable records {repeats} times. Required reviews are excluded from the denominator.",
+    )
+    for col, (heading, counts) in enumerate([
+        ("Designed controls", (a, b)), ("Reserved requests", (c, d))
+    ]):
+        x = 36 + col * 502
+        box(x, 108, 466, 222, "#203653")
+        label(x + 22, 145, heading, 22, "white")
+        for j, (name, value, color) in enumerate(zip(("Serial", "Selective"), counts, (blue, mint))):
+            y = 188 + 76 * j
+            label(x + 22, y, name, 19)
+            label(x + 339, y, f"{value} / {total}", 21, "white")
+            box(x + 22, y + 13, 422, 16, "#455f7a")
+            if value:
+                box(x + 22, y + 13, round(422 * value / total, 2), 16, color)
+    return finish(parts)
+
+
 def figures():
+    yield "figures/coverage-by-group", coverage()
     yield from memory_figures()
     yield "figures/deadline-comparison", deadline_comparison()
     yield "figures/latency-mix", latency_mix()

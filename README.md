@@ -80,6 +80,7 @@ python -I tools/useful_work_demo.py
 
 | Study | What changed? | What to check |
 |---|---|---|
+| [A100 · Did fewer model calls help?](docs/research-progress.md#which-requests-benefited-from-skipping-inference) | Both board readings fell in all eight pairs. The extra timely answers came entirely from controls. | Check the reserved requests separately. The RTX 5090 repeat stopped before scoring. |
 | [A100 and H100 · Answer quality under load](docs/research-progress.md#which-results-repeated) | On both GPUs, more correct replies arrived on time when fewer requests needed the model. | Separate wrong numbers from missed answers. |
 | [B300 and H200 · Waiting in line](docs/research-progress.md#who-waits-less) | During short bursts, requests that still used the model waited less when other requests skipped it. | Compare the same requests and separate waiting time from execution time. |
 | [H200 · When does fallback help?](docs/research-progress.md#when-does-fallback-help) | Asking a model to handle unresolved requests recovered some answers and introduced errors. | Count wrong answers separately from unanswered requests. |
