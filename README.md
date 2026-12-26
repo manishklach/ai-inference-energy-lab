@@ -167,6 +167,18 @@ Of the 70 audited windows, **37 had internally consistent energy observations, 2
 
 </details>
 
+## Inference under resource constraints
+
+Can a laptop keep answering while you join a video call? A model that fits on a quiet device may run out of room as the conversation grows. What matters is how much memory the next request can use while other apps stay responsive.
+
+![Hypothetical 16 GB device with a 6 GB inference footprint. As system and app use grows from 6 to 9 GB, spare memory falls from 4 to 1 GB.](docs/figures/shared-memory-budget.svg)
+
+*Illustration only. The memory allocations are invented for this example.*
+
+On [one RTX 3090](#rtx-3090--what-does-idle-time-cost), spacing out the same requests changed energy per answer. We want to ask a related question on shared devices. **How many correct answers arrive on time within a fixed memory and energy budget, and what happens to the other apps?**
+
+[Explore the proposed tests for phones, laptops and shared GPUs](docs/research-roadmap.md#inference-under-resource-constraints)
+
 ## Research roadmap
 
 EnergyPilot is our research program for improving useful work per joule. The public tools support offline investigation. They do not control production GPUs.

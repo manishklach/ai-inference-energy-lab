@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 426" width="900" height="426" role="img" aria-labelledby="title desc">
+  <title id="title">How much room is left for a longer conversation?</title>
+  <desc id="desc">Hypothetical 16 GB device. With a 6 GB inference footprint, raising system and app usage from 6 to 9 GB cuts spare memory from 4 to 1 GB. An additional 2 GB would fit only in the quiet case without reclaiming memory.</desc>
+  <rect width="900" height="426" rx="18" fill="#f5f8fc"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#152d47">
+    <text x="42" y="42" font-weight="bold" font-size="15" letter-spacing="1.6" fill="#16695f">ILLUSTRATIVE BUDGET  /  16 GB DEVICE</text>
+    <text x="42" y="86" font-size="31" font-weight="bold">Will a longer conversation fit?</text>
+    <g font-size="19" font-weight="bold">
+      <text x="42" y="139">Quiet device</text>
+      <text x="858" y="139" text-anchor="end" fill="#146658">4 GB free</text>
+      <text x="42" y="251">Video call and other apps running</text>
+      <text x="858" y="251" text-anchor="end" fill="#146658">1 GB free</text>
+    </g>
+    <!-- 51 pixels per GB. Both rows total 16 GB. -->
+    <g fill="#324d70"><rect x="42" y="154" width="306" height="55"/><rect x="42" y="266" width="459" height="55"/></g>
+    <g fill="#136e69"><rect x="348" y="154" width="306" height="55"/><rect x="501" y="266" width="306" height="55"/></g>
+    <g fill="#bdebdc"><rect x="654" y="154" width="204" height="55"/><rect x="807" y="266" width="51" height="55"/></g>
+    <g font-size="18" fill="white" text-anchor="middle">
+      <text x="195" y="188">System + apps · 6 GB</text>
+      <text x="501" y="188">Inference · 6 GB</text>
+      <text x="271.5" y="300">System + apps · 9 GB</text>
+      <text x="654" y="300">Inference · 6 GB</text>
+    </g>
+    <path d="M42 347H858" stroke="#c6d4e4"/>
+    <text x="42" y="380" font-size="19" font-weight="bold">Suppose the next turn needs another 2 GB of cache.</text>
+    <text x="42" y="406" font-size="17">It fits while quiet. With the other apps open, the device must free at least 1 GB.</text>
+  </g>
+</svg>
