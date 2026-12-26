@@ -288,6 +288,28 @@ The last row is a subset of the 600 ms trials. A pass requires a positive counte
 **What operators can use.** Check the exact interval behind a claim. A combined pass alone cannot tell you how much energy a short task used. Both readings came from the same board. We need synchronized independent power measurements to distinguish sensor delay from averaging or actual work after the load. This test establishes neither inference savings nor the accuracy of either channel.
 
 
+### What changed when we skipped model calls?
+
+**EP106 · Laptop CPU · Summary only.** Five cases required a number. A sixth contained conflicting evidence and required review. Shortening the prompt and running the model on every case gave four correct numbers. Selective execution also gave four, but it traded one correct answer for another.
+
+![Selective execution corrected A, brought B inside five seconds, withheld a correct answer on E and correctly deferred F. Cases C and D stayed correct and on time.](figures/selective-cases.svg)
+
+| Across the same six cases | Full prompt | Shorter prompt | Selective execution |
+|---|---:|---:|---:|
+| Model calls | 6 | 6 | 2 |
+| Correct numbers out of 5 | 2 | 4 | 4 |
+| Correct numbers within 5 seconds | 0 | 2 | 4 |
+| Wrong numbers released in the simulation | 2 | 2 | 0 |
+| Invalid outputs | 2 | 0 | 0 |
+| Required / unnecessary reviews | 0 / 0 | 0 / 0 | 1 / 1 |
+| Total local wall time | 1,181.836 s | 30.937 s | 12.004 s |
+
+**Why we held deployment.** In case E, the model applied a global limit correctly. The verifier could not validate that rule and sent the answer to review. In F, review was the right outcome. The four skipped calls consisted of three direct calculations and one referral before inference. None of the review decisions count as completed numeric answers.
+
+Case B finished in 4.968 seconds with selective execution and 5.396 seconds with a shorter prompt alone. One observation per condition gives little confidence that the 32 ms margin would repeat.
+
+The same team wrote and scored six synthetic packets, each with 41–58 records. We varied execution order across packets on one Ryzen 3 5300U under WSL2 using Qwen3-4B Q4_K_M. Timing ran from dispatch through the local decision for the deadline check. Wall totals include monitoring setup and drain, exclude shared model loading and warm-up, and stop before human review. We measured no GPU energy or financial savings. The next comparison needs independent cases and a model-free baseline.
+
 ### How much did shorter input help on a laptop?
 
 **EP105 · CPU only · Summary only.** We asked Qwen3-4B the same 12 questions twice. With full records, six answers were correct and all were late. After input selection, four answers were correct within five seconds. Two more answers arrived on time but were wrong.
@@ -567,6 +589,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `selective_cases` · EP106 · six paired cases | [Study](#what-changed-when-we-skipped-model-calls) · [Chart](figures/selective-cases.svg) | Synthetic CPU decisions, human review time excluded | Chart and summary only | 26 Dec 2026 - case outcomes checked | Scope checked, no public raw replay |
 | `cpu_deadline` · EP105 · 12 paired questions | [Study](#how-much-did-shorter-input-help-on-a-laptop) · [Chart](figures/cpu-deadline.svg) | Synthetic packets on one laptop CPU, no energy claim | Chart and summary only | 26 Dec 2026 - paired totals checked | Scope checked, no public raw replay |
 | `cpu_freshness` · EP103 and EP104 | [Study](#did-fewer-expired-readings-mean-better-coverage) | CPU inference with injected delays, no physical readings | Summary only | 26 Dec 2026 - coverage checked | Scope checked, no public raw replay |
 | `monitor_timing` · EP100-R1 to EP102-R1 · RTX 5090 diagnostics and 648 inference requests | [Study](#when-does-monitoring-miss-a-reading) · [Timing](figures/monitor-cost.svg) · [Coverage](figures/monitor-grid.svg) | Separate allocations, 12 repeated prompts, no speed or energy claim | Chart and summary only | 26 Dec 2026 - aggregate checks | Scope checked, no public raw replay |
