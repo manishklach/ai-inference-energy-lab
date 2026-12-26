@@ -182,39 +182,7 @@ Of the 70 audited windows, **37 had internally consistent energy observations, 2
 
 ## Inference under resource constraints
 
-### How much did shorter input help on a laptop?
-
-**EP105 · CPU only · Summary only.** We asked Qwen3-4B the same 12 questions twice. With full records, six answers were correct and all were late. After input selection, four answers were correct within five seconds. Two more answers arrived on time but were wrong.
-
-![Full input versus selected input. Total monitored time fell from 727.1 to 154.3 seconds. Correct on-time answers rose from zero to four out of twelve.](docs/figures/cpu-deadline.svg)
-
-| Across 12 calls per condition | Full packet | Selected input |
-|---|---:|---:|
-| Input tokens | 11,510 | 2,406 |
-| Monitored wall time | 727.091 s | 154.280 s |
-| Median completion | 57.34 s | 5.52 s |
-| Correct within five seconds | 0 | 4 |
-| Correct but late | 6 | 4 |
-| Wrong or incomplete | 6 | 4 |
-
-The 78.8% reduction compares the two wall-time totals. They include per-call monitoring setup and drain and exclude shared model loading, warm-up and disk writes. The five-second clock starts before input selection and ends when generation finishes. Both conditions ran the model on every question.
-
-**One difficult case dominated the remaining time.** When the system could not safely narrow a packet, it passed the full text through. That single answer took about 95 seconds in both conditions. The reduced median still exceeded the deadline.
-
-We alternated which condition ran first on a Ryzen 3 5300U under WSL2 with four CPU threads, Q4_K_M weights, greedy decoding and a reset cache. The 12 synthetic packets came from the same team that designed the selection rules. The rules relied on structured links between records. An unlinked correction could be lost. Before deployment we need independently written cases with missing or misleading links. This run measured neither energy nor cost.
-
-### Did fewer expired readings mean better coverage?
-
-**EP103 and EP104 · CPU inference with simulated sensor delays.** A reading counted only if both directions succeeded and the collector consumed the pair within 180 ms of submission. Skipped opportunities stayed in the denominator.
-
-| Study | Fixed schedule | Alternative policy |
-|---|---:|---:|
-| EP103, adaptive backoff | 1,284 / 1,458 fresh | 300 / 1,479 fresh |
-| EP104, revised backoff | 621 / 960 fresh | 615 / 960 fresh |
-
-Compare within each row. EP103 used full windows. EP104 matched the duration within each pair. The revised policy rejected fewer expired pairs (152 versus 187), but it also skipped opportunities. Its longest gap fell from 7.10 to 4.02 seconds overall while gaps grew in three of four blocks. We kept fixed sampling as the reference. These tests add no physical GPU measurements.
-
-### What happens when other apps compete for memory?
+**Shorter input helped, but eight answers still failed the test.** On one laptop CPU, selecting records cut total monitored time by 78.8%. Correct answers within five seconds rose from 0 to 4 out of 12 synthetic cases. [See the paired results and limitations](docs/research-progress.md#how-much-did-shorter-input-help-on-a-laptop).
 
 Can a laptop keep answering while you join a video call? A model that fits on a quiet device may run out of room as the conversation grows. What matters is how much memory the next request can use while other apps stay responsive.
 
