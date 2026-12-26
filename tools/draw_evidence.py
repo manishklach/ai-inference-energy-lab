@@ -549,7 +549,62 @@ def meter_checks():
     yield "figures/pulse-checks", finish(parts)
 
 
+def monitoring_figures():
+    source = (DOC / "research-progress.md").read_text(encoding="utf8")
+
+    def table(header):
+        lines = source.split(header, 1)[1].split("\n\n", 1)[0].splitlines()[2:]
+        return [[c.strip() for c in line.strip("|").split("|")] for line in lines]
+
+    parts, label, box = canvas(
+        "RTX 5090    /    QWEN3-4B    /    ONE TILE PER 20 MS POWER SLOT",
+        "Separate collection kept all scheduled power readings",
+        "Amber = skipped. Each row starts at its own first tick. All three modes delivered 180 timely correct answers out of 216.",
+    )
+    rows = table("| Block | Inline slots |")
+    for col, (title, color) in enumerate([("Inline", blue), ("Separate", mint)]):
+        left = 71 + col * 475
+        n = sum(int(row[1 + 2 * col]) for row in rows)
+        lost = sum(int(row[2 + 2 * col]) for row in rows)
+        if len(rows) != 6 or (n, lost) != [(214, 24), (212, 0)][col]:
+            raise ValueError("Review the recorded power grids")
+        label(left, 126, f"{title}   /   {lost} of {n} skipped", 19, color)
+        for i, row in enumerate(rows):
+            y = 146 + i * 33
+            if not col:
+                label(25, y + 15, f"B{row[0]}", 15)
+            marks = range(1, int(row[1]), 10) if not col else ()
+            if len(marks) != int(row[2 + 2 * col]):
+                raise ValueError("Review skipped positions")
+            for j in range(int(row[1 + 2 * col])):
+                box(left + j * 11.5, y, 9.5, 20, amber if j in marks else color)
+    yield "figures/monitor-grid", finish(parts)
+
+    parts, label, box = canvas(
+        "RTX 5090    /    DRIVER CALL TIMING    /    CONTROLLED MEMORY WRITES",
+        "Two PCIe queries took the sampler past two ticks",
+        "One tick every 20 ms. Each condition had 5,950 scheduled reads. A late start can still catch up before a skip.",
+    )
+    rows = table("| Calls in the sampling thread |")
+    label(36, 124, "Query group", 16)
+    label(302, 124, "Median duration", 16)
+    label(914, 124, "Skips", 16)
+    for tick in (20, 40):
+        x = 302 + 11 * tick
+        label(x - 22, 124, f"{tick} ms", 15)
+        parts.append(f'<path d="M{x} 132V341" stroke="{muted}" stroke-dasharray="3 4"/>')
+    for i, (name, duration, missed) in enumerate(rows):
+        y = 149 + i * 42
+        color = amber if int(missed) else blue
+        label(36, y + 15, name, 17, "white")
+        box(302, y, round(float(duration) * 11, 4), 18, color)
+        label(783, y + 15, f"{duration} ms", 16, color)
+        label(923, y + 15, missed, 17, color)
+    yield "figures/monitor-cost", finish(parts)
+
+
 def figures():
+    yield from monitoring_figures()
     yield from meter_checks()
     yield from power_and_dispatch()
     yield from study_charts()
