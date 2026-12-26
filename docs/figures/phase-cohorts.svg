@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>How often did the energy gap change sign?</title><desc>One row per study and device. A sign change says nothing about the size of the gap. Workloads differ.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">INFERENCE    /    FOUR GPU TYPES    /    SIX GROUPS OF SERVICE WINDOWS</text>
+<text x="36" y="82" font-size="29" fill="white">How often did the energy gap change sign?</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">One row per study and device. A sign change says nothing about the size of the gap. Workloads differ.</text>
+<text x="36" y="120" font-size="16" fill="#c6d6e8">Study and GPU</text>
+<text x="300" y="120" font-size="16" fill="#c6d6e8">Median service</text>
+<text x="477" y="120" font-size="16" fill="#c6d6e8">Opposite signs in service and recovery</text>
+<text x="36" y="151" font-size="17" fill="white">EP92-R1 · RTX 5090</text>
+<text x="313" y="151" font-size="17" fill="#c6d6e8">0.503 s</text>
+<rect x="477" y="136" width="352" height="17" fill="#304461" rx="5"/>
+<rect x="477" y="136" width="352.0" height="17" fill="#8bbcff" rx="5"/>
+<text x="852" y="151" font-size="17" fill="#8bbcff">20 / 20   (100%)</text>
+<text x="36" y="185" font-size="17" fill="white">EP45 · RTX 5090</text>
+<text x="313" y="185" font-size="17" fill="#c6d6e8">8.002 s</text>
+<rect x="477" y="170" width="352" height="17" fill="#304461" rx="5"/>
+<rect x="477" y="170" width="132.0" height="17" fill="#8bbcff" rx="5"/>
+<text x="852" y="185" font-size="17" fill="#8bbcff">18 / 48   (38%)</text>
+<text x="36" y="219" font-size="17" fill="white">EP87 · A100</text>
+<text x="313" y="219" font-size="17" fill="#c6d6e8">1.302 s</text>
+<rect x="477" y="204" width="352" height="17" fill="#304461" rx="5"/>
+<rect x="477" y="204" width="228.8" height="17" fill="#8bbcff" rx="5"/>
+<text x="852" y="219" font-size="17" fill="#8bbcff">13 / 20   (65%)</text>
+<text x="36" y="253" font-size="17" fill="white">EP45 · A100</text>
+<text x="313" y="253" font-size="17" fill="#c6d6e8">8.005 s</text>
+<rect x="477" y="238" width="352" height="17" fill="#304461" rx="5"/>
+<rect x="477" y="238" width="164.27" height="17" fill="#8bbcff" rx="5"/>
+<text x="852" y="253" font-size="17" fill="#8bbcff">14 / 30   (47%)</text>
+<text x="36" y="287" font-size="17" fill="white">EP45 · H100</text>
+<text x="313" y="287" font-size="17" fill="#c6d6e8">8.005 s</text>
+<rect x="477" y="272" width="352" height="17" fill="#304461" rx="5"/>
+<rect x="477" y="272" width="72.83" height="17" fill="#8bbcff" rx="5"/>
+<text x="852" y="287" font-size="17" fill="#8bbcff">6 / 29   (21%)</text>
+<text x="36" y="321" font-size="17" fill="white">EP45 · H200</text>
+<text x="313" y="321" font-size="17" fill="#c6d6e8">8.005 s</text>
+<rect x="477" y="306" width="352" height="17" fill="#304461" rx="5"/>
+<rect x="477" y="306" width="78.22" height="17" fill="#8bbcff" rx="5"/>
+<text x="852" y="321" font-size="17" fill="#8bbcff">8 / 36   (22%)</text>
+</g></svg>

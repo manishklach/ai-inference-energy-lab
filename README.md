@@ -84,6 +84,8 @@ python -I tools/useful_work_demo.py
 
 [Power during a burst](docs/research-progress.md#which-requests-benefited-from-skipping-inference) · [Concurrency and energy per answer](docs/research-roadmap.md#can-one-successful-burst-establish-readiness) · [Explore the deadline clusters](docs/research-progress.md#where-did-deadlines-slip) · [Why two RTX energy readings diverged](docs/research-progress.md#can-two-readings-agree-for-the-wrong-reason) · [What 20 model calls added on CPU](docs/research-progress.md#did-the-model-add-a-verified-answer)
 
+**Can an energy total pass while both phases fail?** On one RTX 5090, all six held-out 600 ms memory pulses passed the combined check. None passed either phase alone. [See the diagnostic](docs/research-progress.md#can-a-passing-total-hide-two-failed-checks) and [compare six groups of inference measurements](docs/research-progress.md#does-agreement-survive-a-closer-look).
+
 **Hardware summaries** · These studies used different workloads and runtimes. The public examples cannot independently reproduce the underlying traces or rank the devices.
 
 | Study | What changed? | What to check |
