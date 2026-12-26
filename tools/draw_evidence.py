@@ -492,7 +492,65 @@ def power_and_dispatch():
     yield "figures/dispatch-outcomes", finish(parts)
 
 
+def meter_checks():
+    source = (DOC / "research-progress.md").read_text(encoding="utf8")
+
+    def rows(header, count):
+        body = source.split(header, 1)[1].splitlines()[2:]
+        if body[count] or len(body[:count]) != count:
+            raise ValueError(header)
+        for line in body[:count]:
+            yield [cell.strip() for cell in line.strip("|").split("|")]
+
+    parts, label, box = canvas(
+        "INFERENCE    /    FOUR GPU TYPES    /    SIX GROUPS OF SERVICE WINDOWS",
+        "How often did the energy gap change sign?",
+        "One row per study and device. A sign change says nothing about the size of the gap. Workloads differ.",
+    )
+    label(36, 120, "Study and GPU", 16)
+    label(300, 120, "Median service", 16)
+    label(477, 120, "Opposite signs in service and recovery", 16)
+    for i, (name, duration, hits, total) in enumerate(rows("| Study and device | Median service (s)", 6)):
+        rate = int(hits) / int(total)
+        if not 0 < rate <= 1:
+            raise ValueError(name)
+        y = 136 + 34 * i
+        label(36, y + 15, name, 17, "white")
+        label(313, y + 15, duration + " s", 17)
+        box(477, y, 352, 17, "#304461")
+        box(477, y, round(352 * rate, 2), 17, blue)
+        label(852, y + 15, f"{hits} / {total}   ({rate:.0%})", 17, blue)
+    yield "figures/phase-cohorts", finish(parts)
+
+    parts, label, box = canvas(
+        "RTX 5090    /    MEMORY PULSES    /    METER CHECKS PASSED",
+        "The total passed even when both phases failed",
+        "The last row repeats the held-out half of the 600 ms trials. Onboard agreement cannot establish accuracy.",
+    )
+    label(36, 122, "Load duration", 16)
+    for col, name in enumerate(("During load", "Following 5 s", "Combined")):
+        label(265 + col * 255, 122, name, 16)
+    data = list(rows("| Load | During | Following 5 s | Combined | Trials |", 5))
+    if data[-1][1:] != ["0", "0", "6", "6"]:
+        raise ValueError("Review held-out comparison")
+    for i, (name, *values, total) in enumerate(data):
+        y = 142 + 39 * i + (9 if i == 4 else 0)
+        if i == 4:
+            box(23, y - 11, 992, 42, "#203653")
+        label(36, y + 15, name, 17, "white")
+        for col, value in enumerate(values):
+            n, count = int(value), int(total)
+            if not 0 <= n <= count <= 12:
+                raise ValueError(name)
+            x = 265 + col * 255
+            for j in range(count):
+                box(x + 13 * j, y, 10, 18, mint if j < n else "#465972")
+            label(x + 164, y + 15, f"{n}/{count}", 17, mint if n else amber)
+    yield "figures/pulse-checks", finish(parts)
+
+
 def figures():
+    yield from meter_checks()
     yield from power_and_dispatch()
     yield from study_charts()
     yield "figures/a100-paired-energy", paired_energy()

@@ -252,6 +252,42 @@ The combined interval includes the brief transition between service and recovery
 
 Across the broader session, 43 of 48 lifecycle windows passed the meter checks. No pair met all conditions for an energy comparison. Neither reading supplies independent ground truth. An external reference with synchronized load changes would help test whether timing explains the pattern. **No RTX savings estimate follows.**
 
+### Does agreement survive a closer look?
+
+**EP96 · Replay of inference on four GPU types.** On the RTX 5090, the two readings disagreed in opposite directions during service and recovery in all 20 short windows. That pattern appeared in only 18 of 48 longer windows from an earlier RTX 5090 run.
+
+![Opposite signs in all 20 short RTX windows and 18 of 48 longer RTX windows. The other four groups also varied.](figures/phase-cohorts.svg)
+
+| Study and device | Median service (s) | Opposite signs | Windows |
+|---|---:|---:|---:|
+| EP92-R1 · RTX 5090 | 0.503 | 20 | 20 |
+| EP45 · RTX 5090 | 8.002 | 18 | 48 |
+| EP87 · A100 | 1.302 | 13 | 20 |
+| EP45 · A100 | 8.005 | 14 | 30 |
+| EP45 · H100 | 8.005 | 6 | 29 |
+| EP45 · H200 | 8.005 | 8 | 36 |
+
+For each phase we subtracted board counter energy from integrated power. We counted windows where one difference was positive and the other negative, regardless of size. A tiny difference counts as much as a large one. EP87 here includes calibration runs. The groups differ in workload, duration and device state. These counts cannot isolate a cause or rank GPUs.
+
+### Can a passing total hide two failed checks?
+
+**EP99-R1 · One RTX 5090 · Controlled memory fills.** To investigate the timing question, we replaced inference with repeated device memory writes. We also ran a control with no writes. The chart shows how often integrated power and the energy counter agreed for the load, the next five seconds and the combined interval.
+
+![All six held-out 600 ms trials passed the combined check. None passed during the load or in the five seconds afterward.](figures/pulse-checks.svg)
+
+| Load | During | Following 5 s | Combined | Trials |
+|---|---:|---:|---:|---:|
+| No writes (600 ms) | 9 | 12 | 12 | 12 |
+| 100 ms | 0 | 5 | 10 | 12 |
+| 600 ms | 0 | 0 | 11 | 12 |
+| 4 s | 0 | 0 | 10 | 12 |
+| 600 ms held out | 0 | 0 | 6 | 6 |
+
+The last row is a subset of the 600 ms trials. A pass requires a positive counter change, no sampling gap over 50 ms and a difference within 5% of counter energy. In the first 600 ms trial, integrated power came in 147.96 J below the counter during the load and 146.59 J above it afterward. Adding the intervals hid most of the disagreement.
+
+**What operators can use.** Check the exact interval behind a claim. A combined pass alone cannot tell you how much energy a short task used. Both readings came from the same board. We need synchronized independent power measurements to distinguish sensor delay from averaging or actual work after the load. This test establishes neither inference savings nor the accuracy of either channel.
+
+
 ### Did the model add a verified answer?
 
 ![The structural check alone and the hybrid both returned four correct numbers. Only the check alone delivered those four on time.](figures/fallback-value.svg)
@@ -453,6 +489,8 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `phase_cohorts` · EP96 · Opposing signs across six groups | [Window counts](#does-agreement-survive-a-closer-look) · [Chart](figures/phase-cohorts.svg) | Descriptive replay only | Chart and summary only | 26 Dec 2026 - aggregate counts | Scope checked, no public raw replay |
+| `pulse_checks` · EP99-R1 · 48 diagnostics on RTX 5090 | [Meter checks](#can-a-passing-total-hide-two-failed-checks) · [Chart](figures/pulse-checks.svg) | No inference or external reference | Chart and summary only | 26 Dec 2026 - aggregate checks | Scope checked, no public raw replay |
 | `window_map` · EP49 · 92 misses in seven of 230 windows | [Chart and data](#where-did-deadlines-slip) | Different allocations and prompts | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
 | `phase_offset` · EP92-R1 · Opposing differences in 20 windows | [Chart and data](#can-two-readings-agree-for-the-wrong-reason) | No eligible energy pair | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
 | `fallback_value` · EP93 · Four correct with or without fallback | [Chart and data](#did-the-model-add-a-verified-answer) | Synthetic CPU challenge only | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
