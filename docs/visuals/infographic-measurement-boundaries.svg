@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Which energy does the meter see?</title><desc id="desc">Use one consistent measurement boundary for both sides of a comparison. Board Accelerator telemetry covers the device within its meter scope. Host The server also draws power for CPUs, memory and storage. Facility Cooling and power delivery add costs beyond the server.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Which energy does the meter see?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Use one consistent measurement boundary for both sides of a comparison.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Board</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Accelerator telemetry</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">covers the device within</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">its meter scope.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Host</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">The server also draws</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">power for CPUs, memory</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">and storage.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Facility</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Cooling and power</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">delivery add costs beyond</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">the server.</text>
+</g></svg>

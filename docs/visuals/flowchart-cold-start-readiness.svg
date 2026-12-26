@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Can the worker take traffic?</title><desc id="desc">A health check alone cannot demonstrate readiness under load. Process alive? If the probe fails, keep the worker out of service. First answer Check correctness and latency on a real request. Burst test Admit traffic only after verifying service under load.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Can the worker take traffic?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">A health check alone cannot demonstrate readiness under load.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Process alive?</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">If the probe fails, keep</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">the worker out of</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">service.</text>
+<path d="M322 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">First answer</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Check correctness and</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">latency on a real</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">request.</text>
+<path d="M630 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Burst test</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Admit traffic only after</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">verifying service under</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">load.</text>
+</g></svg>

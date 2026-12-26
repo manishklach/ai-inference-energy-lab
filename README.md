@@ -4,7 +4,11 @@
 
 EnergyEval is an open benchmark for tracing inference requests, checking deadlines and measuring energy per useful answer. Try the examples on a CPU, then explore what the hardware studies found.
 
-[Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md)
+![Include idle time and retries in board energy, then divide by correct answers delivered on time.](docs/visuals/hero-more-intelligence-per-watt.svg)
+
+*The goal: more correct, timely answers for each joule consumed. Conceptual illustration, not a measurement.*
+
+[Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
 ## Would you ship the faster result?
 
@@ -182,6 +186,19 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 | Would different hardware help? | [Hardware Advisor](docs/product-roadmap.md#energypilot-hardware-advisor) · [Silicon Intelligence](docs/silicon-intelligence.md) |
 
 [Full research roadmap](docs/research-roadmap.md) · [Product roadmap](docs/product-roadmap.md) · [Measurement overhead](docs/research-roadmap.md#measurement-overhead)
+
+## Visual research experience
+
+The lab pairs executable benchmarks with a visual research experience: hero illustrations, scientific infographics, conceptual flowcharts, reproducible graphs and publication-candidate drafts.
+
+| Destination | What it contains |
+|---|---|
+| [Research findings gallery](docs/findings-gallery.md) | Thumbnails, graphs and explanations for each public finding, with source, units, boundaries and limitations. |
+| [Technical publication library](docs/blog/) | Eight publication-candidate drafts, each with a cover illustration, diagrams, public evidence and stated limitations. |
+| [Visual assets](docs/visuals/) | Hero illustrations, infographics and flowcharts explaining the inference lifecycle, KV cache, measurement boundaries and the research loop. |
+| [Reproducible graphs](tools/viz/generate_graphs.py) | Scripts that render the gallery graphs from [`tools/viz/public_evidence.json`](tools/viz/public_evidence.json). |
+
+No theme is imposed; figures use neutral backgrounds and accessible labels so they read in any interface. Conceptual illustrations are labeled as such; only numbers already published in this repository appear in graphs.
 
 ## Work With the Lab
 

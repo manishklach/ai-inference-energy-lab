@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Can we trust a board reading?</title><desc id="desc">Proposed validation procedure   •   Use a separate physical reference. Align Match the meter clocks and measurement boundaries. Compare Check board counters against synchronized external readings. Decide Withhold the claim if the difference exceeds the agreed limit.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Can we trust a board reading?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Proposed validation procedure   •   Use a separate physical reference.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Align</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Match the meter clocks</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">and measurement</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">boundaries.</text>
+<path d="M322 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Compare</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Check board counters</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">against synchronized</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">external readings.</text>
+<path d="M630 190l7 7-7 7" fill="none" stroke="#47617b" stroke-width="3"/>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Decide</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Withhold the claim if the</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">difference exceeds the</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">agreed limit.</text>
+</g></svg>

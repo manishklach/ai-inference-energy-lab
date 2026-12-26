@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">Which answers count?</title><desc id="desc">Synthetic CPU example   •   Nine requests over 18 seconds 180 simulated J The window includes work on late replies and idle time. 3 answers qualify Five were late and one was both wrong and late. 60 J per answer Divide 180 by three. The service still missed six deadlines.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">Which answers count?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Synthetic CPU example   •   Nine requests over 18 seconds</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">180 simulated J</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">The window includes work</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">on late replies and idle</text>
+<text x="48" y="238" fill="#17324a" font-size="16" font-weight="400">time.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">3 answers qualify</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Five were late and one</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">was both wrong and late.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">60 J per answer</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Divide 180 by three. The</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">service still missed six</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">deadlines.</text>
+</g></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img" aria-labelledby="title desc">
+<title id="title">What does recovery cost?</title><desc id="desc">Keep the original request identity and deadline across all attempts. Failure Record work completed before interruption. Retry Recheck permission and suppress duplicate effects. Recovery Count a correct reply once and include all attempts in energy.</desc>
+<rect width="960" height="306" rx="18" fill="#f3f7fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="47" fill="#17324a" font-size="30" font-weight="700">What does recovery cost?</text>
+<text x="32" y="82" fill="#17324a" font-size="17" font-weight="400">Keep the original request identity and deadline across all attempts.</text>
+<rect x="30" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="48" y="129" width="27" height="5" rx="2" fill="#325890"/>
+<text x="48" y="166" fill="#325890" font-size="19" font-weight="700">Failure</text>
+<text x="48" y="194" fill="#17324a" font-size="16" font-weight="400">Record work completed</text>
+<text x="48" y="216" fill="#17324a" font-size="16" font-weight="400">before interruption.</text>
+<rect x="338" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="356" y="129" width="27" height="5" rx="2" fill="#62478a"/>
+<text x="356" y="166" fill="#62478a" font-size="19" font-weight="700">Retry</text>
+<text x="356" y="194" fill="#17324a" font-size="16" font-weight="400">Recheck permission and</text>
+<text x="356" y="216" fill="#17324a" font-size="16" font-weight="400">suppress duplicate</text>
+<text x="356" y="238" fill="#17324a" font-size="16" font-weight="400">effects.</text>
+<rect x="646" y="109" width="284" height="173" rx="12" fill="white"/>
+<rect x="664" y="129" width="27" height="5" rx="2" fill="#076d64"/>
+<text x="664" y="166" fill="#076d64" font-size="19" font-weight="700">Recovery</text>
+<text x="664" y="194" fill="#17324a" font-size="16" font-weight="400">Count a correct reply</text>
+<text x="664" y="216" fill="#17324a" font-size="16" font-weight="400">once and include all</text>
+<text x="664" y="238" fill="#17324a" font-size="16" font-weight="400">attempts in energy.</text>
+</g></svg>

@@ -1,0 +1,109 @@
+{
+  "title": "Public evidence used for reproducible graphs",
+  "source": "ai-inference-energy-lab public repository (this checkout)",
+  "generated": "2026-12-25",
+  "note": "Every number below is already published in the public repository. No private traces, no fabricated curves, no new experiments. Graphs labeled illustrative use stated illustrative values only.",
+  "measures": [
+    {
+      "id": "burst",
+      "name": "CPU burst fixture — serial traffic",
+      "source_file": "README.md#run-the-cpu-benchmark",
+      "verification": "python -I tools/audit_traffic.py examples/traffic",
+      "kind": "synthetic simulation",
+      "sample_size": "9 requests, 3 bursts of 3",
+      "window_seconds": 18,
+      "board_draw_w": 10,
+      "gross_joules": 180,
+      "idle_tail_joules": 48,
+      "idle_tail_seconds": 4.8,
+      "qualified": 3,
+      "late_only": 5,
+      "wrong_and_late": 1,
+      "joules_per_qualified_answer": 60,
+      "limit": "Simulated power throughout. Service fails even when replay passes. One simulated window."
+    },
+    {
+      "id": "rtt3090",
+      "name": "RTX 3090 traffic — board joules per completed answer",
+      "source_file": "README.md#findings-from-gpu-inference-lab",
+      "kind": "historical hardware summary, one board",
+      "sample_size": "3 windows per schedule, 9 requests each, 128 output tokens each",
+      "window_seconds": 18,
+      "values": {
+        "back_to_back": 291.9,
+        "evenly_spaced": 318.4,
+        "burst": 296.4
+      },
+      "spacing_increase_percent": 9.1,
+      "burst_follower_median_first_token_ms": 612,
+      "limit": "One board, completed-answer denominator, no qualification, no independent accuracy claim. Idle included. Cannot rank devices."
+    },
+    {
+      "id": "mi300x_draft",
+      "name": "MI300X speculative decoding — exactness and throughput",
+      "source_file": "README.md#findings-from-gpu-inference-lab",
+      "kind": "historical hardware summary, llama.cpp",
+      "sample_size": "2 prompts, 512 tokens each, 12 patched answers, medians from 3 instrumented runs",
+      "target_model": "Qwen2.5-7B quantized",
+      "drafter": "0.5B",
+      "exactness_default": 0,
+      "exactness_default_out_of": 12,
+      "exactness_serial": 12,
+      "exactness_serial_out_of": 12,
+      "throughput_target_only_tok_s": 222.1,
+      "throughput_gpu_drafting_tok_s": 151.7,
+      "throughput_serial_verification_tok_s": 97.6,
+      "close_positions": ["code token 205", "prose token 133"],
+      "limit": "Two prompts only. Exactness relative to target-only output. No energy or cross-model ranking."
+    },
+    {
+      "id": "illustrative_deadline",
+      "name": "Illustrative first-token deadline sensitivity",
+      "source_file": "docs/research-progress.md#does-monitoring-change-the-score",
+      "kind": "synthetic illustrative example",
+      "gross_joules": 100,
+      "first_token_times_ms_case_a": [410, 450, 480, 499],
+      "first_token_times_ms_case_b": [410, 450, 480, 501],
+      "first_token_deadline_ms": 500,
+      "case_a_timely_correct": 4,
+      "case_a_jqa": 25.00,
+      "case_b_timely_correct": 3,
+      "case_b_jqa": 33.33,
+      "limit": "Instructive arithmetic only. Does not establish why latency changed. Hold gross energy at 100 J to isolate the denominator."
+    },
+    {
+      "id": "inventory",
+      "name": "Research inventory — audited selection",
+      "source_file": "docs/research-progress.md#counting-the-research-subset",
+      "kind": "historical scoped snapshot",
+      "date": "13 December 2026",
+      "leases": 6,
+      "gpu_types": 3,
+      "checkpoints": 2,
+      "workload_labels": 7,
+      "window_records": 70,
+      "window_verdicts": {"pass": 6, "fail": 56, "warmup": 8},
+      "energy_status": {"consistent": 37, "invalid": 25, "unavailable": 8},
+      "request_rows": 100,
+      "cpu_trials": 72,
+      "limit": "Reviewed selection only. Not a census. Consistency is not calibration or qualification."
+    },
+    {
+      "id": "owned",
+      "name": "Owned deadline sensitivity — synthetic",
+      "source_file": "docs/research-progress.md#public-claim-ledger",
+      "kind": "scripted times and energy, no physical evidence",
+      "qualified": [9, 0], "deadline_ms": [400, 399], "offered": 9,
+      "limit": "Scripted. One millisecond moves the ratio from full to zero qualification."
+    },
+    {
+      "id": "controls",
+      "source_file": "docs/research-progress.md#public-claim-ledger",
+      "kind": "synthetic examples with different denominators",
+      "scheduled_board_j": 20,
+      "scheduled_qualified": 2,
+      "coding_jqt": 8,
+      "coding_board_j": 5
+    }
+  ]
+}
