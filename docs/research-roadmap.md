@@ -84,6 +84,14 @@ At 64, two correct classifications became requests for review. In a follow-up on
 
 **What operators can check.** Replay the same requests under both settings and inspect each changed decision against a reference answer. Record which cases move to review. These selected cases establish no universal threshold, kernel cause or safe deployment setting. The studies do not measure GPU energy or production costs. The underlying traces remain private.
 
+### Could a learned router beat a fixed rule?
+
+**Closed CPU study · EP74 and EP75 · Summary only.** At the original two-second deadline, preparing the shared prefix on its own already delivered as many verified answers on time as a router that could see every recorded outcome before choosing. That left no room to improve the count by picking among those same options.
+
+At other deadlines chosen after inspecting the data, an offline contextual bandit sometimes won individual trials. No tested configuration beat the strongest fixed choice on average. Repeated trials reused documents, and there was no untouched final test. We kept the fixed rule as a reference. This study measured no GPU energy savings and did not test recursive self-improvement.
+
+[How to test a new scheduling decision](publications/rl-inference-energy.md#when-is-learning-worth-testing) · [Inference under resource constraints](#inference-under-resource-constraints)
+
 ### When a correct table leads to a wrong explanation
 
 **Research note · Exploratory observation and proposed tests**
