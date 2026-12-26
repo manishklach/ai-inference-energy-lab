@@ -337,6 +337,10 @@ In EP50, the A100 missed every deadline in one 16-request window, met all 16 in 
 
 EP52 tested both rules on one fresh A100. Each policy received eight scored windows in the primary comparison. The remaining five windows are outside this comparison.
 
+![EP52. Three policies delivered all 128 answers correctly on time. Always allowing four in flight delivered 100 and had the highest board joules per timely correct answer.](figures/dispatch-outcomes.svg)
+
+A higher ratio can come from fewer useful answers. Always allowing four requests in flight delivered 28 fewer timely correct answers than serial serving. Energy spent on late or wrong answers still counts.
+
 | Dispatch policy | Correct and timely out of 128 | Board J per timely correct answer |
 |---|---:|---:|
 | One at a time | 128 | 83.61 |

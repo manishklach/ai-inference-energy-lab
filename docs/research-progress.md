@@ -158,6 +158,23 @@ These runs differ in length, prompt wording and instrumentation. Timely answers 
 
 **EP87 · One A100, Qwen3-4B Q4_K_M · Summary only.** We sent the same 16 requests together in eight pairs of runs, reversing which policy ran first. Serial serving sent every request to the model. Selective serving answered some exact formats locally and checked model proposals against the source. Only a correct number delivered within two seconds counted. A referral for review earned no numeric credit, even when review was the right decision.
 
+![Mean board power peaked at 188.4 W for serial and 192.7 W for selective serving. The selective curve fell earlier.](figures/burst-power.svg)
+
+**Why can the higher peak still use less energy?** Power tells us how fast the board uses energy. Duration matters too. From 1.4 to 1.5 seconds after the burst began, serial serving averaged 176.6 W and selective serving averaged 89.5 W. Both curves then stayed above their starting level for a while. The paired energy comparison below uses the longer measurement window.
+
+<details>
+<summary>How to read and reproduce the power curves</summary>
+
+We aligned each run to the service start marker. We integrated linearly interpolated power readings in consecutive 100 ms bins and divided each integral by its duration. Each point is the mean across the eight primary runs for that policy, rounded to 0.1 W and drawn at the bin midpoint. The shaded interval is the first second of service. Peaks are maxima of the averaged bins, so short spikes can disappear. These are board readings, with no correction for possible sensor lag.
+
+~~~text
+EP87 mean watts · 60 bins from −1 s to +5 s
+Serial 67.6 67.7 67.7 67.7 67.7 67.7 67.6 67.6 67.6 67.6 67.8 75.1 108.7 123.6 151.7 162.2 176.0 186.5 188.4 168.0 175.5 183.8 171.7 169.0 176.6 132.4 98.8 88.5 87.8 87.8 87.5 87.4 87.3 87.3 87.2 87.2 87.3 87.2 87.2 87.1 87.1 86.7 81.9 76.8 70.8 68.6 68.3 68.2 68.1 68.2 68.1 68.2 68.1 68.1 68.0 68.0 68.0 68.0 68.0 68.0
+Selective 67.6 67.6 67.6 67.6 67.6 67.7 67.7 67.7 67.6 67.6 67.9 72.3 102.8 122.4 137.5 137.5 170.2 188.1 192.7 173.0 163.3 141.1 116.3 103.3 89.5 87.4 87.3 87.2 87.1 87.2 87.1 87.1 87.0 86.9 86.8 86.9 86.9 86.1 84.5 82.0 75.9 69.6 68.2 68.0 68.0 68.0 68.0 68.0 68.0 67.9 67.9 67.9 67.9 67.9 67.9 67.8 67.9 67.9 67.9 67.9
+~~~
+
+</details>
+
 ![A100 board energy fell in all eight pairs, averaging 5.80% by counter and 6.78% by integrated power.](figures/a100-paired-energy.svg)
 
 <details>
@@ -439,6 +456,8 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | `window_map` · EP49 · 92 misses in seven of 230 windows | [Chart and data](#where-did-deadlines-slip) | Different allocations and prompts | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
 | `phase_offset` · EP92-R1 · Opposing differences in 20 windows | [Chart and data](#can-two-readings-agree-for-the-wrong-reason) | No eligible energy pair | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
 | `fallback_value` · EP93 · Four correct with or without fallback | [Chart and data](#did-the-model-add-a-verified-answer) | Synthetic CPU challenge only | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
+| `burst_power` · A100 EP87 · Peak mean bins of 188.4 and 192.7 W | [Power curve](figures/burst-power.svg) · [Aggregate bins](#which-requests-benefited-from-skipping-inference) | Same eight paired bursts. Partial window only. | Chart and summary only | 26 Dec 2026 - aggregate bins | Scope checked, no public raw replay |
+| `dispatch_outcomes` · A100 EP52 · 128 versus 100 timely correct answers | [Dispatch chart](figures/dispatch-outcomes.svg) · [Study](research-roadmap.md#can-one-successful-burst-establish-readiness) | Shared run history, no deployment inference | Chart and summary only | 26 Dec 2026 - existing public table | Scope checked, no public raw replay |
 | `burst_coverage` · A100 EP87 · 8 repeats, 6 numeric targets per group per repeat. Serial and selective timely counts on controls 24 and 48, reserved 0 and 0. Mean board reductions 5.80% and 6.78%. | [Study](#which-requests-benefited-from-skipping-inference) · [Energy by pair](figures/a100-paired-energy.svg) · [Group comparison](figures/coverage-by-group.svg) | Same cases, one board, no host energy. RTX 5090 EP92 stopped before scoring. | Chart and summary only | 26 Dec 2026 - public text and chart only | Scope checked, no public raw replay |
 | `cache` · v0.4.0 synthetic cache lab · three slots qualify 3/4 with retention and 4/4 with rebuild. Four slots qualify 4/4 for both | [Walkthrough](playbook/agents.md#cache-lab) and [tests](../tests/test_memory.py) | Correctness assumed. Costs and slots are illustrative. No hardware or production ranking. | Public simulation | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |
 | `burst` · CPU burst fixture · 3 of 9 qualify, 5 late only, 1 wrong and late. 180 / 3 = 60 simulated J per qualified answer | [Replay inputs](../examples/traffic) and [independent checker](../tools/audit_traffic.py) | One simulated window including 48 J of idle tail. Service fails even when replay passes. | Public synthetic files | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |

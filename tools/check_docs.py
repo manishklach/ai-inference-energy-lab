@@ -77,6 +77,7 @@ def registry():
         "energy_accounting",
         "queue_wait",
         "window_map", "phase_offset", "fallback_value",
+        "burst_power", "dispatch_outcomes",
         "burst_coverage",
         "fallback_limits",
         "ep25",
