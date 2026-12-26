@@ -76,6 +76,7 @@ def registry():
         "answer_mix",
         "energy_accounting",
         "queue_wait",
+        "monitor_timing",
         "phase_cohorts", "pulse_checks",
         "window_map", "phase_offset", "fallback_value",
         "burst_power", "dispatch_outcomes",

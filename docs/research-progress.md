@@ -288,6 +288,52 @@ The last row is a subset of the 600 ms trials. A pass requires a positive counte
 **What operators can use.** Check the exact interval behind a claim. A combined pass alone cannot tell you how much energy a short task used. Both readings came from the same board. We need synchronized independent power measurements to distinguish sensor delay from averaging or actual work after the load. This test establishes neither inference savings nor the accuracy of either channel.
 
 
+### When does monitoring miss a reading?
+
+**EP102-R1 · Qwen3-4B on one RTX 5090.** We scheduled a board power reading every 20 ms. Every 200 ms we also asked the driver for PCIe transmit and receive throughput. When the power sampler waited for both replies, it skipped the very next reading every time. A separate collector kept all scheduled readings in these six blocks.
+
+![Six blocks of inference. Inline monitoring skipped four readings in each block. Separate collection skipped none.](figures/monitor-grid.svg)
+
+| Block | Inline slots | Inline skipped | Separate slots | Separate skipped |
+|---|---:|---:|---:|---:|
+| 1 | 37 | 4 | 34 | 0 |
+| 2 | 35 | 4 | 34 | 0 |
+| 3 | 35 | 4 | 35 | 0 |
+| 4 | 35 | 4 | 35 | 0 |
+| 5 | 38 | 4 | 35 | 0 |
+| 6 | 34 | 4 | 39 | 0 |
+
+Each row starts at its own first scheduled read. Queries began on slots 1, 11, 21 and 31. The inline sampler skipped slots 2, 12, 22 and 32. Blank space means the window had ended. The grid covers the recorded schedule through the final tick. Window lengths varied with service time. Both collectors reported 24 valid query pairs out of 24 opportunities. The separate collector recorded acquisition times but omitted the time each result was consumed, so its freshness at use cannot be checked independently.
+
+**Did inference improve?** Each mode ran the same 12 prompts three times per block in six counterbalanced blocks. That makes 648 requests across three modes. All met the five-second deadline. In each mode, 18 outputs were truncated and 18 returned a wrong total. Repeated prompts limit generalization.
+
+| Monitoring | Timely correct | Longest gap between power reads | p95 completion | Requests/s |
+|---|---:|---:|---:|---:|
+| Disabled during service | 180/216 | Unavailable | 43.27 ms | 52.56 |
+| Inline | 180/216 | 46.50 ms | 43.78 ms | 51.18 |
+| Separate collector | 180/216 | 20.25 ms | 44.45 ms | 51.81 |
+
+Throughput excludes the time to finish outstanding monitoring work. Median drain time was 0.32 ms with monitoring disabled, 9.05 ms inline and 12.45 ms with separate collection. The separate collector improved sampling coverage. These short runs establish neither faster inference nor energy savings. Repeated power values can still be stale.
+
+#### Why did the sampler fall behind?
+
+**EP100-R1 · Separate RTX 5090 diagnostic.** We timed the group of driver calls on every tenth tick while running controlled memory writes. We added each throughput query alone, then both together. Each row summarizes ten windows, with 5,950 scheduled readings per condition.
+
+![A detailed read took 0.60 ms without PCIe throughput, about 21 ms with one direction and 41.28 ms with both. Only both together skipped slots.](figures/monitor-cost.svg)
+
+| Calls in the sampling thread | Median group ms | Skips |
+|---|---:|---:|
+| Power only | 0.0026 | 0 |
+| Detail without PCIe | 0.6027 | 0 |
+| Detail + transmit | 20.9241 | 0 |
+| Detail + receive | 20.9180 | 0 |
+| Detail + both | 41.2789 | 600 |
+
+Each duration is the median of the ten window medians. One direction ran past the next scheduled start, but the sampler caught up before a full slot was lost. With both directions, the largest start gap was 48.70 ms. A check for gaps above 50 ms alone would have missed all 600 skips.
+
+**EP101-R1 · Follow-up memory test.** Inline collection skipped 240 of 2,380 readings. Both fixed and adaptive separate collectors skipped zero and retained all 240 pairs each. Adaptive backoff never activated. The simpler fixed collector remains a useful reference. Neither memory test measured inference throughput.
+
+
 ### Did the model add a verified answer?
 
 ![The structural check alone and the hybrid both returned four correct numbers. Only the check alone delivered those four on time.](figures/fallback-value.svg)
@@ -489,6 +535,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `monitor_timing` · EP100-R1 to EP102-R1 · RTX 5090 diagnostics and 648 inference requests | [Study](#when-does-monitoring-miss-a-reading) · [Timing](figures/monitor-cost.svg) · [Coverage](figures/monitor-grid.svg) | Separate allocations, 12 repeated prompts, no speed or energy claim | Chart and summary only | 26 Dec 2026 - aggregate checks | Scope checked, no public raw replay |
 | `phase_cohorts` · EP96 · Opposing signs across six groups | [Window counts](#does-agreement-survive-a-closer-look) · [Chart](figures/phase-cohorts.svg) | Descriptive replay only | Chart and summary only | 26 Dec 2026 - aggregate counts | Scope checked, no public raw replay |
 | `pulse_checks` · EP99-R1 · 48 diagnostics on RTX 5090 | [Meter checks](#can-a-passing-total-hide-two-failed-checks) · [Chart](figures/pulse-checks.svg) | No inference or external reference | Chart and summary only | 26 Dec 2026 - aggregate checks | Scope checked, no public raw replay |
 | `window_map` · EP49 · 92 misses in seven of 230 windows | [Chart and data](#where-did-deadlines-slip) | Different allocations and prompts | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |

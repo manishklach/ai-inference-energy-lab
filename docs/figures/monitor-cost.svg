@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Two PCIe queries took the sampler past two ticks</title><desc>One tick every 20 ms. Each condition had 5,950 scheduled reads. A late start can still catch up before a skip.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">RTX 5090    /    DRIVER CALL TIMING    /    CONTROLLED MEMORY WRITES</text>
+<text x="36" y="82" font-size="29" fill="white">Two PCIe queries took the sampler past two ticks</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">One tick every 20 ms. Each condition had 5,950 scheduled reads. A late start can still catch up before a skip.</text>
+<text x="36" y="124" font-size="16" fill="#c6d6e8">Query group</text>
+<text x="302" y="124" font-size="16" fill="#c6d6e8">Median duration</text>
+<text x="914" y="124" font-size="16" fill="#c6d6e8">Skips</text>
+<text x="500" y="124" font-size="15" fill="#c6d6e8">20 ms</text>
+<path d="M522 132V341" stroke="#c6d6e8" stroke-dasharray="3 4"/>
+<text x="720" y="124" font-size="15" fill="#c6d6e8">40 ms</text>
+<path d="M742 132V341" stroke="#c6d6e8" stroke-dasharray="3 4"/>
+<text x="36" y="164" font-size="17" fill="white">Power only</text>
+<rect x="302" y="149" width="0.0286" height="18" fill="#8bbcff" rx="5"/>
+<text x="783" y="164" font-size="16" fill="#8bbcff">0.0026 ms</text>
+<text x="923" y="164" font-size="17" fill="#8bbcff">0</text>
+<text x="36" y="206" font-size="17" fill="white">Detail without PCIe</text>
+<rect x="302" y="191" width="6.6297" height="18" fill="#8bbcff" rx="5"/>
+<text x="783" y="206" font-size="16" fill="#8bbcff">0.6027 ms</text>
+<text x="923" y="206" font-size="17" fill="#8bbcff">0</text>
+<text x="36" y="248" font-size="17" fill="white">Detail + transmit</text>
+<rect x="302" y="233" width="230.1651" height="18" fill="#8bbcff" rx="5"/>
+<text x="783" y="248" font-size="16" fill="#8bbcff">20.9241 ms</text>
+<text x="923" y="248" font-size="17" fill="#8bbcff">0</text>
+<text x="36" y="290" font-size="17" fill="white">Detail + receive</text>
+<rect x="302" y="275" width="230.098" height="18" fill="#8bbcff" rx="5"/>
+<text x="783" y="290" font-size="16" fill="#8bbcff">20.9180 ms</text>
+<text x="923" y="290" font-size="17" fill="#8bbcff">0</text>
+<text x="36" y="332" font-size="17" fill="white">Detail + both</text>
+<rect x="302" y="317" width="454.0679" height="18" fill="#ffcd85" rx="5"/>
+<text x="783" y="332" font-size="16" fill="#ffcd85">41.2789 ms</text>
+<text x="923" y="332" font-size="17" fill="#ffcd85">600</text>
+</g></svg>
