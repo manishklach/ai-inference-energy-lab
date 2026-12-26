@@ -182,6 +182,8 @@ Of the 70 audited windows, **37 had internally consistent energy observations, 2
 
 ## Inference under resource constraints
 
+**Shorter input helped, but eight answers still failed the test.** On one laptop CPU, selecting records cut total monitored time by 78.8%. Correct answers within five seconds rose from 0 to 4 out of 12 synthetic cases. [See the paired results and limitations](docs/research-progress.md#how-much-did-shorter-input-help-on-a-laptop).
+
 Can a laptop keep answering while you join a video call? A model that fits on a quiet device may run out of room as the conversation grows. What matters is how much memory the next request can use while other apps stay responsive.
 
 ![Hypothetical 16 GB device with a 6 GB inference footprint. As system and app use grows from 6 to 9 GB, spare memory falls from 4 to 1 GB.](docs/figures/shared-memory-budget.svg)
