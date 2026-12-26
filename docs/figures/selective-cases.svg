@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 444" role="img" aria-labelledby="t d">
+<title id="t">Four correct numbers in each approach, on different cases</title>
+<desc id="d">Shorter prompts and selective execution both got four of five numeric cases right. Selective execution corrected case A, met the deadline on B, deferred a correct answer on E and correctly requested review on F.</desc>
+<rect width="840" height="444" rx="16" fill="#f4f7fb"/>
+<g font-family="Arial,sans-serif" fill="#152e45">
+<text x="28" y="39" font-size="25" font-weight="bold">Both approaches got four numbers right. Which four?</text>
+<text x="28" y="68" font-size="17">Qwen3-4B · Laptop CPU · Six synthetic cases · Five-second deadline</text>
+<text x="145" y="106" text-anchor="middle" font-size="18" font-weight="bold">Expected outcome</text>
+<text x="417" y="106" text-anchor="middle" font-size="18" font-weight="bold">Shorter prompts</text>
+<text x="689" y="106" text-anchor="middle" font-size="18" font-weight="bold">Selective execution</text>
+<text x="38" y="141" font-size="17">A   ·   Number required</text>
+<rect x="293" y="118" width="248" height="34" rx="6" fill="#92394a"/><text x="417" y="141" text-anchor="middle" fill="white" font-size="17">Wrong number</text>
+<rect x="565" y="118" width="248" height="34" rx="6" fill="#116456"/><text x="689" y="141" text-anchor="middle" fill="white" font-size="17">Correct on time</text>
+<text x="38" y="185" font-size="17">B   ·   Number required</text>
+<rect x="293" y="162" width="248" height="34" rx="6" fill="#8a500c"/><text x="417" y="185" text-anchor="middle" fill="white" font-size="17">Correct but late</text>
+<rect x="565" y="162" width="248" height="34" rx="6" fill="#116456"/><text x="689" y="185" text-anchor="middle" fill="white" font-size="17">Correct on time</text>
+<text x="38" y="229" font-size="17">C   ·   Number required</text>
+<rect x="293" y="206" width="248" height="34" rx="6" fill="#116456"/><text x="417" y="229" text-anchor="middle" fill="white" font-size="17">Correct on time</text>
+<rect x="565" y="206" width="248" height="34" rx="6" fill="#116456"/><text x="689" y="229" text-anchor="middle" fill="white" font-size="17">Correct on time</text>
+<text x="38" y="273" font-size="17">D   ·   Number required</text>
+<rect x="293" y="250" width="248" height="34" rx="6" fill="#116456"/><text x="417" y="273" text-anchor="middle" fill="white" font-size="17">Correct on time</text>
+<rect x="565" y="250" width="248" height="34" rx="6" fill="#116456"/><text x="689" y="273" text-anchor="middle" fill="white" font-size="17">Correct on time</text>
+<text x="38" y="317" font-size="17">E   ·   Number required</text>
+<rect x="293" y="294" width="248" height="34" rx="6" fill="#8a500c"/><text x="417" y="317" text-anchor="middle" fill="white" font-size="17">Correct but late</text>
+<rect x="565" y="294" width="248" height="34" rx="6" fill="#465674"/><text x="689" y="317" text-anchor="middle" fill="white" font-size="17">Unnecessary review</text>
+<text x="38" y="361" font-size="17">F   ·   Review required</text>
+<rect x="293" y="338" width="248" height="34" rx="6" fill="#92394a"/><text x="417" y="361" text-anchor="middle" fill="white" font-size="17">Wrong number</text>
+<rect x="565" y="338" width="248" height="34" rx="6" fill="#465674"/><text x="689" y="361" text-anchor="middle" fill="white" font-size="17">Required review</text>
+<path d="M28 389H812" stroke="#c2ced9"/>
+<text x="28" y="420" font-size="17">Model calls</text><text x="417" y="420" text-anchor="middle" font-size="18" font-weight="bold">6 of 6</text><text x="689" y="420" text-anchor="middle" font-size="18" font-weight="bold">2 of 6</text>
+</g>
+</svg>

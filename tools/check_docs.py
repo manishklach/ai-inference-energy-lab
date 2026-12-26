@@ -76,7 +76,7 @@ def registry():
         "answer_mix",
         "energy_accounting",
         "queue_wait",
-        "cpu_deadline", "cpu_freshness",
+        "selective_cases", "cpu_deadline", "cpu_freshness",
         "monitor_timing",
         "phase_cohorts", "pulse_checks",
         "window_map", "phase_offset", "fallback_value",
