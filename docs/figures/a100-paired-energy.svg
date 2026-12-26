@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>Selective serving used less energy in all eight pairs</title><desc>Same 16 requests repeated on one GPU. All extra correct answers came from controls. Host energy excluded.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">INFERENCE    /    A100    /    QWEN3-4B    /    BOARD ENERGY SAVED VS SERIAL</text>
+<text x="36" y="82" font-size="29" fill="white">Selective serving used less energy in all eight pairs</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Same 16 requests repeated on one GPU. All extra correct answers came from controls. Host energy excluded.</text>
+<text x="30" y="307" font-size="15" fill="#c6d6e8">0%</text>
+<path d="M73 302H747" stroke="#38516c"/>
+<text x="30" y="269" font-size="15" fill="#c6d6e8">2%</text>
+<path d="M73 264H747" stroke="#38516c"/>
+<text x="30" y="231" font-size="15" fill="#c6d6e8">4%</text>
+<path d="M73 226H747" stroke="#38516c"/>
+<text x="30" y="193" font-size="15" fill="#c6d6e8">6%</text>
+<path d="M73 188H747" stroke="#38516c"/>
+<text x="30" y="155" font-size="15" fill="#c6d6e8">8%</text>
+<path d="M73 150H747" stroke="#38516c"/>
+<text x="30" y="117" font-size="15" fill="#c6d6e8">10%</text>
+<path d="M73 112H747" stroke="#38516c"/>
+<rect x="769" y="108" width="237" height="224" fill="#1c304b" rx="5"/>
+<text x="791" y="138" font-size="15" fill="#c6d6e8">MEAN REDUCTION</text>
+<text x="790" y="184" font-size="35" fill="#64e2ca">5.80%</text>
+<text x="791" y="209" font-size="17" fill="#c6d6e8">● Energy counter</text>
+<polyline points="115,193.87 199,192.16 283,184.60 367,168.26 451,200.29 535,211.26 619,215.74 703,168.72" fill="none" stroke="#64e2ca" stroke-width="3"/>
+<circle cx="115" cy="193.87" r="5" fill="#64e2ca"><title>P1 · ● Energy counter · 5.691%</title></circle>
+<text x="104" y="327" font-size="16" fill="#c6d6e8">P1</text>
+<circle cx="199" cy="192.16" r="5" fill="#64e2ca"><title>P2 · ● Energy counter · 5.781%</title></circle>
+<text x="188" y="327" font-size="16" fill="#c6d6e8">P2</text>
+<circle cx="283" cy="184.60" r="5" fill="#64e2ca"><title>P3 · ● Energy counter · 6.179%</title></circle>
+<text x="272" y="327" font-size="16" fill="#c6d6e8">P3</text>
+<circle cx="367" cy="168.26" r="5" fill="#64e2ca"><title>P4 · ● Energy counter · 7.039%</title></circle>
+<text x="356" y="327" font-size="16" fill="#c6d6e8">P4</text>
+<circle cx="451" cy="200.29" r="5" fill="#64e2ca"><title>P5 · ● Energy counter · 5.353%</title></circle>
+<text x="440" y="327" font-size="16" fill="#c6d6e8">P5</text>
+<circle cx="535" cy="211.26" r="5" fill="#64e2ca"><title>P6 · ● Energy counter · 4.776%</title></circle>
+<text x="524" y="327" font-size="16" fill="#c6d6e8">P6</text>
+<circle cx="619" cy="215.74" r="5" fill="#64e2ca"><title>P7 · ● Energy counter · 4.540%</title></circle>
+<text x="608" y="327" font-size="16" fill="#c6d6e8">P7</text>
+<circle cx="703" cy="168.72" r="5" fill="#64e2ca"><title>P8 · ● Energy counter · 7.015%</title></circle>
+<text x="692" y="327" font-size="16" fill="#c6d6e8">P8</text>
+<text x="790" y="271" font-size="35" fill="#ffcd85">6.78%</text>
+<text x="791" y="296" font-size="17" fill="#c6d6e8">◆ Integrated power</text>
+<polyline points="115,150.91 199,200.73 283,159.41 367,137.08 451,210.00 535,170.18 619,200.08 703,156.59" fill="none" stroke="#ffcd85" stroke-width="3"/>
+<path d="M115 143.91l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P1 · ◆ Integrated power · 7.952%</title></path>
+<path d="M199 193.73l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P2 · ◆ Integrated power · 5.330%</title></path>
+<path d="M283 152.41l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P3 · ◆ Integrated power · 7.505%</title></path>
+<path d="M367 130.08l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P4 · ◆ Integrated power · 8.680%</title></path>
+<path d="M451 203.00l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P5 · ◆ Integrated power · 4.842%</title></path>
+<path d="M535 163.18l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P6 · ◆ Integrated power · 6.938%</title></path>
+<path d="M619 193.08l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P7 · ◆ Integrated power · 5.364%</title></path>
+<path d="M703 149.59l7 7 -7 7 -7 -7Z" fill="#ffcd85"><title>P8 · ◆ Integrated power · 7.653%</title></path>
+</g></svg>
