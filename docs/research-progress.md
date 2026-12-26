@@ -288,6 +288,38 @@ The last row is a subset of the 600 ms trials. A pass requires a positive counte
 **What operators can use.** Check the exact interval behind a claim. A combined pass alone cannot tell you how much energy a short task used. Both readings came from the same board. We need synchronized independent power measurements to distinguish sensor delay from averaging or actual work after the load. This test establishes neither inference savings nor the accuracy of either channel.
 
 
+### How much did shorter input help on a laptop?
+
+**EP105 · CPU only · Summary only.** We asked Qwen3-4B the same 12 questions twice. With full records, six answers were correct and all were late. After input selection, four answers were correct within five seconds. Two more answers arrived on time but were wrong.
+
+![Full input versus selected input. Total monitored time fell from 727.1 to 154.3 seconds. Correct on-time answers rose from zero to four out of twelve.](figures/cpu-deadline.svg)
+
+| Across 12 calls per condition | Full packet | Selected input |
+|---|---:|---:|
+| Input tokens | 11,510 | 2,406 |
+| Monitored wall time | 727.091 s | 154.280 s |
+| Median completion | 57.34 s | 5.52 s |
+| Correct within five seconds | 0 | 4 |
+| Correct but late | 6 | 4 |
+| Wrong or incomplete | 6 | 4 |
+
+The 78.8% reduction compares the two wall-time totals. They include per-call monitoring setup and drain and exclude shared model loading, warm-up and disk writes. The five-second clock starts before input selection and ends when generation finishes. Both conditions ran the model on every question.
+
+**One difficult case dominated the remaining time.** When the system could not safely narrow a packet, it passed the full text through. That single answer took about 95 seconds in both conditions. The reduced median still exceeded the deadline.
+
+We alternated which condition ran first on a Ryzen 3 5300U under WSL2 with four CPU threads, Q4_K_M weights, greedy decoding and a reset cache. The 12 synthetic packets came from the same team that designed the selection rules. The rules relied on structured links between records. An unlinked correction could be lost. Before deployment we need independently written cases with missing or misleading links. This run measured neither energy nor cost.
+
+### Did fewer expired readings mean better coverage?
+
+**EP103 and EP104 · CPU inference with simulated sensor delays.** A reading counted only if both directions succeeded and the collector consumed the pair within 180 ms of submission. Skipped opportunities stayed in the denominator.
+
+| Study | Fixed schedule | Alternative policy |
+|---|---:|---:|
+| EP103, adaptive backoff | 1,284 / 1,458 fresh | 300 / 1,479 fresh |
+| EP104, revised backoff | 621 / 960 fresh | 615 / 960 fresh |
+
+Compare within each row. EP103 used full windows. EP104 matched the duration within each pair. The revised policy rejected fewer expired pairs (152 versus 187), but it also skipped opportunities. Its longest gap fell from 7.10 to 4.02 seconds overall while gaps grew in three of four blocks. We kept fixed sampling as the reference. These tests add no physical GPU measurements.
+
 ### When does monitoring miss a reading?
 
 **EP102-R1 · Qwen3-4B on one RTX 5090.** We scheduled a board power reading every 20 ms. Every 200 ms we also asked the driver for PCIe transmit and receive throughput. When the power sampler waited for both replies, it skipped the very next reading every time. A separate collector kept all scheduled readings in these six blocks.
