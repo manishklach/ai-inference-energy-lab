@@ -347,7 +347,95 @@ def paired_energy():
     return finish(parts)
 
 
+def study_charts():
+    from statistics import median
+
+    source = (DOC / "research-progress.md").read_text(encoding="utf8")
+
+    def table(header, n):
+        lines = source.split(header, 1)[1].splitlines()[2:]
+        rows = [[c.strip() for c in line.strip("|").split("|")]
+                for line in lines[:n]]
+        if len(rows) != n or lines[n]:
+            raise ValueError(header)
+        return rows
+
+    parts, label, box = canvas(
+        "INFERENCE    /    QWEN3-4B    /    3,680 REQUESTS    /    2 SECOND DEADLINE",
+        "All 92 late requests clustered in 7 of 230 windows",
+        "One tile = 16 requests. Read each run from left to right. Workloads varied across runs. Timing only.",
+    )
+    for x, color, key in [(36, blue, "Serial · on time"), (245, mint, "Four in flight · on time"),
+                          (528, amber, "Four in flight · misses")]:
+        box(x, 103, 15, 15, color)
+        label(x + 23, 116, key, 16)
+    label(915, 116, "Late", 16)
+    cells = []
+    for i, (name, windows, late) in enumerate(table("| Allocation | Service windows in order", 7)):
+        y = 139 + 29 * i
+        label(36, y + 15, name, 16)
+        label(919, y + 15, late, 17, amber if int(late) else muted)
+        tokens = windows.split()
+        if len(tokens) > 48 or sum(int(t) for t in tokens if t.isdigit()) != int(late):
+            raise ValueError(name)
+        for j, t in enumerate(tokens):
+            box(201 + 14.5 * j, y, 12, 19, {"S": blue, "F": mint}.get(t, amber))
+        cells.extend(tokens)
+    if (len(cells), cells.count("S"), cells.count("F"), sum(int(t) for t in cells if t.isdigit())) != (230, 105, 118, 92):
+        raise ValueError("Review window counts")
+    yield "figures/inference-windows", finish(parts)
+
+    rows = table("| Window | Service | Recovery | Combined |", 20)
+    data = [[float(v) for v in row[1:]] for row in rows]
+    if (any(a >= 0 or b <= 0 or max(abs(a), abs(b), abs(c)) > 150 for a, b, c in data)
+            or abs(median(abs(c) for a, b, c in data) - 6.53) > .01):
+        raise ValueError("Review phase differences")
+    parts, label, box = canvas(
+        "RTX 5090    /    INTEGRATED POWER MINUS BOARD COUNTER    /    JOULES",
+        "The gap reversed during recovery in all 20 windows",
+        "Each point compares two readings for one interval. The opposing gaps largely cancel. No savings claim.",
+    )
+    for tick in (150, 75, 0, -75, -150):
+        y = 219 - tick * .67
+        label(29, y + 5, str(tick), 15)
+        parts.append(f'<path d="M75 {y}H790" stroke="#425671"/>')
+    for i, (name, color) in enumerate([("Service", blue), ("Recovery", amber), ("Combined", mint)]):
+        points = [(90 + j * 36, 219 - row[i] * .67) for j, row in enumerate(data)]
+        coords = " ".join(f"{x},{y:.2f}" for x, y in points)
+        parts.append(f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="3"/>')
+        for j, (x, y) in enumerate(points):
+            parts.append(f'<circle cx="{x}" cy="{y:.2f}" r="4" fill="{color}"/>')
+            if not i and (j == 0 or j % 5 == 4):
+                label(x - 12, 343, rows[j][0], 14)
+        label(804, points[-1][1] + 5, name, 18, color)
+    yield "figures/phase-offset", finish(parts)
+
+    parts, label, box = canvas(
+        "CPU INFERENCE    /    20 CHALLENGE DOCUMENTS    /    12 NUMERIC TARGETS",
+        "20 fallback calls added no verified answers",
+        "Eight documents required review. The two checked paths found the same four numbers. No energy measured.",
+    )
+    for x, name in [(236, "Correct numbers"), (612, "On time"), (770, "Wrong"), (909, "Calls")]:
+        label(x, 126, name, 16)
+    records = table("| Method | Model calls | Correct numbers", 4)
+    for i, (name, calls, correct, timely, wrong, reviews) in enumerate(records):
+        y = 151 + i * 50
+        label(36, y + 16, name, 18, "white")
+        if int(correct) + int(wrong) + int(reviews) != 20 or int(timely) > int(correct):
+            raise ValueError(name)
+        for j in range(12):
+            box(236 + j * 26, y, 22, 21, blue if j < int(correct) else "#304461")
+        label(560, y + 17, correct, 19, blue)
+        label(632, y + 17, timely, 19, mint if int(timely) else muted)
+        label(789, y + 17, wrong, 19, amber if int(wrong) else muted)
+        label(918, y + 17, calls, 19)
+    if records[2][1:4] != ["20", "4", "0"] or records[3][1:4] != ["0", "4", "4"]:
+        raise ValueError("Review fallback conclusion")
+    yield "figures/fallback-value", finish(parts)
+
+
 def figures():
+    yield from study_charts()
     yield "figures/a100-paired-energy", paired_energy()
     yield "figures/coverage-by-group", coverage()
     yield from memory_figures()

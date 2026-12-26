@@ -129,6 +129,31 @@ For a serverless test, follow the next burst too. A worker that shuts down soone
 
 [When can we skip a model call?](research-roadmap.md#when-can-we-skip-a-model-call) · [How to check board power](board-power-validation.md)
 
+### Where did deadlines slip?
+
+![Seven orange windows account for all 92 misses across seven runs. The H100 and final A100 runs show misses after earlier four-way success.](figures/inference-windows.svg)
+
+**EP49 · Four GPU types, seven allocations.** Each tile covers 16 requests with a two-second deadline from scheduled arrival. Read left to right within a row. Blank space means the run ended. Across 105 serial windows there were no misses. Of 125 windows allowing four requests in flight, 118 also met every deadline. On H100, a second cluster of misses followed several successful bursts. A startup check alone would miss that recurrence.
+
+<details>
+<summary>Window order and missed requests by allocation</summary>
+
+S and F mark serial and four-way windows with no misses. A number gives the late request count in a four-way window. Primers are excluded.
+
+| Allocation | Service windows in order | Late requests |
+|---|---|---:|
+| EP45 · A100 | S 16 F S S F F S S F F S S F F S S F F S S F F S S F F S S F | 16 |
+| EP45 · H100 | S 8 F S S F F S S F F S S F 12 S S F F S S F F S S F F S S | 20 |
+| EP45 · H200 | S 16 F S S F F S S F F S S F F S S F F S S F F S S F F S S F F S S F F S | 16 |
+| EP45 · RTX 5090 | S F F S S F F S S F F S S F F S S F F S S F F S S F F S S F F S S F F S S F F S S F F S S F F S | 0 |
+| EP46 · A100 | S 16 F F S S F F F S S F F F S S F F F S S F F F S S F F F S F F S F F S F | 16 |
+| EP47 · A100 | S 12 F F S S F F F S S F F F S S F F F S S F F F S S F F F S F F S F F S | 12 |
+| EP48 · A100 | S F F F S S 12 F F S F F S F | 12 |
+
+</details>
+
+These runs differ in length, prompt wording and instrumentation. Timely answers can still be wrong. The RTX 5090 observation cannot establish a device ranking.
+
 ### Which requests benefited from skipping inference?
 
 **EP87 · One A100, Qwen3-4B Q4_K_M · Summary only.** We sent the same 16 requests together in eight pairs of runs, reversing which policy ran first. Serial serving sent every request to the model. Selective serving answered some exact formats locally and checked model proposals against the source. Only a correct number delivered within two seconds counted. A referral for review earned no numeric credit, even when review was the right decision.
@@ -171,6 +196,61 @@ Doubling the number of timely correct answers roughly halved the joules per answ
 **Did it repeat on RTX 5090?** In EP92 the model answered the startup check, but the runtime left no files in the expected CUDA driver cache directory. The comparison required a populated cache to reproduce the same starting state. It stopped before scoring either policy. The startup energy readings also disagreed beyond the study tolerance. The empty directory alone cannot tell us whether compilation occurred. This attempt gives no basis for ranking the GPUs.
 
 The raw traces remain private. [Public claim ledger](#public-claim-ledger) · [How to check board power](board-power-validation.md)
+
+### Can two readings agree for the wrong reason?
+
+![RTX 5090 sampled energy minus counter energy was negative during service and positive in recovery in all 20 windows. The combined differences were much smaller.](figures/phase-offset.svg)
+
+**EP92-R1 · RTX 5090 · Diagnostic only.** A separate follow-up to EP92 allowed an empty driver cache for diagnostics. For each of 20 service windows we subtracted the board counter from integrated power. The median difference was −106.05 J during inference and +101.37 J during recovery. Across the combined interval the median absolute difference was just 6.53 J. The opposing differences largely canceled.
+
+<details>
+<summary>Differences by window in joules</summary>
+
+The combined interval includes the brief transition between service and recovery. Each column is rounded independently. No time shifts were applied.
+
+| Window | Service | Recovery | Combined |
+|---|---:|---:|---:|
+| W1 | -128.82 | 128.61 | -0.06 |
+| W2 | -108.12 | 115.38 | 7.50 |
+| W3 | -130.97 | 134.34 | 3.47 |
+| W4 | -76.53 | 82.97 | 6.54 |
+| W5 | -95.50 | 89.68 | -5.72 |
+| W6 | -130.18 | 118.18 | -11.79 |
+| W7 | -107.21 | 101.35 | -5.64 |
+| W8 | -133.58 | 140.81 | 7.36 |
+| W9 | -128.89 | 131.68 | 3.07 |
+| W10 | -77.74 | 92.60 | 15.10 |
+| W11 | -104.88 | 113.51 | 8.87 |
+| W12 | -104.73 | 98.09 | -6.53 |
+| W13 | -79.55 | 90.11 | 10.79 |
+| W14 | -139.98 | 143.25 | 3.43 |
+| W15 | -104.37 | 101.40 | -2.80 |
+| W16 | -91.83 | 84.82 | -6.86 |
+| W17 | -126.34 | 123.07 | -2.99 |
+| W18 | -79.54 | 79.18 | -0.17 |
+| W19 | -87.17 | 93.68 | 6.65 |
+| W20 | -111.53 | 99.42 | -11.83 |
+
+</details>
+
+Across the broader session, 43 of 48 lifecycle windows passed the meter checks. No pair met all conditions for an energy comparison. Neither reading supplies independent ground truth. An external reference with synchronized load changes would help test whether timing explains the pattern. **No RTX savings estimate follows.**
+
+### Did the model add a verified answer?
+
+![The structural check alone and the hybrid both returned four correct numbers. Only the check alone delivered those four on time.](figures/fallback-value.svg)
+
+**EP93 · Local CPU · 20 synthetic challenge documents.** Twelve needed numbers and eight required review. We excluded all four familiar controls after finding one exact repeat from an earlier study. The machine-readable check already computed the answer before comparing it to Qwen3-4B. Requiring agreement could only narrow the set of accepted answers.
+
+| Method | Model calls | Correct numbers | Within 2 s and correct | Wrong numbers | Reviews |
+|---|---:|---:|---:|---:|---:|
+| Original rules | 0 | 0 | 0 | 0 | 20 |
+| Qwen alone | 20 | 6 | 0 | 6 | 8 |
+| Check + Qwen | 20 | 4 | 0 | 0 | 16 |
+| Check alone | 0 | 4 | 4 | 0 | 16 |
+
+The hybrid spent 128.86 seconds on 20 fallback calls and recovered exactly the same four numbers as the check alone. Qwen alone found two additional correct answers and also emitted six wrong numbers. Both checked paths referred all eight mandatory reviews. The remaining question is whether a model can locate evidence the checker would otherwise miss.
+
+Timings combine local model requests on a Ryzen 3 5300U and separate C timings. They exclude startup, communication between stages and human review. No energy was measured. These internally labeled cases do not establish production safety.
 
 ## What can you verify?
 
@@ -356,6 +436,9 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `window_map` · EP49 · 92 misses in seven of 230 windows | [Chart and data](#where-did-deadlines-slip) | Different allocations and prompts | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
+| `phase_offset` · EP92-R1 · Opposing differences in 20 windows | [Chart and data](#can-two-readings-agree-for-the-wrong-reason) | No eligible energy pair | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
+| `fallback_value` · EP93 · Four correct with or without fallback | [Chart and data](#did-the-model-add-a-verified-answer) | Synthetic CPU challenge only | Chart and summary only | 26 Dec 2026 - aggregate results | Scope checked, no public raw replay |
 | `burst_coverage` · A100 EP87 · 8 repeats, 6 numeric targets per group per repeat. Serial and selective timely counts on controls 24 and 48, reserved 0 and 0. Mean board reductions 5.80% and 6.78%. | [Study](#which-requests-benefited-from-skipping-inference) · [Energy by pair](figures/a100-paired-energy.svg) · [Group comparison](figures/coverage-by-group.svg) | Same cases, one board, no host energy. RTX 5090 EP92 stopped before scoring. | Chart and summary only | 26 Dec 2026 - public text and chart only | Scope checked, no public raw replay |
 | `cache` · v0.4.0 synthetic cache lab · three slots qualify 3/4 with retention and 4/4 with rebuild. Four slots qualify 4/4 for both | [Walkthrough](playbook/agents.md#cache-lab) and [tests](../tests/test_memory.py) | Correctness assumed. Costs and slots are illustrative. No hardware or production ranking. | Public simulation | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |
 | `burst` · CPU burst fixture · 3 of 9 qualify, 5 late only, 1 wrong and late. 180 / 3 = 60 simulated J per qualified answer | [Replay inputs](../examples/traffic) and [independent checker](../tools/audit_traffic.py) | One simulated window including 48 J of idle tail. Service fails even when replay passes. | Public synthetic files | 17 Dec 2026 - CPU replay | Public fixture, CPU testable |
