@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img"><title>20 fallback calls added no verified answers</title><desc>Eight documents required review. The two checked paths found the same four numbers. No energy measured.</desc><rect width="1040" height="400" rx="18" fill="#101e32"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="39" font-size="15" fill="#64e2ca">CPU INFERENCE    /    20 CHALLENGE DOCUMENTS    /    12 NUMERIC TARGETS</text>
+<text x="36" y="82" font-size="29" fill="white">20 fallback calls added no verified answers</text>
+<text x="36" y="373" font-size="16" fill="#c6d6e8">Eight documents required review. The two checked paths found the same four numbers. No energy measured.</text>
+<text x="236" y="126" font-size="16" fill="#c6d6e8">Correct numbers</text>
+<text x="612" y="126" font-size="16" fill="#c6d6e8">On time</text>
+<text x="770" y="126" font-size="16" fill="#c6d6e8">Wrong</text>
+<text x="909" y="126" font-size="16" fill="#c6d6e8">Calls</text>
+<text x="36" y="167" font-size="18" fill="white">Original rules</text>
+<rect x="236" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="262" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="288" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="314" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="340" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="366" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="392" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="418" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="444" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="470" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="496" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="522" y="151" width="22" height="21" fill="#304461" rx="5"/>
+<text x="560" y="168" font-size="19" fill="#8bbcff">0</text>
+<text x="632" y="168" font-size="19" fill="#c6d6e8">0</text>
+<text x="789" y="168" font-size="19" fill="#c6d6e8">0</text>
+<text x="918" y="168" font-size="19" fill="#c6d6e8">0</text>
+<text x="36" y="217" font-size="18" fill="white">Qwen alone</text>
+<rect x="236" y="201" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="262" y="201" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="288" y="201" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="314" y="201" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="340" y="201" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="366" y="201" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="392" y="201" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="418" y="201" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="444" y="201" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="470" y="201" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="496" y="201" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="522" y="201" width="22" height="21" fill="#304461" rx="5"/>
+<text x="560" y="218" font-size="19" fill="#8bbcff">6</text>
+<text x="632" y="218" font-size="19" fill="#c6d6e8">0</text>
+<text x="789" y="218" font-size="19" fill="#ffcd85">6</text>
+<text x="918" y="218" font-size="19" fill="#c6d6e8">20</text>
+<text x="36" y="267" font-size="18" fill="white">Check + Qwen</text>
+<rect x="236" y="251" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="262" y="251" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="288" y="251" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="314" y="251" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="340" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="366" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="392" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="418" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="444" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="470" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="496" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="522" y="251" width="22" height="21" fill="#304461" rx="5"/>
+<text x="560" y="268" font-size="19" fill="#8bbcff">4</text>
+<text x="632" y="268" font-size="19" fill="#c6d6e8">0</text>
+<text x="789" y="268" font-size="19" fill="#c6d6e8">0</text>
+<text x="918" y="268" font-size="19" fill="#c6d6e8">20</text>
+<text x="36" y="317" font-size="18" fill="white">Check alone</text>
+<rect x="236" y="301" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="262" y="301" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="288" y="301" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="314" y="301" width="22" height="21" fill="#8bbcff" rx="5"/>
+<rect x="340" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="366" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="392" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="418" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="444" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="470" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="496" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<rect x="522" y="301" width="22" height="21" fill="#304461" rx="5"/>
+<text x="560" y="318" font-size="19" fill="#8bbcff">4</text>
+<text x="632" y="318" font-size="19" fill="#64e2ca">4</text>
+<text x="789" y="318" font-size="19" fill="#c6d6e8">0</text>
+<text x="918" y="318" font-size="19" fill="#c6d6e8">0</text>
+</g></svg>
