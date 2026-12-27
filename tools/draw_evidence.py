@@ -747,8 +747,32 @@ def outcome_charts():
         yield "figures/" + name, "\n".join(parts) + "\n"
 
 
-def laptop_figures():
-    """Public EP114 tables are the only inputs. Check accounting before plotting."""
+def agent_wait_rows(source):
+    """Read the two public comparisons separately. Counts use different denominators."""
+    from math import isfinite
+
+    header = ("| Run | Pairs | Requests each | Poll CPU ms | Wait CPU ms | "
+              "Poll late | Wait late | Wait used less CPU |")
+    if source.count(header) != 1:
+        raise ValueError("Missing or duplicate wait study")
+    lines = source.split(header)[1].split("\n\n", 1)[0].splitlines()[2:]
+    rows = []
+    for name, line in zip(("Main", "Repeat"), lines, strict=True):
+        run, n, total, a, b, p, w, wins = (s.strip() for s in line.strip("|").split("|"))
+        n, total, p, w, wins = map(int, (n, total, p, w, wins))
+        a, b = float(a), float(b)
+        if (run != name or n <= 0 or total != 24 * n or not 0 <= wins <= n
+                or not 0 <= min(p, w) <= max(p, w) <= total
+                or not all(isfinite(t) and t > 0 for t in (a, b))):
+            raise ValueError("Invalid wait comparison for " + name)
+        if b >= a or (p <= w if name == "Main" else p >= w):
+            raise ValueError("Review CPU and deadline claims before plotting")
+        rows.append((name, n, total, a, b, p, w, wins))
+    return rows
+
+
+def cpu_figures():
+    """Read the public CPU tables and check accounting before plotting."""
     from math import isfinite
 
     source = (DOC / "research-progress.md").read_text(encoding="utf8")
@@ -791,13 +815,45 @@ def laptop_figures():
         ])
         rect(0, 0, 800, height, "#f1f6fa", 18)
         rect(28, 23, 5, 18, mint, 2)
-        label(44, 38, "EP114   /   " + tag, 16, mint, 700)
+        label(44, 38, tag, 16, mint, 700)
         label(28, 81, title, 31, ink, 700)
 
     def finish():
         return "\n".join(parts + ["</g></svg>", ""])
 
     parts = []
+    rows = agent_wait_rows(source)
+    desc = " ".join(
+        f"{run}, polling then waiting. Mean CPU {a} and {b} ms per group. "
+        f"Late replies {p} and {w} of {total} each. Waiting used less CPU in {wins} of {pairs} pairs."
+        for run, pairs, total, a, b, p, w, wins in rows)
+    panel(568, "SIX AGENTS    /    SYNTHETIC REQUESTS", "Two ways to wait for work", desc)
+    label(29, 118, "CPU time fell in both runs. The deadline result changed direction.", 20, slate)
+    label(169, 162, "CPU per 24 requests", 18, ink, 700)
+    label(456, 162, "Replies over 30 ms", 18, ink, 700)
+    cpu_scale = 146 / max(r[3] for r in rows)
+    rate_scale = 146 / max(max(r[5], r[6]) / r[2] for r in rows)
+    for i, (run, pairs, total, a, b, p, w, wins) in enumerate(rows):
+        y = 179 + 170 * i
+        rect(16, y, 768, 158, "white", 12)
+        label(32, y + 30, run, 19, ink, 700)
+        label(169, y + 30, f"{pairs} matched pairs", 17, slate)
+        label(456, y + 30, f"{total:,} requests per method", 17, slate)
+        for j, (method, color, cpu, late) in enumerate((
+                ("Poll · 1 ms", blue, a, p), ("Wait", mint, b, w))):
+            top = y + 45 + 36 * j
+            label(32, top + 19, method, 19, color, 700)
+            rect(169, top, cpu * cpu_scale, 23, color, 3)
+            label(428, top + 19, f"{cpu:.1f} ms", 18, ink, 600, "end")
+            rect(456, top, late / total * rate_scale, 23, color, 3)
+            label(766, top + 19, f"{late} ({late/total:.2%})", 18, ink, 600, "end")
+        label(32, y + 139, "Change", 18, slate, 600)
+        label(169, y + 139, f"{1-b/a:.2%} less CPU time", 18, mint, 700)
+        change = f"{p-w} fewer" if p > w else f"{w-p} more"
+        label(456, y + 139, change + " late replies", 18, mint if p > w else amber, 700)
+    label(28, 545, "Bars start at zero. The right bars show late rates. No electrical data was available.", 17, slate)
+    yield "figures/agent-wait", finish()
+
     service = table("| Workers | Prepare s |", 4, 5)
     if [r[0] for r in service] != ["One", "Two", "Four", "Adaptive"]:
         raise ValueError("Check worker order")
@@ -807,7 +863,7 @@ def laptop_figures():
     one = service[0]
     outside = 100 * (one[1] + one[3]) / one[4]
     parts_desc = ". ".join(f"{r[0]} — {r[4]} s elapsed, {r[5]} CPU s" for r in service)
-    panel(486, "01    SERVICE TIME     /     LAPTOP CPU", "Where did the time go?", parts_desc)
+    panel(486, "EP114   /   01    SERVICE TIME     /     LAPTOP CPU", "Where did the time go?", parts_desc)
     label(28, 119, f"With one worker, preparation and checks took {outside:.1f}% of service time.", 20, slate)
     legend(29, 161, blue, "Prepare")
     legend(170, 161, mint, "Worker phase")
@@ -834,7 +890,7 @@ def laptop_figures():
     if any(sum(r[1:]) != 512 or r[4] or any(v % 1 for v in r[1:]) for r in outcomes):
         raise ValueError("Revisit the chart for a changed family size or unsafe release")
     correct, needed, extra = (sum(r[k] for r in outcomes) for k in (1, 2, 3))
-    panel(590, "02    DECISION QUALITY     /     SYNTHETIC DOCUMENTS",
+    panel(590, "EP114   /   02    DECISION QUALITY     /     SYNTHETIC DOCUMENTS",
           "Which cases went to review?",
           ". ".join(f"{n} — {a:g} correct numbers, {b:g} required reviews, {c:g} extra reviews"
                     for n, a, b, c, _ in outcomes))
@@ -862,7 +918,7 @@ def laptop_figures():
     if abs(seconds - 354.001) > .001 or abs(energy - 3831.54) > .005:
         raise ValueError("Check package totals against published observation")
     mean = energy / seconds
-    panel(500, "03    PACKAGE POWER     /     SHARED LAPTOP",
+    panel(500, "EP114   /   03    PACKAGE POWER     /     SHARED LAPTOP",
           "How much did package power vary?",
           f"Mean {mean:.2f} W. Window means in watts — " +
           ", ".join(f"{j / t:.2f}" for _, _, t, j, _, _ in windows))
@@ -894,7 +950,7 @@ def laptop_figures():
 
 
 def figures():
-    yield from laptop_figures()
+    yield from cpu_figures()
     yield from outcome_charts()
     yield from decision_checks()
     yield from monitoring_figures()

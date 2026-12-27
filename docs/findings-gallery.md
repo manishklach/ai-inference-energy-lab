@@ -14,6 +14,12 @@ The charts and tables describe the inputs and limits of each comparison.
 
 ---
 
+## When should an agent wake up?
+
+![Polling and waiting on six local agents. Waiting used less CPU time in both runs. The second run had four more late replies with waiting.](figures/agent-wait.svg)
+
+[Read the two runs separately](research-progress.md#should-idle-agents-keep-checking-for-work). The CPU result repeated. The deadline result changed direction. Turning the CPU measurements into a battery claim would require direct electrical measurements on the target device.
+
 ## One laptop, three questions
 
 ### 1. Where did the time go?
