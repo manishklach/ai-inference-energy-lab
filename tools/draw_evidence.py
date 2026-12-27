@@ -927,6 +927,27 @@ def cpu_figures():
     label(28, 444, "Synthetic CPU scheduling · No model or energy measurements", 17, slate)
     yield "figures/admission-tradeoff", finish()
 
+    priority = table("| Review priority | Reviews |", 3, 5)
+    if ([r[0] for r in priority] != ["File order", "Largest branch", "Expected reach"]
+            or any(not all(v.is_integer() for v in row[1:]) or row[1:3] != (64, 143)
+                   or row[3] > row[2] or not row[3] <= row[4] <= 256 or row[5] > 32
+                   for row in priority)):
+        raise ValueError("Invalid priority counts")
+    panel(387, "SIMULATION   /   32 FILES   /   TWO PERFECT REVIEWS EACH",
+          "Which requests should go first?",
+          "Eligible approvals recovered out of 143. Each review reveals the correct local answer.")
+    label(28, 119, "Eligible approvals recovered", 20, slate)
+    for i, (name, _, eligible, recovered, _, _) in enumerate(priority):
+        y = 169 + 56*i
+        label(28, y, name, 19, ink, 600)
+        rect(218, y-20, 403, 26, line, 4)
+        rect(218, y-20, 403*recovered/eligible, 26, mint if i==1 else blue, 4)
+        label(770, y, f"{int(recovered)} / {int(eligible)}", 20, ink, 700, "end")
+    delta = int(priority[1][3] - priority[0][3])
+    label(28, 336, f"Largest branch vs file order    {delta:+d} approvals", 22, ink, 700)
+    label(28, 368, "The answer key supplied each review. No power was measured.", 17, slate)
+    yield "figures/review-priority", finish()
+
     early = table("| Study | Visits | Proposal correct |", 2, 5)
     for _, total, proposed, final, agreed, wrong in early:
         if (not all(x.is_integer() for x in (total, proposed, final, agreed, wrong))
