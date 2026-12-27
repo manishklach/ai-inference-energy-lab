@@ -10,6 +10,18 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
+## Who waited longer for the first token?
+
+**At 8,192 input tokens, 69 of 96 requests waited longer.** Serving requests with less estimated work first cut the overall median wait from 166.94 to 99.58 ms. The longest prompts made up 3.1% of the test.
+
+![First token received by a local coordinator. Of 3,072 matched requests, 2,095 improved. Most requests at each length from 2,048 tokens up took longer. At 8,192 tokens the 95th percentile rose from 1,310.58 to 1,765.87 ms.](docs/figures/first-token-receipt.svg)
+
+Six CPU workers ran a tiny policy model on synthetic requests. We would check waiting times by prompt length before changing the queue.
+
+**What if the cache no longer fits in memory?** In a separate test with 12 MiB of extra address space, two of six runs finished in RAM and all six finished with a file. At 128K input tokens, the median time to the final token was 1,654 ms with the file and 237 ms in RAM without the added limit. The file preserved all six incorrect decisions.
+
+[See the matched requests](docs/research-progress.md#who-waited-longer-for-the-first-token) · [What did a larger cache save?](docs/research-progress.md#what-did-a-larger-cache-save) · [The 128K test](docs/research-progress.md#what-happens-when-the-cache-outgrows-memory) · [Next tests on edge devices](docs/research-roadmap.md#a-year-of-edge-inference-tests)
+
 ## Should idle agents keep checking for work?
 
 **Waiting for a message used about 39% less CPU time in both runs.** The deadline result changed direction. Waiting cut late replies from 100 to 21 in the first run. In a smaller repeat, 19 replies were late with waiting and 15 with polling.

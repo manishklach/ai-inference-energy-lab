@@ -8,6 +8,77 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Who waited longer for the first token?
+
+**27 December 2026 · Shared CPU · Synthetic requests · Summary only.** Six workers received bursts of requests together. We compared a shuffled queue served first in, first out (FIFO) with a new order that gave priority to requests expected to take less work. We timed each request from burst submission until the local coordinator received the first token. This includes waiting and local delivery.
+
+![The median fell from 166.94 to 99.58 ms. With the new order, most prompts of 2,048 tokens or more waited longer.](figures/first-token-receipt.svg)
+
+| Input tokens | Pairs | Earlier | Later | FIFO median ms | New median ms | FIFO p95 ms | New p95 ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128 | 1152 | 1055 | 97 | 158.79 | 33.71 | 832.64 | 151.16 |
+| 512 | 960 | 621 | 339 | 170.15 | 99.75 | 912.84 | 277.97 |
+| 2048 | 576 | 275 | 301 | 168.91 | 155.50 | 838.45 | 448.72 |
+| 4096 | 288 | 117 | 171 | 194.16 | 195.45 | 920.12 | 971.89 |
+| 8192 | 96 | 27 | 69 | 178.54 | 205.39 | 1310.58 | 1765.87 |
+| All | 3072 | 2095 | 977 | 166.94 | 99.58 | 879.40 | 365.38 |
+
+**Why count pairs?** At 2,048 tokens the median fell by 13.41 ms. Yet 301 of 576 requests waited longer. The two medians can describe different requests. Earlier and later compare the same request under both orders. The timing columns rank each order separately. The 95th percentile (p95) is the wait at which at least 95% received the first token, using nearest rank.
+
+**Who is most exposed?** At 8,192 tokens, 69 of 96 first tokens arrived later and p95 rose by about 455 ms. Only four callers per burst supplied prompts this long. Each of four paired replays used six bursts of 128 requests. The overall median fell in all four. The replays changed queue order and reused the cases, so the 3,072 pairs do not represent 3,072 independent users.
+
+**What stayed fixed?** The same inputs, model and cache allowance produced identical output sequences across orders. The first token suggests where to run a job. A 13,632-parameter decoder learned this task from a synthetic policy. It produces 32 tokens per request, mostly a standard checklist. This narrow task leaves conversational models and external networks untested. We had no power meter.
+
+## What did a larger cache save?
+
+**A separate CPU test · 768 requests per setting.** A worker can keep a model’s key and value (KV) arrays for a repeated prefix. Reusing them lets the model skip processing those prompt tokens again. A 12 MiB allowance per worker saved **732,192 of 946,176 prompt positions (77.4%)** in each pass.
+
+![Retaining 512 KiB per worker led to 12 hits. At 12 MiB there were 611 hits and median worker time to the first token fell below one millisecond in both passes.](figures/prompt-reuse.svg)
+
+| KV per worker | Requests | Hits | Prompt tokens processed | Detailed median ms | Lighter median ms | Correct decisions |
+|---|---:|---:|---:|---:|---:|---:|
+| No retention | 768 | 0 | 946176 | 3.57 | 3.45 | 766 |
+| 512 KiB | 768 | 12 | 942336 | 3.50 | 3.42 | 766 |
+| 12 MiB | 768 | 611 | 213984 | 0.59 | 0.70 | 766 |
+
+**Which clock?** We timed worker service entry to first token selection. This excludes queueing and delivery. The second pass reversed the order of the settings and recorded less diagnostic data. The two passes used the same 768 inputs. The budgets cover only KV retained between requests. Each setting still needs working memory during generation. The counts measure prompt processing, with no direct measurement of memory traffic or joules.
+
+**Did the answer change?** Every setting produced the same sequences. Two decisions for one long-context caller disagreed with the reference policy in each pass. More reuse preserved those errors.
+
+## What happens when the cache outgrows memory?
+
+**A separate CPU test · Six synthetic prompts · Two per length.** We gave each process 12 MiB of extra virtual address space above its starting size. The in-memory KV cache fit for both 32K prompts. Four longer runs failed to allocate memory. Storing the cache in a file let all six runs finish under that same limit.
+
+![With 12 MiB of extra address space, two runs in RAM and six with a file finished. At 128K the file took 1,654 ms compared with 237 ms in RAM without the extra limit.](figures/context-limit.svg)
+
+| Prompt tokens | Prompt KV MiB | Trials each | Capped RAM finished | Capped file finished | RAM without cap ms | Capped file ms | File correct |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 32768 | 8 | 2 | 2 | 2 | 58 | 463 | 0 |
+| 65536 | 16 | 2 | 0 | 2 | 115 | 737 | 0 |
+| 131072 | 32 | 2 | 0 | 2 | 237 | 1654 | 0 |
+
+**Why change the limit for the timing comparison?** The in-memory runs under the cap produced no final token at 64K or 128K. We timed a separate RAM reference without the added cap, which completed all six. Each time is the median of two runs from the start of inference through token 32, rounded to milliseconds. The file times include storing and checking the data. Comparing these settings cannot isolate storage latency. The operating system may have served reads from its page cache.
+
+**What counts as success?** Finishing means generating all 32 tokens. The file preserved the RAM outputs exactly, including six incorrect first decisions on these targeted cases. The tiny single-layer model has 13,632 parameters. These measurements cannot predict large language model performance, device battery life or physical disk traffic.
+
+The Linux process limit (`RLIMIT_AS`) allows growth above a warmed process baseline. It applies to virtual address space. The KV column counts the prompt arrays alone. Here 1K means 1,024 tokens.
+
+## Did the model help the planners?
+
+**The ranking changed with the number of rounds.** In a simulation, 128 software planners competed for shared resources across six fixed scenarios. The planners took suggestions from either a rule or the small decoder trained to imitate it. The score adds penalties for the final decisions. Lower is better.
+
+| Planning rounds | Rule points | Model points | Model minus rule |
+|---:|---:|---:|---:|
+| 32 | 11866 | 11755 | −111 |
+| 64 | 11571 | 11592 | +21 |
+| 128 | 11360 | 11404 | +44 |
+
+The model had a 111-point advantage at 32 rounds and lost that lead at 64. In a follow-up at 32 rounds, changing how the planners broke ties split 12 matched comparisons evenly, six wins each. Only two scenarios had different suggestions. The replays test sensitivity to those scenarios. Equal round counts imply neither equal runtime nor equal energy.
+
+A separate run followed 256 software planners for 16 turns under one policy. It offers no head-to-head comparison. The planner counts describe software roles sharing local inference. No device power readings were available in these studies.
+
+[Check all three charts](../tools/draw_evidence.py) with `python -I tools/draw_evidence.py --check`. This checks the figures against the published tables. Only aggregate results are public. [See the proposed year of tests on edge devices](research-roadmap.md#a-year-of-edge-inference-tests).
+
 ## Should idle agents keep checking for work?
 
 **27 December 2026 · Shared CPU system · Synthetic requests · Summary only.** Six local agents either paused for 1 ms after each empty check or waited for a message. Waiting used less CPU time in 111 of 120 matched pairs in the main run and 36 of 40 in the repeat. We would test waiting on a metered device next. Neither run measured watts or joules.
@@ -752,6 +823,10 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `first_receipt` · First token delivery | [Study](#who-waited-longer-for-the-first-token) · [Chart](figures/first-token-receipt.svg) | Shared CPU, repeated synthetic bursts, local coordinator | Chart and summary only | 27 Dec 2026 - matched counts and percentiles checked | Scope checked, no public raw replay |
+| `prompt_reuse` · KV retention | [Study](#what-did-a-larger-cache-save) · [Chart](figures/prompt-reuse.svg) | Synthetic policy model, worker time only, no electrical observations | Chart and summary only | 27 Dec 2026 - token totals and decisions checked | Scope checked, no public raw replay |
+| `context_limit` · Long prompts under a memory limit | [Study](#what-happens-when-the-cache-outgrows-memory) · [Chart](figures/context-limit.svg) | Tiny synthetic model, two trials per length, different timing limits | Chart and summary only | 27 Dec 2026 - completion counts and median times checked | Scope checked, no public raw replay |
+| `planner_order` · Planner sensitivity | [Study](#did-the-model-help-the-planners) | Fixed simulations, scenario penalties and repeat cases | Summary only | 27 Dec 2026 - score differences checked | Scope checked, no public raw replay |
 | `agent_wait` · CPU time and deadlines | [Study](#should-idle-agents-keep-checking-for-work) · [Chart](figures/agent-wait.svg) | Shared CPU, synthetic workloads, no electrical data | Chart and summary only | 27 Dec 2026 - matched means and deadlines checked | Scope checked, no public raw replay |
 | `worker_time` · EP114 · CPU service | [Study](#where-did-the-time-go) · [Chart](figures/worker-time.svg) | Repeated inputs on a shared laptop, earlier implementation | Chart and summary only | 26 Dec 2026 - phase totals checked | Scope checked, no public raw replay |
 | `worker_coverage` · EP114 · decision quality | [Study](#which-answers-did-the-checks-withhold) · [Chart](figures/worker-coverage.svg) | Synthetic documents, no field rate | Chart and summary only | 26 Dec 2026 - decision replay checked | Scope checked, no public raw replay |

@@ -1,7 +1,7 @@
 # Research findings gallery
 
 **AI Inference Power & Energy Lab**
-**All figures reproduce numbers already published in this public repository.** No private traces, no fabricated curves, no new experiments. The numbered gallery draws on [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) and [`../tools/viz/generate_graphs.py`](../tools/viz/generate_graphs.py).
+The figures use public summaries and synthetic examples. [Rebuild the CPU charts](../tools/draw_evidence.py) from the tables in [Research progress](research-progress.md). The numbered gallery draws on [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) and [`../tools/viz/generate_graphs.py`](../tools/viz/generate_graphs.py).
 
 Each finding answers four questions:
 
@@ -13,6 +13,28 @@ Each finding answers four questions:
 The charts and tables describe the inputs and limits of each comparison.
 
 ---
+
+## From queueing to long prompts
+
+### How long did the receiver wait?
+
+![For 128-token prompts, the first token arrived earlier in 1,055 of 1,152 pairs. At 8,192 tokens, it arrived later in 69 of 96 pairs.](figures/first-token-receipt.svg)
+
+The overall median fell in each of four replays. The longest prompts had a worse 95th percentile across those replays. [Compare matched requests by length](research-progress.md#who-waited-longer-for-the-first-token) before choosing a queue policy.
+
+### How long did the worker take?
+
+![A 12 MiB cache per worker let the model skip 77.4% of prompt processing. Two incorrect decisions persisted at every cache budget.](figures/prompt-reuse.svg)
+
+[See what counts as reuse](research-progress.md#what-did-a-larger-cache-save). This separate CPU test starts the clock after the request leaves the queue. A fast first token inside a worker tells us little about when the caller receives it.
+
+### Can the worker finish a 128K prompt?
+
+![With 12 MiB of extra process address space, the RAM cache finished two of six runs. A file let all six finish. At 128K the median was 1,654 ms with the file and 237 ms in RAM without the added cap.](figures/context-limit.svg)
+
+[Inspect the memory limits and timings](research-progress.md#what-happens-when-the-cache-outgrows-memory). The file let the worker finish every run. Each of the six decisions was still wrong.
+
+These studies used a tiny model trained on synthetic decisions. [Did the model help the planners?](research-progress.md#did-the-model-help-the-planners) · [Proposed tests on edge devices](research-roadmap.md#a-year-of-edge-inference-tests)
 
 ## When should an agent wake up?
 

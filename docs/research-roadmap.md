@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Latest studies** · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
+**Latest studies** · [First token delivery](research-progress.md#who-waited-longer-for-the-first-token) · [Prompt reuse](research-progress.md#what-did-a-larger-cache-save) · [Memory limits](research-progress.md#what-happens-when-the-cache-outgrows-memory) · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
 
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
@@ -9,6 +9,19 @@ Challenge the service result with equal arrivals, independent board metering, me
 We are also exploring an [evidence-driven autonomous research loop](#autonomous-research-loop). We propose a human-supervised process for planning experiments, preserving execution context, independently checking results, and selecting the next informative question. Deployment and validation remain open.
 
 [Accelerator scenarios and TPU test sequence](#accelerator-scenario-coverage)
+
+## A year of edge inference tests
+
+**Proposed work.** Can a device answer more requests correctly on one battery charge without making long requests wait longer? The [first token study](research-progress.md#who-waited-longer-for-the-first-token) makes that second condition important. The shared CPU host supplied no electrical measurements.
+
+| Window | Question | Evidence needed |
+|---|---|---|
+| Months 1–3 | How much power does local inference draw? | Measure whole-device energy on a laptop and an Arm device. Include quiet periods, retries and recovery. Report meter coverage and temperature. |
+| Months 4–6 | Who loses when short jobs go first? | Compare matched bursts and sustained traffic. Report waits by prompt length and caller, including abandoned requests and missed deadlines. |
+| Months 7–9 | Can shorter histories preserve meaning? | Test compression on new cases where an old instruction changes the answer. Count lost exceptions, incorrect decisions and unnecessary reviews. Include compression costs. |
+| Months 10–12 | Can measured outcomes guide the planner? | Compare a policy rewarded for correct, timely work per measured joule with a fixed rule. Repeat on unfamiliar workloads and devices. Check the worst affected callers separately. |
+
+Keep the current policy if the gain disappears on repeat, energy coverage is incomplete or any group exceeds its agreed waiting limit.
 
 ## When can rules handle the whole task?
 
