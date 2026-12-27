@@ -674,7 +674,81 @@ def decision_checks():
         yield "figures/" + name, "\n".join(parts) + "\n"
 
 
+def outcome_charts():
+    """Plot fractions within each row. Read all counts from the public tables."""
+    source = (DOC / "research-progress.md").read_text(encoding="utf8")
+    navy, slate = "#122e45", "#435e73"
+    green, blue, red = "#006e60", "#365c99", "#a2364c"
+    panels = [
+        ("confirmation", "LAPTOP CPU   /   SYNTHETIC DOCUMENTS",
+         "Did a second check prevent errors?",
+         "| Method | Decisions | Correct within 5 s | Review | Unsafe number | Model calls |",
+         ("Rules", "Rules with Qwen"),
+         (("correct on time", green), ("to review", blue), ("unsafe", red)),
+         "Same documents in two orders. Each bar shows all decisions."),
+        ("recovery-shift", "GYM   /   SIMULATED RECOVERY",
+         "What happened without spare memory?",
+         "| Recovery policy | Scenarios | Passed | Duplicate effect | Unfinished |",
+         ("Learned, development", "Learned, held out", "Repair rule, held out"),
+         (("passed", green), ("duplicate effects", red), ("unfinished", blue)),
+         "Only the held-out families lacked spare memory."),
+    ]
+    for name, tag, title, header, methods, keys, note in panels:
+        if source.count(header) != 1:
+            raise ValueError("Missing or repeated header " + header)
+        lines = source.split(header)[1].split("\n\n", 1)[0].splitlines()[2:]
+        rows = []
+        descriptions = []
+        cpu = name == "confirmation"
+        for line in lines:
+            label, *fields = [s.strip() for s in line.strip("|").split("|")]
+            numbers = [int(s) for s in fields]
+            total, *values = numbers
+            if len(values) != 3 + int(cpu) or total <= 0 or min(values) < 0:
+                raise ValueError(line)
+            detail = f"{values.pop()} model calls" if cpu else f"{values[0]} / {total} passed"
+            if sum(values) != total:
+                raise ValueError("Outcomes must partition the total " + label)
+            counts = "  ·  ".join(f"{n} {k}" for n, (k, _) in zip(values, keys) if n)
+            descriptions.append(f"{label} — {detail}. {counts}.")
+            rows.append((label, total, values, detail, counts))
+        if tuple(row[0] for row in rows) != methods or rows[-1][1] != rows[-2][1]:
+            raise ValueError("Expected matched comparison for " + name)
+
+        h = 154 + 126 * len(rows)
+        parts = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 {h}" role="img" aria-labelledby="title desc">',
+            f'<title id="title">{escape(title)}</title><desc id="desc">{escape(" ".join(descriptions))}</desc>',
+            f'<rect width="760" height="{h}" rx="18" fill="#f1f6fa"/>',
+            '<g font-family="DejaVu Sans, sans-serif">',
+        ]
+
+        def label_at(x, y, text, size, color=navy, weight=400, anchor="start"):
+            parts.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
+                         f'text-anchor="{anchor}" fill="{color}">{escape(text)}</text>')
+
+        label_at(28, 36, tag, 17, slate, 700)
+        label_at(28, 79, title, 30, navy, 700)
+        for i, (label, total, values, detail, counts) in enumerate(rows):
+            y = 101 + i * 126
+            parts.append(f'<rect x="18" y="{y}" width="724" height="116" rx="10" fill="white"/>')
+            label_at(34, y + 32, label, 22, navy, 700)
+            label_at(726, y + 32, detail, 21, slate, 700, "end")
+            used = 0
+            for value, (_, color) in zip(values, keys):
+                if value:
+                    x = 34 + 692 * used / total
+                    w = 692 * value / total
+                    parts.append(f'<rect x="{x:.3f}" y="{y+46}" width="{w:.3f}" height="26" fill="{color}"/>')
+                    used += value
+            label_at(34, y + 101, counts, 20)
+        label_at(28, h - 19, note, 18, slate)
+        parts.append("</g></svg>")
+        yield "figures/" + name, "\n".join(parts) + "\n"
+
+
 def figures():
+    yield from outcome_charts()
     yield from decision_checks()
     yield from monitoring_figures()
     yield from meter_checks()

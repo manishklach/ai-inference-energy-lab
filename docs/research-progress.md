@@ -317,7 +317,40 @@ A document can ask for a number and still require someone to resolve a conflict 
 
 [Check the figures](../tools/draw_evidence.py) with `python -I tools/draw_evidence.py --check`. The figures use the public counts above. Raw documents and traces remain private.
 
-**In progress · EP108–112.** The next CPU study asks whether targeted extraction adds correct answers beyond stronger rules. It also examines queue delays and recovery after interruptions. The study covers 240 synthetic variations across 24 families. Repeated variations are related. No outcome is available yet.
+### What did model confirmation change?
+
+**EP108–112 · Measured on a laptop CPU · Summary only.** The follow-up used 240 synthetic documents from 24 related families. We ran each twice, reversing the order of the methods on the second pass. These are 480 decisions per method, with repeated inputs. The table compares the two approaches that answer the question directly.
+
+![A model veto moved 22 decisions from correct and on time to review. Unsafe outputs stayed at 20.](figures/confirmation.svg)
+
+| Method | Decisions | Correct within 5 s | Review | Unsafe number | Model calls |
+|---|---:|---:|---:|---:|---:|
+| Rules | 480 | 300 | 160 | 20 | 0 |
+| Rules with Qwen | 480 | 278 | 182 | 20 | 200 |
+
+The rules interpreted equivalent numeric expressions consistently. On selected cases, a second method required Qwen3-4B to confirm a value the rules had already extracted. It could withhold a number but could never add one. **Eleven correct answers went to review in each pass.** Both methods correctly referred 120 decisions where review was required. Neither returned a correct number late. An unsafe number was wrong or supplied when review was required.
+
+One document contained a notice that invalidated an earlier instruction. The shortened evidence left the notice out. Asking a second reader to check the same excerpt cannot recover a missing exception. **Withhold both methods from deployment.** Require evidence that the relevant record is complete or send the case to review. This comparison cannot establish how often exceptions occur in production, the cost of human review, or any energy savings.
+
+### What happened without spare memory?
+
+**EnergyPilot Gym · Synthetic recovery simulation · Summary only.** Every development scenario offered spare memory. Three held-out scenario families removed that option. We tested whether a worker could finish safely and on time after an interruption.
+
+![The learned policy passed all 600 development scenarios, then 17 of 300 held-out scenarios. A repair rule passed the same 300 held-out scenarios.](figures/recovery-shift.svg)
+
+| Recovery policy | Scenarios | Passed | Duplicate effect | Unfinished |
+|---|---:|---:|---:|---:|
+| Learned, development | 600 | 600 | 0 | 0 |
+| Learned, held out | 300 | 17 | 100 | 183 |
+| Repair rule, held out | 300 | 300 | 0 | 0 |
+
+The learned policy defaulted to retrying in unfamiliar situations. When an acknowledgement went missing, retrying could apply a completed operation twice. In other cases it used up its retries before a worker became available. A shorter run could simply mean the agent gave up.
+
+**Keep the repair rule as the benchmark.** Reserve new fault combinations for the next test and validate recovery with real processes before considering deployment. These scenarios reuse a few fault patterns. They supply no field failure rate or physical energy measurement.
+
+**Next question.** Can an independent model reviewer tell a contradicted claim from one with missing evidence? Test against known answers and simple checks first. The reviewer has no authority to release an answer, grant permission or award a training reward. There is no validated reviewer score yet.
+
+[Rebuild both figures](../tools/draw_evidence.py) from the tables with `python -I tools/draw_evidence.py`. Regenerating the figures checks the summaries only. Source records remain private.
 
 ### What changed when we skipped model calls?
 
@@ -620,6 +653,8 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `confirmation` · EP108–112 · paired CPU comparison | [Study](#what-did-model-confirmation-change) · [Chart](figures/confirmation.svg) | Two orders of 240 related synthetic documents, no energy or cost claim | Chart and summary only | 26 Dec 2026 - paired counts checked | Scope checked, no public raw replay |
+| `recovery_shift` · Gym recovery | [Study](#what-happened-without-spare-memory) · [Chart](figures/recovery-shift.svg) | Three held-out synthetic families, no physical recovery claim | Chart and summary only | 26 Dec 2026 - scenario totals checked | Scope checked, no public raw replay |
 | `decision_checks` · EP107 · 18 synthetic decisions | [Study](#when-did-a-model-check-help) · [Answers](figures/answer-check.svg) · [Review](figures/review-check.svg) | One CPU, unequal input access, no energy or cost claim | Chart and summary only | 26 Dec 2026 - outcome counts checked | Scope checked, no public raw replay |
 | `selective_cases` · EP106 · six paired cases | [Study](#what-changed-when-we-skipped-model-calls) · [Chart](figures/selective-cases.svg) | Synthetic CPU decisions, human review time excluded | Chart and summary only | 26 Dec 2026 - case outcomes checked | Scope checked, no public raw replay |
 | `cpu_deadline` · EP105 · 12 paired questions | [Study](#how-much-did-shorter-input-help-on-a-laptop) · [Chart](figures/cpu-deadline.svg) | Synthetic packets on one laptop CPU, no energy claim | Chart and summary only | 26 Dec 2026 - paired totals checked | Scope checked, no public raw replay |
