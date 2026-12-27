@@ -32,6 +32,8 @@ Largest branch counts downstream requests. Expected reach estimates how many are
 
 We trained an adapter for 16 updates on 512 synthetic reports. It had to label slowdowns, cite evidence or abstain on flawed records.
 
+![Fireworks pilot. Loss fell from 0.638253 to 0.0013345 nats per target token on supplied answers.](figures/fireworks-pilot.svg)
+
 | Held-out measure | Before | After |
 |---|---:|---:|
 | Mean negative log likelihood, nats per target token | 0.638253 | 0.0013345 |
@@ -982,7 +984,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 |---|---|---|---|---|---|
 | `arm_timeline` · Guest activity | [Study](#when-did-the-model-go-quiet) · [Chart](figures/arm-timeline.svg) | One Arm guest, CPU time only | Chart and summary only | 27 Dec 2026 - checked stop totals | Scope checked, no public raw replay |
 | `review_priority` · Linked approvals | [Simulation](#which-decision-should-get-a-second-look) · [Chart](figures/review-priority.svg) | 32 synthetic graphs, perfect review assumption | Chart and summary only | 27 Dec 2026 - allocation counts checked | Scope checked, no public raw replay |
-| `pilot_scoring` · Fireworks | [Pilot](#what-did-the-fireworks-pilot-learn) | Synthetic teacher-forced scoring | Summary only | 27 Dec 2026 - paired scores checked | Scope checked, no public raw replay |
+| `pilot_scoring` · Fireworks | [Pilot](#what-did-the-fireworks-pilot-learn) · [Chart](figures/fireworks-pilot.svg) | Synthetic teacher-forced scoring | Chart and summary only | 27 Dec 2026 - paired scores checked | Scope checked, no public raw replay |
 | `prediction_transfer` · Held-out studies | [Transfer](#how-well-did-predictions-transfer) | Historical hardware observations | Summary only | 27 Dec 2026 - grouped replay checked | Scope checked, no public raw replay |
 | `early_review` · Four-role agreement | [Replay](#when-would-skipping-review-lose-a-correction) · [Chart](figures/early-review.svg) | Two existing Graviton4 studies, fixed recorded inputs | Chart and summary only | 27 Dec 2026 - agreement counts checked | Scope checked, no public raw replay |
 | `route_revision` · Revised routing decisions | [Study](#did-the-team-change-its-route) · [Chart](figures/route-revision.svg) | Three timed CPU runs with repeated synthetic cases | Chart and summary only | 27 Dec 2026 - paired outcomes checked | Scope checked, no public raw replay |

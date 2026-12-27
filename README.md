@@ -64,7 +64,13 @@ Reusing earlier computation also needs a quality check. In a separate six-docume
 
 **[Which decision should get a second look?](docs/research-progress.md#which-decision-should-get-a-second-look)** With 64 simulated perfect reviews, checking larger branches first recovered 134 of 143 eligible approvals, up from 125 in file order.
 
-[Fireworks pilot](docs/research-progress.md#what-did-the-fireworks-pilot-learn) · [Prediction tests on Graviton4, RTX 3090 and H200](docs/research-progress.md#how-well-did-predictions-transfer)
+### What changed after fine-tuning?
+
+We trained Inkling 2 Small to diagnose delays in synthetic job reports. Its scores improved on every supplied answer. A rules parser already solved all 128 cases, so a stronger test will need independently written reports and freely generated answers.
+
+![Fireworks pilot on 128 held-out reports. The scores use supplied answers and do not measure generated accuracy.](docs/figures/fireworks-pilot.svg)
+
+[Fireworks pilot and scoring method](docs/research-progress.md#what-did-the-fireworks-pilot-learn) · [Prediction tests on Graviton4, RTX 3090 and H200](docs/research-progress.md#how-well-did-predictions-transfer)
 
 ![A100 study of 48 synthetic requests. Direct Qwen answered 10 correctly and 38 incorrectly. Rules with a model check answered 25 correctly and sent 23 for review. Expanded rules answered all 48 correctly.](docs/figures/routing-outcomes.svg)
 
