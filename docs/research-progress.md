@@ -8,6 +8,84 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Parallel work on a laptop
+
+**EP114 · 26 December 2026 · CPU measurements and synthetic documents.** A worker gets the relevant parts of a document and proposes a number. The coordinator reads the complete source, selects the evidence and checks the proposed answer. We tested whether adding workers made the whole service faster on a Ryzen 3 5300U under WSL2. The workers were C threads in one process. No LLM, GPU or external service participated.
+
+[Time](#where-did-the-time-go) · [Decision quality](#which-answers-did-the-checks-withhold) · [Power](#what-did-the-laptop-meter-measure) · [Next experiment](product-roadmap.md#when-should-the-system-ask-for-help)
+
+### Where did the time go?
+
+**One worker spent 91.6% of service time outside the worker phase.** Four workers increased total CPU time by 14.9% and elapsed service time by 3.4% on this run. All four configurations produced the same decisions.
+
+![The preparation and verification phases dominate all four service bars. The worker phase is 3.79 seconds with one worker and 4.92 seconds with four.](figures/worker-time.svg)
+
+| Workers | Prepare s | Worker phase s | Verify s | Elapsed s | Process CPU s |
+|---|---:|---:|---:|---:|---:|
+| One | 27.070 | 3.793 | 14.342 | 45.204 | 46.665 |
+| Two | 26.270 | 4.743 | 14.196 | 45.208 | 49.151 |
+| Four | 27.146 | 4.919 | 14.676 | 46.741 | 53.607 |
+| Adaptive | 26.652 | 4.596 | 14.279 | 45.527 | 48.118 |
+
+Each row sums 6,144 batches of 512 documents from the sustained run. We varied execution order across 16 blocks and reused the same 4,096 inputs. The adaptive policy chose a worker count by batch size in bytes. Service begins with preparation and ends after verification. It includes thread creation and waiting for workers, and excludes writing the logs. Process CPU time adds work across threads. Rounding can shift a phase sum by 0.001 s.
+
+**What to optimize next.** Measure how much time a change saves in preparation or verification while preserving the same checks. The workers received only 8.42% of the source bytes (248,765,952 of 2,953,744,128 across the repeated batches for each configuration), but the coordinator still read every document. This ratio says nothing about tokens saved or total memory use. Background activity on the shared laptop limits fine timing comparisons.
+
+The timing table describes the measured version. We subsequently fixed a case where an identifier inside an unrelated record caused a refusal and strengthened verification of proposed limits. Replaying decisions on the revised version does not establish its speed.
+
+### Which answers did the checks withhold?
+
+**On 240 earlier documents, the new checks kept all 150 correct numbers and reduced unsafe numbers from 10 to zero.** We then scored eight families of newly generated documents. Of 2,304 answerable cases, the program answered 1,792 correctly (77.8%) and referred 512 for review. It also referred all 1,792 cases that required review. No incorrect number escaped on this set.
+
+![Only indirect notices and exceptions lost answerable cases. Each sent 256 answerable cases to review. The other six families lost none.](figures/worker-coverage.svg)
+
+| Document family | Correct number | Required review | Unnecessary review | Unsafe number |
+|---|---:|---:|---:|---:|
+| Arithmetic | 512 | 0 | 0 | 0 |
+| Latest revision | 256 | 256 | 0 | 0 |
+| Linked records | 256 | 256 | 0 | 0 |
+| Limits | 256 | 256 | 0 | 0 |
+| Indirect notices | 0 | 256 | 256 | 0 |
+| Lookalike records | 256 | 256 | 0 | 0 |
+| Ambiguous links | 256 | 256 | 0 | 0 |
+| Exceptions | 0 | 256 | 256 | 0 |
+
+**Why it matters.** An unfamiliar note might change an approval or simply report a filing update. The program deferred both. A zero error count alone would hide the cost of asking someone to read 512 documents that had clear answers. More workers could process the requests, but they all used the same decision rule.
+
+The revised program reproduced the outcomes on all 4,096 documents. In a separate check, the program saw 128 new examples in both record orders with the labels withheld. It matched the expected 55 numbers and 73 required reviews in each order. The author knew the rules. These are related synthetic tests with no independent human calibration. The smaller panel cannot erase the earlier misses.
+
+### What did the laptop meter measure?
+
+**The CPU package averaged 10.82 W across 354.001 seconds.** The meter reported 3,831.54 J over that period. Other programs shared the processor. The observation includes time outside the service runs.
+
+![Package power in twelve consecutive windows. The lowest window average was 8.25 W, the highest 13.11 W. Each vertical range spans the observed interval averages in its window.](figures/package-windows.svg)
+
+The table groups 177 consecutive meter intervals of about two seconds. Each window contains 15 intervals except the last, which has 12. Divide window joules by window seconds to find its average power. The range shows the lowest and highest interval averages within each window. Faster spikes may be invisible.
+
+<details>
+<summary>Inspect the twelve power windows</summary>
+
+| Window | Intervals | Seconds | Package J | Low W | High W |
+|---|---:|---:|---:|---:|---:|
+| 1 | 15 | 29.999 | 285.1612 | 5.15 | 12.64 |
+| 2 | 15 | 30.003 | 247.5504 | 4.61 | 15.37 |
+| 3 | 15 | 29.999 | 313.9475 | 4.74 | 14.58 |
+| 4 | 15 | 30.004 | 303.2284 | 7.09 | 15.11 |
+| 5 | 15 | 29.997 | 326.3101 | 8.01 | 13.93 |
+| 6 | 15 | 30.006 | 334.6653 | 8.50 | 14.90 |
+| 7 | 15 | 30.002 | 316.6878 | 7.97 | 15.20 |
+| 8 | 15 | 29.997 | 312.0224 | 8.36 | 13.80 |
+| 9 | 15 | 30.009 | 368.9569 | 9.52 | 14.86 |
+| 10 | 15 | 29.988 | 393.0125 | 11.48 | 14.55 |
+| 11 | 15 | 30.046 | 373.3825 | 9.93 | 14.42 |
+| 12 | 12 | 23.951 | 256.6133 | 8.59 | 13.78 |
+
+</details>
+
+**Why we cannot rank the workers by energy.** The meter ran on Windows and the batches ran in WSL2. After allowing for clock uncertainty, only 165.976 seconds of readings fell entirely inside the 16 workload blocks. Those blocks occupied an estimated 196.015–212.395 seconds of host time. That gives 78.14–84.68% coverage. The readings also include background activity. Dividing the entire meter total by the number of decisions would charge unrelated work to the service.
+
+[Regenerate the three figures](../tools/draw_evidence.py) with `python -I tools/draw_evidence.py`. Use `--check` to compare the generated SVGs with the published versions. These tables support checking the arithmetic and figures. They cannot reproduce the original hardware run.
+
 ## Where we test
 
 **Lab infrastructure · 23 December 2026**
@@ -348,7 +426,7 @@ The learned policy defaulted to retrying in unfamiliar situations. When an ackno
 
 **Keep the repair rule as the benchmark.** Reserve new fault combinations for the next test and validate recovery with real processes before considering deployment. These scenarios reuse a few fault patterns. They supply no field failure rate or physical energy measurement.
 
-**Next question.** Can an independent model reviewer tell a contradicted claim from one with missing evidence? Test against known answers and simple checks first. The reviewer has no authority to release an answer, grant permission or award a training reward. There is no validated reviewer score yet.
+**Model review remains experimental.** A read-only reviewer can examine claims against evidence from completed simulations. [See the evaluation plan](product-roadmap.md#when-should-the-system-ask-for-help). Independent calibration is pending.
 
 [Rebuild both figures](../tools/draw_evidence.py) from the tables with `python -I tools/draw_evidence.py`. Regenerating the figures checks the summaries only. Source records remain private.
 
@@ -653,6 +731,9 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `worker_time` · EP114 · CPU service | [Study](#where-did-the-time-go) · [Chart](figures/worker-time.svg) | Repeated inputs on a shared laptop, earlier implementation | Chart and summary only | 26 Dec 2026 - phase totals checked | Scope checked, no public raw replay |
+| `worker_coverage` · EP114 · decision quality | [Study](#which-answers-did-the-checks-withhold) · [Chart](figures/worker-coverage.svg) | Synthetic documents, no field rate | Chart and summary only | 26 Dec 2026 - decision replay checked | Scope checked, no public raw replay |
+| `package_windows` · EP114 · package readings | [Study](#what-did-the-laptop-meter-measure) · [Chart](figures/package-windows.svg) | Shared host, incomplete overlap, no savings attribution | Chart and summary only | 26 Dec 2026 - meter and alignment totals checked | Scope checked, no public raw replay |
 | `confirmation` · EP108–112 · paired CPU comparison | [Study](#what-did-model-confirmation-change) · [Chart](figures/confirmation.svg) | Two orders of 240 related synthetic documents, no energy or cost claim | Chart and summary only | 26 Dec 2026 - paired counts checked | Scope checked, no public raw replay |
 | `recovery_shift` · Gym recovery | [Study](#what-happened-without-spare-memory) · [Chart](figures/recovery-shift.svg) | Three held-out synthetic families, no physical recovery claim | Chart and summary only | 26 Dec 2026 - scenario totals checked | Scope checked, no public raw replay |
 | `decision_checks` · EP107 · 18 synthetic decisions | [Study](#when-did-a-model-check-help) · [Answers](figures/answer-check.svg) · [Review](figures/review-check.svg) | One CPU, unequal input access, no energy or cost claim | Chart and summary only | 26 Dec 2026 - outcome counts checked | Scope checked, no public raw replay |

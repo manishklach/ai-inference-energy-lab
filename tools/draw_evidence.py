@@ -747,7 +747,154 @@ def outcome_charts():
         yield "figures/" + name, "\n".join(parts) + "\n"
 
 
+def laptop_figures():
+    """Public EP114 tables are the only inputs. Check accounting before plotting."""
+    from math import isfinite
+
+    source = (DOC / "research-progress.md").read_text(encoding="utf8")
+    ink, slate, line = "#102e44", "#405c71", "#d4e2eb"
+    blue, mint, indigo, amber = "#235993", "#007769", "#675396", "#ad5006"
+
+    def table(prefix, n, cols):
+        if source.count(prefix) != 1:
+            raise ValueError(prefix)
+        raw = source.split(prefix, 1)[1].split("\n\n", 1)[0].splitlines()[2:]
+        rows = []
+        for row in raw:
+            name, *data = (x.strip() for x in row.strip("|").split("|"))
+            values = list(map(float, data))
+            if len(data) != cols or not all(isfinite(v) and v >= 0 for v in values):
+                raise ValueError(row)
+            rows.append((name, *values))
+        if len(rows) != n or len(set(r[0] for r in rows)) != n:
+            raise ValueError("Unexpected row count or duplicate in " + prefix)
+        return rows
+
+    def rect(x, y, w, h, color, radius=0):
+        parts.append(f'<rect x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}" '
+                     f'rx="{radius}" fill="{color}"/>')
+
+    def label(x, y, text, size=19, color=ink, weight=400, anchor="start"):
+        parts.append(f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{color}" '
+                     f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(text))}</text>')
+
+    def legend(x, y, color, text):
+        rect(x, y - 14, 15, 15, color, 3)
+        label(x + 23, y, text, 17, slate, 600)
+
+    def panel(height, tag, title, description):
+        parts.clear()
+        parts.extend([
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 {height}" role="img" aria-labelledby="title desc">',
+            f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>',
+            '<g font-family="DejaVu Sans, sans-serif">',
+        ])
+        rect(0, 0, 800, height, "#f1f6fa", 18)
+        rect(28, 23, 5, 18, mint, 2)
+        label(44, 38, "EP114   /   " + tag, 16, mint, 700)
+        label(28, 81, title, 31, ink, 700)
+
+    def finish():
+        return "\n".join(parts + ["</g></svg>", ""])
+
+    parts = []
+    service = table("| Workers | Prepare s |", 4, 5)
+    if [r[0] for r in service] != ["One", "Two", "Four", "Adaptive"]:
+        raise ValueError("Check worker order")
+    for name, prep, worker, verify, elapsed, cpu in service:
+        if abs(prep + worker + verify - elapsed) > .002 or min(cpu, elapsed) <= 0:
+            raise ValueError("Invalid service totals for " + name)
+    one = service[0]
+    outside = 100 * (one[1] + one[3]) / one[4]
+    parts_desc = ". ".join(f"{r[0]} — {r[4]} s elapsed, {r[5]} CPU s" for r in service)
+    panel(486, "01    SERVICE TIME     /     LAPTOP CPU", "Where did the time go?", parts_desc)
+    label(28, 119, f"With one worker, preparation and checks took {outside:.1f}% of service time.", 20, slate)
+    legend(29, 161, blue, "Prepare")
+    legend(170, 161, mint, "Worker phase")
+    legend(364, 161, indigo, "Verify")
+    rect(16, 181, 768, 248, "white", 12)
+    label(31, 211, "Workers", 17, slate, 700)
+    label(150, 211, "Elapsed service time", 17, slate, 700)
+    label(648, 211, "Elapsed", 17, slate, 700, "end")
+    label(766, 211, "CPU time", 17, slate, 700, "end")
+    scale = 385 / max(r[4] for r in service)
+    for i, (name, prep, worker, verify, elapsed, cpu) in enumerate(service):
+        y = 228 + i * 51
+        label(31, y + 22, name, 20, ink, 700)
+        x = 150
+        for t, color in zip((prep, worker, verify), (blue, mint, indigo)):
+            rect(x, y, t * scale, 30, color)
+            x += t * scale
+        label(648, y + 22, f"{elapsed:.2f} s", 20, ink, 600, "end")
+        label(766, y + 22, f"{cpu:.2f} s", 20, ink, 600, "end")
+    label(29, 464, "Bars share a zero baseline. CPU time adds work across threads.", 18, slate)
+    yield "figures/worker-time", finish()
+
+    outcomes = table("| Document family | Correct number |", 8, 4)
+    if any(sum(r[1:]) != 512 or r[4] or any(v % 1 for v in r[1:]) for r in outcomes):
+        raise ValueError("Revisit the chart for a changed family size or unsafe release")
+    correct, needed, extra = (sum(r[k] for r in outcomes) for k in (1, 2, 3))
+    panel(590, "02    DECISION QUALITY     /     SYNTHETIC DOCUMENTS",
+          "Which cases went to review?",
+          ". ".join(f"{n} — {a:g} correct numbers, {b:g} required reviews, {c:g} extra reviews"
+                    for n, a, b, c, _ in outcomes))
+    label(28, 119, f"{extra:,.0f} of {extra+correct:,.0f} answerable cases went to review. Each row covers 512 cases.", 19, slate)
+    legend(28, 163, mint, "Correct number")
+    legend(271, 163, blue, "Required review")
+    legend(528, 163, amber, "Extra review")
+    rect(16, 183, 768, 347, "white", 12)
+    for i, (name, a, b, c, _) in enumerate(sorted(outcomes, key=lambda r: -r[3])):
+        y = 198 + i * 41
+        label(32, y + 22, name, 19, ink, 700 if c else 400)
+        x = 251
+        for value, color in zip((a, b, c), (mint, blue, amber)):
+            if value:
+                width = value * 515 / 512
+                rect(x, y, width, 30, color)
+                label(x + width / 2, y + 22, int(value), 18, "white", 700, "middle")
+                x += width
+    label(28, 564, f"{correct:,.0f} correct numbers    /    {needed:,.0f} required reviews    /    {extra:,.0f} extra reviews", 18, slate)
+    yield "figures/worker-coverage", finish()
+
+    windows = table("| Window | Intervals | Seconds |", 12, 5)
+    seconds = sum(r[2] for r in windows)
+    energy = sum(r[3] for r in windows)
+    if abs(seconds - 354.001) > .001 or abs(energy - 3831.54) > .005:
+        raise ValueError("Check package totals against published observation")
+    mean = energy / seconds
+    panel(500, "03    PACKAGE POWER     /     SHARED LAPTOP",
+          "How much did package power vary?",
+          f"Mean {mean:.2f} W. Window means in watts — " +
+          ", ".join(f"{j / t:.2f}" for _, _, t, j, _, _ in windows))
+    label(28, 119, f"{mean:.2f} W average over {seconds:.3f} seconds, including background work.", 20, slate)
+    rect(16, 143, 768, 294, "white", 12)
+    rect(37, 158, 10, 24, "#7b9fbf", 5)
+    label(59, 177, "Interval range", 17, slate, 600)
+    parts.append(f'<circle cx="262" cy="170" r="8" fill="{mint}"/>')
+    label(278, 177, "Window mean", 17, slate, 600)
+    parts.append(f'<path d="M534 170h40" stroke="{indigo}" stroke-width="2.5" stroke-dasharray="6 5"/>')
+    label(759, 177, f"Full run   {mean:.2f} W", 17, indigo, 700, "end")
+
+    def pos(w):
+        return 392 - 12 * w
+
+    for tick in range(0, 17, 4):
+        label(80, pos(tick) + 6, f"{tick} W", 16, slate, 400, "end")
+        rect(92, pos(tick), 668, 1, line)
+    parts.append(f'<path d="M92 {pos(mean):.3f}h668" stroke="{indigo}" stroke-width="2.5" stroke-dasharray="6 5"/>')
+    for i, (name, count, t, j, low, high) in enumerate(windows):
+        if name != str(i+1) or count != (15 if i < 11 else 12) or not 0 <= low <= j/t <= high <= 16:
+            raise ValueError("Unexpected power window " + name)
+        x = 120 + i * 55.5
+        rect(x-6, pos(high), 12, pos(low)-pos(high), "#7b9fbf", 6)
+        parts.append(f'<circle cx="{x}" cy="{pos(j/t):.3f}" r="8" fill="{mint}" stroke="white" stroke-width="2"/>')
+        label(x, 419, name, 17, slate, 600, "middle")
+    label(28, 475, "Consecutive windows of about 30 seconds. The last spans about 24 seconds.", 18, slate)
+    yield "figures/package-windows", finish()
+
+
 def figures():
+    yield from laptop_figures()
     yield from outcome_charts()
     yield from decision_checks()
     yield from monitoring_figures()

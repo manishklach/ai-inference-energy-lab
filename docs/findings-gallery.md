@@ -14,7 +14,27 @@ The charts and tables describe the inputs and limits of each comparison.
 
 ---
 
-## Latest studies
+## One laptop, three questions
+
+### 1. Where did the time go?
+
+![Preparing and checking documents consumed 91.6% of elapsed service time with one worker. Four workers used more CPU time.](figures/worker-time.svg)
+
+[Compare the four configurations](research-progress.md#where-did-the-time-go). Adding threads left the two most expensive stages in the hands of one coordinator.
+
+### 2. What did a zero error count hide?
+
+![Two of eight document families accounted for all 512 unnecessary reviews.](figures/worker-coverage.svg)
+
+[Inspect all 4,096 decisions by family](research-progress.md#which-answers-did-the-checks-withhold). Every worker count produced the same decisions. The program sent some harmless notes to review because it could not establish whether they changed an approval.
+
+### 3. Which power readings belong to the workload?
+
+![Twelve windows of CPU package power show an overall average of 10.82 watts. The laptop ran other programs during the measurement.](figures/package-windows.svg)
+
+[Check the meter arithmetic and clock alignment](research-progress.md#what-did-the-laptop-meter-measure). Only readings that fit entirely inside a workload block count toward coverage. Even those include background work.
+
+## Model checks and recovery
 
 ### Did a second check prevent unsafe answers?
 

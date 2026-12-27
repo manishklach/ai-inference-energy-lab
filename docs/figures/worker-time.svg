@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 486" role="img" aria-labelledby="title desc">
+<title id="title">Where did the time go?</title><desc id="desc">One — 45.204 s elapsed, 46.665 CPU s. Two — 45.208 s elapsed, 49.151 CPU s. Four — 46.741 s elapsed, 53.607 CPU s. Adaptive — 45.527 s elapsed, 48.118 CPU s</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="486.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">EP114   /   01    SERVICE TIME     /     LAPTOP CPU</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">Where did the time go?</text>
+<text x="28.00" y="119.00" font-size="20" fill="#405c71" font-weight="400" text-anchor="start">With one worker, preparation and checks took 91.6% of service time.</text>
+<rect x="29.000" y="147.000" width="15.000" height="15.000" rx="3" fill="#235993"/>
+<text x="52.00" y="161.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Prepare</text>
+<rect x="170.000" y="147.000" width="15.000" height="15.000" rx="3" fill="#007769"/>
+<text x="193.00" y="161.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Worker phase</text>
+<rect x="364.000" y="147.000" width="15.000" height="15.000" rx="3" fill="#675396"/>
+<text x="387.00" y="161.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Verify</text>
+<rect x="16.000" y="181.000" width="768.000" height="248.000" rx="12" fill="white"/>
+<text x="31.00" y="211.00" font-size="17" fill="#405c71" font-weight="700" text-anchor="start">Workers</text>
+<text x="150.00" y="211.00" font-size="17" fill="#405c71" font-weight="700" text-anchor="start">Elapsed service time</text>
+<text x="648.00" y="211.00" font-size="17" fill="#405c71" font-weight="700" text-anchor="end">Elapsed</text>
+<text x="766.00" y="211.00" font-size="17" fill="#405c71" font-weight="700" text-anchor="end">CPU time</text>
+<text x="31.00" y="250.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="start">One</text>
+<rect x="150.000" y="228.000" width="222.972" height="30.000" rx="0" fill="#235993"/>
+<rect x="372.972" y="228.000" width="31.242" height="30.000" rx="0" fill="#007769"/>
+<rect x="404.215" y="228.000" width="118.133" height="30.000" rx="0" fill="#675396"/>
+<text x="648.00" y="250.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">45.20 s</text>
+<text x="766.00" y="250.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">46.66 s</text>
+<text x="31.00" y="301.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="start">Two</text>
+<rect x="150.000" y="279.000" width="216.383" height="30.000" rx="0" fill="#235993"/>
+<rect x="366.383" y="279.000" width="39.068" height="30.000" rx="0" fill="#007769"/>
+<rect x="405.450" y="279.000" width="116.931" height="30.000" rx="0" fill="#675396"/>
+<text x="648.00" y="301.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">45.21 s</text>
+<text x="766.00" y="301.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">49.15 s</text>
+<text x="31.00" y="352.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="start">Four</text>
+<rect x="150.000" y="330.000" width="223.598" height="30.000" rx="0" fill="#235993"/>
+<rect x="373.598" y="330.000" width="40.517" height="30.000" rx="0" fill="#007769"/>
+<rect x="414.116" y="330.000" width="120.884" height="30.000" rx="0" fill="#675396"/>
+<text x="648.00" y="352.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">46.74 s</text>
+<text x="766.00" y="352.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">53.61 s</text>
+<text x="31.00" y="403.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="start">Adaptive</text>
+<rect x="150.000" y="381.000" width="219.529" height="30.000" rx="0" fill="#235993"/>
+<rect x="369.529" y="381.000" width="37.857" height="30.000" rx="0" fill="#007769"/>
+<rect x="407.386" y="381.000" width="117.614" height="30.000" rx="0" fill="#675396"/>
+<text x="648.00" y="403.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">45.53 s</text>
+<text x="766.00" y="403.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="end">48.12 s</text>
+<text x="29.00" y="464.00" font-size="18" fill="#405c71" font-weight="400" text-anchor="start">Bars share a zero baseline. CPU time adds work across threads.</text>
+</g></svg>

@@ -8,6 +8,16 @@ Inspect who loses a deadline before changing the serving budget. Require evidenc
 
 Available in a checkout today, the [local inspector](../verification/README.md#request-inspector) links service outcomes to peer delays, meter boundaries and missing signals. The next decision is whether a forecast can warn an operator before the queue loses useful work. Require calibrated warnings on held-out traffic, documented false alarms and tested fallback before automating a change.
 
+## When should the system ask for help?
+
+The [laptop experiment](research-progress.md#which-answers-did-the-checks-withhold) exposed an operator cost that a latency graph misses. Two types of documents accounted for every unnecessary referral. Adding workers did nothing to resolve them.
+
+**Next test.** Give the service two otherwise identical notes, one from an authorized source and one from an unverified attachment. Include missing pages, outdated approvals and conflicting instructions. Compare with the single-worker checks. Count an improvement only if it reduces unnecessary review without losing correct answers, releasing a new unsafe answer or leaving a request unaccounted for.
+
+**Where a model reviewer might help.** A research prototype checks a claim against cited evidence after a task finishes. It can flag a contradiction or missing evidence. It cannot release an answer, authorize an action or set a training reward. Independent evaluation is pending.
+
+Compare the reviewer with rules alone on unfamiliar cases labeled by independent reviewers. Count new errors, corrections, unresolved cases, time spent on review and extra model work. Keep the simpler approach if the additional review does not earn its cost.
+
 ## Incident review
 
 **Proposed for [EP27](research-roadmap.md#ep27-inference-observability-and-recovery).** After an interruption, an operator should be able to tell which requests finished, which need attention and how much work was repeated. A partial trace should remain useful even if the run ended early.

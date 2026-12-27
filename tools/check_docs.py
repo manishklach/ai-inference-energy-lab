@@ -76,6 +76,7 @@ def registry():
         "answer_mix",
         "energy_accounting",
         "queue_wait",
+        "worker_time", "worker_coverage", "package_windows",
         "confirmation",
         "recovery_shift",
         "decision_checks",
