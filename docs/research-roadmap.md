@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Latest studies** · [First token delivery](research-progress.md#who-waited-longer-for-the-first-token) · [Prompt reuse](research-progress.md#what-did-a-larger-cache-save) · [Memory limits](research-progress.md#what-happens-when-the-cache-outgrows-memory) · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
+**Latest studies** · [Route revisions](research-progress.md#did-the-team-change-its-route) · [First token delivery](research-progress.md#who-waited-longer-for-the-first-token) · [Prompt reuse](research-progress.md#what-did-a-larger-cache-save) · [Memory limits](research-progress.md#what-happens-when-the-cache-outgrows-memory) · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
 
 ## When should an agent ask for review?
 
@@ -9,6 +9,14 @@ A laptop assistant recommends a cache key. Six more roles agree. A simple test c
 - **Compare the same work.** Replay unseen cases with a direct answer, a deterministic check and a model review. Keep related cases together and reverse the run order.
 - **Protect the user.** Count harmful reversals and missed deadlines separately. Require a check against the original evidence before allowing an action.
 - **Measure the whole device.** Include setup, retries and recovery. Compare correct decisions delivered on time per joule on metered hardware, alongside elapsed time and peak memory. Leave energy unknown where it cannot be measured.
+
+### Can a checker catch a valid but expensive route?
+
+In the [Graviton4 routing study](research-progress.md#did-the-team-change-its-route), 19 of 37 revised choices met all requirements but cost more than another eligible option. A feasibility check would accept them. Checking all three routes and ranking the eligible ones by cost gives an exact answer.
+
+**Proposed offline test.** Compare the original proposal, the reviewed decision and a program that rejects invalid routes and ranks the remaining options by cost. Include cases where the best route stays the same, changes, ties or disappears. Keep every version of a scenario in the same evaluation group. Report invalid choices, excess cost, missed improvements and unnecessary reviews separately.
+
+**Before a new hardware run.** Freeze the scoring rules and reserve fresh scenarios. Change only the answer labels first, keeping prompt length and context settings fixed. Test context changes separately. Measure actual time and energy savings only in a paired live experiment with the appropriate instruments.
 
 ## Independent measurement
 
