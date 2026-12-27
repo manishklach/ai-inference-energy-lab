@@ -288,6 +288,37 @@ The last row is a subset of the 600 ms trials. A pass requires a positive counte
 **What operators can use.** Check the exact interval behind a claim. A combined pass alone cannot tell you how much energy a short task used. Both readings came from the same board. We need synchronized independent power measurements to distinguish sensor delay from averaging or actual work after the load. This test establishes neither inference savings nor the accuracy of either channel.
 
 
+### When did a model check help?
+
+**EP107 · 26 December 2026 · One laptop CPU**
+
+A document can ask for a number and still require someone to resolve a conflict first. We compared rules alone, the model alone, and a policy that released a number only when both agreed. Of 18 synthetic documents, eleven had a numerical answer. Seven required review. We scored the two groups separately.
+
+![On 11 answerable documents, rules delivered 10 correct numbers on time. The model and the agreement policy each delivered five correct numbers late.](figures/answer-check.svg)
+
+**What changed on the same documents?** Requiring agreement kept five of the ten correct answers from the rules and sent the other five to review. All five retained answers missed the deadline. The remaining document expressed a limit in words that the rules could not interpret. Both guarded approaches deferred it.
+
+![On the seven documents that required review, rules and agreement each sent all seven to review. The model alone returned a number on six.](figures/review-check.svg)
+
+**Why review matters.** In one case, a cancellation appeared in a different record from the approval it affected. A reader with only the shortened text missed that evidence. Reviewing a real conflict is a success. Sending an answerable request to a person adds work.
+
+| Outcome across the same 18 documents | Rules | Model | Agreement |
+|---|---:|---:|---:|
+| Correct numbers on time | 10 | 0 | 0 |
+| Correct numbers late | 0 | 5 | 5 |
+| Wrong numbers on answerable cases | 0 | 5 | 0 |
+| Answerable cases sent to review | 1 | 0 | 6 |
+| Invalid outputs on answerable cases | 0 | 1 | 0 |
+| Required reviews recognized | 7 | 1 | 7 |
+| Numbers given despite a required review | 0 | 6 | 0 |
+| Deadline misses across all decisions | 0 | 17 | 17 |
+
+**Limits.** Rules read complete records. Qwen3-4B saw shortened inputs. Agreement required both to return the same number, so the model could reject a proposed answer but could never add one. The test measures that tradeoff on a narrow task. It cannot rank general reasoning ability. The same team designed the examples and rules. Each policy ran once per document on a Ryzen 3 5300U under WSL2. The five seconds include selection and verification through the local decision. Human review time, electricity and cost remain unmeasured.
+
+[Check the figures](../tools/draw_evidence.py) with `python -I tools/draw_evidence.py --check`. The figures use the public counts above. Raw documents and traces remain private.
+
+**In progress · EP108–112.** The next CPU study asks whether targeted extraction adds correct answers beyond stronger rules. It also examines queue delays and recovery after interruptions. The study covers 240 synthetic variations across 24 families. Repeated variations are related. No outcome is available yet.
+
 ### What changed when we skipped model calls?
 
 **EP106 · Laptop CPU · Summary only.** Five cases required a number. A sixth contained conflicting evidence and required review. Shortening the prompt and running the model on every case gave four correct numbers. Selective execution also gave four, but it traded one correct answer for another.
@@ -589,6 +620,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `decision_checks` · EP107 · 18 synthetic decisions | [Study](#when-did-a-model-check-help) · [Answers](figures/answer-check.svg) · [Review](figures/review-check.svg) | One CPU, unequal input access, no energy or cost claim | Chart and summary only | 26 Dec 2026 - outcome counts checked | Scope checked, no public raw replay |
 | `selective_cases` · EP106 · six paired cases | [Study](#what-changed-when-we-skipped-model-calls) · [Chart](figures/selective-cases.svg) | Synthetic CPU decisions, human review time excluded | Chart and summary only | 26 Dec 2026 - case outcomes checked | Scope checked, no public raw replay |
 | `cpu_deadline` · EP105 · 12 paired questions | [Study](#how-much-did-shorter-input-help-on-a-laptop) · [Chart](figures/cpu-deadline.svg) | Synthetic packets on one laptop CPU, no energy claim | Chart and summary only | 26 Dec 2026 - paired totals checked | Scope checked, no public raw replay |
 | `cpu_freshness` · EP103 and EP104 | [Study](#did-fewer-expired-readings-mean-better-coverage) | CPU inference with injected delays, no physical readings | Summary only | 26 Dec 2026 - coverage checked | Scope checked, no public raw replay |

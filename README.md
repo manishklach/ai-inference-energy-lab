@@ -10,6 +10,14 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
+## What does a second check cost?
+
+**Five correct answers went to review.** On a laptop CPU, rules answered 10 of 11 numerical questions correctly within five seconds. Requiring the model to agree kept five of those answers, all late. Both approaches correctly referred seven separate cases with unresolved evidence.
+
+![EP107. Rules returned ten correct numbers on time. Requiring agreement with Qwen kept five correct numbers, all late, and deferred six.](docs/figures/answer-check.svg)
+
+The rules saw the full records. Qwen saw shorter inputs. This test used synthetic documents and measured no energy savings. [Explore all 18 decisions and the limits of the comparison](docs/research-progress.md#when-did-a-model-check-help).
+
 ## Would you ship the faster result?
 
 ![CPU study with 15 eligible actions per policy. Reuse took 1,030 ms at the median and qualified six actions. Selective retries took 973 ms and qualified three. Always retrying took 3,474 ms and qualified none.](docs/figures/retry-deadline.svg)

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+<title id="title">Who caught the need for review?</title><desc id="desc">Rules — 7 referred. Model — 1 referred, 6 wrong. Agreement — 7 referred</desc>
+<rect width="760" height="430" rx="18" fill="#f1f6fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="37" font-size="17" font-weight="700" text-anchor="start" fill="#435e73">EP107   /   CPU INFERENCE   /   QWEN3-4B</text>
+<text x="28" y="78" font-size="32" font-weight="700" text-anchor="start" fill="#122e45">Who caught the need for review?</text>
+<text x="28" y="112" font-size="22" font-weight="400" text-anchor="start" fill="#435e73">7 cases required review  ·  Decision quality only</text>
+<rect x="19" y="133" width="722" height="79" rx="10" fill="white"/>
+<text x="32" y="180" font-size="22" font-weight="700" text-anchor="start" fill="#122e45">Rules</text>
+<rect x="183" y="144" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="260" y="144" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="337" y="144" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="414" y="144" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="491" y="144" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="568" y="144" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="645" y="144" width="72" height="26" rx="5" fill="#006e60"/>
+<text x="183" y="198" font-size="21" font-weight="400" text-anchor="start" fill="#122e45">7 referred</text>
+<rect x="19" y="220" width="722" height="79" rx="10" fill="white"/>
+<text x="32" y="267" font-size="22" font-weight="700" text-anchor="start" fill="#122e45">Model</text>
+<rect x="183" y="231" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="260" y="231" width="72" height="26" rx="5" fill="#a2364c"/>
+<rect x="337" y="231" width="72" height="26" rx="5" fill="#a2364c"/>
+<rect x="414" y="231" width="72" height="26" rx="5" fill="#a2364c"/>
+<rect x="491" y="231" width="72" height="26" rx="5" fill="#a2364c"/>
+<rect x="568" y="231" width="72" height="26" rx="5" fill="#a2364c"/>
+<rect x="645" y="231" width="72" height="26" rx="5" fill="#a2364c"/>
+<text x="183" y="285" font-size="21" font-weight="400" text-anchor="start" fill="#122e45">1 referred · 6 wrong</text>
+<rect x="19" y="307" width="722" height="79" rx="10" fill="white"/>
+<text x="32" y="354" font-size="22" font-weight="700" text-anchor="start" fill="#122e45">Agreement</text>
+<rect x="183" y="318" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="260" y="318" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="337" y="318" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="414" y="318" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="491" y="318" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="568" y="318" width="72" height="26" rx="5" fill="#006e60"/>
+<rect x="645" y="318" width="72" height="26" rx="5" fill="#006e60"/>
+<text x="183" y="372" font-size="21" font-weight="400" text-anchor="start" fill="#122e45">7 referred</text>
+<text x="28" y="416" font-size="17" font-weight="400" text-anchor="start" fill="#435e73">One tile per document, grouped by outcome within each row.</text>
+</g></svg>
