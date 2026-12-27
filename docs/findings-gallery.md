@@ -14,6 +14,12 @@ The charts and tables describe the inputs and limits of each comparison.
 
 ---
 
+## Who gained a place in the queue?
+
+![In a paired CPU simulation, priority requests gained 138 places while other requests lost 95 on balance.](figures/admission-tradeoff.svg)
+
+[Read the paired results](research-progress.md#who-gained-a-place-in-the-queue) for the change in access during outages and recovery.
+
 ## From queueing to long prompts
 
 ### How long did the receiver wait?

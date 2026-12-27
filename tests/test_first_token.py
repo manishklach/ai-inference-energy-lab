@@ -13,10 +13,23 @@ study = (ROOT / "docs/research-progress.md").read_text(encoding="utf8")
 
 
 class FirstToken(unittest.TestCase):
+    def test_paired_admissions(self):
+        svg = dict(api["cpu_figures"]())["figures/admission-tradeoff"]
+        for marker in ("+138", "-95", "514 gained a place. 471 lost one. Net gain of 43."):
+            self.assertIn(marker, svg)
+        self.assertIn("43 more requests", study)
+        self.assertIn("471 previously admitted", (ROOT / "README.md").read_text(encoding="utf8"))
+        from unittest.mock import patch
+        changed = study.replace("| 166 | 28 |", "| 167 | 28 |")
+        self.assertNotEqual(study, changed)
+        with patch.object(Path, "read_text", return_value=changed):
+            with self.assertRaisesRegex(ValueError, "Inconsistent admissions"):
+                next(api["cpu_figures"]())
+
     def test_figures(self):
         receipt, cache, pressure = read_tables(study)
         charts = dict(api["cpu_figures"]())
-        for name in ("first-token-receipt", "prompt-reuse", "context-limit"):
+        for name in ("admission-tradeoff", "first-token-receipt", "prompt-reuse", "context-limit"):
             svg = charts["figures/" + name]
             self.assertEqual(svg, (ROOT / "docs/figures" / (name + ".svg")).read_text(encoding="utf8"))
             root = ET.fromstring(svg)
