@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 568" role="img" aria-labelledby="title desc">
+<title id="title">Two ways to wait for work</title><desc id="desc">Main, polling then waiting. Mean CPU 135.334 and 82.065 ms per group. Late replies 100 and 21 of 2880 each. Waiting used less CPU in 111 of 120 pairs. Repeat, polling then waiting. Mean CPU 115.964 and 71.144 ms per group. Late replies 15 and 19 of 960 each. Waiting used less CPU in 36 of 40 pairs.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="568.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">SIX AGENTS    /    SYNTHETIC REQUESTS</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">Two ways to wait for work</text>
+<text x="29.00" y="118.00" font-size="20" fill="#405c71" font-weight="400" text-anchor="start">CPU time fell in both runs. The deadline result changed direction.</text>
+<text x="169.00" y="162.00" font-size="18" fill="#102e44" font-weight="700" text-anchor="start">CPU per 24 requests</text>
+<text x="456.00" y="162.00" font-size="18" fill="#102e44" font-weight="700" text-anchor="start">Replies over 30 ms</text>
+<rect x="16.000" y="179.000" width="768.000" height="158.000" rx="12" fill="white"/>
+<text x="32.00" y="209.00" font-size="19" fill="#102e44" font-weight="700" text-anchor="start">Main</text>
+<text x="169.00" y="209.00" font-size="17" fill="#405c71" font-weight="400" text-anchor="start">120 matched pairs</text>
+<text x="456.00" y="209.00" font-size="17" fill="#405c71" font-weight="400" text-anchor="start">2,880 requests per method</text>
+<text x="32.00" y="243.00" font-size="19" fill="#235993" font-weight="700" text-anchor="start">Poll · 1 ms</text>
+<rect x="169.000" y="224.000" width="146.000" height="23.000" rx="3" fill="#235993"/>
+<text x="428.00" y="243.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">135.3 ms</text>
+<rect x="456.000" y="224.000" width="146.000" height="23.000" rx="3" fill="#235993"/>
+<text x="766.00" y="243.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">100 (3.47%)</text>
+<text x="32.00" y="279.00" font-size="19" fill="#007769" font-weight="700" text-anchor="start">Wait</text>
+<rect x="169.000" y="260.000" width="88.533" height="23.000" rx="3" fill="#007769"/>
+<text x="428.00" y="279.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">82.1 ms</text>
+<rect x="456.000" y="260.000" width="30.660" height="23.000" rx="3" fill="#007769"/>
+<text x="766.00" y="279.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">21 (0.73%)</text>
+<text x="32.00" y="318.00" font-size="18" fill="#405c71" font-weight="600" text-anchor="start">Change</text>
+<text x="169.00" y="318.00" font-size="18" fill="#007769" font-weight="700" text-anchor="start">39.36% less CPU time</text>
+<text x="456.00" y="318.00" font-size="18" fill="#007769" font-weight="700" text-anchor="start">79 fewer late replies</text>
+<rect x="16.000" y="349.000" width="768.000" height="158.000" rx="12" fill="white"/>
+<text x="32.00" y="379.00" font-size="19" fill="#102e44" font-weight="700" text-anchor="start">Repeat</text>
+<text x="169.00" y="379.00" font-size="17" fill="#405c71" font-weight="400" text-anchor="start">40 matched pairs</text>
+<text x="456.00" y="379.00" font-size="17" fill="#405c71" font-weight="400" text-anchor="start">960 requests per method</text>
+<text x="32.00" y="413.00" font-size="19" fill="#235993" font-weight="700" text-anchor="start">Poll · 1 ms</text>
+<rect x="169.000" y="394.000" width="125.103" height="23.000" rx="3" fill="#235993"/>
+<text x="428.00" y="413.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">116.0 ms</text>
+<rect x="456.000" y="394.000" width="65.700" height="23.000" rx="3" fill="#235993"/>
+<text x="766.00" y="413.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">15 (1.56%)</text>
+<text x="32.00" y="449.00" font-size="19" fill="#007769" font-weight="700" text-anchor="start">Wait</text>
+<rect x="169.000" y="430.000" width="76.751" height="23.000" rx="3" fill="#007769"/>
+<text x="428.00" y="449.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">71.1 ms</text>
+<rect x="456.000" y="430.000" width="83.220" height="23.000" rx="3" fill="#007769"/>
+<text x="766.00" y="449.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="end">19 (1.98%)</text>
+<text x="32.00" y="488.00" font-size="18" fill="#405c71" font-weight="600" text-anchor="start">Change</text>
+<text x="169.00" y="488.00" font-size="18" fill="#007769" font-weight="700" text-anchor="start">38.65% less CPU time</text>
+<text x="456.00" y="488.00" font-size="18" fill="#ad5006" font-weight="700" text-anchor="start">4 more late replies</text>
+<text x="28.00" y="545.00" font-size="17" fill="#405c71" font-weight="400" text-anchor="start">Bars start at zero. The right bars show late rates. No electrical data was available.</text>
+</g></svg>

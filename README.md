@@ -10,6 +10,14 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
+## Should idle agents keep checking for work?
+
+**Waiting for a message used about 39% less CPU time in both runs.** The deadline result changed direction. Waiting cut late replies from 100 to 21 in the first run. In a smaller repeat, 19 replies were late with waiting and 15 with polling.
+
+![Six agents on synthetic workloads. Waiting used 39.36% and 38.65% less CPU time than polling. Late replies fell by 79 in the first run and rose by four in the repeat.](docs/figures/agent-wait.svg)
+
+We measured six local agents and their coordinator on a shared CPU system. A small classifier handled synthetic requests. No generative model ran, and no meter recorded electricity use. [See the matched comparisons and what happened during silence](docs/research-progress.md#should-idle-agents-keep-checking-for-work).
+
 ## Would four workers finish faster?
 
 **Four workers used 14.9% more CPU time and delivered the same answers.** In a laptop test, one worker spent only 3.79 of 45.20 seconds doing the part we could split across threads. Preparing the evidence and checking the answers took the other 91.6%.

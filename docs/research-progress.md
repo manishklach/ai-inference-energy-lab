@@ -8,6 +8,27 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Should idle agents keep checking for work?
+
+**27 December 2026 · Shared CPU system · Synthetic requests · Summary only.** Six local agents either paused for 1 ms after each empty check or waited for a message. Waiting used less CPU time in 111 of 120 matched pairs in the main run and 36 of 40 in the repeat. We would test waiting on a metered device next. Neither run measured watts or joules.
+
+![Waiting lowered mean CPU time in both runs. The fraction of replies over 30 ms fell from 3.47% to 0.73% in the main run and rose from 1.56% to 1.98% in the repeat.](figures/agent-wait.svg)
+
+| Run | Pairs | Requests each | Poll CPU ms | Wait CPU ms | Poll late | Wait late | Wait used less CPU |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Main | 120 | 2880 | 135.334 | 82.065 | 100 | 21 | 111 |
+| Repeat | 40 | 960 | 115.964 | 71.144 | 15 | 19 | 36 |
+
+**Read across one row.** Each pair ran the same 24 scheduled requests once per method. The CPU columns give the mean per group of 24, summed across the coordinator and six agents. The window includes quiet time and draining the last replies, and excludes startup and grading. Divide the difference in means by the polling mean. In the main run, (135.334 − 82.065) ÷ 135.334 gives **39.36% less CPU time**. The repeat gave **38.65%**. A reply counts as late strictly after 30 ms from its scheduled arrival. Divide late replies by requests per method for each rate.
+
+**What happened during silence?** In one workload all requests finished early. In a fixed 100 ms window after the requests finished, the scheduler resumed tasks an average of 488.08 times with polling and zero times with waiting across 12 windows per method in the main run. These counts describe software scheduling. They cannot tell us how often physical cores woke up or how much battery charge the work consumed.
+
+**Why keep the runs separate?** Ten workloads included bursts, a memory limit on one process and delayed tools. We varied CPU availability and execution order. The repeat used new inputs from the same templates and lighter monitoring. Both factors changed, and other work could share the host. We cannot isolate the reason the deadline result changed direction. Requests within a group share resources, so their timings can move together.
+
+The agents used a small local classifier. Both methods matched the expected decisions on this limited task. These results cannot establish reliability for unfamiliar language, a generative model or a physical edge device. The table compares two methods common to both runs. The main run also tested batching separately.
+
+[Check the figure](../tools/draw_evidence.py) with `python -I tools/draw_evidence.py --check`. Exit status zero confirms that the charts match the public tables. The underlying traces remain private.
+
 ## Parallel work on a laptop
 
 **EP114 · 26 December 2026 · CPU measurements and synthetic documents.** A worker gets the relevant parts of a document and proposes a number. The coordinator reads the complete source, selects the evidence and checks the proposed answer. We tested whether adding workers made the whole service faster on a Ryzen 3 5300U under WSL2. The workers were C threads in one process. No LLM, GPU or external service participated.
@@ -731,6 +752,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `agent_wait` · CPU time and deadlines | [Study](#should-idle-agents-keep-checking-for-work) · [Chart](figures/agent-wait.svg) | Shared CPU, synthetic workloads, no electrical data | Chart and summary only | 27 Dec 2026 - matched means and deadlines checked | Scope checked, no public raw replay |
 | `worker_time` · EP114 · CPU service | [Study](#where-did-the-time-go) · [Chart](figures/worker-time.svg) | Repeated inputs on a shared laptop, earlier implementation | Chart and summary only | 26 Dec 2026 - phase totals checked | Scope checked, no public raw replay |
 | `worker_coverage` · EP114 · decision quality | [Study](#which-answers-did-the-checks-withhold) · [Chart](figures/worker-coverage.svg) | Synthetic documents, no field rate | Chart and summary only | 26 Dec 2026 - decision replay checked | Scope checked, no public raw replay |
 | `package_windows` · EP114 · package readings | [Study](#what-did-the-laptop-meter-measure) · [Chart](figures/package-windows.svg) | Shared host, incomplete overlap, no savings attribution | Chart and summary only | 26 Dec 2026 - meter and alignment totals checked | Scope checked, no public raw replay |
