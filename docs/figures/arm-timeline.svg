@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" role="img" aria-labelledby="title desc">
+<title id="title">When did the model go quiet?</title><desc id="desc">Guest CPU busy share and normal stops per interval. Shaded intervals overlap a larger request.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="482.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">ONE ARM GUEST   /   30-SECOND WINDOWS   /   LAST WINDOW TRIMMED</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">When did the model go quiet?</text>
+<text x="30.00" y="125.00" font-size="18" fill="#102e44" font-weight="700" text-anchor="start">Guest CPU busy share</text>
+<rect x="413.000" y="111.000" width="15.000" height="15.000" rx="3" fill="#efdbbe"/>
+<text x="436.00" y="125.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Larger request outstanding</text>
+<text x="30.00" y="289.00" font-size="18" fill="#102e44" font-weight="700" text-anchor="start">Calls ending normally</text>
+<rect x="65.000" y="145.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="65.000" y="309.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="71.176" y="211.675" width="28.824" height="38.325" rx="2" fill="#007769"/>
+<rect x="71.176" y="347.478" width="28.824" height="66.522" rx="2" fill="#235993"/>
+<text x="85.59" y="340.48" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">18</text>
+<text x="65.00" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">0m</text>
+<rect x="106.176" y="145.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="106.176" y="309.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="112.353" y="210.835" width="28.824" height="39.165" rx="2" fill="#007769"/>
+<rect x="112.353" y="329.000" width="28.824" height="85.000" rx="2" fill="#235993"/>
+<text x="126.76" y="322.00" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">23</text>
+<rect x="147.353" y="145.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="147.353" y="309.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="153.529" y="210.730" width="28.824" height="39.270" rx="2" fill="#007769"/>
+<rect x="153.529" y="343.783" width="28.824" height="70.217" rx="2" fill="#235993"/>
+<text x="167.94" y="336.78" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">19</text>
+<text x="147.35" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">1m</text>
+<rect x="188.529" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="188.529" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="194.706" y="211.675" width="28.824" height="38.325" rx="2" fill="#007769"/>
+<rect x="194.706" y="369.652" width="28.824" height="44.348" rx="2" fill="#235993"/>
+<text x="209.12" y="362.65" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">12</text>
+<rect x="229.706" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="229.706" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="235.882" y="210.415" width="28.824" height="39.585" rx="2" fill="#007769"/>
+<rect x="235.882" y="414.000" width="28.824" height="0.000" rx="2" fill="#235993"/>
+<text x="250.29" y="407.00" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">0</text>
+<text x="229.71" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">2m</text>
+<rect x="270.882" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="270.882" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="277.059" y="210.520" width="28.824" height="39.480" rx="2" fill="#007769"/>
+<rect x="277.059" y="414.000" width="28.824" height="0.000" rx="2" fill="#235993"/>
+<text x="291.47" y="407.00" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">0</text>
+<rect x="312.059" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="312.059" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="318.235" y="210.520" width="28.824" height="39.480" rx="2" fill="#007769"/>
+<rect x="318.235" y="414.000" width="28.824" height="0.000" rx="2" fill="#235993"/>
+<text x="332.65" y="407.00" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">0</text>
+<text x="312.06" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">3m</text>
+<rect x="353.235" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="353.235" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="359.412" y="211.360" width="28.824" height="38.640" rx="2" fill="#007769"/>
+<rect x="359.412" y="377.043" width="28.824" height="36.957" rx="2" fill="#235993"/>
+<text x="373.82" y="370.04" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">10</text>
+<rect x="394.412" y="145.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="394.412" y="309.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="400.588" y="210.730" width="28.824" height="39.270" rx="2" fill="#007769"/>
+<rect x="400.588" y="343.783" width="28.824" height="70.217" rx="2" fill="#235993"/>
+<text x="415.00" y="336.78" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">19</text>
+<text x="394.41" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">4m</text>
+<rect x="435.588" y="145.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="435.588" y="309.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="441.765" y="210.835" width="28.824" height="39.165" rx="2" fill="#007769"/>
+<rect x="441.765" y="340.087" width="28.824" height="73.913" rx="2" fill="#235993"/>
+<text x="456.18" y="333.09" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">20</text>
+<rect x="476.765" y="145.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="476.765" y="309.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="482.941" y="210.835" width="28.824" height="39.165" rx="2" fill="#007769"/>
+<rect x="482.941" y="340.087" width="28.824" height="73.913" rx="2" fill="#235993"/>
+<text x="497.35" y="333.09" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">20</text>
+<text x="476.76" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">5m</text>
+<rect x="517.941" y="145.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="517.941" y="309.000" width="41.176" height="105.000" rx="0" fill="#ffffff"/>
+<rect x="524.118" y="210.835" width="28.824" height="39.165" rx="2" fill="#007769"/>
+<rect x="524.118" y="343.783" width="28.824" height="70.217" rx="2" fill="#235993"/>
+<text x="538.53" y="336.78" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">19</text>
+<rect x="559.118" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="559.118" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="565.294" y="210.835" width="28.824" height="39.165" rx="2" fill="#007769"/>
+<rect x="565.294" y="336.391" width="28.824" height="77.609" rx="2" fill="#235993"/>
+<text x="579.71" y="329.39" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">21</text>
+<text x="559.12" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">6m</text>
+<rect x="600.294" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="600.294" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="606.471" y="211.780" width="28.824" height="38.220" rx="2" fill="#007769"/>
+<rect x="606.471" y="406.609" width="28.824" height="7.391" rx="2" fill="#235993"/>
+<text x="620.88" y="399.61" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">2</text>
+<rect x="641.471" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="641.471" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="647.647" y="210.520" width="28.824" height="39.480" rx="2" fill="#007769"/>
+<rect x="647.647" y="414.000" width="28.824" height="0.000" rx="2" fill="#235993"/>
+<text x="662.06" y="407.00" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">0</text>
+<text x="641.47" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">7m</text>
+<rect x="682.647" y="145.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="682.647" y="309.000" width="41.176" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="688.824" y="210.415" width="28.824" height="39.585" rx="2" fill="#007769"/>
+<rect x="688.824" y="414.000" width="28.824" height="0.000" rx="2" fill="#235993"/>
+<text x="703.24" y="407.00" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">0</text>
+<rect x="723.824" y="145.000" width="39.848" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="723.824" y="309.000" width="39.848" height="105.000" rx="0" fill="#efdbbe"/>
+<rect x="729.801" y="211.675" width="27.893" height="38.325" rx="2" fill="#007769"/>
+<rect x="729.801" y="402.913" width="27.893" height="11.087" rx="2" fill="#235993"/>
+<text x="743.75" y="395.91" font-size="14" fill="#102e44" font-weight="600" text-anchor="middle">3</text>
+<text x="723.82" y="440.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="middle">8m</text>
+<text x="56.00" y="158.00" font-size="14" fill="#405c71" font-weight="500" text-anchor="end">100%</text>
+<text x="56.00" y="250.00" font-size="14" fill="#405c71" font-weight="500" text-anchor="end">0%</text>
+<text x="65.00" y="468.00" font-size="16" fill="#405c71" font-weight="400" text-anchor="start">Elapsed from first call. Guest activity includes other processes.</text>
+</g></svg>

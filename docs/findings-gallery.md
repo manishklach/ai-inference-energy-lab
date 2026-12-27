@@ -14,6 +14,18 @@ The charts and tables describe the inputs and limits of each comparison.
 
 ---
 
+## When did the model go quiet?
+
+![Guest CPU activity and normally completed requests in consecutive intervals.](figures/arm-timeline.svg)
+
+[Inspect the timeline](research-progress.md#when-did-the-model-go-quiet) alongside the decision scores.
+
+## When all seven roles agree
+
+![All seven roles selected the same option in 13 of 26 cases. In 8 of those 13, that option was wrong.](figures/team-review.svg)
+
+[Inspect the decisions](research-progress.md#when-all-seven-roles-agree) and the time spent reviewing them.
+
 ## Who gained a place in the queue?
 
 ![In a paired CPU simulation, priority requests gained 138 places while other requests lost 95 on balance.](figures/admission-tradeoff.svg)

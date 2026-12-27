@@ -8,6 +8,67 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## When all seven roles agree
+
+**27 December 2026 · Graviton4 CPU · Local Qwen3 0.6B · Summary only**
+
+All seven roles selected the same option in 13 of 26 cases. In 8 of those 13, that option was wrong. The roles shared a model and later roles could see earlier reports. Counting their votes as independent confirmations would give a misleading picture of confidence.
+
+![All seven roles selected the same option in 13 of 26 cases. In 8 of those 13, that option was wrong.](figures/team-review.svg)
+
+| Decision | Cases | Proposal correct | Final correct | Became correct | Became incorrect | Unanimously wrong |
+|---|---:|---:|---:|---:|---:|---:|
+| Outage recovery | 6 | 4 | 5 | 1 | 0 | 1 |
+| Cache key repair | 5 | 0 | 1 | 1 | 0 | 4 |
+| Document authority | 5 | 1 | 2 | 1 | 0 | 0 |
+| Memory budget | 5 | 3 | 3 | 0 | 0 | 0 |
+| Policy revision | 5 | 2 | 2 | 0 | 0 | 3 |
+
+**Coverage.** A rotating checkpoint survived. The final upload was absent. The recovered prefix includes 188 calls, of which 182 belong to complete cases. Six calls from an unfinished case appear only in the timeline. No missing decisions were inferred.
+
+**How to read this.** Each case offered three options. Three roles examined the evidence, a fourth proposed an answer, two reviewed it and a seventh decided. The final answer matched an independently checked key in 13 of 26 complete cases. We scored the selected option only. A cache repair here means selecting a candidate key. No patch was deployed.
+
+**A warning about position.** Option C was correct in seven cases and never selected as the final answer. A follow-up should rotate answer positions on identical cases before attributing errors to reasoning.
+
+**What review cost.** The last three calls per complete case generated 1,119 tokens and took 142.3 seconds in total from proposal receipt to final receipt. This describes one workflow. A separate early-stop run would be needed to measure savings.
+
+**Limits.** These are related synthetic cases with repeat visits, one small model and up to 3 requests in flight. Only complete cases enter the table. The guest exposed no package energy readings. We cannot infer joules, a hardware ranking or a general failure rate. [How we would test a review policy](research-roadmap.md#when-should-an-agent-ask-for-review).
+
+## When did the model go quiet?
+
+![Guest CPU activity and normally completed requests in consecutive intervals.](figures/arm-timeline.svg)
+
+**For 90 seconds, no call finished normally.** From seconds 120 to 210, the guest stayed between 37.6% and 37.7% busy across three windows. A monitor that used CPU activity alone would miss that pause in delivery.
+
+In this checkpoint, 186 of 188 logged calls ended normally. The two larger requests (4,096 and 8,192 token limits) each timed out after about 115 seconds. Both ran alongside smaller requests. We cannot tell whether the delay came from scheduling, model reload, prompt evaluation or another cause. A requested limit gives no evidence of actual KV cache occupancy.
+
+<details>
+<summary>Inspect the time series</summary>
+
+| Start (s) | Span (s) | Guest busy (%) | Normal stops | Larger request overlap (s) |
+|---|---:|---:|---:|---:|
+| 0 | 30 | 36.5 | 18 | 0 |
+| 30 | 30 | 37.3 | 23 | 0 |
+| 60 | 30 | 37.4 | 19 | 0 |
+| 90 | 30 | 36.5 | 12 | 12.13 |
+| 120 | 30 | 37.7 | 0 | 30 |
+| 150 | 30 | 37.6 | 0 | 30 |
+| 180 | 30 | 37.6 | 0 | 30 |
+| 210 | 30 | 36.8 | 10 | 12.9 |
+| 240 | 30 | 37.4 | 19 | 0 |
+| 270 | 30 | 37.3 | 20 | 0 |
+| 300 | 30 | 37.3 | 20 | 0 |
+| 330 | 30 | 37.3 | 19 | 0 |
+| 360 | 30 | 37.3 | 21 | 2.03 |
+| 390 | 30 | 36.4 | 2 | 30 |
+| 420 | 30 | 37.6 | 0 | 30 |
+| 450 | 30 | 37.7 | 0 | 30 |
+| 480 | 29.032 | 36.5 | 3 | 23.08 |
+
+Time starts at the first logged call. Each interval counts normal stops after its left boundary through its right boundary, including calls from unfinished cases. Shading marks any overlap with a requested context above 2,048. The final interval ends at the last logged return. Guest busy share uses the nearest samples of aggregate Linux CPU time, counting user, nice, system and interrupt time over the first eight counters. This is neither model utilization nor a power measurement.
+
+</details>
+
 ## Who gained a place in the queue?
 
 **27 December 2026 · Graviton4 CPU · Synthetic scheduling · Summary only**
@@ -842,6 +903,8 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `arm_timeline` · Guest activity | [Study](#when-did-the-model-go-quiet) · [Chart](figures/arm-timeline.svg) | One Arm guest, CPU time only | Chart and summary only | 27 Dec 2026 - checked stop totals | Scope checked, no public raw replay |
+| `team_review` · Shared-model agreement | [Study](#when-all-seven-roles-agree) · [Chart](figures/team-review.svg) | Synthetic three-option decisions, one shared model | Chart and summary only | 27 Dec 2026 - paired labels and unanimity checked | Scope checked, no public raw replay |
 | `arm_admissions` · Admission shifts | [Study](#who-gained-a-place-in-the-queue) · [Chart](figures/admission-tradeoff.svg) | Repeated synthetic dispatch on Arm, no LLM or power readings | Chart and summary only | 27 Dec 2026 - paired admissions and deferrals checked | Scope checked, no public raw replay |
 | `first_receipt` · First token delivery | [Study](#who-waited-longer-for-the-first-token) · [Chart](figures/first-token-receipt.svg) | Shared CPU, repeated synthetic bursts, local coordinator | Chart and summary only | 27 Dec 2026 - matched counts and percentiles checked | Scope checked, no public raw replay |
 | `prompt_reuse` · KV retention | [Study](#what-did-a-larger-cache-save) · [Chart](figures/prompt-reuse.svg) | Synthetic policy model, worker time only, no electrical observations | Chart and summary only | 27 Dec 2026 - token totals and decisions checked | Scope checked, no public raw replay |

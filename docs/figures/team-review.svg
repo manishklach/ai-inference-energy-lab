@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 510" role="img" aria-labelledby="title desc">
+<title id="title">Did a second look change the answer?</title><desc id="desc">Of 26 decisions, 10 proposals and 13 final answers were correct. All seven roles agreed on a wrong answer 8 times.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="510.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">GRAVITON4   /   QWEN3 0.6B   /   SYNTHETIC DECISIONS</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">Did a second look change the answer?</text>
+<rect x="28.000" y="105.000" width="178.000" height="86.000" rx="8" fill="#ffffff"/>
+<text x="38.00" y="146.00" font-size="32" fill="#007769" font-weight="700" text-anchor="start">10</text>
+<text x="38.00" y="174.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="start">Correct both times</text>
+<rect x="216.000" y="105.000" width="178.000" height="86.000" rx="8" fill="#ffffff"/>
+<text x="226.00" y="146.00" font-size="32" fill="#235993" font-weight="700" text-anchor="start">3</text>
+<text x="226.00" y="174.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="start">Became correct</text>
+<rect x="404.000" y="105.000" width="178.000" height="86.000" rx="8" fill="#ffffff"/>
+<text x="414.00" y="146.00" font-size="32" fill="#ad5006" font-weight="700" text-anchor="start">0</text>
+<text x="414.00" y="174.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="start">Became incorrect</text>
+<rect x="592.000" y="105.000" width="178.000" height="86.000" rx="8" fill="#ffffff"/>
+<text x="602.00" y="146.00" font-size="32" fill="#675396" font-weight="700" text-anchor="start">13</text>
+<text x="602.00" y="174.00" font-size="15" fill="#405c71" font-weight="600" text-anchor="start">Incorrect both times</text>
+<text x="28.00" y="229.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="start">Wrong final answers</text>
+<rect x="305.000" y="215.000" width="15.000" height="15.000" rx="3" fill="#ad5006"/>
+<text x="328.00" y="229.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">All seven agreed</text>
+<rect x="542.000" y="215.000" width="15.000" height="15.000" rx="3" fill="#d4e2eb"/>
+<text x="565.00" y="229.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Other incorrect</text>
+<text x="28.00" y="269.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Outage recovery</text>
+<rect x="235.000" y="252.000" width="62.500" height="19.000" rx="0" fill="#d4e2eb"/>
+<rect x="235.000" y="252.000" width="62.500" height="19.000" rx="0" fill="#ad5006"/>
+<text x="769.00" y="269.00" font-size="16" fill="#405c71" font-weight="600" text-anchor="end">1 of 6 wrong</text>
+<text x="28.00" y="308.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Cache key repair</text>
+<rect x="235.000" y="291.000" width="250.000" height="19.000" rx="0" fill="#d4e2eb"/>
+<rect x="235.000" y="291.000" width="250.000" height="19.000" rx="0" fill="#ad5006"/>
+<text x="769.00" y="308.00" font-size="16" fill="#405c71" font-weight="600" text-anchor="end">4 of 5 wrong</text>
+<text x="28.00" y="347.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Document authority</text>
+<rect x="235.000" y="330.000" width="187.500" height="19.000" rx="0" fill="#d4e2eb"/>
+<rect x="235.000" y="330.000" width="0.000" height="19.000" rx="0" fill="#ad5006"/>
+<text x="769.00" y="347.00" font-size="16" fill="#405c71" font-weight="600" text-anchor="end">3 of 5 wrong</text>
+<text x="28.00" y="386.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Memory budget</text>
+<rect x="235.000" y="369.000" width="125.000" height="19.000" rx="0" fill="#d4e2eb"/>
+<rect x="235.000" y="369.000" width="0.000" height="19.000" rx="0" fill="#ad5006"/>
+<text x="769.00" y="386.00" font-size="16" fill="#405c71" font-weight="600" text-anchor="end">2 of 5 wrong</text>
+<text x="28.00" y="425.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Policy revision</text>
+<rect x="235.000" y="408.000" width="187.500" height="19.000" rx="0" fill="#d4e2eb"/>
+<rect x="235.000" y="408.000" width="187.500" height="19.000" rx="0" fill="#ad5006"/>
+<text x="769.00" y="425.00" font-size="16" fill="#405c71" font-weight="600" text-anchor="end">3 of 5 wrong</text>
+<text x="28.00" y="481.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Seven roles shared one model. Agreement is a weak test of correctness.</text>
+</g></svg>
