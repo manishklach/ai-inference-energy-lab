@@ -10,13 +10,15 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
-## What does a second check cost?
+## What did 200 extra model calls buy?
 
-**Five correct answers went to review.** On a laptop CPU, rules answered 10 of 11 numerical questions correctly within five seconds. Requiring the model to agree kept five of those answers, all late. Both approaches correctly referred seven separate cases with unresolved evidence.
+**The extra check sent 22 correct answers to review.** On one laptop CPU, rules delivered 300 correct numbers within five seconds. Adding Qwen confirmation delivered 278. Both approaches returned the same 20 unsafe answers.
 
-![EP107. Rules returned ten correct numbers on time. Requiring agreement with Qwen kept five correct numbers, all late, and deferred six.](docs/figures/answer-check.svg)
+![Of 480 decisions per approach, rules delivered 300 timely correct numbers, referred 160 and returned 20 unsafe numbers. With model confirmation the counts were 278, 182 and 20.](docs/figures/confirmation.svg)
 
-The rules saw the full records. Qwen saw shorter inputs. This test used synthetic documents and measured no energy savings. [Explore all 18 decisions and the limits of the comparison](docs/research-progress.md#when-did-a-model-check-help).
+We ran the same 240 synthetic documents twice. Qwen could veto a proposed number but could never supply a missing one. Neither approach qualified for deployment. [Inspect the comparison](docs/research-progress.md#what-did-model-confirmation-change) or [see the earlier 18-document study](docs/research-progress.md#when-did-a-model-check-help).
+
+**Can an agent recover when resources run out?** In a separate simulation, a learned policy passed every development case. With no spare memory in three held-out families, it passed just 17 of 300. [See how a simple repair rule compared](docs/research-progress.md#what-happened-without-spare-memory).
 
 ## Would you ship the faster result?
 

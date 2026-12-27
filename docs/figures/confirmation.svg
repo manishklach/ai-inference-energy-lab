@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 406" role="img" aria-labelledby="title desc">
+<title id="title">Did a second check prevent errors?</title><desc id="desc">Rules — 0 model calls. 300 correct on time  ·  160 to review  ·  20 unsafe. Rules with Qwen — 200 model calls. 278 correct on time  ·  182 to review  ·  20 unsafe.</desc>
+<rect width="760" height="406" rx="18" fill="#f1f6fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="36" font-size="17" font-weight="700" text-anchor="start" fill="#435e73">LAPTOP CPU   /   SYNTHETIC DOCUMENTS</text>
+<text x="28" y="79" font-size="30" font-weight="700" text-anchor="start" fill="#122e45">Did a second check prevent errors?</text>
+<rect x="18" y="101" width="724" height="116" rx="10" fill="white"/>
+<text x="34" y="133" font-size="22" font-weight="700" text-anchor="start" fill="#122e45">Rules</text>
+<text x="726" y="133" font-size="21" font-weight="700" text-anchor="end" fill="#435e73">0 model calls</text>
+<rect x="34.000" y="147" width="432.500" height="26" fill="#006e60"/>
+<rect x="466.500" y="147" width="230.667" height="26" fill="#365c99"/>
+<rect x="697.167" y="147" width="28.833" height="26" fill="#a2364c"/>
+<text x="34" y="202" font-size="20" font-weight="400" text-anchor="start" fill="#122e45">300 correct on time  ·  160 to review  ·  20 unsafe</text>
+<rect x="18" y="227" width="724" height="116" rx="10" fill="white"/>
+<text x="34" y="259" font-size="22" font-weight="700" text-anchor="start" fill="#122e45">Rules with Qwen</text>
+<text x="726" y="259" font-size="21" font-weight="700" text-anchor="end" fill="#435e73">200 model calls</text>
+<rect x="34.000" y="273" width="400.783" height="26" fill="#006e60"/>
+<rect x="434.783" y="273" width="262.383" height="26" fill="#365c99"/>
+<rect x="697.167" y="273" width="28.833" height="26" fill="#a2364c"/>
+<text x="34" y="328" font-size="20" font-weight="400" text-anchor="start" fill="#122e45">278 correct on time  ·  182 to review  ·  20 unsafe</text>
+<text x="28" y="387" font-size="18" font-weight="400" text-anchor="start" fill="#435e73">Same documents in two orders. Each bar shows all decisions.</text>
+</g></svg>

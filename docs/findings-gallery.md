@@ -14,11 +14,19 @@ The charts and tables describe the inputs and limits of each comparison.
 
 ---
 
-## Latest study
+## Latest studies
 
-[When did a model check help?](research-progress.md#when-did-a-model-check-help) The two charts separate questions with known answers from cases that needed review. [Rebuild both charts](../tools/draw_evidence.py) from the public outcome table.
+### Did a second check prevent unsafe answers?
 
-![On seven cases that required review, rules and agreement identified all seven. Qwen alone identified one.](figures/review-check.svg)
+![CPU comparison. The extra model check moved 22 timely correct answers to review and prevented no unsafe answers.](figures/confirmation.svg)
+
+[Read the paired CPU study](research-progress.md#what-did-model-confirmation-change) and [compare the earlier 18 cases](research-progress.md#when-did-a-model-check-help). A reviewer can reject an answer, but it cannot spot an exception that never reached it.
+
+### Can a recovery policy handle a new constraint?
+
+![Synthetic recovery. The learned policy passed 17 of 300 held-out scenarios. The repair rule passed all 300.](figures/recovery-shift.svg)
+
+[See why retries failed](research-progress.md#what-happened-without-spare-memory). The same operation can happen twice if the first attempt succeeds but the acknowledgement is lost. [Rebuild both figures](../tools/draw_evidence.py) from the public tables.
 
 ## Gallery
 
