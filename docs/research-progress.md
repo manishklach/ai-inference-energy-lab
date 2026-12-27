@@ -30,7 +30,7 @@ Largest branch counts downstream requests. Expected reach estimates how many are
 
 **Inkling 2 Small · Synthetic diagnostics · 27 December 2026**
 
-Over 16 updates on 512 synthetic reports, the training task was to label slowdowns, cite evidence or abstain on flawed records.
+We trained an adapter for 16 updates on 512 synthetic reports. It had to label slowdowns, cite evidence or abstain on flawed records.
 
 | Held-out measure | Before | After |
 |---|---:|---:|
