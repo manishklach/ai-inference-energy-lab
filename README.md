@@ -10,15 +10,19 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
+## Would four workers finish faster?
+
+**Four workers used 14.9% more CPU time and delivered the same answers.** In a laptop test, one worker spent only 3.79 of 45.20 seconds doing the part we could split across threads. Preparing the evidence and checking the answers took the other 91.6%.
+
+![Measured service time for one, two, four and adaptive workers. Four took 46.74 seconds against 45.20 for one. All configurations returned the same decisions.](docs/figures/worker-time.svg)
+
+This test ran a C program on 4,096 synthetic documents. The workers shared a CPU. No language model ran. **We kept one worker as the reference.** [See the timing breakdown](docs/research-progress.md#where-did-the-time-go) · [Find the 512 missed answers](docs/research-progress.md#which-answers-did-the-checks-withhold) · [Read the power meter](docs/research-progress.md#what-did-the-laptop-meter-measure)
+
 ## What did 200 extra model calls buy?
 
-**The extra check sent 22 correct answers to review.** On one laptop CPU, rules delivered 300 correct numbers within five seconds. Adding Qwen confirmation delivered 278. Both approaches returned the same 20 unsafe answers.
+In a separate CPU study, adding Qwen confirmation sent 22 timely correct answers to review and prevented no unsafe answers. [Compare the two approaches](docs/research-progress.md#what-did-model-confirmation-change) or [explore the earlier 18-document study](docs/research-progress.md#when-did-a-model-check-help).
 
-![Of 480 decisions per approach, rules delivered 300 timely correct numbers, referred 160 and returned 20 unsafe numbers. With model confirmation the counts were 278, 182 and 20.](docs/figures/confirmation.svg)
-
-We ran the same 240 synthetic documents twice. Qwen could veto a proposed number but could never supply a missing one. Neither approach qualified for deployment. [Inspect the comparison](docs/research-progress.md#what-did-model-confirmation-change) or [see the earlier 18-document study](docs/research-progress.md#when-did-a-model-check-help).
-
-**Can an agent recover when resources run out?** In a separate simulation, a learned policy passed every development case. With no spare memory in three held-out families, it passed just 17 of 300. [See how a simple repair rule compared](docs/research-progress.md#what-happened-without-spare-memory).
+**Can an agent recover when resources run out?** A learned policy passed every development case in simulation. With no spare memory in three held-out families, it passed just 17 of 300. [See how a simple repair rule compared](docs/research-progress.md#what-happened-without-spare-memory).
 
 ## Would you ship the faster result?
 

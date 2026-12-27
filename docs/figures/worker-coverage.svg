@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 590" role="img" aria-labelledby="title desc">
+<title id="title">Which cases went to review?</title><desc id="desc">Arithmetic — 512 correct numbers, 0 required reviews, 0 extra reviews. Latest revision — 256 correct numbers, 256 required reviews, 0 extra reviews. Linked records — 256 correct numbers, 256 required reviews, 0 extra reviews. Limits — 256 correct numbers, 256 required reviews, 0 extra reviews. Indirect notices — 0 correct numbers, 256 required reviews, 256 extra reviews. Lookalike records — 256 correct numbers, 256 required reviews, 0 extra reviews. Ambiguous links — 256 correct numbers, 256 required reviews, 0 extra reviews. Exceptions — 0 correct numbers, 256 required reviews, 256 extra reviews</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="590.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">EP114   /   02    DECISION QUALITY     /     SYNTHETIC DOCUMENTS</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">Which cases went to review?</text>
+<text x="28.00" y="119.00" font-size="19" fill="#405c71" font-weight="400" text-anchor="start">512 of 2,304 answerable cases went to review. Each row covers 512 cases.</text>
+<rect x="28.000" y="149.000" width="15.000" height="15.000" rx="3" fill="#007769"/>
+<text x="51.00" y="163.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Correct number</text>
+<rect x="271.000" y="149.000" width="15.000" height="15.000" rx="3" fill="#235993"/>
+<text x="294.00" y="163.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Required review</text>
+<rect x="528.000" y="149.000" width="15.000" height="15.000" rx="3" fill="#ad5006"/>
+<text x="551.00" y="163.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Extra review</text>
+<rect x="16.000" y="183.000" width="768.000" height="347.000" rx="12" fill="white"/>
+<text x="32.00" y="220.00" font-size="19" fill="#102e44" font-weight="700" text-anchor="start">Indirect notices</text>
+<rect x="251.000" y="198.000" width="257.500" height="30.000" rx="0" fill="#235993"/>
+<text x="379.75" y="220.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<rect x="508.500" y="198.000" width="257.500" height="30.000" rx="0" fill="#ad5006"/>
+<text x="637.25" y="220.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<text x="32.00" y="261.00" font-size="19" fill="#102e44" font-weight="700" text-anchor="start">Exceptions</text>
+<rect x="251.000" y="239.000" width="257.500" height="30.000" rx="0" fill="#235993"/>
+<text x="379.75" y="261.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<rect x="508.500" y="239.000" width="257.500" height="30.000" rx="0" fill="#ad5006"/>
+<text x="637.25" y="261.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<text x="32.00" y="302.00" font-size="19" fill="#102e44" font-weight="400" text-anchor="start">Arithmetic</text>
+<rect x="251.000" y="280.000" width="515.000" height="30.000" rx="0" fill="#007769"/>
+<text x="508.50" y="302.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">512</text>
+<text x="32.00" y="343.00" font-size="19" fill="#102e44" font-weight="400" text-anchor="start">Latest revision</text>
+<rect x="251.000" y="321.000" width="257.500" height="30.000" rx="0" fill="#007769"/>
+<text x="379.75" y="343.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<rect x="508.500" y="321.000" width="257.500" height="30.000" rx="0" fill="#235993"/>
+<text x="637.25" y="343.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<text x="32.00" y="384.00" font-size="19" fill="#102e44" font-weight="400" text-anchor="start">Linked records</text>
+<rect x="251.000" y="362.000" width="257.500" height="30.000" rx="0" fill="#007769"/>
+<text x="379.75" y="384.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<rect x="508.500" y="362.000" width="257.500" height="30.000" rx="0" fill="#235993"/>
+<text x="637.25" y="384.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<text x="32.00" y="425.00" font-size="19" fill="#102e44" font-weight="400" text-anchor="start">Limits</text>
+<rect x="251.000" y="403.000" width="257.500" height="30.000" rx="0" fill="#007769"/>
+<text x="379.75" y="425.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<rect x="508.500" y="403.000" width="257.500" height="30.000" rx="0" fill="#235993"/>
+<text x="637.25" y="425.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<text x="32.00" y="466.00" font-size="19" fill="#102e44" font-weight="400" text-anchor="start">Lookalike records</text>
+<rect x="251.000" y="444.000" width="257.500" height="30.000" rx="0" fill="#007769"/>
+<text x="379.75" y="466.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<rect x="508.500" y="444.000" width="257.500" height="30.000" rx="0" fill="#235993"/>
+<text x="637.25" y="466.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<text x="32.00" y="507.00" font-size="19" fill="#102e44" font-weight="400" text-anchor="start">Ambiguous links</text>
+<rect x="251.000" y="485.000" width="257.500" height="30.000" rx="0" fill="#007769"/>
+<text x="379.75" y="507.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<rect x="508.500" y="485.000" width="257.500" height="30.000" rx="0" fill="#235993"/>
+<text x="637.25" y="507.00" font-size="18" fill="white" font-weight="700" text-anchor="middle">256</text>
+<text x="28.00" y="564.00" font-size="18" fill="#405c71" font-weight="400" text-anchor="start">1,792 correct numbers    /    1,792 required reviews    /    512 extra reviews</text>
+</g></svg>
