@@ -969,6 +969,33 @@ def cpu_figures():
     label(28, 485, "Generated accuracy and energy use were not measured.", 19, slate)
     yield "figures/fireworks-pilot", finish()
 
+    changes = table("| Comparison | Switches | Good switches |", 3, 4)
+    if ([r[0] for r in changes] != ["Lower total energy", "Per good reply", "Separate ranges"]
+            or any(not all(v.is_integer() for v in row[1:]) or row[1] != row[2]+row[3]
+                   or row[2]+row[4] != 5592 or row[3] > 4408 for row in changes)):
+        raise ValueError("Invalid switch counts")
+    panel(455, "OFFLINE SIMULATION   /   10,000 COMPARISONS",
+          "Which switches were worth making?",
+          "Green counts good switches. Orange counts bad ones. Both use the same scale. "
+          "The last column counts good opportunities missed.")
+    label(28, 121, "Decision rule", 18, slate, 600)
+    legend(240, 121, mint, "Good")
+    legend(366, 121, amber, "Bad")
+    label(760, 121, "Missed", 18, slate, 600, "end")
+    for i, (name, _, good, bad, missed) in enumerate(changes):
+        y = 157 + 73*i
+        label(28, y+17, name, 18, ink, 600)
+        rect(240, y, 400, 22, line, 3)
+        rect(240, y, good/25, 22, mint)
+        if bad:
+            rect(240+good/25, y, bad/25, 22, amber)
+        label(240, y+46, f"{int(good):,} good", 17, mint, 600)
+        label(366, y+46, f"{int(bad):,} bad", 17, amber, 600)
+        label(760, y+17, f"{int(missed):,}", 20, ink, 700, "end")
+    label(28, 394, "Fewer errors come at the cost of missed opportunities.", 22, ink, 700)
+    label(28, 429, "Meter error is bounded at 5% here. Gray shows decisions to stay put.", 18, slate)
+    yield "figures/meter-uncertainty", finish()
+
     priority = table("| Review priority | Reviews |", 3, 5)
     if ([r[0] for r in priority] != ["File order", "Largest branch", "Expected reach"]
             or any(not all(v.is_integer() for v in row[1:]) or row[1:3] != (64, 143)

@@ -26,6 +26,26 @@ We allocated two reviews per file. Each review revealed the correct local dispos
 
 Largest branch counts downstream requests. Expected reach estimates how many are likely to be eligible using the other 31 files. With one review per file, expected reach led by two approvals, 96 versus 94 for largest branch. When we deliberately changed every reviewed denial into an approval in the two-review expected-reach simulation, 12 unsafe approvals resulted. This simulation cannot estimate model accuracy or energy savings.
 
+## When should a lower energy reading change a decision?
+
+**Offline simulation · 10,000 paired comparisons · No live hardware or model measurements**
+
+Suppose a service uses 100 joules for ten good replies. A candidate uses 90 joules for eight. The meter reading falls, yet each good reply costs 11.25 joules instead of 10. Even after correcting the denominator, a small difference can disappear within meter uncertainty.
+
+![With noisy readings, comparing point estimates made 193 bad switches. Requiring separated ranges made none and missed more opportunities.](figures/meter-uncertainty.svg)
+
+| Comparison | Switches | Good switches | Bad switches | Missed opportunities |
+|---|---:|---:|---:|---:|
+| Lower total energy | 7906 | 5016 | 2890 | 576 |
+| Per good reply | 5171 | 4978 | 193 | 614 |
+| Separate ranges | 3901 | 3901 | 0 | 1691 |
+
+The simulator increased the cost of cached work and added delay. Both energy readings could deviate by up to 5% from the simulated truth. A good switch needed strictly lower true energy per good reply, at least eight good replies and p95 latency at most 50 ms. There were 5,592 opportunities, including cases with missing readings. The first policy used only total energy. The other two also checked quality and latency. A missing comparison kept the incumbent.
+
+**The tradeoff.** Requiring the candidate to win across the full uncertainty range avoided 193 bad switches but gave up 1,077 good ones compared with point estimates. The zero depends on a valid error bound. In a separate stress test, letting actual error reach 10% while assuming 5% produced 45 bad switches. These are designed scenarios. Real meter errors and production savings require separate measurements.
+
+This follow-up ran locally. The second Fireworks training attempt produced no verified scores or checkpoint. The [completed pilot](#what-did-the-fireworks-pilot-learn) below is a separate experiment.
+
 ## What did the Fireworks pilot learn?
 
 **Inkling 2 Small · Synthetic diagnostics · 27 December 2026**
@@ -984,6 +1004,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 |---|---|---|---|---|---|
 | `arm_timeline` · Guest activity | [Study](#when-did-the-model-go-quiet) · [Chart](figures/arm-timeline.svg) | One Arm guest, CPU time only | Chart and summary only | 27 Dec 2026 - checked stop totals | Scope checked, no public raw replay |
 | `review_priority` · Linked approvals | [Simulation](#which-decision-should-get-a-second-look) · [Chart](figures/review-priority.svg) | 32 synthetic graphs, perfect review assumption | Chart and summary only | 27 Dec 2026 - allocation counts checked | Scope checked, no public raw replay |
+| `meter_uncertainty` · Simulated switches | [Comparison](#when-should-a-lower-energy-reading-change-a-decision) · [Chart](figures/meter-uncertainty.svg) | Synthetic noisy meter comparisons | Chart and summary only | 27 Dec 2026 - totals checked | Scope checked, no public raw replay |
 | `pilot_scoring` · Fireworks | [Pilot](#what-did-the-fireworks-pilot-learn) · [Chart](figures/fireworks-pilot.svg) | Synthetic teacher-forced scoring | Chart and summary only | 27 Dec 2026 - paired scores checked | Scope checked, no public raw replay |
 | `prediction_transfer` · Held-out studies | [Transfer](#how-well-did-predictions-transfer) | Historical hardware observations | Summary only | 27 Dec 2026 - grouped replay checked | Scope checked, no public raw replay |
 | `early_review` · Four-role agreement | [Replay](#when-would-skipping-review-lose-a-correction) · [Chart](figures/early-review.svg) | Two existing Graviton4 studies, fixed recorded inputs | Chart and summary only | 27 Dec 2026 - agreement counts checked | Scope checked, no public raw replay |

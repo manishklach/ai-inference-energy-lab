@@ -37,6 +37,15 @@ class FirstToken(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     list(api["cpu_figures"]())
 
+    def test_meter_uncertainty(self):
+        from unittest.mock import patch
+        for new in ("| 4978 | 194 | 614 |", "| 4978 | 193 | 613 |"):
+            broken = study.replace("| 4978 | 193 | 614 |", new)
+            self.assertNotEqual(broken, study)
+            with patch.object(Path, "read_text", return_value=broken):
+                with self.assertRaisesRegex(ValueError, "Invalid switch counts"):
+                    list(api["cpu_figures"]())
+
     def test_fireworks(self):
         from unittest.mock import patch
         for old, new in (("0.0013345 |", "0.8 |"), ("3,184 | 3,184", "3,184 | 3,180"),
@@ -77,7 +86,7 @@ class FirstToken(unittest.TestCase):
     def test_figures(self):
         receipt, cache, pressure = read_tables(study)
         charts = dict(api["cpu_figures"]())
-        for name in ("fireworks-pilot", "review-priority", "early-review", "route-revision", "team-review", "arm-timeline", "admission-tradeoff", "first-token-receipt", "prompt-reuse", "context-limit"):
+        for name in ("meter-uncertainty", "fireworks-pilot", "review-priority", "early-review", "route-revision", "team-review", "arm-timeline", "admission-tradeoff", "first-token-receipt", "prompt-reuse", "context-limit"):
             svg = charts["figures/" + name]
             self.assertEqual(svg, (ROOT / "docs/figures" / (name + ".svg")).read_text(encoding="utf8"))
             root = ET.fromstring(svg)

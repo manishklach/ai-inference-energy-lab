@@ -85,6 +85,12 @@ We trained Inkling 2 Small to diagnose delays in synthetic job reports. Its scor
 
 These are study summaries. The [verification kit](verification/README.md) explains what readers can independently check. The example below uses synthetic data.
 
+### Can we trust a lower reading?
+
+In [10,000 simulated decisions](docs/research-progress.md#when-should-a-lower-energy-reading-change-a-decision), accounting for measurement uncertainty avoided 193 bad switches and passed up 1,077 good ones. The guarantee depended on the assumed error bound.
+
+![Three ways of comparing candidates under simulated meter error. The linked study gives the exact counts.](docs/figures/meter-uncertainty.svg)
+
 ### How we count useful work
 
 ![Synthetic comparison at 500 ms. A uses 120 J for 12 timely answers. B uses 96 J for nine timely answers. Replies 10, 11 and 12 miss the deadline.](docs/figures/deadline-comparison.svg)
