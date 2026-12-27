@@ -771,6 +771,76 @@ def agent_wait_rows(source):
     return rows
 
 
+def edge_tables(source):
+    """Validate the published receipt, reuse and planning comparisons separately."""
+    from math import isfinite
+
+    def read(header, names):
+        if source.count(header) != 1:
+            raise ValueError("Missing or duplicate study " + header)
+        lines = source.split(header)[1].split("\n\n", 1)[0].splitlines()[2:]
+        for expected, line in zip(names, lines, strict=True):
+            name, *cells = (s.strip() for s in line.strip("|").split("|"))
+            if name != expected:
+                raise ValueError("Unexpected row, expected " + expected)
+            yield [name, *cells]
+
+    receipt = []
+    timing = ("| Input tokens | Pairs | Earlier | Later | FIFO median ms | "
+              "New median ms | FIFO p95 ms | New p95 ms |")
+    lengths = ("128", "512", "2048", "4096", "8192", "All")
+    for name, count, early, late, *times in read(timing, lengths):
+        n, e, l = map(int, (count, early, late))
+        a, b, c, d = map(float, times)
+        if (n <= 0 or min(e, l) < 0 or e + l != n or not 0 < a <= c
+                or not 0 < b <= d or not all(map(isfinite, (c, d)))):
+            raise ValueError("Invalid receipt comparison for " + name)
+        receipt.append((name, n, e, l, a, b, c, d))
+    total = receipt[-1]
+    if (total[1] != 4 * 6 * 128 or any(
+            total[i] != sum(row[i] for row in receipt[:-1]) for i in (1, 2, 3))):
+        raise ValueError("Inconsistent request totals")
+    if (total[4] <= total[5] or total[6] <= total[7] or receipt[-2][6] >= receipt[-2][7]
+            or any((e <= l if int(name) < 2048 else e >= l)
+                   for name, n, e, l, *_ in receipt[:-1])):
+        raise ValueError("Review the delivery claims")
+
+    cache = []
+    budget = ("| KV per worker | Requests | Hits | Prompt tokens processed | "
+              "Detailed median ms | Lighter median ms | Correct decisions |")
+    for name, count, hits, processed, detailed, light, correct in read(
+            budget, ("No retention", "512 KiB", "12 MiB")):
+        n, h, t, k = map(int, (count, hits, processed, correct))
+        a, b = float(detailed), float(light)
+        if (n != 6 * 128 or not 0 <= h <= n or not 0 < k < n or t <= 0
+                or not all(isfinite(v) and v > 0 for v in (a, b))):
+            raise ValueError("Invalid cache comparison for " + name)
+        cache.append((name, n, h, t, a, b, k))
+    cold, small, large = cache
+    if (not 0 == cold[2] < small[2] < large[2] or not cold[3] > small[3] > large[3]
+            or not cold[6] == small[6] == large[6] or cold[3] * 4 != sum(
+                int(name) * n for name, n, *_ in receipt[:-1])
+            or max(large[4:6]) >= 1 or min(cold[4:6]) <= 1):
+        raise ValueError("Review the prompt reuse claims")
+
+    pressure = []
+    completion = ("| Prompt tokens | Prompt KV MiB | Trials each | Capped RAM finished | "
+                  "Capped file finished | RAM without cap ms | Capped file ms | File correct |")
+    for name, *values in read(completion, ("32768", "65536", "131072")):
+        size, n, ram, file, a, b, correct = map(int, values)
+        if (int(name) != size * 4096 or n != 2 or ram != (n if size <= 12 else 0)
+                or file != n or not 0 < a < b or correct != 0):
+            raise ValueError("Review the memory limit comparison for " + name)
+        pressure.append((int(name), size, n, ram, file, a, b, correct))
+
+    scores = "| Planning rounds | Rule points | Model points | Model minus rule |"
+    for name, rule, model, gap in read(scores, ("32", "64", "128")):
+        delta = int(gap.replace("−", "-"))
+        if int(model) - int(rule) != delta or (delta >= 0 if name == "32" else delta <= 0):
+            raise ValueError("Review the ranking at " + name + " rounds")
+    return receipt, cache, pressure
+
+
 def cpu_figures():
     """Read the public CPU tables and check accounting before plotting."""
     from math import isfinite
@@ -822,6 +892,120 @@ def cpu_figures():
         return "\n".join(parts + ["</g></svg>", ""])
 
     parts = []
+    receipt, cache, pressure = edge_tables(source)
+    overall, longest = receipt[-1], receipt[-2]
+    desc = (f"Queue order then smaller estimated jobs first. Overall median receipt fell "
+            f"from {overall[4]:.2f} to {overall[5]:.2f} ms. At 8,192 tokens the 95th "
+            f"percentile rose from {longest[6]:,.2f} to {longest[7]:,.2f} ms. ")
+    desc += " ".join(f"{int(name):,} tokens, {early:,} earlier and {late:,} later."
+                     for name, n, early, late, *_ in receipt[:-1])
+    panel(592, f"LOCAL CPU   /   {overall[1]:,} MATCHED PAIRS   /   SYNTHETIC REQUESTS",
+          "Who waited longer for the first token?", desc)
+    label(28, 118, "Shuffled queue order → least estimated work first", 22, slate)
+    for x, heading, color, before, after in (
+            (16, "All prompts  ·  Median", mint, *overall[4:6]),
+            (406, "8,192 tokens  ·  95th percentile", amber, *longest[6:8])):
+        rect(x, 140, 378, 96, "white", 12)
+        label(x + 16, 173, heading, 20, ink, 600)
+        label(x + 16, 213, f"{before:,.2f} → {after:,.2f} ms", 26, color, 700)
+
+    rect(16, 250, 768, 287, "white", 12)
+    label(32, 283, "Tokens", 20, slate, 600)
+    label(212, 283, "Earlier", 20, mint, 700, "end")
+    label(395, 283, "50%", 18, slate, 600, "middle")
+    label(578, 283, "Later", 20, amber, 700)
+    label(766, 283, "% later", 20, slate, 600, "end")
+    for i, (name, n, early, late, *_) in enumerate(receipt[:-1]):
+        y = 300 + 47 * i
+        label(32, y + 22, f"{int(name):,}", 23, ink, 600)
+        label(212, y + 22, f"{early:,}", 23, mint, 600, "end")
+        split = 330 * early / n
+        rect(230, y, split, 28, mint)
+        rect(230 + split, y, 330 - split, 28, amber)
+        rect(229 + split, y, 2, 28, "white")
+        for step in range(0, 28, 7):
+            rect(394, y + step, 2, 4, "white")
+        label(578, y + 22, f"{late:,}", 23, amber, 600)
+        label(766, y + 22, f"{late/n:.1%}", 23, ink, 700, "end")
+    label(28, 573, f"At 8,192 tokens, {longest[3]} of {longest[1]} first tokens arrived later.", 22, ink, 600)
+    yield "figures/first-token-receipt", finish()
+
+    cold, _, large = cache
+    saved = 1 - large[3] / cold[3]
+    errors = cold[1] - cold[6]
+    desc = " ".join(
+        f"{name} per worker, {tokens:,} prompt tokens processed, {hits} hits. "
+        f"Median to first token inside the worker, {a:.2f} ms with detailed logging "
+        f"and {b:.2f} ms with lighter logging."
+        for name, _, hits, tokens, a, b, _ in cache)
+    desc += f" All settings missed the same {errors} decisions."
+    panel(562, f"KV CACHE   /   {cold[1]} SYNTHETIC REQUESTS PER SETTING   /   CPU",
+          f"{saved:.1%} fewer prompt tokens processed", desc)
+    label(28, 118, "With 12 MiB per worker, the model reused most of the input.", 22, slate)
+    rect(16, 142, 768, 193, "white", 12)
+    label(32, 176, "Per worker", 20, slate, 600)
+    label(220, 176, "Prompt tokens processed", 20, slate, 600)
+    label(766, 176, "Cache hits", 20, slate, 600, "end")
+    for i, (name, _, hits, tokens, *_) in enumerate(cache):
+        y = 193 + 48 * i
+        color = mint if i == 2 else blue
+        label(32, y + 22, name, 22, ink, 600)
+        rect(220, y, 265, 28, "#e4edf4")
+        rect(220, y, 265 * tokens / cold[3], 28, color)
+        label(622, y + 22, f"{tokens:,}", 22, color, 700, "end")
+        label(766, y + 22, f"{hits}", 22, ink, 600, "end")
+
+    rect(16, 350, 768, 150, "white", 12)
+    label(32, 385, "Median to first token", 20, slate, 600)
+    label(32, 433, "Detailed logging", 22, ink)
+    label(32, 478, "Lighter logging", 22, ink)
+    for i, (name, _, _, _, a, b, _) in enumerate(cache):
+        x = 455 + 155 * i
+        color = mint if i == 2 else ink
+        label(x, 385, name, 20, slate, 600, "end")
+        label(x, 433, f"{a:.2f} ms", 22, color, 700, "end")
+        label(x, 478, f"{b:.2f} ms", 22, color, 700, "end")
+    label(28, 540, f"The same {errors} errors persisted. Times exclude the queue.", 20, ink, 600)
+    yield "figures/prompt-reuse", finish()
+
+    count, ram_done, file_done = (sum(r[j] for r in pressure) for j in (2, 3, 4))
+    desc = " ".join(
+        f"{length:,} tokens, {size} MiB prompt KV. With 12 MiB extra address space, "
+        f"{ram} of {n} finished in RAM and {file} of {n} with a file. Median time through "
+        f"token 32 was {a:,} ms in RAM without the added cap and {b:,} ms with the capped file."
+        for length, size, n, ram, file, a, b, _ in pressure)
+    panel(632, "LONG PROMPTS   /   SINGLE-LAYER MODEL   /   SYNTHETIC CPU TEST",
+          "All six runs finished with a file", desc + " All file decisions were wrong.")
+    label(28, 118, "With 12 MiB of extra virtual address space per process", 22, slate)
+    rect(16, 140, 768, 166, "white", 12)
+    label(32, 175, "Runs finished", 21, ink, 700)
+    for i, (length, size, n, ram, file, *_) in enumerate(pressure):
+        x = 354 + 160 * i
+        label(x, 175, f"{length//1024}K tokens", 20, slate, 600, "middle")
+        for j, value in enumerate((ram, file)):
+            color = mint if value == n else amber
+            y = 192 + j * 51
+            rect(x - 65, y, 130, 39, "#dcf3ef" if value == n else "#fbe9db", 6)
+            label(x, y + 27, f"{value} of {n}", 22, color, 700, "middle")
+    label(32, 219, f"RAM  ·  {ram_done} of {count}", 22, ink, 600)
+    label(32, 270, f"File  ·  {file_done} of {count}", 22, ink, 600)
+
+    rect(16, 320, 768, 249, "white", 12)
+    label(32, 355, "Median time to the 32nd output token", 23, ink, 700)
+    for x, color, text in ((32, blue, "RAM without the added cap"), (410, amber, "File with the cap")):
+        rect(x, 377, 16, 16, color, 2)
+        label(x + 25, 392, text, 20, color, 600)
+    scale = 450 / max(row[6] for row in pressure)
+    for i, (length, size, n, ram, file, a, b, _) in enumerate(pressure):
+        y = 408 + 54 * i
+        label(32, y + 30, f"{length//1024}K", 23, ink, 600)
+        for j, (ms, color) in enumerate(((a, blue), (b, amber))):
+            top = y + j * 22
+            rect(130, top, ms * scale, 17, color)
+            label(145 + ms * scale, top + 16, f"{ms:,} ms", 20, color, 700)
+    label(28, 609, "The file matched RAM. All six decisions were wrong.", 21, ink, 600)
+    yield "figures/context-limit", finish()
+
     rows = agent_wait_rows(source)
     desc = " ".join(
         f"{run}, polling then waiting. Mean CPU {a} and {b} ms per group. "

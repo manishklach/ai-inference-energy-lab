@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 562" role="img" aria-labelledby="title desc">
+<title id="title">77.4% fewer prompt tokens processed</title><desc id="desc">No retention per worker, 946,176 prompt tokens processed, 0 hits. Median to first token inside the worker, 3.57 ms with detailed logging and 3.45 ms with lighter logging. 512 KiB per worker, 942,336 prompt tokens processed, 12 hits. Median to first token inside the worker, 3.50 ms with detailed logging and 3.42 ms with lighter logging. 12 MiB per worker, 213,984 prompt tokens processed, 611 hits. Median to first token inside the worker, 0.59 ms with detailed logging and 0.70 ms with lighter logging. All settings missed the same 2 decisions.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="562.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">KV CACHE   /   768 SYNTHETIC REQUESTS PER SETTING   /   CPU</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">77.4% fewer prompt tokens processed</text>
+<text x="28.00" y="118.00" font-size="22" fill="#405c71" font-weight="400" text-anchor="start">With 12 MiB per worker, the model reused most of the input.</text>
+<rect x="16.000" y="142.000" width="768.000" height="193.000" rx="12" fill="white"/>
+<text x="32.00" y="176.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="start">Per worker</text>
+<text x="220.00" y="176.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="start">Prompt tokens processed</text>
+<text x="766.00" y="176.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="end">Cache hits</text>
+<text x="32.00" y="215.00" font-size="22" fill="#102e44" font-weight="600" text-anchor="start">No retention</text>
+<rect x="220.000" y="193.000" width="265.000" height="28.000" rx="0" fill="#e4edf4"/>
+<rect x="220.000" y="193.000" width="265.000" height="28.000" rx="0" fill="#235993"/>
+<text x="622.00" y="215.00" font-size="22" fill="#235993" font-weight="700" text-anchor="end">946,176</text>
+<text x="766.00" y="215.00" font-size="22" fill="#102e44" font-weight="600" text-anchor="end">0</text>
+<text x="32.00" y="263.00" font-size="22" fill="#102e44" font-weight="600" text-anchor="start">512 KiB</text>
+<rect x="220.000" y="241.000" width="265.000" height="28.000" rx="0" fill="#e4edf4"/>
+<rect x="220.000" y="241.000" width="263.925" height="28.000" rx="0" fill="#235993"/>
+<text x="622.00" y="263.00" font-size="22" fill="#235993" font-weight="700" text-anchor="end">942,336</text>
+<text x="766.00" y="263.00" font-size="22" fill="#102e44" font-weight="600" text-anchor="end">12</text>
+<text x="32.00" y="311.00" font-size="22" fill="#102e44" font-weight="600" text-anchor="start">12 MiB</text>
+<rect x="220.000" y="289.000" width="265.000" height="28.000" rx="0" fill="#e4edf4"/>
+<rect x="220.000" y="289.000" width="59.932" height="28.000" rx="0" fill="#007769"/>
+<text x="622.00" y="311.00" font-size="22" fill="#007769" font-weight="700" text-anchor="end">213,984</text>
+<text x="766.00" y="311.00" font-size="22" fill="#102e44" font-weight="600" text-anchor="end">611</text>
+<rect x="16.000" y="350.000" width="768.000" height="150.000" rx="12" fill="white"/>
+<text x="32.00" y="385.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="start">Median to first token</text>
+<text x="32.00" y="433.00" font-size="22" fill="#102e44" font-weight="400" text-anchor="start">Detailed logging</text>
+<text x="32.00" y="478.00" font-size="22" fill="#102e44" font-weight="400" text-anchor="start">Lighter logging</text>
+<text x="455.00" y="385.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="end">No retention</text>
+<text x="455.00" y="433.00" font-size="22" fill="#102e44" font-weight="700" text-anchor="end">3.57 ms</text>
+<text x="455.00" y="478.00" font-size="22" fill="#102e44" font-weight="700" text-anchor="end">3.45 ms</text>
+<text x="610.00" y="385.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="end">512 KiB</text>
+<text x="610.00" y="433.00" font-size="22" fill="#102e44" font-weight="700" text-anchor="end">3.50 ms</text>
+<text x="610.00" y="478.00" font-size="22" fill="#102e44" font-weight="700" text-anchor="end">3.42 ms</text>
+<text x="765.00" y="385.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="end">12 MiB</text>
+<text x="765.00" y="433.00" font-size="22" fill="#007769" font-weight="700" text-anchor="end">0.59 ms</text>
+<text x="765.00" y="478.00" font-size="22" fill="#007769" font-weight="700" text-anchor="end">0.70 ms</text>
+<text x="28.00" y="540.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="start">The same 2 errors persisted. Times exclude the queue.</text>
+</g></svg>

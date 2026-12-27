@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 592" role="img" aria-labelledby="title desc">
+<title id="title">Who waited longer for the first token?</title><desc id="desc">Queue order then smaller estimated jobs first. Overall median receipt fell from 166.94 to 99.58 ms. At 8,192 tokens the 95th percentile rose from 1,310.58 to 1,765.87 ms. 128 tokens, 1,055 earlier and 97 later. 512 tokens, 621 earlier and 339 later. 2,048 tokens, 275 earlier and 301 later. 4,096 tokens, 117 earlier and 171 later. 8,192 tokens, 27 earlier and 69 later.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="592.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">LOCAL CPU   /   3,072 MATCHED PAIRS   /   SYNTHETIC REQUESTS</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">Who waited longer for the first token?</text>
+<text x="28.00" y="118.00" font-size="22" fill="#405c71" font-weight="400" text-anchor="start">Shuffled queue order → least estimated work first</text>
+<rect x="16.000" y="140.000" width="378.000" height="96.000" rx="12" fill="white"/>
+<text x="32.00" y="173.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="start">All prompts  ·  Median</text>
+<text x="32.00" y="213.00" font-size="26" fill="#007769" font-weight="700" text-anchor="start">166.94 → 99.58 ms</text>
+<rect x="406.000" y="140.000" width="378.000" height="96.000" rx="12" fill="white"/>
+<text x="422.00" y="173.00" font-size="20" fill="#102e44" font-weight="600" text-anchor="start">8,192 tokens  ·  95th percentile</text>
+<text x="422.00" y="213.00" font-size="26" fill="#ad5006" font-weight="700" text-anchor="start">1,310.58 → 1,765.87 ms</text>
+<rect x="16.000" y="250.000" width="768.000" height="287.000" rx="12" fill="white"/>
+<text x="32.00" y="283.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="start">Tokens</text>
+<text x="212.00" y="283.00" font-size="20" fill="#007769" font-weight="700" text-anchor="end">Earlier</text>
+<text x="395.00" y="283.00" font-size="18" fill="#405c71" font-weight="600" text-anchor="middle">50%</text>
+<text x="578.00" y="283.00" font-size="20" fill="#ad5006" font-weight="700" text-anchor="start">Later</text>
+<text x="766.00" y="283.00" font-size="20" fill="#405c71" font-weight="600" text-anchor="end">% later</text>
+<text x="32.00" y="322.00" font-size="23" fill="#102e44" font-weight="600" text-anchor="start">128</text>
+<text x="212.00" y="322.00" font-size="23" fill="#007769" font-weight="600" text-anchor="end">1,055</text>
+<rect x="230.000" y="300.000" width="302.214" height="28.000" rx="0" fill="#007769"/>
+<rect x="532.214" y="300.000" width="27.786" height="28.000" rx="0" fill="#ad5006"/>
+<rect x="531.214" y="300.000" width="2.000" height="28.000" rx="0" fill="white"/>
+<rect x="394.000" y="300.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="307.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="314.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="321.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<text x="578.00" y="322.00" font-size="23" fill="#ad5006" font-weight="600" text-anchor="start">97</text>
+<text x="766.00" y="322.00" font-size="23" fill="#102e44" font-weight="700" text-anchor="end">8.4%</text>
+<text x="32.00" y="369.00" font-size="23" fill="#102e44" font-weight="600" text-anchor="start">512</text>
+<text x="212.00" y="369.00" font-size="23" fill="#007769" font-weight="600" text-anchor="end">621</text>
+<rect x="230.000" y="347.000" width="213.469" height="28.000" rx="0" fill="#007769"/>
+<rect x="443.469" y="347.000" width="116.531" height="28.000" rx="0" fill="#ad5006"/>
+<rect x="442.469" y="347.000" width="2.000" height="28.000" rx="0" fill="white"/>
+<rect x="394.000" y="347.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="354.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="361.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="368.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<text x="578.00" y="369.00" font-size="23" fill="#ad5006" font-weight="600" text-anchor="start">339</text>
+<text x="766.00" y="369.00" font-size="23" fill="#102e44" font-weight="700" text-anchor="end">35.3%</text>
+<text x="32.00" y="416.00" font-size="23" fill="#102e44" font-weight="600" text-anchor="start">2,048</text>
+<text x="212.00" y="416.00" font-size="23" fill="#007769" font-weight="600" text-anchor="end">275</text>
+<rect x="230.000" y="394.000" width="157.552" height="28.000" rx="0" fill="#007769"/>
+<rect x="387.552" y="394.000" width="172.448" height="28.000" rx="0" fill="#ad5006"/>
+<rect x="386.552" y="394.000" width="2.000" height="28.000" rx="0" fill="white"/>
+<rect x="394.000" y="394.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="401.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="408.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="415.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<text x="578.00" y="416.00" font-size="23" fill="#ad5006" font-weight="600" text-anchor="start">301</text>
+<text x="766.00" y="416.00" font-size="23" fill="#102e44" font-weight="700" text-anchor="end">52.3%</text>
+<text x="32.00" y="463.00" font-size="23" fill="#102e44" font-weight="600" text-anchor="start">4,096</text>
+<text x="212.00" y="463.00" font-size="23" fill="#007769" font-weight="600" text-anchor="end">117</text>
+<rect x="230.000" y="441.000" width="134.062" height="28.000" rx="0" fill="#007769"/>
+<rect x="364.062" y="441.000" width="195.938" height="28.000" rx="0" fill="#ad5006"/>
+<rect x="363.062" y="441.000" width="2.000" height="28.000" rx="0" fill="white"/>
+<rect x="394.000" y="441.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="448.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="455.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="462.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<text x="578.00" y="463.00" font-size="23" fill="#ad5006" font-weight="600" text-anchor="start">171</text>
+<text x="766.00" y="463.00" font-size="23" fill="#102e44" font-weight="700" text-anchor="end">59.4%</text>
+<text x="32.00" y="510.00" font-size="23" fill="#102e44" font-weight="600" text-anchor="start">8,192</text>
+<text x="212.00" y="510.00" font-size="23" fill="#007769" font-weight="600" text-anchor="end">27</text>
+<rect x="230.000" y="488.000" width="92.812" height="28.000" rx="0" fill="#007769"/>
+<rect x="322.812" y="488.000" width="237.188" height="28.000" rx="0" fill="#ad5006"/>
+<rect x="321.812" y="488.000" width="2.000" height="28.000" rx="0" fill="white"/>
+<rect x="394.000" y="488.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="495.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="502.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<rect x="394.000" y="509.000" width="2.000" height="4.000" rx="0" fill="white"/>
+<text x="578.00" y="510.00" font-size="23" fill="#ad5006" font-weight="600" text-anchor="start">69</text>
+<text x="766.00" y="510.00" font-size="23" fill="#102e44" font-weight="700" text-anchor="end">71.9%</text>
+<text x="28.00" y="573.00" font-size="22" fill="#102e44" font-weight="600" text-anchor="start">At 8,192 tokens, 69 of 96 first tokens arrived later.</text>
+</g></svg>
