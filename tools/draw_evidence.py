@@ -603,7 +603,79 @@ def monitoring_figures():
     yield "figures/monitor-cost", finish(parts)
 
 
+def decision_checks():
+    """Render two disjoint groups from the published EP107 outcome table."""
+    header = "| Outcome across the same 18 documents | Rules | Model | Agreement |"
+    source = (DOC / "research-progress.md").read_text(encoding="utf8")
+    body = source.split(header, 1)[1].split("\n\n", 1)[0].splitlines()[2:]
+    counts = {}
+    for line in body:
+        key, *fields = [s.strip() for s in line.strip("|").split("|")]
+        values = [int(s) for s in fields]
+        if len(values) != 3 or min(values) < 0:
+            raise ValueError(line)
+        counts[key] = values
+
+    navy, muted, green = "#122e45", "#435e73", "#006e60"
+    late, review, wrong, invalid = "#925300", "#335b9b", "#a2364c", "#596274"
+    panels = [
+        ("answer-check", 11, "Which answers made the deadline?", [
+            ("Correct numbers on time", "correct on time", green),
+            ("Correct numbers late", "correct late", late),
+            ("Answerable cases sent to review", "referred", review),
+            ("Wrong numbers on answerable cases", "wrong", wrong),
+            ("Invalid outputs on answerable cases", "invalid", invalid),
+        ]),
+        ("review-check", 7, "Who caught the need for review?", [
+            ("Required reviews recognized", "referred", green),
+            ("Numbers given despite a required review", "wrong", wrong),
+        ]),
+    ]
+    for name, total, title, groups in panels:
+        labels = ("Rules", "Model", "Agreement")
+        rows = []
+        for i, label in enumerate(labels):
+            items = [(counts[k][i], text, color) for k, text, color in groups if counts[k][i]]
+            if sum(n for n, _, _ in items) != total:
+                raise ValueError(label + " outcome total")
+            rows.append((label, items))
+        desc = ". ".join(label + " — " + ", ".join(f"{n} {t}" for n, t, _ in items)
+                         for label, items in rows)
+        parts = [
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">',
+            f'<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>',
+            '<rect width="760" height="430" rx="18" fill="#f1f6fa"/>',
+            '<g font-family="DejaVu Sans, sans-serif">',
+        ]
+
+        def label_at(x, y, text, size, color=navy, weight=400, anchor="start"):
+            parts.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
+                         f'text-anchor="{anchor}" fill="{color}">{escape(text)}</text>')
+
+        label_at(28, 37, "EP107   /   CPU INFERENCE   /   QWEN3-4B", 17, muted, 700)
+        label_at(28, 78, title, 32, navy, 700)
+        subtitle = ("11 numerical questions  ·  5-second deadline" if total == 11
+                    else "7 cases required review  ·  Decision quality only")
+        label_at(28, 112, subtitle, 22, muted)
+        for j, (label, items) in enumerate(rows):
+            y = 133 + j * 87
+            parts.append(f'<rect x="19" y="{y}" width="722" height="79" rx="10" fill="white"/>')
+            label_at(32, y + 47, label, 22, navy, 700)
+            k = 0
+            step = 544 // total
+            for n, text, color in items:
+                for _ in range(n):
+                    x = 183 + k * step
+                    parts.append(f'<rect x="{x}" y="{y+11}" width="{step-5}" height="26" rx="5" fill="{color}"/>')
+                    k += 1
+            label_at(183, y + 65, " · ".join(f"{n} {t}" for n, t, _ in items), 21, navy)
+        label_at(28, 416, "One tile per document, grouped by outcome within each row.", 17, muted)
+        parts.append("</g></svg>")
+        yield "figures/" + name, "\n".join(parts) + "\n"
+
+
 def figures():
+    yield from decision_checks()
     yield from monitoring_figures()
     yield from meter_checks()
     yield from power_and_dispatch()

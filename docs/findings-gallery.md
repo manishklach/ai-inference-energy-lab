@@ -1,7 +1,7 @@
 # Research findings gallery
 
 **AI Inference Power & Energy Lab**
-**All figures reproduce numbers already published in this public repository.** No private traces, no fabricated curves, no new experiments. Graphs are generated from [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) by [`../tools/viz/generate_graphs.py`](../tools/viz/generate_graphs.py).
+**All figures reproduce numbers already published in this public repository.** No private traces, no fabricated curves, no new experiments. The numbered gallery draws on [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) and [`../tools/viz/generate_graphs.py`](../tools/viz/generate_graphs.py).
 
 Each finding answers four questions:
 
@@ -13,6 +13,12 @@ Each finding answers four questions:
 The charts and tables describe the inputs and limits of each comparison.
 
 ---
+
+## Latest study
+
+[When did a model check help?](research-progress.md#when-did-a-model-check-help) The two charts separate questions with known answers from cases that needed review. [Rebuild both charts](../tools/draw_evidence.py) from the public outcome table.
+
+![On seven cases that required review, rules and agreement identified all seven. Qwen alone identified one.](figures/review-check.svg)
 
 ## Gallery
 
