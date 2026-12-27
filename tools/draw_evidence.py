@@ -927,6 +927,31 @@ def cpu_figures():
     label(28, 444, "Synthetic CPU scheduling · No model or energy measurements", 17, slate)
     yield "figures/admission-tradeoff", finish()
 
+    routes = table("| Run | Pairs | Right twice |", 3, 6)
+    for run, n, both, lost, gained, neither, kept in routes:
+        if (not all(x.is_integer() for x in (n, both, lost, gained, neither, kept))
+                or not n or both + lost + gained + neither != n or kept > n - both):
+            raise ValueError("Invalid routing pairs")
+    n, both, lost, gained, neither, kept = (int(sum(r[j] for r in routes)) for j in range(1, 7))
+    panel(443, f"GRAVITON4   /   {n} PAIRED ROUTES   /   THREE TIMED RUNS",
+          "Did the team adapt to a new best route?",
+          f"Correct on both visits: {both}. First only: {lost}. Second only: {gained}. "
+          f"Neither: {neither}. The optimal route always changed.")
+    label(28, 116, "Every pair has a different cheapest eligible route on the second visit.", 19, slate)
+    rect(20, 142, 760, 200, "white", 12)
+    for i, (name, count, color) in enumerate([
+            ("Correct twice", both, mint), ("First only", lost, blue),
+            ("Second only", gained, indigo), ("Neither", neither, amber)]):
+        y = 179 + 45 * i
+        label(38, y, name, 19, ink, 600)
+        rect(217, y - 17, 450, 19, line, 3)
+        if count:
+            rect(217, y - 17, 450 * count / n, 19, color, 3)
+        label(753, y, count, 20, ink, 700, "end")
+    label(28, 381, f"The team kept the same answer in {kept} of {n} pairs.", 22, ink, 700)
+    label(28, 415, "Repeated synthetic cases · Labels and context changed together across runs", 17, slate)
+    yield "figures/route-revision", finish()
+
     votes = table("| Decision | Cases | Proposal correct |", 5, 6)
     for _, n, p, q, won, lost, wrong in votes:
         if (not all(x.is_integer() for x in (n, p, q, won, lost, wrong))

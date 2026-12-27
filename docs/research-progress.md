@@ -8,6 +8,26 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Did the team change its route?
+
+**27 December 2026 · Graviton4 CPU · Qwen3 0.6B · Synthetic routing · Summary only**
+
+A team chose one of three routes, then saw a revised memory limit or an updated route and deadline. In every pair, the cheapest eligible route changed. The team kept its original answer in **37 of 37 pairs**. It chose correctly 19 times initially and 8 times after the change.
+
+![Of 37 pairs, the team got both decisions right 0 times. Counts by outcome follow.](figures/route-revision.svg)
+
+| Run | Pairs | Right twice | First only | Second only | Neither | Same answer |
+|---|---:|---:|---:|---:|---:|---:|
+| R0 | 13 | 0 | 10 | 2 | 1 | 13 |
+| R1 | 12 | 0 | 5 | 4 | 3 | 12 |
+| R2 | 12 | 0 | 4 | 2 | 6 | 12 |
+
+**What a safety check would miss.** Of the revised choices, 10 violated a requirement and 19 satisfied every requirement but cost more than another eligible route. On this task a program can check all three options, reject violations and choose the cheapest eligible one. Checking feasibility alone leaves the second error undetected.
+
+**What review added.** Across all 76 recorded visits, the last three roles corrected 0 proposals and turned 0 correct proposals into errors. They used 6,697 reported output tokens. The intervals from proposal return to final return totaled 935.9 seconds. These timings describe observed work. Skipping review could change later inputs and would need a separate trial.
+
+**Coverage and limits.** Three fresh timed runs logged 538 calls (535 normal stops), including 6 outside seven-role visits. One final role timed out in an unpaired visit and counted as incorrect. Two more timeouts occurred in an unfinished visit. The table excludes 2 visits without a completed partner. A separate incomplete capture was excluded and its rotation was repeated. Repeated scenarios count once per run. Matching the first 12 complete pairs across all runs gave 27 correct choices in 72 visits. The correct letters were evenly split (24 each), but the model chose A 52 times, C 20 times and B zero times. Answer labels, prompt padding and context settings rotated together, so their individual effects remain unknown. The seven roles shared a model and earlier reports. No electrical power was measured.
+
 ## When all seven roles agree
 
 **27 December 2026 · Graviton4 CPU · Local Qwen3 0.6B · Summary only**
@@ -904,6 +924,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
 | `arm_timeline` · Guest activity | [Study](#when-did-the-model-go-quiet) · [Chart](figures/arm-timeline.svg) | One Arm guest, CPU time only | Chart and summary only | 27 Dec 2026 - checked stop totals | Scope checked, no public raw replay |
+| `route_revision` · Revised routing decisions | [Study](#did-the-team-change-its-route) · [Chart](figures/route-revision.svg) | Three timed CPU runs with repeated synthetic cases | Chart and summary only | 27 Dec 2026 - paired outcomes checked | Scope checked, no public raw replay |
 | `team_review` · Shared-model agreement | [Study](#when-all-seven-roles-agree) · [Chart](figures/team-review.svg) | Synthetic three-option decisions, one shared model | Chart and summary only | 27 Dec 2026 - paired labels and unanimity checked | Scope checked, no public raw replay |
 | `arm_admissions` · Admission shifts | [Study](#who-gained-a-place-in-the-queue) · [Chart](figures/admission-tradeoff.svg) | Repeated synthetic dispatch on Arm, no LLM or power readings | Chart and summary only | 27 Dec 2026 - paired admissions and deferrals checked | Scope checked, no public raw replay |
 | `first_receipt` · First token delivery | [Study](#who-waited-longer-for-the-first-token) · [Chart](figures/first-token-receipt.svg) | Shared CPU, repeated synthetic bursts, local coordinator | Chart and summary only | 27 Dec 2026 - matched counts and percentiles checked | Scope checked, no public raw replay |
