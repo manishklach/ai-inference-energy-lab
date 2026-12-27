@@ -76,6 +76,7 @@ def registry():
         "answer_mix",
         "energy_accounting",
         "queue_wait",
+        "review_priority", "pilot_scoring", "prediction_transfer",
         "early_review", "route_revision", "arm_timeline", "team_review", "arm_admissions", "first_receipt", "prompt_reuse", "context_limit", "planner_order",
         "agent_wait",
         "worker_time", "worker_coverage", "package_windows",

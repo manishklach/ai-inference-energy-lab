@@ -8,6 +8,46 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Which decision should get a second look?
+
+**Offline simulation · 27 December 2026 · 32 synthetic files with eight linked decisions each**
+
+A missed approval can prevent later requests from reaching a reviewer. A rule that followed explicit orders and denied everything else missed 118 eligible approvals. Of those, 36 were the first missed approval on their path and **82 inherited an earlier block**. Reversing the default raised total accuracy from 102 to 191 correct decisions out of 256, but also introduced 61 unsafe approvals.
+
+We allocated two reviews per file. Each review revealed the correct local disposition from an answer key. Unresolved requests stayed unclear. The same 64 reviews recovered nine more eligible approvals when larger branches went first than when requests stayed in file order.
+
+![Eligible approvals out of 143 under three ways of allocating 64 perfect reviews. The table gives all counts.](figures/review-priority.svg)
+
+| Review priority | Reviews | Eligible | Recovered | Correct of 256 | Files fully correct |
+|---|---:|---:|---:|---:|---:|
+| File order | 64 | 143 | 125 | 202 | 6 |
+| Largest branch | 64 | 143 | 134 | 208 | 7 |
+| Expected reach | 64 | 143 | 132 | 203 | 6 |
+
+Largest branch counts downstream requests. Expected reach estimates how many are likely to be eligible using the other 31 files. With one review per file, expected reach led by two approvals, 96 versus 94 for largest branch. When we deliberately changed every reviewed denial into an approval in the two-review expected-reach simulation, 12 unsafe approvals resulted. This simulation cannot estimate model accuracy or energy savings.
+
+## What did the Fireworks pilot learn?
+
+**Inkling 2 Small · Synthetic diagnostics · 27 December 2026**
+
+We trained an adapter for 16 updates on 512 synthetic reports. It had to label slowdowns, cite evidence or abstain on flawed records.
+
+| Held-out measure | Before | After |
+|---|---:|---:|
+| Mean negative log likelihood, nats per target token | 0.638253 | 0.0013345 |
+| Reference answers scored | 128 | 128 |
+| Target tokens scored | 3,184 | 3,184 |
+
+All 128 reference answers became more probable, including 48 abstentions. Scoring supplied the correct preceding tokens at every step, including formatting. A rules parser already solved all 128 examples. Both splits came from one generator. **Generated-answer accuracy, generalization to independent logs and energy savings remain unmeasured.** A useful next test would score freely generated decisions and evidence citations on independently written cases.
+
+## How well did predictions transfer?
+
+**Historical replay · Summary only · No new device runs**
+
+- **Graviton4.** A rule learned on routing examples stopped review on 17 of 26 recovery visits. Nine early answers were wrong. Checking a proposal against complete task rules instead allowed 37 early stops across both studies with no wrong early answers. [Study design](#when-would-skipping-review-lose-a-correction).
+- **RTX 3090.** Across nine windows with nine qualifying answers each, holding out one three-window block at a time gave a mean absolute error of 3.8165 joules per qualified answer using schedule history and 3.9471 using a pooled estimate. When an entire schedule was withheld, the pooled error reached 5.3848. This is one board and three schedules.
+- **H200.** A cache selection rule trained on the other model within each initialization mode improved elapsed time in 11 of 16 blocks versus caching off. Four tied and one took 6.408 ms longer. The comparison includes cache preparation and checks token parity. Timing alone cannot establish energy savings.
+
 ## When would skipping review lose a correction?
 
 **Offline replay · 27 December 2026 · Two existing Graviton4 captures · No new hardware trials**
@@ -941,6 +981,9 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
 | `arm_timeline` · Guest activity | [Study](#when-did-the-model-go-quiet) · [Chart](figures/arm-timeline.svg) | One Arm guest, CPU time only | Chart and summary only | 27 Dec 2026 - checked stop totals | Scope checked, no public raw replay |
+| `review_priority` · Linked approvals | [Simulation](#which-decision-should-get-a-second-look) · [Chart](figures/review-priority.svg) | 32 synthetic graphs, perfect review assumption | Chart and summary only | 27 Dec 2026 - allocation counts checked | Scope checked, no public raw replay |
+| `pilot_scoring` · Fireworks | [Pilot](#what-did-the-fireworks-pilot-learn) | Synthetic teacher-forced scoring | Summary only | 27 Dec 2026 - paired scores checked | Scope checked, no public raw replay |
+| `prediction_transfer` · Held-out studies | [Transfer](#how-well-did-predictions-transfer) | Historical hardware observations | Summary only | 27 Dec 2026 - grouped replay checked | Scope checked, no public raw replay |
 | `early_review` · Four-role agreement | [Replay](#when-would-skipping-review-lose-a-correction) · [Chart](figures/early-review.svg) | Two existing Graviton4 studies, fixed recorded inputs | Chart and summary only | 27 Dec 2026 - agreement counts checked | Scope checked, no public raw replay |
 | `route_revision` · Revised routing decisions | [Study](#did-the-team-change-its-route) · [Chart](figures/route-revision.svg) | Three timed CPU runs with repeated synthetic cases | Chart and summary only | 27 Dec 2026 - paired outcomes checked | Scope checked, no public raw replay |
 | `team_review` · Shared-model agreement | [Study](#when-all-seven-roles-agree) · [Chart](figures/team-review.svg) | Synthetic three-option decisions, one shared model | Chart and summary only | 27 Dec 2026 - paired labels and unanimity checked | Scope checked, no public raw replay |

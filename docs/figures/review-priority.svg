@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 387" role="img" aria-labelledby="title desc">
+<title id="title">Which requests should go first?</title><desc id="desc">Eligible approvals recovered out of 143. Each review reveals the correct local answer.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="387.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">SIMULATION   /   32 FILES   /   TWO PERFECT REVIEWS EACH</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">Which requests should go first?</text>
+<text x="28.00" y="119.00" font-size="20" fill="#405c71" font-weight="400" text-anchor="start">Eligible approvals recovered</text>
+<text x="28.00" y="169.00" font-size="19" fill="#102e44" font-weight="600" text-anchor="start">File order</text>
+<rect x="218.000" y="149.000" width="403.000" height="26.000" rx="4" fill="#d4e2eb"/>
+<rect x="218.000" y="149.000" width="352.273" height="26.000" rx="4" fill="#235993"/>
+<text x="770.00" y="169.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="end">125 / 143</text>
+<text x="28.00" y="225.00" font-size="19" fill="#102e44" font-weight="600" text-anchor="start">Largest branch</text>
+<rect x="218.000" y="205.000" width="403.000" height="26.000" rx="4" fill="#d4e2eb"/>
+<rect x="218.000" y="205.000" width="377.636" height="26.000" rx="4" fill="#007769"/>
+<text x="770.00" y="225.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="end">134 / 143</text>
+<text x="28.00" y="281.00" font-size="19" fill="#102e44" font-weight="600" text-anchor="start">Expected reach</text>
+<rect x="218.000" y="261.000" width="403.000" height="26.000" rx="4" fill="#d4e2eb"/>
+<rect x="218.000" y="261.000" width="372.000" height="26.000" rx="4" fill="#235993"/>
+<text x="770.00" y="281.00" font-size="20" fill="#102e44" font-weight="700" text-anchor="end">132 / 143</text>
+<text x="28.00" y="336.00" font-size="22" fill="#102e44" font-weight="700" text-anchor="start">Largest branch vs file order    +9 approvals</text>
+<text x="28.00" y="368.00" font-size="17" fill="#405c71" font-weight="400" text-anchor="start">The answer key supplied each review. No power was measured.</text>
+</g></svg>

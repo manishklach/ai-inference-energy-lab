@@ -62,6 +62,10 @@ Reusing earlier computation also needs a quality check. In a separate six-docume
 
 ## When does inference help?
 
+**[Which decision should get a second look?](docs/research-progress.md#which-decision-should-get-a-second-look)** With 64 simulated perfect reviews, checking larger branches first recovered 134 of 143 eligible approvals, up from 125 in file order.
+
+[Fireworks pilot](docs/research-progress.md#what-did-the-fireworks-pilot-learn) · [Prediction tests on Graviton4, RTX 3090 and H200](docs/research-progress.md#how-well-did-predictions-transfer)
+
 ![A100 study of 48 synthetic requests. Direct Qwen answered 10 correctly and 38 incorrectly. Rules with a model check answered 25 correctly and sent 23 for review. Expanded rules answered all 48 correctly.](docs/figures/routing-outcomes.svg)
 
 **The combined approach avoided wrong answers but deferred three cases that direct Qwen got right.** Compared with direct Qwen, the combined approach kept seven correct answers and gained 18 others on this fixed set. The rules and vocabulary were designed together. [See the A100 comparison](docs/research-roadmap.md#when-can-rules-handle-the-whole-task) and [what happened on 16 unfamiliar documents](docs/research-roadmap.md#ep65-where-does-a-model-add-value).
