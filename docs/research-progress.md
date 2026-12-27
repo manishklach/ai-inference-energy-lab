@@ -8,6 +8,23 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## When would skipping review lose a correction?
+
+**Offline replay · 27 December 2026 · Two existing Graviton4 captures · No new hardware trials**
+
+In the [routing study](#did-the-team-change-its-route), returning the proposal immediately would have lost no correct answers. On the earlier [five-task study](#when-all-seven-roles-agree), the same shortcut would have lost all three corrections. This replay compares recorded answers on the same inputs. It cannot predict how changing an earlier answer would affect a later visit.
+
+![Of 87 proposals backed by the first three roles, 57 were incorrect. The other 30 were correct.](figures/early-review.svg)
+
+| Study | Visits | Proposal correct | Final correct | Four agreed | Wrong among four-way agreements |
+|---|---:|---:|---:|---:|---:|
+| Routing | 76 | 27 | 27 | 70 | 48 |
+| Five tasks | 26 | 10 | 13 | 17 | 9 |
+
+**Why agreement falls short.** The first three roles and the proposer used the same model. We counted agreement only when all four returned the same valid choice. In these two samples, the rule would have retained the three useful corrections by sending disagreements to review. It would still have accepted 57 wrong proposals. One routing final timeout counted as incorrect.
+
+**Where an independent check helps.** Each synthetic case had a computable answer. Checking the proposal against the task rules identified 37 correct proposals. Accepting those and retaining the recorded review elsewhere preserved every final choice. That check uses the same requirements that define correctness. Where a program can determine the answer, it can also solve the task directly. These observations do not establish a stopping rule for open-ended work or measured savings.
+
 ## Did the team change its route?
 
 **27 December 2026 · Graviton4 CPU · Qwen3 0.6B · Synthetic routing · Summary only**
@@ -924,6 +941,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
 | `arm_timeline` · Guest activity | [Study](#when-did-the-model-go-quiet) · [Chart](figures/arm-timeline.svg) | One Arm guest, CPU time only | Chart and summary only | 27 Dec 2026 - checked stop totals | Scope checked, no public raw replay |
+| `early_review` · Four-role agreement | [Replay](#when-would-skipping-review-lose-a-correction) · [Chart](figures/early-review.svg) | Two existing Graviton4 studies, fixed recorded inputs | Chart and summary only | 27 Dec 2026 - agreement counts checked | Scope checked, no public raw replay |
 | `route_revision` · Revised routing decisions | [Study](#did-the-team-change-its-route) · [Chart](figures/route-revision.svg) | Three timed CPU runs with repeated synthetic cases | Chart and summary only | 27 Dec 2026 - paired outcomes checked | Scope checked, no public raw replay |
 | `team_review` · Shared-model agreement | [Study](#when-all-seven-roles-agree) · [Chart](figures/team-review.svg) | Synthetic three-option decisions, one shared model | Chart and summary only | 27 Dec 2026 - paired labels and unanimity checked | Scope checked, no public raw replay |
 | `arm_admissions` · Admission shifts | [Study](#who-gained-a-place-in-the-queue) · [Chart](figures/admission-tradeoff.svg) | Repeated synthetic dispatch on Arm, no LLM or power readings | Chart and summary only | 27 Dec 2026 - paired admissions and deferrals checked | Scope checked, no public raw replay |

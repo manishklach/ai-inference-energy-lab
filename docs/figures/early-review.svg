@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 374" role="img" aria-labelledby="title desc">
+<title id="title">When four roles agreed, were they right?</title><desc id="desc">57 of 87 proposals with four matching choices were wrong.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0.000" y="0.000" width="800.000" height="374.000" rx="18" fill="#f1f6fa"/>
+<rect x="28.000" y="23.000" width="5.000" height="18.000" rx="2" fill="#007769"/>
+<text x="44.00" y="38.00" font-size="16" fill="#007769" font-weight="700" text-anchor="start">GRAVITON4   /   OFFLINE REPLAY   /   TWO STUDIES</text>
+<text x="28.00" y="81.00" font-size="31" fill="#102e44" font-weight="700" text-anchor="start">When four roles agreed, were they right?</text>
+<rect x="28.000" y="112.000" width="15.000" height="15.000" rx="3" fill="#007769"/>
+<text x="51.00" y="126.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Correct proposal</text>
+<rect x="272.000" y="112.000" width="15.000" height="15.000" rx="3" fill="#ad5006"/>
+<text x="295.00" y="126.00" font-size="17" fill="#405c71" font-weight="600" text-anchor="start">Incorrect proposal</text>
+<text x="28.00" y="179.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Routing</text>
+<rect x="163.000" y="159.000" width="119.429" height="25.000" rx="0" fill="#007769"/>
+<rect x="282.429" y="159.000" width="260.571" height="25.000" rx="0" fill="#ad5006"/>
+<text x="770.00" y="179.00" font-size="19" fill="#102e44" font-weight="600" text-anchor="end">48 of 70 wrong</text>
+<text x="28.00" y="237.00" font-size="18" fill="#102e44" font-weight="600" text-anchor="start">Five tasks</text>
+<rect x="163.000" y="217.000" width="178.824" height="25.000" rx="0" fill="#007769"/>
+<rect x="341.824" y="217.000" width="201.176" height="25.000" rx="0" fill="#ad5006"/>
+<text x="770.00" y="237.00" font-size="19" fill="#102e44" font-weight="600" text-anchor="end">9 of 17 wrong</text>
+<text x="28.00" y="304.00" font-size="23" fill="#102e44" font-weight="700" text-anchor="start">57 of 87 unanimous proposals were wrong.</text>
+<text x="28.00" y="342.00" font-size="18" fill="#405c71" font-weight="400" text-anchor="start">Only the first four roles count here. All four used the same model.</text>
+</g></svg>
