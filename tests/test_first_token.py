@@ -37,6 +37,14 @@ class FirstToken(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     list(api["cpu_figures"]())
 
+    def test_early_review(self):
+        from unittest.mock import patch
+        broken = study.replace("| 70 | 48 |", "| 70 | 71 |")
+        self.assertNotEqual(study, broken)
+        with patch.object(Path, "read_text", return_value=broken):
+            with self.assertRaisesRegex(ValueError, "Invalid early review"):
+                list(api["cpu_figures"]())
+
     def test_route_totals(self):
         from unittest.mock import patch
         prefix = "| Run | Pairs | Right twice |"
@@ -50,7 +58,7 @@ class FirstToken(unittest.TestCase):
     def test_figures(self):
         receipt, cache, pressure = read_tables(study)
         charts = dict(api["cpu_figures"]())
-        for name in ("route-revision", "team-review", "arm-timeline", "admission-tradeoff", "first-token-receipt", "prompt-reuse", "context-limit"):
+        for name in ("early-review", "route-revision", "team-review", "arm-timeline", "admission-tradeoff", "first-token-receipt", "prompt-reuse", "context-limit"):
             svg = charts["figures/" + name]
             self.assertEqual(svg, (ROOT / "docs/figures" / (name + ".svg")).read_text(encoding="utf8"))
             root = ET.fromstring(svg)

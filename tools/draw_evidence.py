@@ -927,6 +927,29 @@ def cpu_figures():
     label(28, 444, "Synthetic CPU scheduling · No model or energy measurements", 17, slate)
     yield "figures/admission-tradeoff", finish()
 
+    early = table("| Study | Visits | Proposal correct |", 2, 5)
+    for _, total, proposed, final, agreed, wrong in early:
+        if (not all(x.is_integer() for x in (total, proposed, final, agreed, wrong))
+                or not agreed or wrong > agreed or final > total or agreed - wrong > proposed
+                or wrong > total - proposed):
+            raise ValueError("Invalid early review counts")
+    agreed, wrong = (int(sum(r[j] for r in early)) for j in (4, 5))
+    panel(374, "GRAVITON4   /   OFFLINE REPLAY   /   TWO STUDIES",
+          "When four roles agreed, were they right?",
+          f"{wrong} of {agreed} proposals with four matching choices were wrong.")
+    legend(28, 126, mint, "Correct proposal")
+    legend(272, 126, amber, "Incorrect proposal")
+    for i, (name, _, _, _, n, errors) in enumerate(early):
+        y = 179 + 58*i
+        label(28, y, name, 18, ink, 600)
+        width = 380 * (n-errors)/n
+        rect(163, y-20, width, 25, mint)
+        rect(163+width, y-20, 380-width, 25, amber)
+        label(770, y, f"{int(errors)} of {int(n)} wrong", 19, ink, 600, "end")
+    label(28, 304, f"{wrong} of {agreed} unanimous proposals were wrong.", 23, ink, 700)
+    label(28, 342, "Only the first four roles count here. All four used the same model.", 18, slate)
+    yield "figures/early-review", finish()
+
     routes = table("| Run | Pairs | Right twice |", 3, 6)
     for run, n, both, lost, gained, neither, kept in routes:
         if (not all(x.is_integer() for x in (n, both, lost, gained, neither, kept))

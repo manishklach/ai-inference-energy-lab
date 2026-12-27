@@ -10,6 +10,8 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
+**[When would skipping review lose a correction?](docs/research-progress.md#when-would-skipping-review-lose-a-correction)** · Four roles agreed on 87 proposals across two studies. Of those, 57 were wrong.
+
 **[Did the team change its route?](docs/research-progress.md#did-the-team-change-its-route)** · The cheapest eligible option changed every time. Seven roles sharing one model kept their original choice in 37 of 37 paired decisions on Graviton4.
 
 **[When all seven roles agree](docs/research-progress.md#when-all-seven-roles-agree)** · All seven roles selected the same option in 13 of 26 cases. In 8 of those 13, that option was wrong. See how a small model handled five synthetic tasks on Graviton4.
