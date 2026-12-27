@@ -26,10 +26,21 @@ class FirstToken(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Inconsistent admissions"):
                 next(api["cpu_figures"]())
 
+    def test_shared_model(self):
+        from unittest.mock import patch
+        for original, changed, message in [
+            ("| Cache key repair | 5 | 0 | 1 |", "| Cache key repair | 5 | 0 | 2 |", "Inconsistent review totals"),
+            ("| 120 | 30 | 37.7 | 0 |", "| 120 | 30 | 37.7 | 1 |", "Invalid time bin"),
+        ]:
+            self.assertIn(original, study)
+            with patch.object(Path, "read_text", return_value=study.replace(original, changed)):
+                with self.assertRaisesRegex(ValueError, message):
+                    list(api["cpu_figures"]())
+
     def test_figures(self):
         receipt, cache, pressure = read_tables(study)
         charts = dict(api["cpu_figures"]())
-        for name in ("admission-tradeoff", "first-token-receipt", "prompt-reuse", "context-limit"):
+        for name in ("team-review", "arm-timeline", "admission-tradeoff", "first-token-receipt", "prompt-reuse", "context-limit"):
             svg = charts["figures/" + name]
             self.assertEqual(svg, (ROOT / "docs/figures" / (name + ".svg")).read_text(encoding="utf8"))
             root = ET.fromstring(svg)

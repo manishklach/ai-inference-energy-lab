@@ -2,6 +2,16 @@
 
 **Latest studies** · [First token delivery](research-progress.md#who-waited-longer-for-the-first-token) · [Prompt reuse](research-progress.md#what-did-a-larger-cache-save) · [Memory limits](research-progress.md#what-happens-when-the-cache-outgrows-memory) · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
 
+## When should an agent ask for review?
+
+A laptop assistant recommends a cache key. Six more roles agree. A simple test can still find two records that collide. Our [Arm study](research-progress.md#when-all-seven-roles-agree) motivates a practical question. When should the system check a rule, request another opinion or defer to a person?
+
+- **Compare the same work.** Replay unseen cases with a direct answer, a deterministic check and a model review. Keep related cases together and reverse the run order.
+- **Protect the user.** Count harmful reversals and missed deadlines separately. Require a check against the original evidence before allowing an action.
+- **Measure the whole device.** Include setup, retries and recovery. Compare correct decisions delivered on time per joule on metered hardware, alongside elapsed time and peak memory. Leave energy unknown where it cannot be measured.
+
+## Independent measurement
+
 Our next public evidence goal is one consented board window followed by independent reproduction. Paired stress tests and external calibration answer separate questions. [Run the challenge](../verification/README.md#one-window-challenge).
 
 Challenge the service result with equal arrivals, independent board metering, memory transaction counters and an AMD port that preserves its distinct measurement boundary. [Explore a synthetic decision](evaluation-methodology.md#should-we-spend-longer-on-one-answer).

@@ -927,6 +927,65 @@ def cpu_figures():
     label(28, 444, "Synthetic CPU scheduling · No model or energy measurements", 17, slate)
     yield "figures/admission-tradeoff", finish()
 
+    votes = table("| Decision | Cases | Proposal correct |", 5, 6)
+    for _, n, p, q, won, lost, wrong in votes:
+        if (not all(x.is_integer() for x in (n, p, q, won, lost, wrong))
+                or q != p + won - lost or lost > p or won > n - p or wrong > n - p - won):
+            raise ValueError("Inconsistent review totals")
+    n, p, q, won, lost, wrong = (int(sum(r[j] for r in votes)) for j in range(1, 7))
+    panel(510, "GRAVITON4   /   QWEN3 0.6B   /   SYNTHETIC DECISIONS",
+          "Did a second look change the answer?",
+          f"Of {n} decisions, {p} proposals and {q} final answers were correct. "
+          f"All seven roles agreed on a wrong answer {wrong} times.")
+    for i, (s, value, color) in enumerate([
+            ("Correct both times", p - lost, mint), ("Became correct", won, blue),
+            ("Became incorrect", lost, amber), ("Incorrect both times", n - p - won, indigo)]):
+        x = 28 + i * 188
+        rect(x, 105, 178, 86, "#ffffff", 8)
+        label(x + 10, 146, value, 32, color, 700)
+        label(x + 10, 174, s, 15, slate, 600)
+    label(28, 229, "Wrong final answers", 20, ink, 700)
+    legend(305, 229, amber, "All seven agreed")
+    legend(542, 229, line, "Other incorrect")
+    unit = 375 / max(r[1] for r in votes)
+    for i, (s, count, _, right, _, _, agreed) in enumerate(votes):
+        y = 269 + i * 39
+        label(28, y, s, 18, ink, 600)
+        rect(235, y - 17, (count - right) * unit, 19, line)
+        rect(235, y - 17, agreed * unit, 19, amber)
+        label(769, y, f"{int(count-right)} of {int(count)} wrong", 16, slate, 600, "end")
+    label(28, 481, "Seven roles shared one model. Agreement is a weak test of correctness.", 18, ink, 600)
+    yield "figures/team-review", finish()
+
+    blocks = table("| Start (s) | Span (s) | Guest busy (%) |", 17, 4)
+    if sum(r[3] for r in blocks) != 186 or any(float(name) != 30 * i or not 0 < span <= 30 or busy > 100
+           or wait > span + .01 or not count.is_integer()
+           for i, (name, span, busy, count, wait) in enumerate(blocks)):
+        raise ValueError("Invalid time bin")
+    panel(482, "ONE ARM GUEST   /   30-SECOND WINDOWS   /   LAST WINDOW TRIMMED",
+          "When did the model go quiet?",
+          "Guest CPU busy share and normal stops per interval. Shaded intervals overlap a larger request.")
+    label(30, 125, "Guest CPU busy share", 18, ink, 700)
+    legend(413, 125, "#efdbbe", "Larger request outstanding")
+    label(30, 289, "Calls ending normally", 18, ink, 700)
+    width = 700 / len(blocks)
+    top = max(1, max(r[3] for r in blocks))
+    for i, (name, span, busy, count, wait) in enumerate(blocks):
+        x = 65 + width * i
+        w = width * span / 30
+        for y in [145, 309]:
+            rect(x, y, w, 105, "#efdbbe" if wait > 0 else "#ffffff")
+        rect(x + .15*w, 250 - busy*1.05, w*.7, busy*1.05, mint, 2)
+        rect(x + .15*w, 414 - count*85/top, w*.7, count*85/top, blue, 2)
+        label(x + w/2, 407 - count*85/top, int(count), 14, ink, 600, "middle")
+        if i % 2 == 0:
+            label(x, 440, f"{i//2}m", 15, slate, 600, "middle")
+    label(56, 158, "100%", 14, slate, 500, "end")
+    label(56, 250, "0%", 14, slate, 500, "end")
+    label(65, 468, "Elapsed from first call. Guest activity includes other processes.", 16, slate)
+    yield "figures/arm-timeline", finish()
+
+
     receipt, cache, pressure = edge_tables(source)
     overall, longest = receipt[-1], receipt[-2]
     desc = (f"Queue order then smaller estimated jobs first. Overall median receipt fell "
