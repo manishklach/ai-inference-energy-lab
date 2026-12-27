@@ -10,6 +10,8 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
+**New on Graviton4** · [Who gained a place in the queue?](docs/research-progress.md#who-gained-a-place-in-the-queue) A scheduling change admitted 43 more requests overall, while 471 previously admitted requests lost their place in a synthetic workload.
+
 ## Who waited longer for the first token?
 
 **At 8,192 input tokens, 69 of 96 requests waited longer.** Serving requests with less estimated work first cut the overall median wait from 166.94 to 99.58 ms. The longest prompts made up 3.1% of the test.

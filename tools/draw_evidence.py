@@ -892,6 +892,41 @@ def cpu_figures():
         return "\n".join(parts + ["</g></svg>", ""])
 
     parts = []
+    pairs = table("| Request group | Offered |", 2, 7)
+    if [r[0] for r in pairs] != ["Priority", "Other"]:
+        raise ValueError("Unknown admission groups")
+    for _, n, both, gained, lost, neither, before, after in pairs:
+        if (not all(v.is_integer() for v in (n, both, gained, lost, neither, before, after))
+                or n != both + gained + lost + neither or before != gained + neither
+                or after != lost + neither):
+            raise ValueError("Inconsistent admissions")
+    gains, losses = (int(sum(r[j] for r in pairs)) for j in (3, 4))
+    delta = gains - losses
+    if not (pairs[0][3] > pairs[0][4] and pairs[1][3] < pairs[1][4] and delta > 0):
+        raise ValueError("Revisit queue tradeoff")
+    panel(466, f"GRAVITON4   /   {int(sum(r[1] for r in pairs)):,} PAIRED OFFERS   /   SIMULATION",
+          "Who gained a place in the queue?",
+          f"{gains} gained admission and {losses} lost it. Net change +{delta}.")
+    label(28, 117, "Shuffled order → longest wait first, then priority", 21, slate)
+    rect(16, 142, 768, 228, "white", 12)
+    label(36, 180, "Requests", 19, ink, 700)
+    label(383, 180, "Lost", 19, amber, 700, "end")
+    label(417, 180, "Gained", 19, mint, 700)
+    label(749, 180, "Net", 19, ink, 700, "end")
+    rect(399, 195, 2, 148, line)
+    scale = 190 / max(max(r[3], r[4]) for r in pairs)
+    for i, (name, _, _, won, lost, *rest) in enumerate(pairs):
+        y = 218 + 75*i
+        label(36, y + 21, name, 20, ink, 600)
+        rect(397 - lost*scale, y, lost*scale, 30, amber, 3)
+        rect(403, y, won*scale, 30, mint, 3)
+        label(389 - lost*scale, y+21, int(lost), 18, amber, 700, "end")
+        label(411 + won*scale, y+21, int(won), 18, mint, 700)
+        label(749, y+21, f"{int(won-lost):+}", 21, ink, 700, "end")
+    label(28, 410, f"{gains} gained a place. {losses} lost one. Net gain of {delta}.", 23, ink, 700)
+    label(28, 444, "Synthetic CPU scheduling · No model or energy measurements", 17, slate)
+    yield "figures/admission-tradeoff", finish()
+
     receipt, cache, pressure = edge_tables(source)
     overall, longest = receipt[-1], receipt[-2]
     desc = (f"Queue order then smaller estimated jobs first. Overall median receipt fell "

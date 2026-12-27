@@ -8,6 +8,25 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Who gained a place in the queue?
+
+**27 December 2026 · Graviton4 CPU · Synthetic scheduling · Summary only**
+
+A scheduling change admitted 43 more requests overall. Looking at the same requests under both policies shows how much changed underneath that small gain.
+
+![166 priority requests gained admission while 28 lost it. Among other requests, 348 gained and 443 lost admission.](figures/admission-tradeoff.svg)
+
+| Request group | Offered | Both admitted | Gained | Lost | Neither admitted | Shuffled deferrals | New deferrals |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Priority | 1216 | 852 | 166 | 28 | 170 | 336 | 198 |
+| Other | 6976 | 4807 | 348 | 443 | 1378 | 1726 | 1821 |
+
+**How to read the pairs.** Gained means the revised policy admitted a request that the shuffled queue deferred. Lost means the reverse. The revised policy put agents with more consecutive deferrals first and used priority to break ties. The longest wait fell from six consecutive deferrals to three. A deferral means a request had no placement in that turn.
+
+**What ran.** Six CPU workers handled 128 software agents across 16 turns involving changing capacity, site outages and recovery. Four paired repeats varied the queue order under the same demand. An x86 control reproduced every placement. The repeats share inputs and earlier outcomes affect later turns. The two changes to ordering were tested together.
+
+**What remains open.** This short dispatch simulation used no language model and measured no electricity. Matching placements does not establish a hardware speed or energy advantage. A future policy should pass limits for both groups on fresh workloads before rollout.
+
 ## Who waited longer for the first token?
 
 **27 December 2026 · Shared CPU · Synthetic requests · Summary only.** Six workers received bursts of requests together. We compared a shuffled queue served first in, first out (FIFO) with a new order that gave priority to requests expected to take less work. We timed each request from burst submission until the local coordinator received the first token. This includes waiting and local delivery.
@@ -823,6 +842,7 @@ Use `python -I tools/check_docs.py --registry` for the machine-readable ledger, 
 
 | Claim and study | Public source and verification | Boundary and limit | Disclosure | Public check | Review outcome |
 |---|---|---|---|---|---|
+| `arm_admissions` · Admission shifts | [Study](#who-gained-a-place-in-the-queue) · [Chart](figures/admission-tradeoff.svg) | Repeated synthetic dispatch on Arm, no LLM or power readings | Chart and summary only | 27 Dec 2026 - paired admissions and deferrals checked | Scope checked, no public raw replay |
 | `first_receipt` · First token delivery | [Study](#who-waited-longer-for-the-first-token) · [Chart](figures/first-token-receipt.svg) | Shared CPU, repeated synthetic bursts, local coordinator | Chart and summary only | 27 Dec 2026 - matched counts and percentiles checked | Scope checked, no public raw replay |
 | `prompt_reuse` · KV retention | [Study](#what-did-a-larger-cache-save) · [Chart](figures/prompt-reuse.svg) | Synthetic policy model, worker time only, no electrical observations | Chart and summary only | 27 Dec 2026 - token totals and decisions checked | Scope checked, no public raw replay |
 | `context_limit` · Long prompts under a memory limit | [Study](#what-happens-when-the-cache-outgrows-memory) · [Chart](figures/context-limit.svg) | Tiny synthetic model, two trials per length, different timing limits | Chart and summary only | 27 Dec 2026 - completion counts and median times checked | Scope checked, no public raw replay |
