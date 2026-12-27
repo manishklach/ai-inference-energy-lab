@@ -927,6 +927,48 @@ def cpu_figures():
     label(28, 444, "Synthetic CPU scheduling · No model or energy measurements", 17, slate)
     yield "figures/admission-tradeoff", finish()
 
+    # A log axis preserves both endpoints without implying a training trajectory.
+    import re
+    from math import log10
+    def pilot_pair(name):
+        matches = re.findall(r"^\| " + re.escape(name) + r" \| ([\d.,]+) \| ([\d.,]+) \|$", source, re.M)
+        if len(matches) != 1:
+            raise ValueError("Missing Fireworks measure")
+        return tuple(float(v.replace(",", "")) for v in matches[0])
+
+    before, after = pilot_pair("Mean negative log likelihood, nats per target token")
+    if (pilot_pair("Reference answers scored") != (128, 128)
+            or pilot_pair("Target tokens scored") != (3184, 3184)
+            or not .001 <= after < before <= 1
+            or "All 128 reference answers became more probable, including 48 abstentions." not in source):
+        raise ValueError("Invalid Fireworks comparison")
+    panel(510, "FIREWORKS   /   INKLING 2 SMALL   /   SYNTHETIC REPORTS",
+          "How did the reference scores change?",
+          f"Loss fell from {before} to {after} nats per target token. All 128 reference "
+          "answers became more probable. No answers were generated in this test.")
+    label(28, 118, "Loss per target token in nats   ·   Lower is better   ·   Log scale", 19, slate)
+    rect(24, 140, 752, 147, "white", 12)
+    rect(72, 212, 654, 3, line)
+    for i, tick in enumerate(("0.001", "0.01", "0.1", "1")):
+        x = 72 + 218*i
+        rect(x-1, 207, 2, 17, slate)
+        label(x, 256, tick, 18, slate, 500, "middle")
+    left, right = (726+218*log10(v) for v in (after, before))
+    rect(left, 210, right-left, 6, line)
+    for x, v, tag, color, pos, align in (
+            (left, after, "After", mint, 50, "start"),
+            (right, before, "Before", blue, 750, "end")):
+        rect(x-10, 203, 20, 20, color, 10)
+        label(pos, 184, f"{tag}   {v}", 23, color, 700, align)
+    label(28, 329, "All 128 supplied answers became more probable", 23, ink, 700)
+    for i in range(128):
+        rect(30 + 13*(i%32), 353 + 14*(i//32), 10, 11, blue if i<80 else mint, 2)
+    legend(480, 372, blue, "80 diagnoses")
+    legend(480, 402, mint, "48 abstentions")
+    label(28, 453, "Each step used the correct preceding tokens.", 20, ink, 600)
+    label(28, 485, "Generated accuracy and energy use were not measured.", 19, slate)
+    yield "figures/fireworks-pilot", finish()
+
     priority = table("| Review priority | Reviews |", 3, 5)
     if ([r[0] for r in priority] != ["File order", "Largest branch", "Expected reach"]
             or any(not all(v.is_integer() for v in row[1:]) or row[1:3] != (64, 143)
