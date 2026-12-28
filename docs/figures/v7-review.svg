@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 532" width="960" height="532" role="img" aria-labelledby="title desc">
+<title id="title">Which proposals can skip review?</title>
+<desc id="desc">Four-way agreement would stop 30 right and 57 wrong proposals. Verification stops 37 right and zero wrong. Both policies finish with 40 correct answers of 102.</desc>
+<rect width="960" height="532" rx="22" fill="#f3f6fb"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="38" y="45" font-size="16" font-weight="700" fill="#31587a">ENERGYPILOT    /    07      •      GRAVITON4 REPLAY      /      102 VISITS</text>
+<text x="36" y="96" font-size="38" font-weight="700" fill="#162d46">Which proposals can skip review?</text>
+<rect x="38" y="128" width="17" height="17" rx="4" fill="#066a60"/>
+<text x="64" y="143" font-size="18" font-weight="400" fill="#162d46">Correct early answer</text>
+<rect x="338" y="128" width="17" height="17" rx="4" fill="#aa3624"/>
+<text x="364" y="143" font-size="18" font-weight="400" fill="#162d46">Wrong early answer</text>
+<rect x="638" y="128" width="17" height="17" rx="4" fill="#d5dfed"/>
+<text x="664" y="143" font-size="18" font-weight="400" fill="#162d46">Sent to review</text>
+<text x="38" y="209" font-size="20" font-weight="700" fill="#162d46">Four agree</text>
+<rect x="210" y="178" width="210" height="48" fill="#066a60"/>
+<text x="301.0" y="210" font-size="22" font-weight="700" fill="#ffffff">30</text>
+<rect x="420" y="178" width="399" height="48" fill="#aa3624"/>
+<text x="605.5" y="210" font-size="22" font-weight="700" fill="#ffffff">57</text>
+<rect x="819" y="178" width="105" height="48" fill="#d5dfed"/>
+<text x="857.5" y="210" font-size="22" font-weight="700" fill="#162d46">15</text>
+<text x="38" y="278" font-size="20" font-weight="700" fill="#162d46">Agree + verify</text>
+<rect x="210" y="247" width="210" height="48" fill="#066a60"/>
+<text x="301.0" y="279" font-size="22" font-weight="700" fill="#ffffff">30</text>
+<rect x="420" y="247" width="504" height="48" fill="#d5dfed"/>
+<text x="658.0" y="279" font-size="22" font-weight="700" fill="#162d46">72</text>
+<text x="38" y="347" font-size="20" font-weight="700" fill="#162d46">Verify alone</text>
+<rect x="210" y="316" width="259" height="48" fill="#066a60"/>
+<text x="325.5" y="348" font-size="22" font-weight="700" fill="#ffffff">37</text>
+<rect x="469" y="316" width="455" height="48" fill="#d5dfed"/>
+<text x="682.5" y="348" font-size="22" font-weight="700" fill="#162d46">65</text>
+<rect x="32" y="400" width="896" height="105" rx="14" fill="#142f4a"/>
+<text x="54" y="440" font-size="26" font-weight="700" fill="#ffffff">40 / 102 correct at the end under every policy</text>
+<text x="54" y="477" font-size="20" font-weight="400" fill="#deebf6">Verification changes when review stops. The same 62 final errors remain.</text>
+</g></svg>

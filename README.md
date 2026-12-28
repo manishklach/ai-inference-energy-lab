@@ -64,6 +64,14 @@ Reusing earlier computation also needs a quality check. In a separate six-docume
 
 **[Which decision should get a second look?](docs/research-progress.md#which-decision-should-get-a-second-look)** With 64 simulated perfect reviews, checking larger branches first recovered 134 of 143 eligible approvals, up from 125 in file order.
 
+### When can an agent skip review?
+
+![On 102 visits, verification alone stopped 37 correct proposals and zero wrong ones. All policies finished with 40 correct answers.](docs/figures/v7-review.svg)
+
+**V7 replay.** Requiring agreement as well as verification would send seven more correct proposals to review. Verification alone identified 2,797 recorded review tokens that could have been skipped. The other 65 visits included three useful corrections and 62 failures. The verifier checks complete rules for these tasks. This replay holds later inputs fixed and excludes verifier overhead. It measures neither live speedup nor energy savings.
+
+[Study and limitations](docs/research-progress.md#when-would-skipping-review-lose-a-correction) · [Try the synthetic energy comparison](docs/v7.html) (download the HTML and open locally) · [Rebuild the chart](tools/draw_v7.py)
+
 ### What changed after fine-tuning?
 
 We trained Inkling 2 Small to diagnose delays in synthetic job reports. Its scores improved on every supplied answer. A rules parser already solved all 128 cases, so a stronger test will need independently written reports and freely generated answers.
