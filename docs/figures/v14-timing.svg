@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="786" viewBox="0 0 1060 786" role="img" aria-labelledby="t d">
+<title id="t">Where did the time go?</title><desc id="d">Fixed schema. 8 at 2 workers, 52 calls saved, -14.2 seconds. 5 at 4 workers, 23 calls saved, +8.6 seconds. 11 at 8 workers, -1 calls saved, +38.0 seconds. Rotated schema. 9 at 2 workers, 58 calls saved, -32.8 seconds. 3 at 4 workers, 13 calls saved, +15.5 seconds. 12 at 8 workers, 0 calls saved, +57.0 seconds.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="786" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V14     •     GRAVITON4     /     STAGED REVIEW</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">Where did the time go?</text>
+<text x="36" y="141" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each row compares the same handoffs. Total time change equals staged time minus all-eight time.</text>
+<text x="51" y="197" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Staged exit</text>
+<text x="255" y="197" font-size="20" fill="#162d46" font-weight="700" text-anchor="middle">Cases</text>
+<text x="408" y="197" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">Calls saved</text>
+<text x="583" y="197" font-size="20" fill="#087268" font-weight="700" text-anchor="middle">Faster</text>
+<text x="736" y="197" font-size="20" fill="#476078" font-weight="700" text-anchor="middle">0 s</text>
+<text x="896" y="197" font-size="20" fill="#a84324" font-weight="700" text-anchor="middle">Slower</text>
+<rect x="27" y="217" width="1006" height="219" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<rect x="28" y="218" width="1004" height="54" rx="14" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="247" width="1004" height="25" rx="0" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="52" y="253" font-size="22" fill="#162d46" font-weight="700" text-anchor="start">Fixed schema</text>
+<text x="1006" y="253" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">Net change   +32.5 s</text>
+<rect x="735" y="273" width="2" height="149" rx="0" fill="#c5d6e6" stroke="none" stroke-width="1.5"/>
+<text x="52" y="311" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">2 workers</text>
+<text x="255" y="311" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">8</text>
+<text x="408" y="311" font-size="21" fill="#315c89" font-weight="700" text-anchor="middle">52</text>
+<rect x="686.8335585681076" y="294" width="49.16644143189237" height="18" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="676.8335585681076" y="311" font-size="18" fill="#087268" font-weight="700" text-anchor="end">-14.2 s</text>
+<text x="52" y="361" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">4 workers</text>
+<text x="255" y="361" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">5</text>
+<text x="408" y="361" font-size="21" fill="#315c89" font-weight="700" text-anchor="middle">23</text>
+<rect x="736" y="344" width="29.929643279860212" height="18" rx="4" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="775.9296432798602" y="361" font-size="18" fill="#a84324" font-weight="700" text-anchor="start">+8.6 s</text>
+<text x="52" y="411" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">8 workers</text>
+<text x="255" y="411" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">11</text>
+<text x="408" y="411" font-size="21" fill="#315c89" font-weight="700" text-anchor="middle">-1</text>
+<rect x="736" y="394" width="131.9482219457162" height="18" rx="4" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="877.9482219457162" y="411" font-size="18" fill="#a84324" font-weight="700" text-anchor="start">+38.0 s</text>
+<rect x="27" y="451" width="1006" height="219" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<rect x="28" y="452" width="1004" height="54" rx="14" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="481" width="1004" height="25" rx="0" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="52" y="487" font-size="22" fill="#162d46" font-weight="700" text-anchor="start">Rotated schema</text>
+<text x="1006" y="487" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">Net change   +39.7 s</text>
+<rect x="735" y="507" width="2" height="149" rx="0" fill="#c5d6e6" stroke="none" stroke-width="1.5"/>
+<text x="52" y="545" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">2 workers</text>
+<text x="255" y="545" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">9</text>
+<text x="408" y="545" font-size="21" fill="#315c89" font-weight="700" text-anchor="middle">58</text>
+<rect x="622.1669755870246" y="528" width="113.83302441297536" height="18" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="612.1669755870246" y="545" font-size="18" fill="#087268" font-weight="700" text-anchor="end">-32.8 s</text>
+<text x="52" y="595" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">4 workers</text>
+<text x="255" y="595" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">3</text>
+<text x="408" y="595" font-size="21" fill="#315c89" font-weight="700" text-anchor="middle">13</text>
+<rect x="736" y="578" width="53.77887564617397" height="18" rx="4" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="799.778875646174" y="595" font-size="18" fill="#a84324" font-weight="700" text-anchor="start">+15.5 s</text>
+<text x="52" y="645" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">8 workers</text>
+<text x="255" y="645" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">12</text>
+<text x="408" y="645" font-size="21" fill="#315c89" font-weight="700" text-anchor="middle">0</text>
+<rect x="736" y="628" width="198.0" height="18" rx="4" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="944.0" y="645" font-size="18" fill="#a84324" font-weight="700" text-anchor="start">+57.0 s</text>
+<text x="36" y="721" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">A staged team that reaches eight waits for three waves. The full team launches all eight together.</text>
+<text x="36" y="756" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Groups reflect observed stops. Case difficulty, order and prompt reuse can all affect timing.</text>
+</g></svg>

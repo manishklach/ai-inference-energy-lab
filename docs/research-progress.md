@@ -8,6 +8,61 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Can a smaller team stop early?
+
+**V14 · Graviton4 · Sydney · 28 December 2026 UTC**
+
+A release manager paused new sessions but let existing sessions drain. A new request arrived. All four policies sent it to a site anyway. The site passed the hardware checks. The handoff did not authorize the work.
+
+![Twenty of 24 handoffs got the same answer under every policy. Seven answers were right. Eight dispatched incorrectly and five held unnecessarily.](figures/v14-agreement.svg)
+
+Across 24 synthetic handoffs, only nine got a correct answer from **any** policy. Even a perfect selector among these four recorded answers could recover at most nine. A scheduler can save work here, but selecting a different team size cannot recover the 15 cases they all missed.
+
+### What changed from V13?
+
+First we revisited the earlier, structured [handoff experiment](#did-a-second-model-earn-its-calls). Using the existing replies, a rule that required two readings supported by an exact evidence check would have reached 31 of 32 correct decisions on 137 calls in each condition. The original runs used 180 calls each and got 20 right. The replay assumes unchanged replies. The original rule engine could solve the structured cases by itself.
+
+For the new test we wrote fresh handoffs about changing permissions, expired exceptions and work already in progress. A second blind reading matched the 24 reference decisions before scoring. We checked 20,736 ways to encode those cases offline. These checks add no live trials. The host received the incidents without the grading key. Every incident had at least two technically eligible sites. The software could check capacity, locality, availability and latency, leaving the models to interpret authorization.
+
+### How many calls did staging save?
+
+Eight Qwen3 0.6B specialists ran together in the full team. The staged team started two, added two and then four if needed. A strict majority could choose an eligible site or hold. Without a majority at eight, Qwen3 1.7B reviewed the handoff. An invalid final choice left it unresolved. We varied the order of allowed answers in the structured output while keeping each specialist’s task fixed. We decoded votes to site names before counting agreement.
+
+![Full teams used 209 calls and got seven right with each answer order. Staged teams used 135 calls for nine right and 138 calls for eight right. Both took longer overall.](figures/v14-tradeoff.svg)
+
+| Team and answer order | Correct routes | Justified holds | Wrong site | Sent during hold | False holds | Withheld |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All eight, fixed | 3 | 4 | 8 | 2 | 6 | 1 |
+| Staged, fixed | 5 | 4 | 7 | 2 | 6 | 0 |
+| All eight, rotated | 3 | 4 | 7 | 2 | 5 | 3 |
+| Staged, rotated | 4 | 4 | 7 | 2 | 6 | 1 |
+
+Each row covers the same 18 actionable cases and six required holds. We counted all requests, including every review. The 96 decisions used 634 specialist calls and 57 reviews, with zero request failures. Nine warmups are separate. A complete response could still be wrong.
+
+**Fixed order passed our narrow screen.** Staging used fewer calls, gained two correct answers, lost none and introduced no new incorrect dispatch on any handoff. Nine wrong dispatches remain. With rotated order the total stayed at nine wrong dispatches, but the affected cases changed. Staging avoided one incorrect dispatch by holding unnecessarily and turned a different withheld answer into a wrong dispatch. That new error failed the screen.
+
+![In fixed order, eight handoffs stopped at two specialists, five at four and 11 reached eight. In rotated order the counts were nine, three and 12. Every staged case reaching eight required review.](figures/v14-stages.svg)
+
+### Why did fewer calls take longer?
+
+With fixed order, staging finished sooner on 14 of 24 handoffs. The 11 that needed all three waves took 38.0 extra seconds in aggregate and used one additional review. Early exits could not offset the later waits. The total rose from 106.3 to 138.8 seconds. With rotated order it rose from 97.4 to 137.1 seconds.
+
+![Matched changes in wall time. Stopping after two saved 14.2 seconds with fixed order and 32.8 with rotated order. The groups reaching eight took 38.0 and 57.0 seconds longer respectively.](figures/v14-timing.svg)
+
+We balanced which policy ran first, second, third and fourth. Each appeared six times in each position. Within each answer order, staging ran earlier on 12 handoffs and later on 12. **The direction reversed across those groups.** Each group contains different incidents. Repeated prompts on the same servers could change costs. The run cannot isolate caching or establish a general speed advantage.
+
+![When the full team ran earlier, staging took about 41 or 43 seconds less. When staging ran earlier, it took about 74 or 83 seconds more. Guest busy time also reversed.](figures/v14-order.svg)
+
+### Can agreement substitute for evidence?
+
+Two simple references illustrate the risk. Always holding would get six correct and delay 18 authorized jobs. Choosing the lowest-latency eligible site would get eight correct while dispatching incorrectly 16 times. These are retrospective calculations. A single accuracy number hides the cost of the errors.
+
+In the two full-team runs, switching the order of allowed answers changed nine of 144 paired choices. Repeating identical requests changed two of 48. These small, correlated counts cannot establish that order caused the differences. An offline replay of all 40,320 common worker orders passed the screen under both answer formats in only 9,024 orders. This calculation freezes model responses and preserves the original review context. It adds no new observations.
+
+**Decision.** Keep dispatch under review. The next test should require evidence that names the authorized site and applies to this request, then measure false holds alongside unauthorized dispatches. Use fresh requests and separate cold and repeated prompts before making a timing claim.
+
+**Measurement limits.** One eight-core host, one run, 24 distinct synthetic incidents. Timings include decision and review work and exclude startup. We captured 484 system samples and 1,932 faster memory samples. Guest CPU busy time sums work across cores. Hardware events shared counter time. We did not measure watts or joules. These results do not establish energy savings. The public release contains summaries. Rebuild all five figures with `python -I tools/draw_v14.py`.
+
 ## Did a second model earn its calls?
 
 **V13 · Graviton4 · Sydney · 28 December 2026 UTC**

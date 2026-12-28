@@ -60,6 +60,14 @@ In a separate CPU study, adding Qwen confirmation sent 22 timely correct answers
 
 Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
 
+## Can a smaller team stop early?
+
+**All four policies agreed on 20 handoffs and got 13 of them wrong.** In a Graviton4 test, two specialists could stop the team early if they agreed. With fixed answer order, the staged team used 135 calls instead of 209 and got nine of 24 cases right, up from seven. It also took 32.5 seconds longer in total.
+
+![Across 24 handoffs, all four policies agreed correctly on seven, sent work incorrectly on eight and held unnecessarily on five. Four handoffs produced different decisions.](docs/figures/v14-agreement.svg)
+
+A site can have enough capacity and still lack permission to receive the job. **Keep automatic dispatch off.** [See where the time went, how run order affected the comparison and which errors survived every policy](docs/research-progress.md#can-a-smaller-team-stop-early).
+
 ## Did a second model earn its calls?
 
 **The reviewer answered HOLD on all 40 handoffs.** We ran the same 32 synthetic incident reports twice on Graviton4, once with a competing process using memory. In each run, 12 reports were complete enough to route directly. Of 20 handoffs, eight justified a hold. The system withheld the other 12 decisions. A fixed HOLD reply followed by the same checks reproduced every outcome.

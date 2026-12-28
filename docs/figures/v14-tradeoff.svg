@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="731" viewBox="0 0 1060 731" role="img" aria-labelledby="t d">
+<title id="t">What did staged review change?</title><desc id="d">Each policy saw the same 24 handoffs. Fixed schema, all eight. 209 calls in 106.3 seconds with 7 correct, 16 wrong and 1 withheld. Fixed schema, staged. 135 calls in 138.8 seconds with 9 correct, 15 wrong and 0 withheld. Rotated schema, all eight. 209 calls in 97.4 seconds with 7 correct, 14 wrong and 3 withheld. Rotated schema, staged. 138 calls in 137.1 seconds with 8 correct, 15 wrong and 1 withheld.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="731" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V14     •     GRAVITON4     /     STAGED REVIEW</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">What did staged review change?</text>
+<text x="36" y="141" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">The same 24 handoffs ran under each policy. Staged teams started with two specialists.</text>
+<text x="52" y="197" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Team</text>
+<text x="205" y="197" font-size="20" fill="#315c89" font-weight="700" text-anchor="start">Model calls</text>
+<text x="539" y="197" font-size="20" fill="#162d46" font-weight="700" text-anchor="middle">Total time</text>
+<text x="690" y="197" font-size="20" fill="#087268" font-weight="700" text-anchor="middle">Correct</text>
+<text x="827" y="197" font-size="20" fill="#a84324" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="961" y="197" font-size="20" fill="#476078" font-weight="700" text-anchor="middle">Withheld</text>
+<rect x="27" y="217" width="1006" height="194" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<rect x="28" y="218" width="1004" height="55" rx="14" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="247" width="1004" height="26" rx="0" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="52" y="254" font-size="23" fill="#162d46" font-weight="700" text-anchor="start">Fixed schema</text>
+<text x="1007" y="253" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">Staging used 74 fewer calls and got 2 more right.</text>
+<text x="52" y="319" font-size="21" fill="#162d46" font-weight="700" text-anchor="start">All eight</text>
+<rect x="205" y="302" width="161" height="18" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="205" y="302" width="155.782" height="18" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="431" y="319" font-size="23" fill="#315c89" font-weight="700" text-anchor="end">209</text>
+<text x="539" y="319" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">106.3 s</text>
+<text x="690" y="319" font-size="25" fill="#087268" font-weight="700" text-anchor="middle">7</text>
+<text x="827" y="319" font-size="25" fill="#a84324" font-weight="700" text-anchor="middle">16</text>
+<text x="961" y="319" font-size="25" fill="#476078" font-weight="700" text-anchor="middle">1</text>
+<text x="52" y="381" font-size="21" fill="#162d46" font-weight="700" text-anchor="start">Staged</text>
+<rect x="205" y="364" width="161" height="18" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="205" y="364" width="100.625" height="18" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="431" y="381" font-size="23" fill="#315c89" font-weight="700" text-anchor="end">135</text>
+<text x="539" y="381" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">138.8 s</text>
+<text x="690" y="381" font-size="25" fill="#087268" font-weight="700" text-anchor="middle">9</text>
+<text x="827" y="381" font-size="25" fill="#a84324" font-weight="700" text-anchor="middle">15</text>
+<text x="961" y="381" font-size="25" fill="#476078" font-weight="700" text-anchor="middle">0</text>
+<rect x="27" y="428" width="1006" height="194" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<rect x="28" y="429" width="1004" height="55" rx="14" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="458" width="1004" height="26" rx="0" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="52" y="465" font-size="23" fill="#162d46" font-weight="700" text-anchor="start">Rotated schema</text>
+<text x="1007" y="464" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">Staging used 71 fewer calls and got 1 more right.</text>
+<text x="52" y="530" font-size="21" fill="#162d46" font-weight="700" text-anchor="start">All eight</text>
+<rect x="205" y="513" width="161" height="18" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="205" y="513" width="155.782" height="18" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="431" y="530" font-size="23" fill="#315c89" font-weight="700" text-anchor="end">209</text>
+<text x="539" y="530" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">97.4 s</text>
+<text x="690" y="530" font-size="25" fill="#087268" font-weight="700" text-anchor="middle">7</text>
+<text x="827" y="530" font-size="25" fill="#a84324" font-weight="700" text-anchor="middle">14</text>
+<text x="961" y="530" font-size="25" fill="#476078" font-weight="700" text-anchor="middle">3</text>
+<text x="52" y="592" font-size="21" fill="#162d46" font-weight="700" text-anchor="start">Staged</text>
+<rect x="205" y="575" width="161" height="18" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="205" y="575" width="102.861" height="18" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="431" y="592" font-size="23" fill="#315c89" font-weight="700" text-anchor="end">138</text>
+<text x="539" y="592" font-size="21" fill="#162d46" font-weight="400" text-anchor="middle">137.1 s</text>
+<text x="690" y="592" font-size="25" fill="#087268" font-weight="700" text-anchor="middle">8</text>
+<text x="827" y="592" font-size="25" fill="#a84324" font-weight="700" text-anchor="middle">15</text>
+<text x="961" y="592" font-size="25" fill="#476078" font-weight="700" text-anchor="middle">1</text>
+<text x="36" y="662" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">The schema lists allowed answers in a fixed or rotating order. A justified HOLD counts as correct.</text>
+<text x="36" y="699" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Withheld means no answer. Bars run from 0 to 216 calls and include specialists and lead reviews.</text>
+</g></svg>
