@@ -1,0 +1,730 @@
+{
+  "agents": 128,
+  "baselines": {
+    "all_checks": {
+      "exact": 32,
+      "infeasible": 0,
+      "n": 32,
+      "other": 0
+    },
+    "cheapest": {
+      "exact": 8,
+      "infeasible": 24,
+      "n": 32,
+      "other": 0
+    },
+    "local_only": {
+      "exact": 86,
+      "infeasible": 170,
+      "n": 256,
+      "other": 0
+    },
+    "prior_action": {
+      "exact": 4,
+      "infeasible": 4,
+      "n": 16,
+      "other": 8
+    }
+  },
+  "carryover": {
+    "adjacent": 16,
+    "kept_obsolete": 12,
+    "optimum_changed": 12,
+    "prior_now_blocked": 4,
+    "repeated_blocked": 4,
+    "team_changed": 0
+  },
+  "cutoffs": 4,
+  "exploratory": {
+    "after_check": {
+      "all": {
+        "exact": 9,
+        "infeasible": 12,
+        "n": 32,
+        "other": 11,
+        "same_plan": 32,
+        "same_plan_individual": 221,
+        "unanimous_wrong": 11
+      },
+      "exact": {
+        "exact": 9,
+        "infeasible": 0,
+        "n": 9,
+        "other": 0,
+        "same_plan": 9,
+        "same_plan_individual": 57,
+        "unanimous_wrong": 0
+      },
+      "infeasible": {
+        "exact": 0,
+        "infeasible": 12,
+        "n": 12,
+        "other": 0,
+        "same_plan": 12,
+        "same_plan_individual": 85,
+        "unanimous_wrong": 6
+      },
+      "other": {
+        "exact": 0,
+        "infeasible": 0,
+        "n": 11,
+        "other": 11,
+        "same_plan": 11,
+        "same_plan_individual": 79,
+        "unanimous_wrong": 5
+      }
+    },
+    "costlier_gap_median": 28,
+    "positions": [
+      {
+        "A": 14,
+        "B": 0,
+        "C": 0,
+        "D": 18
+      },
+      {
+        "A": 12,
+        "B": 0,
+        "C": 0,
+        "D": 20
+      },
+      {
+        "A": 12,
+        "B": 0,
+        "C": 0,
+        "D": 20
+      }
+    ],
+    "qualified_total": 20,
+    "targets": {
+      "A": 8,
+      "B": 8,
+      "C": 8,
+      "D": 8
+    }
+  },
+  "failures": 1,
+  "first_proposals": [
+    {
+      "median_eval_tokens": 148.0,
+      "median_seconds": 2.4689187965,
+      "n": 128
+    },
+    {
+      "median_eval_tokens": 194.0,
+      "median_seconds": 3.381159953,
+      "n": 128
+    }
+  ],
+  "memory_event": {
+    "available": [
+      [
+        0.250244075,
+        26.31534194946289
+      ],
+      [
+        30.080930146,
+        25.753982543945312
+      ],
+      [
+        59.907703148,
+        24.990131378173828
+      ],
+      [
+        89.986839999,
+        24.170501708984375
+      ],
+      [
+        120.05648194,
+        23.38806915283203
+      ],
+      [
+        149.897121358,
+        22.648712158203125
+      ],
+      [
+        179.980476665,
+        21.99221420288086
+      ],
+      [
+        210.077030061,
+        21.297748565673828
+      ],
+      [
+        239.908860968,
+        20.528079986572266
+      ],
+      [
+        269.993664393,
+        19.82946014404297
+      ],
+      [
+        300.075503338,
+        19.13698959350586
+      ],
+      [
+        329.90766381,
+        18.50963592529297
+      ],
+      [
+        360.014485189,
+        17.876976013183594
+      ],
+      [
+        390.09821235,
+        17.093387603759766
+      ],
+      [
+        419.929517127,
+        16.450267791748047
+      ],
+      [
+        450.003006555,
+        15.757568359375
+      ],
+      [
+        480.094007566,
+        14.977096557617188
+      ],
+      [
+        509.919904093,
+        14.090766906738281
+      ],
+      [
+        540.005126481,
+        13.20370864868164
+      ],
+      [
+        570.111281885,
+        12.340843200683594
+      ],
+      [
+        599.952895559,
+        11.587749481201172
+      ],
+      [
+        630.034770922,
+        10.813522338867188
+      ],
+      [
+        660.108050766,
+        10.055961608886719
+      ],
+      [
+        689.939278607,
+        9.326400756835938
+      ],
+      [
+        720.020819184,
+        8.575183868408203
+      ],
+      [
+        750.110446196,
+        7.803241729736328
+      ],
+      [
+        779.942025988,
+        7.063793182373047
+      ],
+      [
+        810.03476845,
+        6.317470550537109
+      ],
+      [
+        840.116213869,
+        5.599246978759766
+      ],
+      [
+        869.942311085,
+        4.911540985107422
+      ],
+      [
+        900.026247699,
+        4.117649078369141
+      ],
+      [
+        930.109275985,
+        3.3864364624023438
+      ],
+      [
+        959.93851646,
+        2.8123779296875
+      ],
+      [
+        990.02936527,
+        2.1700439453125
+      ],
+      [
+        1020.115591891,
+        1.4791297912597656
+      ],
+      [
+        1049.945435514,
+        0.9554901123046875
+      ],
+      [
+        1080.033676936,
+        0.08283233642578125
+      ],
+      [
+        1087.582671528,
+        0.0
+      ],
+      [
+        1154.896763044,
+        2.746318817138672
+      ],
+      [
+        1169.943122708,
+        6.285697937011719
+      ],
+      [
+        1199.784886019,
+        5.394229888916016
+      ]
+    ],
+    "first_zero": 1086.787167825,
+    "isolated": [
+      1108.668127242,
+      0.0
+    ],
+    "missed_from": 1087.582671528,
+    "missed_until": 1154.896763044,
+    "no_reply_from": 1087.312221006,
+    "no_reply_until": 1155.065018226,
+    "oom_second": 1154.7784882839999,
+    "peak_after_gib": 7.495159149169922,
+    "recovery_minute_count": 51,
+    "valid_after": 51,
+    "valid_before": 802,
+    "valid_last_180": [
+      0,
+      1,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      3,
+      1,
+      0,
+      1,
+      2,
+      1,
+      0,
+      3,
+      1,
+      0,
+      1,
+      3,
+      0,
+      0,
+      3,
+      1,
+      0,
+      1,
+      3,
+      0,
+      1,
+      3,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      3,
+      0,
+      1,
+      3,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      0
+    ]
+  },
+  "minutes": [
+    {
+      "busy": 239.949896824,
+      "completed": 95,
+      "four": 59.954457665,
+      "minute": 1
+    },
+    {
+      "busy": 239.973145284,
+      "completed": 56,
+      "four": 59.973145284,
+      "minute": 2
+    },
+    {
+      "busy": 239.98044346,
+      "completed": 40,
+      "four": 59.98044346,
+      "minute": 3
+    },
+    {
+      "busy": 239.98059853,
+      "completed": 40,
+      "four": 59.98059853,
+      "minute": 4
+    },
+    {
+      "busy": 239.981101412,
+      "completed": 38,
+      "four": 59.981101412,
+      "minute": 5
+    },
+    {
+      "busy": 239.978803404,
+      "completed": 41,
+      "four": 59.978803404,
+      "minute": 6
+    },
+    {
+      "busy": 239.980865546,
+      "completed": 37,
+      "four": 59.980865546,
+      "minute": 7
+    },
+    {
+      "busy": 239.979967147,
+      "completed": 39,
+      "four": 59.979967147,
+      "minute": 8
+    },
+    {
+      "busy": 239.960308113,
+      "completed": 72,
+      "four": 59.960308113,
+      "minute": 9
+    },
+    {
+      "busy": 239.971143195,
+      "completed": 60,
+      "four": 59.971143195,
+      "minute": 10
+    },
+    {
+      "busy": 239.977967239,
+      "completed": 32,
+      "four": 59.977967239,
+      "minute": 11
+    },
+    {
+      "busy": 239.984069017,
+      "completed": 32,
+      "four": 59.984069017,
+      "minute": 12
+    },
+    {
+      "busy": 239.979108711,
+      "completed": 31,
+      "four": 59.979108711,
+      "minute": 13
+    },
+    {
+      "busy": 239.983977737,
+      "completed": 32,
+      "four": 59.983977737,
+      "minute": 14
+    },
+    {
+      "busy": 239.983792156,
+      "completed": 31,
+      "four": 59.983792156,
+      "minute": 15
+    },
+    {
+      "busy": 239.98242358,
+      "completed": 33,
+      "four": 59.98242358,
+      "minute": 16
+    },
+    {
+      "busy": 239.981763308,
+      "completed": 34,
+      "four": 59.981763308,
+      "minute": 17
+    },
+    {
+      "busy": 239.973069569,
+      "completed": 49,
+      "four": 59.973069569,
+      "minute": 18
+    },
+    {
+      "busy": 239.962926011,
+      "completed": 10,
+      "four": 59.962926011,
+      "minute": 19
+    },
+    {
+      "busy": 239.95549475,
+      "completed": 51,
+      "four": 59.95549475,
+      "minute": 20
+    }
+  ],
+  "note_length_matches": 26,
+  "partial": false,
+  "partial_updates": 12,
+  "participated": 128,
+  "pending": 0,
+  "plurality_transitions": {
+    "proposal_decision": {
+      "became_infeasible": 2,
+      "changed": 4,
+      "corrected": 2,
+      "left_infeasible": 2,
+      "n": 32,
+      "regressed": 1
+    },
+    "proposal_review": {
+      "became_infeasible": 2,
+      "changed": 4,
+      "corrected": 2,
+      "left_infeasible": 2,
+      "n": 32,
+      "regressed": 1
+    },
+    "review_decision": {
+      "became_infeasible": 0,
+      "changed": 0,
+      "corrected": 0,
+      "left_infeasible": 0,
+      "n": 32,
+      "regressed": 0
+    }
+  },
+  "seconds": 1200,
+  "stages": [
+    {
+      "exact": 63,
+      "infeasible": 99,
+      "label": "Propose",
+      "n": 256,
+      "other": 94
+    },
+    {
+      "exact": 66,
+      "infeasible": 100,
+      "label": "Review",
+      "n": 256,
+      "other": 90
+    },
+    {
+      "exact": 67,
+      "infeasible": 102,
+      "label": "Decide",
+      "n": 256,
+      "other": 87
+    }
+  ],
+  "team_votes": [
+    {
+      "exact": 8,
+      "infeasible": 12,
+      "label": "Propose",
+      "n": 32,
+      "other": 12,
+      "tied": 2,
+      "unanimous": 10
+    },
+    {
+      "exact": 9,
+      "infeasible": 12,
+      "label": "Review",
+      "n": 32,
+      "other": 11,
+      "tied": 4,
+      "unanimous": 12
+    },
+    {
+      "exact": 9,
+      "infeasible": 12,
+      "label": "Decide",
+      "n": 32,
+      "other": 11,
+      "tied": 0,
+      "unanimous": 14
+    }
+  ],
+  "teams": 16,
+  "total": 853,
+  "transitions": {
+    "proposal_decision": {
+      "became_infeasible": 12,
+      "changed": 29,
+      "corrected": 9,
+      "left_infeasible": 9,
+      "n": 256,
+      "regressed": 5
+    },
+    "proposal_review": {
+      "became_infeasible": 11,
+      "changed": 35,
+      "corrected": 12,
+      "left_infeasible": 10,
+      "n": 256,
+      "regressed": 9
+    },
+    "review_decision": {
+      "became_infeasible": 10,
+      "changed": 34,
+      "corrected": 9,
+      "left_infeasible": 8,
+      "n": 256,
+      "regressed": 8
+    }
+  },
+  "unpaired_valid": 85,
+  "update_range": [
+    2,
+    2
+  ],
+  "updates": 32,
+  "valid_choices": {
+    "A": 276,
+    "B": 0,
+    "C": 0,
+    "D": 577
+  },
+  "workers": 4
+}
