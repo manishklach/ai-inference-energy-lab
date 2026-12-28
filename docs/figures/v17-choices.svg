@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 613" width="1000" height="613" role="img" aria-labelledby="t d">
+<title id="t">When would a larger model help?</title><desc id="d">Small pair. 12 exact, 14 wrong, 22 review. Larger model. 12 exact, 21 wrong, 15 review. Held-out rule. 0 exact, 0 wrong, 48 review.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="613.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    GRAVITON4</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V17     /     02     CALIBRATION</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">When would a larger model help?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">48 questions. Two small calls and one larger call were measured on every question.</text>
+<rect x="32.00" y="168.00" width="936.00" height="252.00" fill="#FFFFFF" rx="14"/>
+<text x="685" y="208" font-size="17" fill="#006D62" font-weight="700" text-anchor="middle">Exact</text>
+<text x="764" y="208" font-size="17" fill="#B54923" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="845" y="208" font-size="17" fill="#67579B" font-weight="700" text-anchor="middle">Review</text>
+<text x="946" y="208" font-size="17" fill="#152E45" font-weight="700" text-anchor="end">Total</text>
+<text x="52" y="260" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Small pair</text>
+<rect x="251.00" y="239.00" width="96.00" height="26.00" fill="#006D62" rx="0"/>
+<rect x="347.00" y="239.00" width="112.00" height="26.00" fill="#B54923" rx="0"/>
+<rect x="459.00" y="239.00" width="176.00" height="26.00" fill="#67579B" rx="0"/>
+<text x="685" y="260" font-size="22" fill="#006D62" font-weight="700" text-anchor="middle">12</text>
+<text x="764" y="260" font-size="22" fill="#B54923" font-weight="700" text-anchor="middle">14</text>
+<text x="845" y="260" font-size="22" fill="#67579B" font-weight="700" text-anchor="middle">22</text>
+<text x="946" y="260" font-size="20" fill="#152E45" font-weight="700" text-anchor="end">48</text>
+<text x="52" y="320" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Larger model</text>
+<rect x="251.00" y="299.00" width="96.00" height="26.00" fill="#006D62" rx="0"/>
+<rect x="347.00" y="299.00" width="168.00" height="26.00" fill="#B54923" rx="0"/>
+<rect x="515.00" y="299.00" width="120.00" height="26.00" fill="#67579B" rx="0"/>
+<text x="685" y="320" font-size="22" fill="#006D62" font-weight="700" text-anchor="middle">12</text>
+<text x="764" y="320" font-size="22" fill="#B54923" font-weight="700" text-anchor="middle">21</text>
+<text x="845" y="320" font-size="22" fill="#67579B" font-weight="700" text-anchor="middle">15</text>
+<text x="946" y="320" font-size="20" fill="#152E45" font-weight="700" text-anchor="end">48</text>
+<text x="52" y="380" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Held-out rule</text>
+<rect x="251.00" y="359.00" width="384.00" height="26.00" fill="#67579B" rx="0"/>
+<text x="685" y="380" font-size="22" fill="#006D62" font-weight="700" text-anchor="middle">0</text>
+<text x="764" y="380" font-size="22" fill="#B54923" font-weight="700" text-anchor="middle">0</text>
+<text x="845" y="380" font-size="22" fill="#67579B" font-weight="700" text-anchor="middle">48</text>
+<text x="946" y="380" font-size="20" fill="#152E45" font-weight="700" text-anchor="end">48</text>
+<text x="37" y="459" font-size="24" fill="#152E45" font-weight="700" text-anchor="start">Where were exact answers available?</text>
+<rect x="34.00" y="478.00" width="222.00" height="62.00" fill="#FFFFFF" rx="8"/>
+<text x="47" y="517" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Small pair only</text>
+<text x="236" y="518" font-size="24" fill="#152E45" font-weight="700" text-anchor="end">8</text>
+<rect x="270.00" y="478.00" width="222.00" height="62.00" fill="#FFFFFF" rx="8"/>
+<text x="283" y="517" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Both</text>
+<text x="472" y="518" font-size="24" fill="#152E45" font-weight="700" text-anchor="end">4</text>
+<rect x="506.00" y="478.00" width="222.00" height="62.00" fill="#FFFFFF" rx="8"/>
+<text x="519" y="517" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Larger only</text>
+<text x="708" y="518" font-size="24" fill="#152E45" font-weight="700" text-anchor="end">8</text>
+<rect x="742.00" y="478.00" width="222.00" height="62.00" fill="#FFFFFF" rx="8"/>
+<text x="755" y="517" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Neither</text>
+<text x="944" y="518" font-size="24" fill="#152E45" font-weight="700" text-anchor="end">28</text>
+<text x="35" y="581" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">The rule was replayed 24 times. Each fit excluded both questions from one scenario.</text>
+</g></svg>

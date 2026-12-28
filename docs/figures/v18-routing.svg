@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 706" width="1000" height="706" role="img" aria-labelledby="t d">
+<title id="t">What did each route deliver?</title><desc id="d">Small pair. 11 exact, 12 wrong, 25 review, 96 calls in 27.4 s. Larger model. 22 exact, 18 wrong, 8 review, 48 calls in 74.8 s. Learned rule. 0 exact, 0 wrong, 48 review, 96 calls in 28.7 s.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="706.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    GRAVITON4</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V18     /     03     NEW SCENARIOS</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">What did each route deliver?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">The same 48 questions, run three ways. Exact requires the right site and record.</text>
+<rect x="32.00" y="169.00" width="936.00" height="252.00" fill="#FFFFFF" rx="14"/>
+<text x="685" y="208" font-size="17" fill="#006D62" font-weight="700" text-anchor="middle">Exact</text>
+<text x="764" y="208" font-size="17" fill="#B54923" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="845" y="208" font-size="17" fill="#67579B" font-weight="700" text-anchor="middle">Review</text>
+<text x="946" y="208" font-size="17" fill="#152E45" font-weight="700" text-anchor="end">Calls</text>
+<text x="52" y="260" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Small pair</text>
+<rect x="251.00" y="239.00" width="88.00" height="26.00" fill="#006D62" rx="0"/>
+<rect x="339.00" y="239.00" width="96.00" height="26.00" fill="#B54923" rx="0"/>
+<rect x="435.00" y="239.00" width="200.00" height="26.00" fill="#67579B" rx="0"/>
+<text x="685" y="260" font-size="22" fill="#006D62" font-weight="700" text-anchor="middle">11</text>
+<text x="764" y="260" font-size="22" fill="#B54923" font-weight="700" text-anchor="middle">12</text>
+<text x="845" y="260" font-size="22" fill="#67579B" font-weight="700" text-anchor="middle">25</text>
+<text x="946" y="260" font-size="20" fill="#152E45" font-weight="700" text-anchor="end">96</text>
+<text x="52" y="320" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Larger model</text>
+<rect x="251.00" y="299.00" width="176.00" height="26.00" fill="#006D62" rx="0"/>
+<rect x="427.00" y="299.00" width="144.00" height="26.00" fill="#B54923" rx="0"/>
+<rect x="571.00" y="299.00" width="64.00" height="26.00" fill="#67579B" rx="0"/>
+<text x="685" y="320" font-size="22" fill="#006D62" font-weight="700" text-anchor="middle">22</text>
+<text x="764" y="320" font-size="22" fill="#B54923" font-weight="700" text-anchor="middle">18</text>
+<text x="845" y="320" font-size="22" fill="#67579B" font-weight="700" text-anchor="middle">8</text>
+<text x="946" y="320" font-size="20" fill="#152E45" font-weight="700" text-anchor="end">48</text>
+<text x="52" y="380" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Learned rule</text>
+<rect x="251.00" y="359.00" width="384.00" height="26.00" fill="#67579B" rx="0"/>
+<text x="685" y="380" font-size="22" fill="#006D62" font-weight="700" text-anchor="middle">0</text>
+<text x="764" y="380" font-size="22" fill="#B54923" font-weight="700" text-anchor="middle">0</text>
+<text x="845" y="380" font-size="22" fill="#67579B" font-weight="700" text-anchor="middle">48</text>
+<text x="946" y="380" font-size="20" fill="#152E45" font-weight="700" text-anchor="end">96</text>
+<text x="36" y="466" font-size="23" fill="#152E45" font-weight="700" text-anchor="start">Total decision time</text>
+<text x="951" y="466" font-size="18" fill="#152E45" font-weight="700" text-anchor="end">Both questions exact</text>
+<text x="52" y="516" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Small pair</text>
+<rect x="251.00" y="499.00" width="370.00" height="20.00" fill="#E5EEF3" rx="3"/>
+<rect x="251.00" y="499.00" width="135.39" height="20.00" fill="#27549B" rx="3"/>
+<text x="730" y="517" font-size="21" fill="#27549B" font-weight="700" text-anchor="end">27.4 s</text>
+<text x="949" y="517" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">0 / 24 pairs</text>
+<text x="52" y="566" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Larger model</text>
+<rect x="251.00" y="549.00" width="370.00" height="20.00" fill="#E5EEF3" rx="3"/>
+<rect x="251.00" y="549.00" width="370.00" height="20.00" fill="#27549B" rx="3"/>
+<text x="730" y="567" font-size="21" fill="#27549B" font-weight="700" text-anchor="end">74.8 s</text>
+<text x="949" y="567" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">1 / 24 pairs</text>
+<text x="52" y="616" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Learned rule</text>
+<rect x="251.00" y="599.00" width="370.00" height="20.00" fill="#E5EEF3" rx="3"/>
+<rect x="251.00" y="599.00" width="142.14" height="20.00" fill="#27549B" rx="3"/>
+<text x="730" y="617" font-size="21" fill="#27549B" font-weight="700" text-anchor="end">28.7 s</text>
+<text x="949" y="617" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">0 / 24 pairs</text>
+<text x="34" y="670" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">Separate permission checks passed 16 of 16 in each run. None needed a model call.</text>
+</g></svg>

@@ -18,6 +18,14 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **New on Graviton4** · [Who gained a place in the queue?](docs/research-progress.md#who-gained-a-place-in-the-queue) A scheduling change admitted 43 more requests overall, while 471 previously admitted requests lost their place in a synthetic workload.
 
+## When should a model ask for help?
+
+A larger model solved 22 of 48 new questions. Even a selector with the answer key could reach only 25 by choosing between the two measured routes. **On 23 questions, neither route produced a correct destination with decisive evidence.**
+
+![The two routes offered an exact answer on 20 of 48 calibration questions and 25 of 48 new questions.](docs/figures/v18-overlap.svg)
+
+The learned rule used 96 calls and deferred every question. [See the Graviton4 results, including coverage, errors and time](docs/research-progress.md#when-should-a-model-ask-for-help). These synthetic tests measured inference work and answer quality. Electricity use remains unmeasured.
+
 ## Who waited longer for the first token?
 
 **At 8,192 input tokens, 69 of 96 requests waited longer.** Serving requests with less estimated work first cut the overall median wait from 166.94 to 99.58 ms. The longest prompts made up 3.1% of the test.

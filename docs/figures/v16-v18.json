@@ -1,0 +1,128 @@
+{
+  "v16": [
+    {
+      "model": "0.6B",
+      "mode": "letter",
+      "site": 32,
+      "exact": null,
+      "both": 2,
+      "prompt": 20,
+      "schema": 0,
+      "A": 48
+    },
+    {
+      "model": "0.6B",
+      "mode": "name",
+      "site": 42,
+      "exact": null,
+      "both": 10,
+      "prompt": 14,
+      "schema": 0,
+      "A": null
+    },
+    {
+      "model": "0.6B",
+      "mode": "record",
+      "site": 41,
+      "exact": 25,
+      "both": 9,
+      "prompt": 21,
+      "schema": 1,
+      "A": null
+    },
+    {
+      "model": "1.7B",
+      "mode": "letter",
+      "site": 37,
+      "exact": null,
+      "both": 8,
+      "prompt": 15,
+      "schema": 1,
+      "A": 45
+    },
+    {
+      "model": "1.7B",
+      "mode": "name",
+      "site": 45,
+      "exact": null,
+      "both": 13,
+      "prompt": 9,
+      "schema": 1,
+      "A": null
+    },
+    {
+      "model": "1.7B",
+      "mode": "record",
+      "site": 42,
+      "exact": 32,
+      "both": 10,
+      "prompt": 14,
+      "schema": 0,
+      "A": null
+    }
+  ],
+  "v17": {
+    "pair": [
+      12,
+      14,
+      22
+    ],
+    "large": [
+      12,
+      21,
+      15
+    ],
+    "lofo": [
+      0,
+      0,
+      48
+    ],
+    "overlap": [
+      8,
+      4,
+      8,
+      28
+    ]
+  },
+  "v18": {
+    "pair": {
+      "outcomes": [
+        11,
+        12,
+        25
+      ],
+      "both": 0,
+      "calls": 96,
+      "large": 0,
+      "seconds": 27.377
+    },
+    "large": {
+      "outcomes": [
+        22,
+        18,
+        8
+      ],
+      "both": 1,
+      "calls": 48,
+      "large": 48,
+      "seconds": 74.817
+    },
+    "adaptive": {
+      "outcomes": [
+        0,
+        0,
+        48
+      ],
+      "both": 0,
+      "calls": 96,
+      "large": 0,
+      "seconds": 28.742
+    },
+    "overlap": [
+      3,
+      8,
+      14,
+      23
+    ]
+  }
+}

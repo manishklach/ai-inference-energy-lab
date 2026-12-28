@@ -8,6 +8,65 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## When should a model ask for help?
+
+**V18 · Graviton4 · 28 December 2026 · 24 unseen scenarios**
+
+The rule we learned in V17 used 96 small-model calls and sent all 48 questions to review. It released zero wrong answers and **resolved zero questions**. Sending everything directly to review would have produced the same outcomes without any inference.
+
+![The larger model got 22 questions exactly right, released 18 wrong answers and deferred eight. The small pair got 11 right, released 12 wrong answers and deferred 25.](figures/v18-routing.svg)
+
+We ran each question three ways on one eight-vCPU guest. The small pair used two parallel Qwen3 0.6B calls. The larger route used one Qwen3 1.7B call. The learned route ran its own pair before deciding whether to accept, escalate or defer. We froze it before testing and used each of the six possible run orders eight times. The bars sum decision times for each route. They exclude human review, startup and warm-up. They cannot establish electricity savings.
+
+Each scenario had two questions that required different destinations. Only the larger model solved both questions in any scenario, and it did so just once. A separate set of 16 permission checks passed for every route without model calls. These include cases where review was required. We kept them separate from the 48 open decisions.
+
+### What could better routing recover?
+
+![On the new questions, both routes were exact eight times, only the pair three times, only the larger model 14 times, and neither 23 times.](figures/v18-overlap.svg)
+
+Even with the answer key, choosing between the two baseline outputs could recover at most **25 of 48** exact answers, just three more than using the larger model throughout. Only four scenarios had exact answers available for both questions. This ceiling applies to the observed outputs. A new attempt or a different model could change it.
+
+The next experiment should test whether selecting the decisive record before choosing a destination improves both halves of a scenario. We would compare it with the same model given the same records and a matched call budget.
+
+These are aggregate results from synthetic decisions. No real dispatch occurred. [Plot data](figures/v16-v18.json) · [Figure generator](../tools/draw_v16_v18.py). Run `python tools/draw_v16_v18.py --check` to verify all four plots. The public data reproduce the charts. Raw traces remain private.
+
+## Could we tell when to ask a larger model?
+
+**V17 · Calibration · 24 new scenarios, two questions each**
+
+For each question, two Qwen3 0.6B workers saw different layouts. A separate Qwen3 1.7B worker answered the same question. We graded both the destination and the record that established it. A review leaves the question open.
+
+![Each route produced 12 exact answers. The small pair released 14 wrong answers and the larger model 21. The held-out rule deferred all 48.](figures/v17-choices.svg)
+
+The larger model got eight questions right that the pair missed. Switching every question to that model also lost eight correct answers. **The hard part was identifying which eight to switch before seeing the answer key.**
+
+We trained a rule to accept, escalate or defer. We valued a correct release at +1, a wrong release at −2 and review at zero. A larger call cost 0.1 in the same arbitrary units. We penalized sparse evidence and kept the two questions from each scenario together. The fitted rule chose review everywhere. It did the same across 24 validation folds, each holding out a different scenario.
+
+In a separate sensitivity check, nine of twelve scoring choices still deferred every question. The three that allowed releases produced more errors than exact answers. We kept the original rule for V18.
+
+## How much did the answer format matter?
+
+**V16 · Graviton4 · Sydney · 28 December 2026 UTC**
+
+In V15, specialists often returned the same letter even when it represented different destinations. V16 separated two things a developer can change. One is how choices appear to the model in the prompt. The other is the order of values in the JSON schema that constrains its reply.
+
+![Across 192 matched comparisons, prompt presentation changed 93 site choices. Reversing the output list alone changed three. The six rows split each total by model size and answer format.](figures/v16-display.svg)
+
+Both models received eight synthetic scenarios with two questions each. The second question required the other destination. Each question appeared in four layouts per answer format. On letter tasks we swapped which site A and B stood for. On named tasks we reversed the displayed sites. We also reversed the allowed list independently. **The 192 comparisons on each axis reuse the same 384 replies.** These are sensitivity checks on eight scenarios. There was no unchanged repeat to isolate ordinary run-to-run variation. The comparisons cannot establish a general model ranking.
+
+| Model | Requested answer | Right site / 64 | Both sites right / 32 pairs | Right site and record / 64 |
+| --- | --- | ---: | ---: | ---: |
+| Qwen3 0.6B | Letter | 32 | 2 | — |
+| Qwen3 0.6B | Site name | 42 | 10 | — |
+| Qwen3 0.6B | Record and site | 41 | 9 | 25 |
+| Qwen3 1.7B | Letter | 37 | 8 | — |
+| Qwen3 1.7B | Site name | 45 | 13 | — |
+| Qwen3 1.7B | Record and site | 42 | 10 | 32 |
+
+The correct letter was A 32 times per model. A also appeared first in the prompt. The smaller model chose it 48 times and the larger one 45 times. Asking for names yielded 87 correct destinations in 128 replies, up from 69 with letters.
+
+**A citation can look convincing and still be wrong.** Across both models, 95 of the 128 replies that required evidence cited a record mentioning the selected site. In 38 of those 95, the cited record did not establish the correct answer. That left 57 exact answers. We therefore kept both the destination and its decisive record in the next test, even though site names alone had the highest destination score.
+
 ## Did the specialists improve on the rules?
 
 **V15 · Graviton4 · Sydney · 28 December 2026 UTC**
