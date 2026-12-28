@@ -12,13 +12,21 @@
 
 **V19–V30 · Sydney · 28 December 2026**
 
-The small model selected the right record on 14–16 of 48 questions with all records visible. After we removed one distractor, it got **29–30 of 48** right. But when we removed the decisive record instead, it declined only **1–4 times** per host. A shorter prompt helped only when it kept the right information.
+The small model selected the right record on 14–16 of 48 questions with all records visible. After we removed one distractor, it got **29–30 of 48** right. But when we removed the decisive record instead, it declined only **1–4 times** per host. The shorter prompt also changed the available choices and their positions.
 
 We reused 24 synthetic scenarios with two related questions each. Every question had three records. In one version we removed an irrelevant record. In another we removed the decisive record. The remaining lists were the same length. We gave the model a way to decline in both versions.
 
 ![Exact answers for three response formats, then performance with one record removed.](figures/v19-evidence.svg)
 
-**Why the distinction matters.** The answer key helped us construct the test. In production a system would have to identify the irrelevant record itself. The removal result measures the potential benefit of a good filter. It does not establish that such a filter works.
+### How much did position matter?
+
+A simple rule that **always picks the second record** gets 14 of 48 right with all three records and 25 of 48 after distractor removal. The small model beat that rule by only four or five answers on the shorter lists. This comparison was added after the run.
+
+![With two records the small model was correct on 5–6 of 23 when the first record was decisive, compared with 23–24 of 25 when the second was decisive.](figures/v19-position.svg)
+
+The model picked the second of two records on 40 of 48 questions on Graviton4, 42 on Intel and 40 on AMD. These are three runs of the same questions. Even among the 29 questions where the decisive record kept its position, exact answers rose from 8–9 to 15 on each host. That subset still changed the number of options.
+
+We used the answer key to remove a distractor. The results cannot tell us how much of the gain came from better evidence, fewer options or renumbering. A stronger test would keep all three positions and the response format fixed, mask irrelevant text and rotate the decisive record across positions. [Aggregate position counts](figures/v19-position.json)
 
 ### When did a larger model help?
 
@@ -69,7 +77,7 @@ Using the 12 odd-numbered scenarios, we selected the fastest host by total time 
 
 Intel handled joint answers, larger selection and the first deletion slot. AMD handled the remaining tasks. Each deletion slot mixes sufficient and insufficient cases. **The time advantage was 0.75 seconds across 168 decisions.** Routing overhead averaging about 4.5 ms per decision would erase it. The two additional exact answers merit a fresh test on independent questions before any deployment.
 
-**Scope and reproduction.** This is an offline replay of measured calls. The same examples appear on all three machines. Raw requests, logs and infrastructure details stay private. [Aggregate results](figures/v19-v30.json) · [Chart source](../tools/draw_v19_v30.py). Run `python tools/draw_v19_v30.py --check` to verify the four plots.
+**Scope and reproduction.** This is an offline replay of measured calls. The same examples appear on all three machines. Raw requests, logs and infrastructure details stay private. [Aggregate results](figures/v19-v30.json) · [Chart source](../tools/draw_v19_v30.py). Run `python tools/draw_v19_v30.py --check` to verify all five plots.
 
 
 ## When should a model ask for help?

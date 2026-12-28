@@ -6,7 +6,7 @@
 <text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
 <text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V19–27    /    DECISION QUALITY</text>
 <text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">Which answers survived a second test?</text>
-<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Each row covers the same 48 questions. Counts require the right destination and record.</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Each host saw 48 questions. An exact answer needs the right record and destination.</text>
 <rect x="28.00" y="168.00" width="944.00" height="228.00" fill="#FFFFFF" rx="14"/>
 <text x="52" y="209" font-size="22" fill="#152E45" font-weight="700" text-anchor="start">Full evidence</text>
 <text x="448" y="209" font-size="18" fill="#40596D" font-weight="700" text-anchor="middle">Joint · 0.6B</text>
