@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnergyPilot · When to switch</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f8;color:#162d46;font:17px/1.5 system-ui;margin:0}
+main{max-width:760px;margin:4vh auto;padding:24px}article{background:white;border-radius:20px;padding:clamp(16px,4vw,32px)}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.04em;margin:.25em 0;line-height:1.1}small{font-weight:700;color:#335579;letter-spacing:.08em}
+label{display:block;margin:18px 0 4px}output{float:right;font-weight:700}input[type=range]{width:100%;accent-color:#096c63}button{font:inherit;border:1px solid #becfe1;background:white;padding:8px 14px;border-radius:20px;cursor:pointer;margin:4px 0}
+section{background:#142f4a;color:white;border-radius:14px;padding:18px;margin-top:24px}strong{font-size:24px}p{margin:10px 0 20px}.track{height:14px;border-radius:7px;background:#dfe8f3;margin:6px 0 14px;position:relative}.track div{height:100%;background:#116c63;border-radius:7px;position:absolute}#a{background:#335579}footer{font-size:15px;margin-top:20px}
+</style>
+<main><small>ENERGYPILOT / V7 &nbsp; • &nbsp; SYNTHETIC EXAMPLE</small>
+<h1>Is the energy gap big enough?</h1>
+<p>Two matched windows per device, ten requests each. A uses 100 J per window. Try changing B or the assumed meter error.</p>
+<article>
+<button onclick="preset(92,3,false)">Clear gap</button>
+<button onclick="preset(92,5,false)">Overlap</button>
+<button onclick="preset(90,3,true)">Lost answers</button>
+<label for="energy">B per window <output id="joules"></output></label><input id="energy" type="range" min="70" max="120" value="92">
+<label for="error">Meter error bound <output id="pct"></output></label><input id="error" type="range" min="0" max="15" value="3" step=".1">
+<label><input type="checkbox" id="loss"> B misses two answers per window</label>
+<hr style="border:0;border-top:1px solid #dfe8f3;margin:24px 0">
+<small>JOULES PER QUALIFIED ANSWER · 5 TO 18 J</small>
+<p></p>A <output id="ia"></output><div class="track"><div id="a"></div></div>
+B <output id="ib"></output><div class="track"><div id="b"></div></div>
+<section aria-live="polite"><strong id="decision"></strong><div id="why"></div></section>
+</article>
+<footer>Each interval divides measured joules per qualified answer by 1 ± the relative error bound. Decisions use unrounded endpoints. A point has a minimum visible width of 2 pixels. All other checks pass in this example. These bounds cover meter error only. No hardware is controlled.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function choice(j,bp,lost){
+ return lost?'Quality loss':j*(10000+bp)<100*(10000-bp)?'Clear gap':'No clear win';
+}
+function preset(j,e,l){el('energy').value=j;el('error').value=e;el('loss').checked=l;draw()}
+function draw(){
+ const j=+el('energy').value,bp=Math.round(+el('error').value*100),lost=el('loss').checked;
+ el('joules').textContent=j+' J';el('pct').textContent=(bp/100).toFixed(1)+'%';
+ for(const [key,x] of [['a',10],['b',j/(lost?8:10)]]){
+ const lo=x/(1+bp/10000),hi=x/(1-bp/10000);
+ el('i'+key).textContent=lo.toFixed(2)+' – '+hi.toFixed(2)+' J';
+ Object.assign(el(key).style,{left:100*(lo-5)/13+'%',width:100*(hi-lo)/13+'%',minWidth:'2px'});
+ }
+ const result=choice(j,bp,lost);
+ el('decision').textContent=result==='Clear gap'?'Consider B':'Keep A';
+ el('why').textContent=lost?'B loses verified answers. Lower total energy cannot compensate.':result==='Clear gap'?'Even the upper bound for B falls below the lower bound for A.':'B must beat A across the entire meter range.';
+}
+document.addEventListener('input',draw);draw()
+</script></html>
