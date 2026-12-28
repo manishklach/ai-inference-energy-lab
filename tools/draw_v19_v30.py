@@ -83,7 +83,7 @@ def comparison():
 
 def evidence():
     g=Chart("V19–27    /    DECISION QUALITY","Which answers survived a second test?",
-        "Each row covers the same 48 questions. Counts require the right destination and record.",
+        "Each host saw 48 questions. An exact answer needs the right record and destination.",
         "Exact answers by method and paired tests with decisive and irrelevant records removed.",740)
     for j,(title,labels) in enumerate([
         ("Full evidence",["Joint · 0.6B","Select · 0.6B","Select · 1.7B"]),
@@ -151,8 +151,38 @@ def agreement():
     g.text(35,576,"Other pairs disagreed or both declined. These workers shared model weights and settings.",18,TEXT)
     return g.finish()
 
+def position():
+    counts=json.loads((ROOT/"docs/figures/v19-position.json").read_text())
+    rows=[counts[h]["retained"] for h in HOSTS]
+    desc=" ".join(f"{n} scored {r['exact'][0]} of 23 with the first record and {r['exact'][1]} of 25 with the second."
+                  for n,r in zip(NAMES,rows))
+    g=Chart("V19–27    /    POSITION CHECK","Did it matter which record came first?",
+            "After one distractor was removed, the model usually chose the second record.",desc,582)
+    for i,(label,c) in enumerate([("First record decisive",BLUE),("Second record decisive",GREEN)]):
+        x=36+281*i
+        g.box(x,169,18,18,c,4)
+        g.text(x+29,185,label,18,TEXT,700)
+    g.text(946,185,"Share correct",18,TEXT,700,"end")
+    for i,(h,r) in enumerate(zip(HOSTS,rows)):
+        checked(r["targets"]==[23,25] and counts[h]["pick"]["targets"]==[19,14,15])
+        checked(sum(r["exact"])==DATA[h]["retained"]["exact"] and sum(r["chosen"])+DATA[h]["retained"]["none"]==48)
+        y=209+100*i
+        frame(g,y,92)
+        g.text(54,y+53,NAMES[i],21,INK,700)
+        for j,(k,n) in enumerate(zip(r["exact"],r["targets"])):
+            checked(0<=k<=min(n,r["chosen"][j]))
+            yy=y+19+j*34
+            g.box(239,yy,450,19,MILD,4)
+            g.box(239,yy,450*k/n,19,[BLUE,GREEN][j],4)
+            g.text(821,yy+16,f"{k} / {n}",19,TEXT,600,"end")
+            g.text(944,yy+16,f"{k/n:.0%}",21,INK,700,"end")
+    g.text(34,536,"Each host saw the same 48 questions. The two groups contain different questions.",18,TEXT)
+    g.text(34,562,"A rule that always picks the second record would score 25 of 48 on every host.",18,TEXT)
+    return g.finish()
+
+
 if __name__=='__main__':
-    for name,fn in [('v28-hosts',comparison),('v19-evidence',evidence),('v29-workers',workers),('v29-agreement',agreement)]:
+    for name,fn in [('v28-hosts',comparison),('v19-evidence',evidence),('v29-workers',workers),('v29-agreement',agreement),('v19-position',position)]:
         p=ROOT/'docs'/'figures'/(name+'.svg')
         if '--check' in sys.argv:checked(p.read_text()==fn())
         else:p.write_text(fn())

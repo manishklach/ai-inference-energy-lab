@@ -1,0 +1,116 @@
+{
+  "amd": {
+    "pick": {
+      "chosen": [
+        3,
+        25,
+        20
+      ],
+      "exact": [
+        2,
+        8,
+        6
+      ],
+      "targets": [
+        19,
+        14,
+        15
+      ]
+    },
+    "retained": {
+      "chosen": [
+        7,
+        40
+      ],
+      "exact": [
+        6,
+        24
+      ],
+      "targets": [
+        23,
+        25
+      ]
+    },
+    "same_slot": {
+      "n": 29,
+      "pick": 8,
+      "retained": 15
+    }
+  },
+  "arm": {
+    "pick": {
+      "chosen": [
+        3,
+        27,
+        17
+      ],
+      "exact": [
+        2,
+        9,
+        4
+      ],
+      "targets": [
+        19,
+        14,
+        15
+      ]
+    },
+    "retained": {
+      "chosen": [
+        7,
+        40
+      ],
+      "exact": [
+        6,
+        23
+      ],
+      "targets": [
+        23,
+        25
+      ]
+    },
+    "same_slot": {
+      "n": 29,
+      "pick": 9,
+      "retained": 15
+    }
+  },
+  "intel": {
+    "pick": {
+      "chosen": [
+        4,
+        27,
+        17
+      ],
+      "exact": [
+        2,
+        8,
+        4
+      ],
+      "targets": [
+        19,
+        14,
+        15
+      ]
+    },
+    "retained": {
+      "chosen": [
+        5,
+        42
+      ],
+      "exact": [
+        5,
+        24
+      ],
+      "targets": [
+        23,
+        25
+      ]
+    },
+    "same_slot": {
+      "n": 29,
+      "pick": 8,
+      "retained": 15
+    }
+  }
+}

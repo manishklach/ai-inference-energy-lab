@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 582" width="1000" height="582" role="img" aria-labelledby="t d">
+<title id="t">Did it matter which record came first?</title><desc id="d">Graviton4 scored 6 of 23 with the first record and 23 of 25 with the second. Intel Xeon scored 5 of 23 with the first record and 24 of 25 with the second. AMD EPYC scored 6 of 23 with the first record and 24 of 25 with the second.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="582.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V19–27    /    POSITION CHECK</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">Did it matter which record came first?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">After one distractor was removed, the model usually chose the second record.</text>
+<rect x="36.00" y="169.00" width="18.00" height="18.00" fill="#27549B" rx="4"/>
+<text x="65" y="185" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">First record decisive</text>
+<rect x="317.00" y="169.00" width="18.00" height="18.00" fill="#006D62" rx="4"/>
+<text x="346" y="185" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Second record decisive</text>
+<text x="946" y="185" font-size="18" fill="#40596D" font-weight="700" text-anchor="end">Share correct</text>
+<rect x="28.00" y="209.00" width="944.00" height="92.00" fill="#FFFFFF" rx="14"/>
+<text x="54" y="262" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="239.00" y="228.00" width="450.00" height="19.00" fill="#E5EEF3" rx="4"/>
+<rect x="239.00" y="228.00" width="117.39" height="19.00" fill="#27549B" rx="4"/>
+<text x="821" y="244" font-size="19" fill="#40596D" font-weight="600" text-anchor="end">6 / 23</text>
+<text x="944" y="244" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">26%</text>
+<rect x="239.00" y="262.00" width="450.00" height="19.00" fill="#E5EEF3" rx="4"/>
+<rect x="239.00" y="262.00" width="414.00" height="19.00" fill="#006D62" rx="4"/>
+<text x="821" y="278" font-size="19" fill="#40596D" font-weight="600" text-anchor="end">23 / 25</text>
+<text x="944" y="278" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">92%</text>
+<rect x="28.00" y="309.00" width="944.00" height="92.00" fill="#FFFFFF" rx="14"/>
+<text x="54" y="362" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="239.00" y="328.00" width="450.00" height="19.00" fill="#E5EEF3" rx="4"/>
+<rect x="239.00" y="328.00" width="97.83" height="19.00" fill="#27549B" rx="4"/>
+<text x="821" y="344" font-size="19" fill="#40596D" font-weight="600" text-anchor="end">5 / 23</text>
+<text x="944" y="344" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">22%</text>
+<rect x="239.00" y="362.00" width="450.00" height="19.00" fill="#E5EEF3" rx="4"/>
+<rect x="239.00" y="362.00" width="432.00" height="19.00" fill="#006D62" rx="4"/>
+<text x="821" y="378" font-size="19" fill="#40596D" font-weight="600" text-anchor="end">24 / 25</text>
+<text x="944" y="378" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">96%</text>
+<rect x="28.00" y="409.00" width="944.00" height="92.00" fill="#FFFFFF" rx="14"/>
+<text x="54" y="462" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="239.00" y="428.00" width="450.00" height="19.00" fill="#E5EEF3" rx="4"/>
+<rect x="239.00" y="428.00" width="117.39" height="19.00" fill="#27549B" rx="4"/>
+<text x="821" y="444" font-size="19" fill="#40596D" font-weight="600" text-anchor="end">6 / 23</text>
+<text x="944" y="444" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">26%</text>
+<rect x="239.00" y="462.00" width="450.00" height="19.00" fill="#E5EEF3" rx="4"/>
+<rect x="239.00" y="462.00" width="432.00" height="19.00" fill="#006D62" rx="4"/>
+<text x="821" y="478" font-size="19" fill="#40596D" font-weight="600" text-anchor="end">24 / 25</text>
+<text x="944" y="478" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">96%</text>
+<text x="34" y="536" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Each host saw the same 48 questions. The two groups contain different questions.</text>
+<text x="34" y="562" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">A rule that always picks the second record would score 25 of 48 on every host.</text>
+</g></svg>
