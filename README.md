@@ -60,6 +60,14 @@ In a separate CPU study, adding Qwen confirmation sent 22 timely correct answers
 
 Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
 
+## Can a second review undo a correct answer?
+
+On Graviton4, a second model call corrected 189 decisions and spoiled 200 correct ones. Checking the first answer against structured facts cut model calls by 18.4% while leaving 446 of 1,008 decisions unresolved.
+
+![Graviton4 paired comparison of model calls, correct answers, wrong answers and unresolved reports.](docs/figures/graviton-v8.svg)
+
+[See the paired timings, repeated reports and limitations](docs/research-progress.md#when-does-a-second-review-help)
+
 ## When does inference help?
 
 **[Which decision should get a second look?](docs/research-progress.md#which-decision-should-get-a-second-look)** With 64 simulated perfect reviews, checking larger branches first recovered 134 of 143 eligible approvals, up from 125 in file order.
