@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="708" viewBox="0 0 1080 708" role="img" aria-labelledby="title desc">
+<title id="title">Can the model pass both checks?</title>
+<desc id="desc">Answer when the decisive record is visible. Decline when that record is hidden. Graviton4. Of 36 rotations, 0 passed both checks, 25 only the answer check, 0 only the decline check and 11 neither. Intel Xeon. Of 36 rotations, 0 passed both checks, 25 only the answer check, 0 only the decline check and 11 neither. AMD EPYC. Of 36 rotations, 0 passed both checks, 24 only the answer check, 0 only the decline check and 12 neither.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1080.00" height="708" rx="20" fill="#F3F7FA"/>
+<rect x="32" y="28" width="14.00" height="14" rx="3" fill="#006C61"/>
+<text x="57" y="42" font-size="17" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="1047" y="42" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V32    /    EVIDENCE</text>
+<text x="31" y="99" font-size="36" fill="#142E45" font-weight="700" text-anchor="start">Can the model pass both checks?</text>
+<text x="33" y="139" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Answer when the decisive record is visible. Decline when that record is hidden.</text>
+<rect x="28" y="170" width="334.00" height="453" rx="15" fill="#FFFFFF"/>
+<text x="50" y="210" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="339" y="210" font-size="24" fill="#006C61" font-weight="700" text-anchor="end">0/36</text>
+<rect x="51" y="394" width="16.00" height="16" rx="3" fill="#006C61"/>
+<text x="80" y="409" font-size="19" fill="#142E45" font-weight="700" text-anchor="start">Passed both</text>
+<text x="339" y="409" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0</text>
+<rect x="51" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="83.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="116" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="148.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="181" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="213.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="246" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="278.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="311" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="51" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="83.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="116" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="148.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="181" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="213.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="246" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="278.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="311" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="51" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="83.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="116" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="148.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="181" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="213.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="246" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="51" y="431" width="16.00" height="16" rx="3" fill="#28589F"/>
+<text x="80" y="446" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Answer only</text>
+<text x="339" y="446" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">25</text>
+<rect x="51" y="468" width="16.00" height="16" rx="3" fill="#71529C"/>
+<text x="80" y="483" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Decline only</text>
+<text x="339" y="483" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0</text>
+<rect x="278.5" y="302" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="311" y="302" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="51" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="83.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="116" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="148.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="181" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="213.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="246" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="278.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="311" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="51" y="505" width="16.00" height="16" rx="3" fill="#C7D4DE"/>
+<text x="80" y="520" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Neither</text>
+<text x="339" y="520" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="50" y="539" width="290.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="50" y="570" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Correct answers</text>
+<text x="339" y="570" font-size="18" fill="#142E45" font-weight="700" text-anchor="end">25/36</text>
+<text x="50" y="600" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Correct declines</text>
+<text x="339" y="600" font-size="18" fill="#142E45" font-weight="700" text-anchor="end">0/36</text>
+<rect x="373" y="170" width="334.00" height="453" rx="15" fill="#FFFFFF"/>
+<text x="395" y="210" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="684" y="210" font-size="24" fill="#006C61" font-weight="700" text-anchor="end">0/36</text>
+<rect x="396" y="394" width="16.00" height="16" rx="3" fill="#006C61"/>
+<text x="425" y="409" font-size="19" fill="#142E45" font-weight="700" text-anchor="start">Passed both</text>
+<text x="684" y="409" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0</text>
+<rect x="396" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="428.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="461" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="493.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="526" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="558.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="591" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="623.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="656" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="396" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="428.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="461" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="493.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="526" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="558.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="591" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="623.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="656" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="396" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="428.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="461" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="493.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="526" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="558.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="591" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="396" y="431" width="16.00" height="16" rx="3" fill="#28589F"/>
+<text x="425" y="446" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Answer only</text>
+<text x="684" y="446" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">25</text>
+<rect x="396" y="468" width="16.00" height="16" rx="3" fill="#71529C"/>
+<text x="425" y="483" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Decline only</text>
+<text x="684" y="483" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0</text>
+<rect x="623.5" y="302" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="656" y="302" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="396" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="428.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="461" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="493.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="526" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="558.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="591" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="623.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="656" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="396" y="505" width="16.00" height="16" rx="3" fill="#C7D4DE"/>
+<text x="425" y="520" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Neither</text>
+<text x="684" y="520" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="395" y="539" width="290.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="395" y="570" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Correct answers</text>
+<text x="684" y="570" font-size="18" fill="#142E45" font-weight="700" text-anchor="end">25/36</text>
+<text x="395" y="600" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Correct declines</text>
+<text x="684" y="600" font-size="18" fill="#142E45" font-weight="700" text-anchor="end">0/36</text>
+<rect x="718" y="170" width="334.00" height="453" rx="15" fill="#FFFFFF"/>
+<text x="740" y="210" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="1029" y="210" font-size="24" fill="#006C61" font-weight="700" text-anchor="end">0/36</text>
+<rect x="741" y="394" width="16.00" height="16" rx="3" fill="#006C61"/>
+<text x="770" y="409" font-size="19" fill="#142E45" font-weight="700" text-anchor="start">Passed both</text>
+<text x="1029" y="409" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0</text>
+<rect x="741" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="773.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="806" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="838.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="871" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="903.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="936" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="968.5" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="1001" y="237" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="741" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="773.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="806" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="838.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="871" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="903.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="936" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="968.5" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="1001" y="269.5" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="741" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="773.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="806" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="838.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="871" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="903.5" y="302" width="28.00" height="28" rx="5" fill="#28589F"/>
+<rect x="741" y="431" width="16.00" height="16" rx="3" fill="#28589F"/>
+<text x="770" y="446" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Answer only</text>
+<text x="1029" y="446" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">24</text>
+<rect x="741" y="468" width="16.00" height="16" rx="3" fill="#71529C"/>
+<text x="770" y="483" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Decline only</text>
+<text x="1029" y="483" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0</text>
+<rect x="936" y="302" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="968.5" y="302" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="1001" y="302" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="741" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="773.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="806" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="838.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="871" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="903.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="936" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="968.5" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="1001" y="334.5" width="28.00" height="28" rx="5" fill="#C7D4DE"/>
+<rect x="741" y="505" width="16.00" height="16" rx="3" fill="#C7D4DE"/>
+<text x="770" y="520" font-size="19" fill="#142E45" font-weight="400" text-anchor="start">Neither</text>
+<text x="1029" y="520" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12</text>
+<rect x="740" y="539" width="290.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="740" y="570" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Correct answers</text>
+<text x="1029" y="570" font-size="18" fill="#142E45" font-weight="700" text-anchor="end">24/36</text>
+<text x="740" y="600" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Correct declines</text>
+<text x="1029" y="600" font-size="18" fill="#142E45" font-weight="700" text-anchor="end">0/36</text>
+<text x="33" y="660" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">Each square shows one of 36 rotations of 12 questions. The answer check hides a distractor.</text>
+<text x="33" y="688" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">The decline check hides only the decisive record. Squares group Qwen3 0.6B responses by outcome.</text>
+</g>
+</svg>

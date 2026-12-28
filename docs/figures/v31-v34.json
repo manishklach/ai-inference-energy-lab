@@ -1,0 +1,317 @@
+{
+  "amd": {
+    "authority": [
+      [
+        3,
+        1,
+        8
+      ],
+      [
+        3,
+        0,
+        9
+      ],
+      [
+        5,
+        2,
+        5
+      ]
+    ],
+    "authority_all": 0,
+    "diverse": {
+      "disagreement": 9,
+      "gains": 1,
+      "losses": 7,
+      "other": 9,
+      "right": 27,
+      "shared_none": 0,
+      "wrong": 0
+    },
+    "duplicate": {
+      "disagreement": 0,
+      "gains": 0,
+      "losses": 0,
+      "other": 0,
+      "right": 34,
+      "shared_none": 0,
+      "wrong": 2
+    },
+    "first_ms": 227.506,
+    "full": [
+      12,
+      12,
+      10
+    ],
+    "full_all": 10,
+    "full_none": 0,
+    "large": {
+      "authority": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "authority_all": 0,
+      "full": [
+        7,
+        12,
+        9
+      ],
+      "full_all": 6,
+      "full_none": 4,
+      "mask_gain": 3,
+      "mask_loss": 2,
+      "masked": [
+        10,
+        12,
+        7
+      ],
+      "masked_all": 7,
+      "masked_none": 0,
+      "missing": 5,
+      "paired": 5
+    },
+    "mask_gain": 0,
+    "mask_loss": 10,
+    "masked": [
+      11,
+      11,
+      2
+    ],
+    "masked_all": 2,
+    "masked_none": 0,
+    "missing": 0,
+    "paired": 0,
+    "rephrase": {
+      "disagreement": 7,
+      "gains": 0,
+      "losses": 7,
+      "other": 7,
+      "right": 27,
+      "shared_none": 0,
+      "wrong": 2
+    },
+    "seconds": 167.2914
+  },
+  "arm": {
+    "authority": [
+      [
+        3,
+        1,
+        8
+      ],
+      [
+        5,
+        1,
+        6
+      ],
+      [
+        5,
+        2,
+        5
+      ]
+    ],
+    "authority_all": 0,
+    "diverse": {
+      "disagreement": 10,
+      "gains": 1,
+      "losses": 8,
+      "other": 10,
+      "right": 26,
+      "shared_none": 0,
+      "wrong": 0
+    },
+    "duplicate": {
+      "disagreement": 0,
+      "gains": 0,
+      "losses": 0,
+      "other": 0,
+      "right": 34,
+      "shared_none": 0,
+      "wrong": 2
+    },
+    "first_ms": 438.291,
+    "full": [
+      12,
+      12,
+      10
+    ],
+    "full_all": 10,
+    "full_none": 0,
+    "large": {
+      "authority": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "authority_all": 0,
+      "full": [
+        6,
+        12,
+        9
+      ],
+      "full_all": 5,
+      "full_none": 4,
+      "mask_gain": 3,
+      "mask_loss": 3,
+      "masked": [
+        8,
+        12,
+        7
+      ],
+      "masked_all": 5,
+      "masked_none": 0,
+      "missing": 6,
+      "paired": 6
+    },
+    "mask_gain": 0,
+    "mask_loss": 9,
+    "masked": [
+      11,
+      11,
+      3
+    ],
+    "masked_all": 3,
+    "masked_none": 0,
+    "missing": 0,
+    "paired": 0,
+    "rephrase": {
+      "disagreement": 7,
+      "gains": 0,
+      "losses": 7,
+      "other": 7,
+      "right": 27,
+      "shared_none": 0,
+      "wrong": 2
+    },
+    "seconds": 236.989
+  },
+  "intel": {
+    "authority": [
+      [
+        5,
+        1,
+        6
+      ],
+      [
+        4,
+        2,
+        6
+      ],
+      [
+        5,
+        2,
+        5
+      ]
+    ],
+    "authority_all": 1,
+    "diverse": {
+      "disagreement": 9,
+      "gains": 1,
+      "losses": 7,
+      "other": 9,
+      "right": 27,
+      "shared_none": 0,
+      "wrong": 0
+    },
+    "duplicate": {
+      "disagreement": 0,
+      "gains": 0,
+      "losses": 0,
+      "other": 0,
+      "right": 34,
+      "shared_none": 0,
+      "wrong": 2
+    },
+    "first_ms": 165.987,
+    "full": [
+      12,
+      12,
+      10
+    ],
+    "full_all": 10,
+    "full_none": 0,
+    "large": {
+      "authority": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "authority_all": 0,
+      "full": [
+        7,
+        12,
+        9
+      ],
+      "full_all": 6,
+      "full_none": 4,
+      "mask_gain": 3,
+      "mask_loss": 4,
+      "masked": [
+        8,
+        12,
+        7
+      ],
+      "masked_all": 5,
+      "masked_none": 0,
+      "missing": 4,
+      "paired": 4
+    },
+    "mask_gain": 0,
+    "mask_loss": 9,
+    "masked": [
+      11,
+      11,
+      3
+    ],
+    "masked_all": 3,
+    "masked_none": 0,
+    "missing": 0,
+    "paired": 0,
+    "rephrase": {
+      "disagreement": 6,
+      "gains": 0,
+      "losses": 6,
+      "other": 6,
+      "right": 28,
+      "shared_none": 0,
+      "wrong": 2
+    },
+    "seconds": 152.666
+  }
+}

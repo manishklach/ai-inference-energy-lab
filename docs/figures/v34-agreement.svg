@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="681" viewBox="0 0 1080 681" role="img" aria-labelledby="title desc">
+<title id="title">Do different models repeat the same errors?</title>
+<desc id="desc">Each worker answered the same prompt separately. Each row covers 36 pairs from 12 questions. Graviton4, same models. Both right 34, same wrong record 2, other 0. Graviton4, mixed models. Both right 26, same wrong record 0, other 10. Intel Xeon, same models. Both right 34, same wrong record 2, other 0. Intel Xeon, mixed models. Both right 27, same wrong record 0, other 9. AMD EPYC, same models. Both right 34, same wrong record 2, other 0. AMD EPYC, mixed models. Both right 27, same wrong record 0, other 9. Same model pairs use two Qwen3 0.6B workers. Mixed pairs use Qwen3 0.6B and 1.7B. Right and wrong count matching records. Other includes disagreements and shared declines. Separate calls can share a mistake. Agreement alone cannot verify a decision.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1080.00" height="681" rx="20" fill="#F3F7FA"/>
+<rect x="32" y="28" width="14.00" height="14" rx="3" fill="#006C61"/>
+<text x="57" y="42" font-size="17" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="1047" y="42" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V34    /    AGREEMENT</text>
+<text x="31" y="99" font-size="36" fill="#142E45" font-weight="700" text-anchor="start">Do different models repeat the same errors?</text>
+<text x="33" y="139" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Each worker answered the same prompt separately. Each row covers 36 pairs from 12 questions.</text>
+<text x="49" y="195" font-size="19" fill="#142E45" font-weight="700" text-anchor="start">Worker pair</text>
+<text x="788" y="195" font-size="19" fill="#006C61" font-weight="700" text-anchor="middle">Right</text>
+<text x="890" y="195" font-size="19" fill="#AF421F" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="993" y="195" font-size="19" fill="#40596D" font-weight="700" text-anchor="middle">Other</text>
+<rect x="28" y="215" width="1024.00" height="106" rx="13" fill="#FFFFFF"/>
+<text x="48" y="275" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="215" y="255" font-size="19" fill="#40596D" font-weight="700" text-anchor="start">Same</text>
+<rect x="313" y="236" width="391.00" height="21" rx="0" fill="#006C61"/>
+<text x="788" y="255" font-size="21" fill="#006C61" font-weight="700" text-anchor="middle">34</text>
+<rect x="704" y="236" width="23.00" height="21" rx="0" fill="#AF421F"/>
+<text x="890" y="255" font-size="21" fill="#AF421F" font-weight="700" text-anchor="middle">2</text>
+<text x="993" y="255" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">0</text>
+<text x="215" y="296" font-size="19" fill="#40596D" font-weight="700" text-anchor="start">Mixed</text>
+<rect x="313" y="277" width="299.00" height="21" rx="0" fill="#006C61"/>
+<text x="788" y="296" font-size="21" fill="#006C61" font-weight="700" text-anchor="middle">26</text>
+<text x="890" y="296" font-size="21" fill="#AF421F" font-weight="700" text-anchor="middle">0</text>
+<rect x="612" y="277" width="115.00" height="21" rx="0" fill="#C7D4DE"/>
+<text x="993" y="296" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">10</text>
+<rect x="28" y="332" width="1024.00" height="106" rx="13" fill="#FFFFFF"/>
+<text x="48" y="392" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="215" y="372" font-size="19" fill="#40596D" font-weight="700" text-anchor="start">Same</text>
+<rect x="313" y="353" width="391.00" height="21" rx="0" fill="#006C61"/>
+<text x="788" y="372" font-size="21" fill="#006C61" font-weight="700" text-anchor="middle">34</text>
+<rect x="704" y="353" width="23.00" height="21" rx="0" fill="#AF421F"/>
+<text x="890" y="372" font-size="21" fill="#AF421F" font-weight="700" text-anchor="middle">2</text>
+<text x="993" y="372" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">0</text>
+<text x="215" y="413" font-size="19" fill="#40596D" font-weight="700" text-anchor="start">Mixed</text>
+<rect x="313" y="394" width="310.50" height="21" rx="0" fill="#006C61"/>
+<text x="788" y="413" font-size="21" fill="#006C61" font-weight="700" text-anchor="middle">27</text>
+<text x="890" y="413" font-size="21" fill="#AF421F" font-weight="700" text-anchor="middle">0</text>
+<rect x="623.5" y="394" width="103.50" height="21" rx="0" fill="#C7D4DE"/>
+<text x="993" y="413" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">9</text>
+<rect x="28" y="449" width="1024.00" height="106" rx="13" fill="#FFFFFF"/>
+<text x="48" y="509" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="215" y="489" font-size="19" fill="#40596D" font-weight="700" text-anchor="start">Same</text>
+<rect x="313" y="470" width="391.00" height="21" rx="0" fill="#006C61"/>
+<text x="788" y="489" font-size="21" fill="#006C61" font-weight="700" text-anchor="middle">34</text>
+<rect x="704" y="470" width="23.00" height="21" rx="0" fill="#AF421F"/>
+<text x="890" y="489" font-size="21" fill="#AF421F" font-weight="700" text-anchor="middle">2</text>
+<text x="993" y="489" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">0</text>
+<text x="215" y="530" font-size="19" fill="#40596D" font-weight="700" text-anchor="start">Mixed</text>
+<rect x="313" y="511" width="310.50" height="21" rx="0" fill="#006C61"/>
+<text x="788" y="530" font-size="21" fill="#006C61" font-weight="700" text-anchor="middle">27</text>
+<text x="890" y="530" font-size="21" fill="#AF421F" font-weight="700" text-anchor="middle">0</text>
+<rect x="623.5" y="511" width="103.50" height="21" rx="0" fill="#C7D4DE"/>
+<text x="993" y="530" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">9</text>
+<text x="33" y="596" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">Same model pairs use two Qwen3 0.6B workers. Mixed pairs use Qwen3 0.6B and 1.7B.</text>
+<text x="33" y="626" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">Right and wrong count matching records. Other includes disagreements and shared declines.</text>
+<text x="33" y="656" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">Separate calls can share a mistake. Agreement alone cannot verify a decision.</text>
+</g>
+</svg>

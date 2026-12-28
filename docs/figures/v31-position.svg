@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="662" viewBox="0 0 1080 662" role="img" aria-labelledby="title desc">
+<title id="title">Does the answer depend on record order?</title>
+<desc id="desc">For each of 12 questions, the decisive record appeared once in each of three slots. Graviton4, full. First, second and third slots yielded 12, 12 and 10 exact answers out of 12 each. Graviton4, masked. First, second and third slots yielded 11, 11 and 3 exact answers out of 12 each. Intel Xeon, full. First, second and third slots yielded 12, 12 and 10 exact answers out of 12 each. Intel Xeon, masked. First, second and third slots yielded 11, 11 and 3 exact answers out of 12 each. AMD EPYC, full. First, second and third slots yielded 12, 12 and 10 exact answers out of 12 each. AMD EPYC, masked. First, second and third slots yielded 11, 11 and 2 exact answers out of 12 each.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1080.00" height="662" rx="20" fill="#F3F7FA"/>
+<rect x="32" y="28" width="14.00" height="14" rx="3" fill="#006C61"/>
+<text x="57" y="42" font-size="17" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="1047" y="42" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V31    /    POSITION</text>
+<text x="31" y="99" font-size="36" fill="#142E45" font-weight="700" text-anchor="start">Does the answer depend on record order?</text>
+<text x="33" y="139" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">For each of 12 questions, the decisive record appeared once in each of three slots.</text>
+<rect x="28" y="169" width="1024.00" height="422" rx="15" fill="#FFFFFF"/>
+<text x="407" y="209" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">First</text>
+<text x="407" y="236" font-size="17" fill="#40596D" font-weight="400" text-anchor="middle">out of 12</text>
+<text x="596" y="209" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">Second</text>
+<text x="596" y="236" font-size="17" fill="#40596D" font-weight="400" text-anchor="middle">out of 12</text>
+<text x="785" y="209" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">Third</text>
+<text x="785" y="236" font-size="17" fill="#40596D" font-weight="400" text-anchor="middle">out of 12</text>
+<text x="973" y="209" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">Total</text>
+<text x="973" y="236" font-size="17" fill="#40596D" font-weight="400" text-anchor="middle">out of 36</text>
+<text x="50" y="211" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Exact answers</text>
+<text x="50" y="236" font-size="17" fill="#40596D" font-weight="400" text-anchor="start">By decisive record position</text>
+<rect x="48" y="253" width="984.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="49" y="315" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="219" y="294" font-size="19" fill="#28589F" font-weight="700" text-anchor="start">Full</text>
+<rect x="327" y="278" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="327" y="278" width="119.00" height="16" rx="3" fill="#28589F"/>
+<text x="484" y="294" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12</text>
+<rect x="516" y="278" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="516" y="278" width="119.00" height="16" rx="3" fill="#28589F"/>
+<text x="673" y="294" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12</text>
+<rect x="705" y="278" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="705" y="278" width="99.17" height="16" rx="3" fill="#28589F"/>
+<text x="862" y="294" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">10</text>
+<text x="973" y="294" font-size="23" fill="#28589F" font-weight="700" text-anchor="middle">34</text>
+<text x="219" y="334" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">Masked</text>
+<rect x="327" y="318" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="327" y="318" width="109.08" height="16" rx="3" fill="#006C61"/>
+<text x="484" y="334" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="516" y="318" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="516" y="318" width="109.08" height="16" rx="3" fill="#006C61"/>
+<text x="673" y="334" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="705" y="318" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="705" y="318" width="29.75" height="16" rx="3" fill="#006C61"/>
+<text x="862" y="334" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">3</text>
+<text x="973" y="334" font-size="23" fill="#006C61" font-weight="700" text-anchor="middle">25</text>
+<rect x="48" y="363" width="984.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="49" y="425" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="219" y="404" font-size="19" fill="#28589F" font-weight="700" text-anchor="start">Full</text>
+<rect x="327" y="388" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="327" y="388" width="119.00" height="16" rx="3" fill="#28589F"/>
+<text x="484" y="404" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12</text>
+<rect x="516" y="388" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="516" y="388" width="119.00" height="16" rx="3" fill="#28589F"/>
+<text x="673" y="404" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12</text>
+<rect x="705" y="388" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="705" y="388" width="99.17" height="16" rx="3" fill="#28589F"/>
+<text x="862" y="404" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">10</text>
+<text x="973" y="404" font-size="23" fill="#28589F" font-weight="700" text-anchor="middle">34</text>
+<text x="219" y="444" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">Masked</text>
+<rect x="327" y="428" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="327" y="428" width="109.08" height="16" rx="3" fill="#006C61"/>
+<text x="484" y="444" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="516" y="428" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="516" y="428" width="109.08" height="16" rx="3" fill="#006C61"/>
+<text x="673" y="444" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="705" y="428" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="705" y="428" width="29.75" height="16" rx="3" fill="#006C61"/>
+<text x="862" y="444" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">3</text>
+<text x="973" y="444" font-size="23" fill="#006C61" font-weight="700" text-anchor="middle">25</text>
+<rect x="48" y="473" width="984.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="49" y="535" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="219" y="514" font-size="19" fill="#28589F" font-weight="700" text-anchor="start">Full</text>
+<rect x="327" y="498" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="327" y="498" width="119.00" height="16" rx="3" fill="#28589F"/>
+<text x="484" y="514" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12</text>
+<rect x="516" y="498" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="516" y="498" width="119.00" height="16" rx="3" fill="#28589F"/>
+<text x="673" y="514" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12</text>
+<rect x="705" y="498" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="705" y="498" width="99.17" height="16" rx="3" fill="#28589F"/>
+<text x="862" y="514" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">10</text>
+<text x="973" y="514" font-size="23" fill="#28589F" font-weight="700" text-anchor="middle">34</text>
+<text x="219" y="554" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">Masked</text>
+<rect x="327" y="538" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="327" y="538" width="109.08" height="16" rx="3" fill="#006C61"/>
+<text x="484" y="554" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="516" y="538" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="516" y="538" width="109.08" height="16" rx="3" fill="#006C61"/>
+<text x="673" y="554" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">11</text>
+<rect x="705" y="538" width="119.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="705" y="538" width="19.83" height="16" rx="3" fill="#006C61"/>
+<text x="862" y="554" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">2</text>
+<text x="973" y="554" font-size="23" fill="#006C61" font-weight="700" text-anchor="middle">24</text>
+<text x="33" y="632" font-size="19" fill="#40596D" font-weight="400" text-anchor="start">Masked hides one distractor without renumbering records. Both tests use Qwen3 0.6B.</text>
+</g>
+</svg>

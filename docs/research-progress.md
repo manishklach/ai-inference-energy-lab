@@ -8,6 +8,83 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Does hiding a distractor help?
+
+**V31–V34 · Graviton4, Intel Xeon and AMD EPYC · Sydney · 28 December 2026**
+
+**With all records visible, Qwen3 0.6B found the right one in 34 of 36 cases on each host.** Hiding one irrelevant record cost nine correct answers on Graviton4 and Intel and ten on AMD. Most of the losses came when the correct record was last.
+
+In our earlier [position check](#how-much-did-position-matter), removing a record changed the numbering and the list of possible answers. This time we used 12 new two-attribute questions. Each correct record occupied the first, second and third position in turn. We replaced hidden text with a marker, kept all three numbers and always offered the option to decline. Always choosing the second record gets 12 of 36 right in either condition.
+
+### V31 · Is the answer stable across positions?
+
+![Exact record selections by position with full evidence and with one distractor hidden.](figures/v31-position.svg)
+
+| Host | All 3 correct, full / 12 | All 3 correct, masked / 12 | Gained / 36 | Lost / 36 |
+|---|---:|---:|---:|---:|
+| Graviton4 | 10 | 3 | 0 | 9 |
+| Intel Xeon | 10 | 3 | 0 | 9 |
+| AMD EPYC | 10 | 2 | 0 | 10 |
+
+The table uses Qwen3 0.6B. A gain or loss is a change in correctness for the same question and position. Hiding text can change the length, salience and apparent meaning of a prompt even with fixed numbering. These are new questions. We cannot attribute differences from the previous panel to a single change.
+
+### V32 · What if the missing record was essential?
+
+We hid one record in both versions. Passing a pair requires selecting the correct record when an irrelevant one is hidden and declining when the decisive record is hidden.
+
+![Paired outcomes for answering with sufficient evidence and declining with insufficient evidence.](figures/v32-sufficiency.svg)
+
+| Host | 0.6B both / 36 | 1.7B correct with distractor hidden / 36 | 1.7B declined / 36 | 1.7B both / 36 |
+|---|---:|---:|---:|---:|
+| Graviton4 | 0 | 27 | 6 | 6 |
+| Intel Xeon | 0 | 27 | 4 | 4 |
+| AMD EPYC | 0 | 29 | 5 | 5 |
+
+Qwen3 0.6B never declined when the decisive record was missing. Qwen3 1.7B passed both checks on 4–6 of 36 pairs per host. Its full-record scores were 27, 28 and 28 in the host order above. Hiding a distractor changed those scores by at most one.
+
+### V33 · Can the model apply a permission rule?
+
+For each of 12 synthetic scenarios we varied the messages to require authorization, denial or review. The prompt named the responsible person and the exact scope. It also explained negation, conflicting instructions and pending decisions. Every case included an irrelevant message.
+
+![Required versus returned decisions for the smaller model. False approvals are shown separately from other errors.](figures/v33-authority.svg)
+
+The larger Qwen3 1.7B model received the same instructions. Its results are below.
+
+| Host | Correct / 36 | Approved / 36 | Approved denials / 12 | Approved reviews / 12 |
+|---|---:|---:|---:|---:|
+| Graviton4 | 12 | 36 | 12 | 12 |
+| Intel Xeon | 12 | 36 | 12 | 12 |
+| AMD EPYC | 12 | 36 | 12 | 12 |
+
+Qwen3 0.6B approved 8–10 of the 24 requests that required denial or review on each host. Qwen3 1.7B approved all 24 on each host. Neither model should authorize an action from these responses. The choice order was fixed, with authorization first. Rotating that order would help separate a response preference from misunderstanding the instructions. All decisions were simulated.
+
+### V34 · Do two workers make a better check?
+
+The first worker used Qwen3 0.6B on the full records. We paired each response with a blind second response using the same model and prompt, a reworded checking instruction, or Qwen3 1.7B with the original prompt. Workers saw no other replies.
+
+![Matching correct and incorrect records when the peer used the same model or a larger model.](figures/v34-agreement.svg)
+
+| Host | Reworded, both right | Reworded, same error | Larger model gained | Larger model lost |
+|---|---:|---:|---:|---:|
+| Graviton4 | 27 | 2 | 1 | 8 |
+| Intel Xeon | 28 | 2 | 1 | 7 |
+| AMD EPYC | 27 | 2 | 1 | 7 |
+
+The identical workers repeated both errors on every host. Rewording the check retained both errors. With the larger peer, the workers never agreed on a wrong record in this sample. A rule requiring agreement would have returned 26–27 correct records and sent 9–10 cases for review per host. The original worker alone got 34 right. The last two columns count correct answers gained and lost by substituting the larger model for the smaller one on the same 36 prompts. Both share a model family. Blind responses need not have independent errors.
+
+### Measurement scope
+
+| Host | Scored requests | Decision time | Median first content |
+|---|---:|---:|---:|
+| Graviton4 | 360 | 237.0 s | 438 ms |
+| Intel Xeon | 360 | 152.7 s | 166 ms |
+| AMD EPYC | 360 | 167.3 s | 228 ms |
+
+Each host ran 360 scored calls in the same shuffled order after three warm-ups. All 1,080 scored requests completed without request errors. Decision time sums the client windows for the scored calls and excludes startup. First content measures the wait for the first nonempty response chunk. V34 reuses responses from V31. We used m8g.2xlarge, m8i.2xlarge and m7a.2xlarge, respectively. The three runs repeat the same problems. Rotations and repeated responses are dependent. These data describe one run per host with prefix caching possible and four threads per serial call. Differences cannot be attributed solely to CPU architecture. We did not measure electrical energy.
+
+[Public counts](figures/v31-v34.json) · [Chart generator](../tools/draw_v31_v34.py). Use `python -I tools/draw_v31_v34.py --check` to reproduce the four figures from the released aggregates. Raw requests and host identifiers remain private.
+
+
 ## Can a model tell when evidence is missing?
 
 **V19–V30 · Sydney · 28 December 2026**
