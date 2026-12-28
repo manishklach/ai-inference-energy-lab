@@ -8,6 +8,37 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## When can an incident team skip inference?
+
+**V11 · Graviton4 · Sydney · 28 December 2026 UTC**
+
+A checkout service sees a burst of retries. Three pools could take the traffic, but one is offline. Seven of the eight specialists recommended that offline pool, and the lead chose it too. The rule excluded it and chose the eligible pool using the least energy per good reply. This was the first of 32 synthetic snapshots. No traffic moved.
+
+![Outcomes and model calls for each strategy, with the selective policy’s decision flow](figures/graviton-v11.svg)
+
+| Policy | Correct plan / 24 | Correct hold / 8 | Wrong | Unresolved | Calls | Failed calls | Total decision seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Rules only | 24 | 8 | 0 | 0 | 0 | 0 | <0.01 |
+| Lead only | 8 | 0 | 23 | 1 | 32 | 1 | 139.2 |
+| Full team | 8 | 0 | 24 | 0 | 288 | 4 | 744.1 |
+| Selective | 17 | 0 | 0 | 15 | 76 | 3 | 435.6 |
+
+The lead alone returned A on 31 decisions and the full team returned A on 32. Each of A, B, C and hold was correct eight times. This concentration limits what the trial says about collaboration with other models or prompts.
+
+Selective routing skipped inference on 12 complete controller reports. For 20 handoffs, three small models independently extracted a missing value. The larger model reviewed 16 updates. Unsupported answers were withheld. These count as unresolved even when the correct decision was to hold. A verified hold requires evidence of stale or conflicting reports. The rules-only baseline could directly parse the same evidence.
+
+### Did the workers overlap?
+
+![Relative timing of eight streaming responses and the subsequent lead request on the opening checkout case](figures/v11-wave.svg)
+
+All eight response streams overlapped in 18 of 32 team decisions. The chart shows the first decision, rounded to 0.1 seconds. Each specialist ran on a separate core with Qwen3 0.6B. A Qwen3 1.7B lead received the reports afterward. These are client timings. The trial had no serial version of this team, so it cannot establish a parallel speedup. [Rebuild the timeline](../tools/draw_v11_wave.py) · [Rebuild the comparison](../tools/draw_graviton_v11.py)
+
+### What broke when the format changed?
+
+An offline follow-up changed the handoff syntax while keeping the evidence fixed. The original parser withheld all 60 variants using spaces around an equals sign, tabs or newlines. More seriously, it missed 12 of 12 contradictory corrections when only the correction used extra spaces. It recommended a plan each time. A separate version normalized whitespace and checked the record format. It recovered the 60 decisions and withheld all 12 conflicting corrections. These cases were designed to test that change. The live scores above use the original parser.
+
+**Limits.** Eight incident stories supplied four related updates apiece. Each update was evaluated from its current snapshot, with rotating policy order on one shared eight-core host. The synthetic handoffs use a fixed grammar and trusted source labels. Free-form reports and live production failures remain untested. The 396 calls include 8 failures and exclude nine warmups. Total decision time includes failures and escalation. The server returned seven HTTP 500 responses. One other stream ended without a usable result. Available memory fell to about 6 MiB, and the server reported killed processes. The logs did not establish the cause. These failures and resource limits constrain comparisons. The 1,324 system samples and multiplexed counters describe guest activity. Energy values in the cases were synthetic, and no electrical energy was measured.
+
 ## When holding looks like accuracy
 
 **Graviton4 · Sydney · Qwen3 · 28 December 2026 UTC**

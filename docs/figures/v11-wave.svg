@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="691" viewBox="0 0 1000 691" role="img" aria-labelledby="t d">
+<title id="t">Eight parallel requests followed by the lead decision</title>
+<desc id="d">Worker 1 started at 0 ms, received first and last content at 9700 and 11900 ms, and finished at 11900 ms. Worker 2 started at 0 ms, received first and last content at 9700 and 12100 ms, and finished at 12200 ms. Worker 3 started at 0 ms, received first and last content at 9500 and 11700 ms, and finished at 11800 ms. Worker 4 started at 0 ms, received first and last content at 9500 and 12000 ms, and finished at 12000 ms. Worker 5 started at 0 ms, received first and last content at 9800 and 11800 ms, and finished at 11800 ms. Worker 6 started at 0 ms, received first and last content at 9500 and 11600 ms, and finished at 11700 ms. Worker 7 started at 0 ms, received first and last content at 9400 and 12100 ms, and finished at 12200 ms. Worker 8 started at 0 ms, received first and last content at 9700 and 11600 ms, and finished at 11600 ms. Lead started at 12200 ms, received first and last content at 17500 and 18300 ms, and finished at 18300 ms. Peak overlap of worker content intervals was 8 of 8.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1000" height="691" rx="22" fill="#f4f7fb"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V11     •     GRAVITON4     /     ONE INCIDENT UPDATE</text>
+<text x="36" y="99" font-size="40" fill="#162d46" font-weight="700" text-anchor="start">Eight workers, then the lead</text>
+<text x="36" y="137" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">The lead receives all eight reports before deciding.</text>
+<rect x="717" y="54" width="247" height="94" rx="14" fill="#e0ebf6"/>
+<text x="840" y="87" font-size="17" fill="#315c89" font-weight="700" text-anchor="middle">Peak stream overlap</text>
+<text x="840" y="126" font-size="31" fill="#162d46" font-weight="700" text-anchor="middle">8 of 8</text>
+<rect x="36" y="173" width="17" height="17" rx="3" fill="#a7c6e4"/>
+<text x="62" y="188" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">Waiting for first content</text>
+<rect x="345" y="173" width="17" height="17" rx="3" fill="#087268"/>
+<text x="371" y="188" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">First to last content</text>
+<rect x="627" y="173" width="17" height="17" rx="3" fill="#315c89"/>
+<text x="653" y="188" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">Finishing the request</text>
+<rect x="23" y="545" width="954" height="46" rx="8" fill="#e4edf7"/>
+<text x="36" y="233" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">Role</text>
+<text x="963" y="233" font-size="17" fill="#315c89" font-weight="700" text-anchor="end">Duration</text>
+<text x="159.0" y="233" font-size="16" fill="#315c89" font-weight="700" text-anchor="middle">0s</text>
+<rect x="159.0" y="244" width="1" height="341" rx="0" fill="#cfdeec"/>
+<text x="341.787" y="233" font-size="16" fill="#315c89" font-weight="700" text-anchor="middle">5s</text>
+<rect x="341.787" y="244" width="1" height="341" rx="0" fill="#cfdeec"/>
+<text x="524.574" y="233" font-size="16" fill="#315c89" font-weight="700" text-anchor="middle">10s</text>
+<rect x="524.574" y="244" width="1" height="341" rx="0" fill="#cfdeec"/>
+<text x="707.361" y="233" font-size="16" fill="#315c89" font-weight="700" text-anchor="middle">15s</text>
+<rect x="707.361" y="244" width="1" height="341" rx="0" fill="#cfdeec"/>
+<text x="36" y="270" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 1</text>
+<rect x="159.0" y="254" width="354.607" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="513.607" y="254" width="80.426" height="20" rx="0" fill="#087268"/>
+<text x="963" y="270" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">11.900 s</text>
+<text x="36" y="307" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 2</text>
+<rect x="159.0" y="291" width="354.607" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="513.607" y="291" width="87.737" height="20" rx="0" fill="#087268"/>
+<rect x="601.344" y="291" width="3.656" height="20" rx="0" fill="#315c89"/>
+<text x="963" y="307" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">12.200 s</text>
+<text x="36" y="344" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 3</text>
+<rect x="159.0" y="328" width="347.295" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="506.295" y="328" width="80.426" height="20" rx="0" fill="#087268"/>
+<rect x="586.721" y="328" width="3.656" height="20" rx="0" fill="#315c89"/>
+<text x="963" y="344" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">11.800 s</text>
+<text x="36" y="381" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 4</text>
+<rect x="159.0" y="365" width="347.295" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="506.295" y="365" width="91.394" height="20" rx="0" fill="#087268"/>
+<text x="963" y="381" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">12.000 s</text>
+<text x="36" y="418" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 5</text>
+<rect x="159.0" y="402" width="358.262" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="517.262" y="402" width="73.115" height="20" rx="0" fill="#087268"/>
+<text x="963" y="418" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">11.800 s</text>
+<text x="36" y="455" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 6</text>
+<rect x="159.0" y="439" width="347.295" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="506.295" y="439" width="76.771" height="20" rx="0" fill="#087268"/>
+<rect x="583.066" y="439" width="3.655" height="20" rx="0" fill="#315c89"/>
+<text x="963" y="455" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">11.700 s</text>
+<text x="36" y="492" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 7</text>
+<rect x="159.0" y="476" width="343.639" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="502.639" y="476" width="98.705" height="20" rx="0" fill="#087268"/>
+<rect x="601.344" y="476" width="3.656" height="20" rx="0" fill="#315c89"/>
+<text x="963" y="492" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">12.200 s</text>
+<text x="36" y="529" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Worker 8</text>
+<rect x="159.0" y="513" width="354.607" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="513.607" y="513" width="69.459" height="20" rx="0" fill="#087268"/>
+<text x="963" y="529" font-size="18" fill="#162d46" font-weight="400" text-anchor="end">11.600 s</text>
+<text x="36" y="574" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">Lead</text>
+<rect x="605.0" y="558" width="193.754" height="20" rx="0" fill="#a7c6e4"/>
+<rect x="798.754" y="558" width="29.246" height="20" rx="0" fill="#087268"/>
+<text x="963" y="574" font-size="18" fill="#162d46" font-weight="700" text-anchor="end">6.100 s</text>
+<text x="36" y="631" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Time starts at the first request. Overlap uses first-to-last content intervals.</text>
+<text x="36" y="663" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">Client timings include queueing and delivery. They cannot establish simultaneous CPU execution.</text>
+</g></svg>
