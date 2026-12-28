@@ -370,6 +370,7 @@ EnergyPilot is our research program for improving useful work per joule. The pub
 
 | Research question | Direction |
 |---|---|
+| How many agents can finish a joint investigation in 20 minutes? | [CPU pilot and longer studies](docs/research-roadmap.md#how-many-agents-can-finish-in-twenty-minutes) |
 | When should a service use rules, a model or human review? | [EP65 · Unfamiliar language](docs/research-roadmap.md#ep65-where-does-a-model-add-value) |
 | Does the answer follow the evidence when rows move? | [EP41 · Source identity](docs/research-roadmap.md#ep41-source-identity) |
 | Can we move less data and still answer on time? | [EP42 · Memory Intelligence and TPU measurement](docs/research-roadmap.md#ep42-memory-intelligence) |
