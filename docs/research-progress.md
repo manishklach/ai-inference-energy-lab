@@ -44,7 +44,29 @@ The simulator increased the cost of cached work and added delay. Both energy rea
 
 **The tradeoff.** Requiring the candidate to win across the full uncertainty range avoided 193 bad switches but gave up 1,077 good ones compared with point estimates. The zero depends on a valid error bound. In a separate stress test, letting actual error reach 10% while assuming 5% produced 45 bad switches. These are designed scenarios. Real meter errors and production savings require separate measurements.
 
-This follow-up ran locally. The second Fireworks training attempt produced no verified scores or checkpoint. The [completed pilot](#what-did-the-fireworks-pilot-learn) below is a separate experiment.
+## Did fine-tuning improve energy decisions?
+
+**Fireworks · Inkling 2 Small · 27 December 2026 Pacific · Synthetic reports**
+
+Overall accuracy rose by 25 percentage points, but the model became less reliable on energy decisions when we changed the order of the answers. The earlier attempt expired without a checkpoint. A fresh free-tier run completed four LoRA updates on 144 examples.
+
+![Reports correct in all three label orders. Base 10, trained 16, nearest text 15, structured rules 36.](figures/fw02.svg)
+
+For each of 36 unseen reports, we rotated the answer labels so the correct answer appeared once in each position. We scored the three supplied letters and chose the highest log probability. The 108 prompts include repeated versions of the same reports. The score measures ranking, not free-form generation.
+
+| Measure | Before | After |
+|---|---:|---:|
+| Correct choices across all prompts | 48/108 | 75/108 |
+| Delay reports correct in all orders | 4/18 | 11/18 |
+| Energy reports correct in all orders | 6/18 | 5/18 |
+| Reports where the decision varied by label order | 13/36 | 19/36 |
+| Unnecessary abstentions | 53/72 | 5/72 |
+| Missed required abstentions | 2/36 | 9/36 |
+| Switches recommended when prohibited | 0/36 | 7/36 |
+
+**Why the zero needs context.** Before training the model abstained on all 54 energy prompts. Afterward it recommended a prohibited switch on five distinct reports, with two reports accounting for two violations each. Requiring agreement across all three orders would have blocked every prohibited switch here. It would also have blocked every valid switch. One report consistently received a keep decision when the rules required abstention.
+
+**What to use.** Keep the model advisory. Require independent checks on valid readings, energy per good reply, minimum successful replies and latency. Manual transcription gave the rules baseline structured facts, an advantage over text-only methods. Nearest text matched word and number overlap within each task. The adapter beat that simple baseline by just one report. This single run measured no live switches, hardware power or energy savings.
 
 ## What did the Fireworks pilot learn?
 

@@ -74,7 +74,13 @@ Reusing earlier computation also needs a quality check. In a separate six-docume
 
 ### What changed after fine-tuning?
 
-We trained Inkling 2 Small to diagnose delays in synthetic job reports. Its scores improved on every supplied answer. A rules parser already solved all 128 cases, so a stronger test will need independently written reports and freely generated answers.
+**Fireworks follow-up.** Fine-tuning improved answer ranking from 48 to 75 correct out of 108. It also introduced seven prohibited switch recommendations across five synthetic reports. EnergyPilot keeps the rules check in control.
+
+![Inkling 2 Small solved 10 of 36 reports in all label orders before training and 16 after. Nearest text solved 15 and structured rules solved 36.](docs/figures/fw02.svg)
+
+[See the breakdown by task and the failure cases](docs/research-progress.md#did-fine-tuning-improve-energy-decisions) · [Rebuild the chart](tools/draw_fw02.py)
+
+**Earlier pilot.** We trained Inkling 2 Small to diagnose delays in synthetic job reports. Its scores improved on every supplied answer. A rules parser already solved all 128 cases, so a stronger test will need independently written reports and freely generated answers.
 
 ![Fireworks pilot on 128 held-out reports. The scores use supplied answers and do not measure generated accuracy.](docs/figures/fireworks-pilot.svg)
 
