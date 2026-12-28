@@ -60,6 +60,14 @@ In a separate CPU study, adding Qwen confirmation sent 22 timely correct answers
 
 Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
 
+## Did a second model earn its calls?
+
+**The reviewer answered HOLD on all 40 handoffs.** We ran the same 32 synthetic incident reports twice on Graviton4, once with a competing process using memory. In each run, 12 reports were complete enough to route directly. Of 20 handoffs, eight justified a hold. The system withheld the other 12 decisions. A fixed HOLD reply followed by the same checks reproduced every outcome.
+
+![Both conditions delivered 12 correct routes and eight justified holds. Twelve decisions in each remained unresolved.](docs/figures/v13-decisions.svg)
+
+Under memory contention, the scheduler reduced concurrency from eight workers to two without a failed call. [Explore the matched timings, the label experiment and a replay that recovered more decisions](docs/research-progress.md#did-a-second-model-earn-its-calls).
+
 ## Does more parallelism improve a decision?
 
 **The team ran 3.46× as fast and made the same six mistakes.** Eight specialists reviewed each of eight synthetic incidents on Graviton4. Increasing the number allowed to run together from one to eight cut total decision time from 227.7 to 65.8 seconds. The lead always chose A. Only two cases called for A.
