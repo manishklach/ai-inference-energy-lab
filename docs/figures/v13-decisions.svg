@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="690" viewBox="0 0 1060 690" role="img" aria-labelledby="t d">
+<title id="t">Which decisions passed the checks?</title><desc id="d">Baseline had 12 correct before review and 20 of 32 correct after 20 lead calls. Outcomes include 12 by rule, 0 by workers, 8 valid holds, 12 withheld, 0 wrong. With co-tenant had 12 correct before review and 20 of 32 correct after 20 lead calls. Outcomes include 12 by rule, 0 by workers, 8 valid holds, 12 withheld, 0 wrong.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="690" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V13     •     GRAVITON4     /     SELECTIVE REVIEW</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">Which decisions passed the checks?</text>
+<text x="36" y="141" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">The lead answered HOLD on every handoff. The evidence supported eight holds in each condition.</text>
+<rect x="27" y="174" width="1006" height="201" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="53" y="220" font-size="26" fill="#162d46" font-weight="700" text-anchor="start">Baseline</text>
+<text x="53" y="255" font-size="20" fill="#476078" font-weight="400" text-anchor="start">20 lead calls</text>
+<text x="446" y="211" font-size="18" fill="#476078" font-weight="700" text-anchor="middle">Correct before review</text>
+<text x="446" y="257" font-size="35" fill="#162d46" font-weight="700" text-anchor="middle">12 / 32</text>
+<text x="738" y="211" font-size="18" fill="#476078" font-weight="700" text-anchor="middle">Correct after review</text>
+<text x="738" y="257" font-size="35" fill="#162d46" font-weight="700" text-anchor="middle">20 / 32</text>
+<text x="937" y="211" font-size="18" fill="#476078" font-weight="700" text-anchor="middle">Added</text>
+<text x="937" y="257" font-size="35" fill="#087268" font-weight="700" text-anchor="middle">+8</text>
+<path d="M571 244 h43 m-10 -9 l10 9 -10 9" fill="none" stroke="#315c89" stroke-width="3" stroke-linejoin="round"/>
+<rect x="52" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="82" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="112" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="142" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="172" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="202" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="232" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="262" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="292" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="322" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="352" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="382" y="280" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="333" width="17" height="17" rx="3" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="79" y="348" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">12 by rule</text>
+<rect x="235" y="333" width="17" height="17" rx="3" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<text x="262" y="348" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">0 by workers</text>
+<rect x="412" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="442" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="472" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="502" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="562" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="592" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="622" y="280" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="458" y="333" width="17" height="17" rx="3" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="485" y="348" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">8 valid holds</text>
+<rect x="652" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="682" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="712" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="742" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="772" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="802" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="832" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="862" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="892" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="922" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="952" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="982" y="280" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="644" y="333" width="17" height="17" rx="3" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<text x="671" y="348" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">12 withheld</text>
+<rect x="869" y="333" width="17" height="17" rx="3" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="896" y="348" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">0 wrong</text>
+<rect x="27" y="393" width="1006" height="201" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="53" y="439" font-size="26" fill="#162d46" font-weight="700" text-anchor="start">With co-tenant</text>
+<text x="53" y="474" font-size="20" fill="#476078" font-weight="400" text-anchor="start">20 lead calls</text>
+<text x="446" y="430" font-size="18" fill="#476078" font-weight="700" text-anchor="middle">Correct before review</text>
+<text x="446" y="476" font-size="35" fill="#162d46" font-weight="700" text-anchor="middle">12 / 32</text>
+<text x="738" y="430" font-size="18" fill="#476078" font-weight="700" text-anchor="middle">Correct after review</text>
+<text x="738" y="476" font-size="35" fill="#162d46" font-weight="700" text-anchor="middle">20 / 32</text>
+<text x="937" y="430" font-size="18" fill="#476078" font-weight="700" text-anchor="middle">Added</text>
+<text x="937" y="476" font-size="35" fill="#087268" font-weight="700" text-anchor="middle">+8</text>
+<path d="M571 463 h43 m-10 -9 l10 9 -10 9" fill="none" stroke="#315c89" stroke-width="3" stroke-linejoin="round"/>
+<rect x="52" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="82" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="112" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="142" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="172" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="202" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="232" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="262" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="292" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="322" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="352" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="382" y="499" width="26" height="32" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="552" width="17" height="17" rx="3" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="79" y="567" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">12 by rule</text>
+<rect x="235" y="552" width="17" height="17" rx="3" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<text x="262" y="567" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">0 by workers</text>
+<rect x="412" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="442" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="472" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="502" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="532" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="562" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="592" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="622" y="499" width="26" height="32" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="458" y="552" width="17" height="17" rx="3" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="485" y="567" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">8 valid holds</text>
+<rect x="652" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="682" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="712" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="742" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="772" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="802" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="832" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="862" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="892" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="922" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="952" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="982" y="499" width="26" height="32" rx="4" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<rect x="644" y="552" width="17" height="17" rx="3" fill="#dce7f1" stroke="#91abc3" stroke-width="1.5"/>
+<text x="671" y="567" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">12 withheld</text>
+<rect x="869" y="552" width="17" height="17" rx="3" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="896" y="567" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">0 wrong</text>
+<text x="36" y="634" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each tile represents one case. The first three groups count toward the final correct total.</text>
+<text x="36" y="664" font-size="18" fill="#476078" font-weight="400" text-anchor="start">A withheld decision stays unresolved. A wrong decision is an incorrect answer that passed the checks.</text>
+</g></svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="598" viewBox="0 0 1060 598" role="img" aria-labelledby="t d">
+<title id="t">Why the order of the runs matters</title><desc id="d">Baseline ran first. First pass 93.62 seconds, second pass 89.97 seconds. Co-tenant ran first. First pass 249.65 seconds, second pass 31.92 seconds.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="598" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V13     •     GRAVITON4     /     SELECTIVE REVIEW</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">Why the order of the runs matters</text>
+<text x="36" y="141" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each row compares the same ten handoffs twice. The two rows cover different handoffs.</text>
+<text x="306" y="197" font-size="21" fill="#476078" font-weight="700" text-anchor="start">First pass</text>
+<text x="674" y="197" font-size="21" fill="#476078" font-weight="700" text-anchor="start">Repeat pass</text>
+<rect x="24" y="216" width="1012" height="118" rx="12" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="44" y="265" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Baseline ran first</text>
+<text x="44" y="296" font-size="18" fill="#476078" font-weight="400" text-anchor="start">10 handoffs</text>
+<text x="306" y="262" font-size="19" fill="#315c89" font-weight="700" text-anchor="start">Baseline</text>
+<text x="630" y="262" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">93.62 s</text>
+<rect x="306" y="283" width="324" height="18" rx="5" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="306" y="283" width="121.505" height="18" rx="5" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="674" y="262" font-size="19" fill="#087268" font-weight="700" text-anchor="start">Co-tenant</text>
+<text x="998" y="262" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">89.97 s</text>
+<rect x="674" y="283" width="324" height="18" rx="5" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="674" y="283" width="116.759" height="18" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="350" width="1012" height="118" rx="12" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="44" y="399" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Co-tenant ran first</text>
+<text x="44" y="430" font-size="18" fill="#476078" font-weight="400" text-anchor="start">10 handoffs</text>
+<text x="306" y="396" font-size="19" fill="#087268" font-weight="700" text-anchor="start">Co-tenant</text>
+<text x="630" y="396" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">249.65 s</text>
+<rect x="306" y="417" width="324" height="18" rx="5" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="306" y="417" width="324.0" height="18" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="674" y="396" font-size="19" fill="#315c89" font-weight="700" text-anchor="start">Baseline</text>
+<text x="998" y="396" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">31.92 s</text>
+<rect x="674" y="417" width="324" height="18" rx="5" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="674" y="417" width="41.423" height="18" rx="5" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="36" y="517" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each bar shows total decision time on the same scale, starting at zero.</text>
+<text x="36" y="555" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Repeated prompts may reuse prior work. The trace does not directly identify cache hits.</text>
+</g></svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="731" viewBox="0 0 1060 731" role="img" aria-labelledby="t d">
+<title id="t">How did the scheduler respond?</title><desc id="d">Baseline had a minimum of 16.50 GiB available, a median of 8 workers per batch, a peak of 8 overlapping streams and 125.54 seconds across 32 cases. With co-tenant had a minimum of 6.05 GiB available, a median of 2 workers per batch, a peak of 2 overlapping streams and 339.62 seconds across 32 cases.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="731" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V13     •     GRAVITON4     /     SELECTIVE REVIEW</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">How did the scheduler respond?</text>
+<text x="36" y="141" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">On one 32 GiB Graviton4 host, a separate process used RAM during the co-tenant test.</text>
+<rect x="27" y="174" width="493" height="219" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="51" y="213" font-size="25" fill="#162d46" font-weight="700" text-anchor="start">Available memory</text>
+<text x="51" y="240" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Lowest sample during decisions</text>
+<text x="51" y="275" font-size="19" fill="#315c89" font-weight="700" text-anchor="start">Baseline</text>
+<text x="495" y="275" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">16.50 GiB</text>
+<rect x="51" y="285" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="51" y="285" width="229.468" height="17" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="51" y="337" font-size="19" fill="#087268" font-weight="700" text-anchor="start">With co-tenant</text>
+<text x="495" y="337" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">6.05 GiB</text>
+<rect x="51" y="347" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="51" y="347" width="84.112" height="17" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="540" y="174" width="493" height="219" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="564" y="213" font-size="25" fill="#162d46" font-weight="700" text-anchor="start">Workers per batch</text>
+<text x="564" y="240" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Median number admitted together</text>
+<text x="564" y="275" font-size="19" fill="#315c89" font-weight="700" text-anchor="start">Baseline</text>
+<text x="1008" y="275" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">8</text>
+<rect x="564" y="285" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="564" y="285" width="445.0" height="17" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="564" y="337" font-size="19" fill="#087268" font-weight="700" text-anchor="start">With co-tenant</text>
+<text x="1008" y="337" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">2</text>
+<rect x="564" y="347" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="564" y="347" width="111.25" height="17" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="27" y="411" width="493" height="219" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="51" y="450" font-size="25" fill="#162d46" font-weight="700" text-anchor="start">Peak overlap</text>
+<text x="51" y="477" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Concurrent specialist response streams</text>
+<text x="51" y="512" font-size="19" fill="#315c89" font-weight="700" text-anchor="start">Baseline</text>
+<text x="495" y="512" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">8</text>
+<rect x="51" y="522" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="51" y="522" width="445.0" height="17" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="51" y="574" font-size="19" fill="#087268" font-weight="700" text-anchor="start">With co-tenant</text>
+<text x="495" y="574" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">2</text>
+<rect x="51" y="584" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="51" y="584" width="111.25" height="17" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="540" y="411" width="493" height="219" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="564" y="450" font-size="25" fill="#162d46" font-weight="700" text-anchor="start">Decision time</text>
+<text x="564" y="477" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Total elapsed across 32 matched cases</text>
+<text x="564" y="512" font-size="19" fill="#315c89" font-weight="700" text-anchor="start">Baseline</text>
+<text x="1008" y="512" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">125.54 s</text>
+<rect x="564" y="522" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="564" y="522" width="164.498" height="17" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="564" y="574" font-size="19" fill="#087268" font-weight="700" text-anchor="start">With co-tenant</text>
+<text x="1008" y="574" font-size="21" fill="#162d46" font-weight="700" text-anchor="end">339.62 s</text>
+<rect x="564" y="584" width="445" height="17" rx="4" fill="#dce7f1" stroke="none" stroke-width="1.5"/>
+<rect x="564" y="584" width="445.0" height="17" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="36" y="674" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">All bars start at zero. Scales end at 32 GiB, eight workers, eight streams or the longer total time.</text>
+<text x="36" y="705" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Overlap uses content arrival times at the client. Elapsed time alone cannot establish energy savings.</text>
+</g></svg>

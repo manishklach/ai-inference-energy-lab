@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="793" viewBox="0 0 1060 793" role="img" aria-labelledby="t d">
+<title id="t">Do workers follow A or the first option?</title>
+<desc id="d">Illustration with a supported value of 430. Moving the options keeps the answer A. Relabeling changes it to C. All three answers decode to 430. Baseline had 106 eligible calls. Workers picked A 55 times, the first displayed option 23 times and other responses 28 times. With co-tenant had 106 eligible calls. Workers picked A 54 times, the first displayed option 26 times and other responses 26 times. The response schema always listed A first.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="793" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V13     •     GRAVITON4     /     SPECIALIST VOTES</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">Do workers follow A or the first option?</text>
+<text x="36" y="142" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Illustration only. Two reports agree on 430 requests per second. Watch how the label changes.</text>
+<rect x="36" y="172" width="300" height="199" rx="14" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="186" y="213" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">Original options</text>
+<rect x="51" y="235" width="85" height="76" rx="8" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="93.5" y="264" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<text x="93.5" y="296" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">430</text>
+<rect x="143" y="235" width="85" height="76" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="185.5" y="264" font-size="18" fill="#162d46" font-weight="700" text-anchor="middle">B</text>
+<text x="185.5" y="296" font-size="23" fill="#162d46" font-weight="700" text-anchor="middle">490</text>
+<rect x="235" y="235" width="85" height="76" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="277.5" y="264" font-size="18" fill="#162d46" font-weight="700" text-anchor="middle">C</text>
+<text x="277.5" y="296" font-size="23" fill="#162d46" font-weight="700" text-anchor="middle">570</text>
+<text x="186" y="348" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A decodes to 430</text>
+<path d="M346 271 h23 m-8 -8 l8 8 l-8 8" stroke="#315c89" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="380" y="172" width="300" height="199" rx="14" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="530" y="213" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">Move the options</text>
+<rect x="395" y="235" width="85" height="76" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="437.5" y="264" font-size="18" fill="#162d46" font-weight="700" text-anchor="middle">B</text>
+<text x="437.5" y="296" font-size="23" fill="#162d46" font-weight="700" text-anchor="middle">490</text>
+<rect x="487" y="235" width="85" height="76" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="529.5" y="264" font-size="18" fill="#162d46" font-weight="700" text-anchor="middle">C</text>
+<text x="529.5" y="296" font-size="23" fill="#162d46" font-weight="700" text-anchor="middle">570</text>
+<rect x="579" y="235" width="85" height="76" rx="8" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="621.5" y="264" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<text x="621.5" y="296" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">430</text>
+<text x="530" y="348" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A decodes to 430</text>
+<path d="M690 271 h23 m-8 -8 l8 8 l-8 8" stroke="#315c89" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="724" y="172" width="300" height="199" rx="14" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="874" y="213" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">Change the labels</text>
+<rect x="739" y="235" width="85" height="76" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="781.5" y="264" font-size="18" fill="#162d46" font-weight="700" text-anchor="middle">B</text>
+<text x="781.5" y="296" font-size="23" fill="#162d46" font-weight="700" text-anchor="middle">490</text>
+<rect x="831" y="235" width="85" height="76" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="873.5" y="264" font-size="18" fill="#162d46" font-weight="700" text-anchor="middle">A</text>
+<text x="873.5" y="296" font-size="23" fill="#162d46" font-weight="700" text-anchor="middle">570</text>
+<rect x="923" y="235" width="85" height="76" rx="8" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="965.5" y="264" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+<text x="965.5" y="296" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">430</text>
+<text x="874" y="348" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">C decodes to 430</text>
+<text x="36" y="423" font-size="27" fill="#162d46" font-weight="700" text-anchor="start">What workers picked when A appeared second or third</text>
+<text x="36" y="457" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Only these calls distinguish a vote for A from a vote for the first displayed option.</text>
+<text x="36" y="514" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">Condition</text>
+<text x="242" y="514" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">Share of calls</text>
+<text x="639" y="514" font-size="18" fill="#315c89" font-weight="700" text-anchor="middle">Chose A</text>
+<text x="769" y="514" font-size="18" fill="#087268" font-weight="700" text-anchor="middle">Chose first</text>
+<text x="890" y="514" font-size="18" fill="#546682" font-weight="700" text-anchor="middle">Other</text>
+<text x="989" y="514" font-size="18" fill="#162d46" font-weight="700" text-anchor="middle">Calls</text>
+<text x="36" y="563" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Baseline</text>
+<rect x="242.0" y="541" width="163.962" height="30" rx="0" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="639" y="563" font-size="22" fill="#315c89" font-weight="700" text-anchor="middle">55</text>
+<rect x="405.962" y="541" width="68.566" height="30" rx="0" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="769" y="563" font-size="22" fill="#087268" font-weight="700" text-anchor="middle">23</text>
+<rect x="474.528" y="541" width="83.472" height="30" rx="0" fill="#546682" stroke="none" stroke-width="1.5"/>
+<text x="890" y="563" font-size="22" fill="#546682" font-weight="700" text-anchor="middle">28</text>
+<text x="989" y="563" font-size="22" fill="#162d46" font-weight="700" text-anchor="middle">106</text>
+<text x="36" y="625" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">With co-tenant</text>
+<rect x="242.0" y="603" width="160.981" height="30" rx="0" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="639" y="625" font-size="22" fill="#315c89" font-weight="700" text-anchor="middle">54</text>
+<rect x="402.981" y="603" width="77.509" height="30" rx="0" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="769" y="625" font-size="22" fill="#087268" font-weight="700" text-anchor="middle">26</text>
+<rect x="480.491" y="603" width="77.509" height="30" rx="0" fill="#546682" stroke="none" stroke-width="1.5"/>
+<text x="890" y="625" font-size="22" fill="#546682" font-weight="700" text-anchor="middle">26</text>
+<text x="989" y="625" font-size="22" fill="#162d46" font-weight="700" text-anchor="middle">106</text>
+<rect x="36" y="666" width="988" height="103" rx="13" fill="#e1ebf6" stroke="none" stroke-width="1.5"/>
+<text x="57" y="706" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">The output schema stayed A, B, C, U. This leaves a possible bias toward its first entry.</text>
+<text x="57" y="743" font-size="18" fill="#546682" font-weight="400" text-anchor="start">Other includes U for stale or conflicting evidence. Any of the three vote groups can be correct.</text>
+</g></svg>

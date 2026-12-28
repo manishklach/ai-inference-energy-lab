@@ -8,6 +8,51 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Did a second model earn its calls?
+
+**V13 · Graviton4 · Sydney · 28 December 2026 UTC**
+
+A claims backlog needed two current reports to confirm a latency limit. One was stale, so the right decision was to hold. On a separate checkout incident, both reports agreed on demand. The larger model again replied HOLD. An evidence check rejected that answer, leaving the route unresolved.
+
+![Two matched sets of 32 cases. Each has 12 correct direct routes, eight verified holds after review and 12 withheld decisions.](figures/v13-decisions.svg)
+
+We ran eight Qwen3 0.6B specialists on each handoff and asked Qwen3 1.7B to review the evidence if the decoded readings lacked verified unanimity. All 20 handoffs in each condition reached the reviewer. It chose HOLD every time. In offline replay, replacing it with a fixed HOLD response and keeping the checks produced **identical final decisions on all 64 attempts**. The larger model supplied no additional correct route on these cases.
+
+### What if fewer specialists had to agree?
+
+We replayed the measured votes with different agreement thresholds. A value had to win outright and pass the same independent evidence checks. When it did not, we reused the recorded review. The thresholds below are exploratory and were evaluated after seeing initial outcomes.
+
+| Policy | Baseline correct / 32 | With co-tenant correct / 32 | Reviewer calls, baseline / co-tenant |
+|---|---:|---:|---:|
+| Live, eight matching votes required | 20 | 20 | 20 / 20 |
+| Replay, at least five | 22 | 21 | 18 / 19 |
+| Replay, at least four and no tie | 26 | 27 | 14 / 13 |
+| Rules only, known report format | 32 | 32 | 0 / 0 |
+
+No incorrect proposal passed in these comparisons. Unanswered cases stay in the denominator. Each review could add a verified hold, and the looser vote thresholds recovered additional actionable routes. **The rules-only baseline remains strongest** because the synthetic report format lets a parser establish the answer. This experiment gives no reason to pay for a model to solve a fully specified rule. A useful next test needs reports outside that grammar and new, unseen incidents.
+
+### Was A simply the first option?
+
+In earlier runs, the first option was always A. All 103 successful final model answers in those routing comparisons selected A. In an offline control, we renamed the three routes six ways and varied their display order six ways on 32 reports. Always picking A and always picking the first row each scored 288/1,152. They disagreed 768 times. These are calculated controls, with no new model calls.
+
+![A worked example changes value codes and display order independently. On 106 requests per condition where A came later, workers selected A 55 and 54 times, versus the first option 23 and 26 times.](figures/v13-options.svg)
+
+The live specialists instead identified a missing field. We varied the letter assigned to each value and the order in which values appeared. We compared readings only after converting them back to their actual values. A was still chosen more often than the first displayed option when they differed. The output schema always listed A first. The results cannot separate a preference for A from the effect of schema order, or explain every earlier routing error.
+
+### How did the governor respond to real memory use?
+
+![Available memory fell from 16.50 to 6.05 GiB at the lowest decision samples. Median batch size and peak overlapping streams fell from eight to two.](figures/v13-memory.svg)
+
+On a single 32 GiB Graviton4 host, a second process allocated 10.5–13.125 GiB in four blocks and repeatedly wrote to those pages. It released 768 MiB during one block when its own check dipped below 6 GiB, between the regular samples. The scheduler read actual available memory and stall counters. Every baseline handoff launched all eight workers together. Every loaded handoff launched four groups of two. Client-side stream overlap confirmed those widths in all 40 handoffs.
+
+Total decision time rose from **125.54 to 339.62 seconds**. The loaded condition was slower on 12 of 20 matched handoffs. The co-tenant changes CPU use, memory writes and available capacity together. The two conditions also shared the model servers.
+
+![Ten baseline-first handoffs took 93.62 seconds then 89.97 with a co-tenant. Ten co-tenant-first handoffs took 249.65 then 31.92 seconds without it.](figures/v13-order.svg)
+
+The specialist prompts matched across conditions. We alternated which condition ran first by block. Prior work could be reused, and the two groups covered different handoffs. The 2.71× ratio of elapsed totals therefore cannot be treated as a general memory penalty. Time excludes startup and allocation. CPU counters do not measure electrical energy.
+
+**Evidence limits.** Eight synthetic incidents with four related snapshots each. Two passes through the same 32 snapshots produced 360 scored calls with no request failures, plus nine warmups. We recorded 482 system samples, 1,925 fast memory samples and 140 admission checks. A second scorer reconstructed the choices and verified the evidence. Chart and summary only. Raw traces remain private. [Rebuild the decision, memory and timing figures](../tools/draw_v13.py) · [Rebuild the label figure](../tools/draw_v13_options.py).
+
 ## Does more parallelism improve a decision?
 
 **V12 · Graviton4 · Sydney · 28 December 2026 UTC**
