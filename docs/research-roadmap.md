@@ -2,6 +2,27 @@
 
 **Latest studies** · [Route revisions](research-progress.md#did-the-team-change-its-route) · [First token delivery](research-progress.md#who-waited-longer-for-the-first-token) · [Prompt reuse](research-progress.md#what-did-a-larger-cache-save) · [Memory limits](research-progress.md#what-happens-when-the-cache-outgrows-memory) · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
 
+## How many agents can finish in twenty minutes?
+
+**Proposed pilot.** Give 128 logical agents in 16 teams a simulated service incident. Each agent proposes a cause, checks a partner’s evidence and revises its answer after seeing the team vote. Score the agents that complete three turns with a correct final answer. Count unfinished agents and report peak concurrent requests separately. If the same time limit allows, test 128 additional agents on fresh incidents and report their results separately.
+
+The limit is **20 minutes per CPU host**, including setup and shutdown. Start with Graviton4. Stop and review results after each host before deciding whether to proceed to Intel or AMD.
+
+### Longer studies awaiting budget
+
+
+These proposals need a separate budget decision before changing the time cap. No long run is scheduled.
+
+| Study | Proposed objective | Logical agents | Time per CPU |
+|---|---|---:|---:|
+| V39 | Investigate a distributed service failure | 32 | 1 hour |
+| V40 | Collaborate on software diagnosis, repair and tests | 64 | 2 hours |
+| V41 | Coordinate persistent memory, delegation and retries | 128 | 4 hours |
+| V42 | Run a research team with dynamic allocation and independent review | 256 | 8 hours |
+
+Compare deadline completion, wrong decisions, evidence transfer, duplicate calls, context growth, memory pressure and recovery. Use energy claims only with adequate metering. The short pilot cannot establish long-duration behavior.
+
+
 ## When should an agent ask for review?
 
 A laptop assistant recommends a cache key. Six more roles agree. A simple test can still find two records that collide. Our [Arm study](research-progress.md#when-all-seven-roles-agree) motivates a practical question. When should the system check a rule, request another opinion or defer to a person?
