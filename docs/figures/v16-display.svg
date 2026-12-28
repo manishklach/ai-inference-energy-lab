@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="t d">
+<title id="t">Which change moved the answer?</title><desc id="d">0.6B letter. 20 changes for the prompt and 0 for the schema. 0.6B name. 14 changes for the prompt and 0 for the schema. 0.6B record. 21 changes for the prompt and 1 for the schema. 1.7B letter. 15 changes for the prompt and 1 for the schema. 1.7B name. 9 changes for the prompt and 1 for the schema. 1.7B record. 14 changes for the prompt and 0 for the schema.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="640.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    GRAVITON4</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V16     /     01     ANSWER FORMAT</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">Which change moved the answer?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Same job, same two destinations. Each bar counts site changes across 32 matched trials.</text>
+<rect x="32.00" y="173.00" width="450.00" height="116.00" fill="#FFFFFF" rx="12"/>
+<text x="52" y="208" font-size="20" fill="#27549B" font-weight="700" text-anchor="start">Reorder the choices in the prompt</text>
+<text x="52" y="265" font-size="38" fill="#152E45" font-weight="700" text-anchor="start">93 / 192</text>
+<text x="459" y="263" font-size="24" fill="#27549B" font-weight="700" text-anchor="end">48.4%</text>
+<rect x="518.00" y="173.00" width="450.00" height="116.00" fill="#FFFFFF" rx="12"/>
+<text x="538" y="208" font-size="20" fill="#67579B" font-weight="700" text-anchor="start">Reverse the output list only</text>
+<text x="538" y="265" font-size="38" fill="#152E45" font-weight="700" text-anchor="start">3 / 192</text>
+<text x="945" y="263" font-size="24" fill="#67579B" font-weight="700" text-anchor="end">1.6%</text>
+<text x="36" y="323" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Model</text>
+<text x="151" y="323" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Answer</text>
+<text x="343" y="323" font-size="18" fill="#27549B" font-weight="700" text-anchor="start">Prompt</text>
+<text x="673" y="323" font-size="18" fill="#67579B" font-weight="700" text-anchor="start">Output list</text>
+<text x="36" y="362" font-size="20" fill="#152E45" font-weight="700" text-anchor="start">0.6B</text>
+<text x="151" y="362" font-size="20" fill="#152E45" font-weight="400" text-anchor="start">Letter</text>
+<rect x="343.00" y="346.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="343.00" y="346.00" width="148.75" height="16.00" fill="#27549B" rx="3"/>
+<text x="622" y="362" font-size="20" fill="#27549B" font-weight="700" text-anchor="end">20</text>
+<rect x="673.00" y="346.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<text x="952" y="362" font-size="20" fill="#67579B" font-weight="700" text-anchor="end">0</text>
+<text x="151" y="400" font-size="20" fill="#152E45" font-weight="400" text-anchor="start">Site name</text>
+<rect x="343.00" y="384.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="343.00" y="384.00" width="104.12" height="16.00" fill="#27549B" rx="3"/>
+<text x="622" y="400" font-size="20" fill="#27549B" font-weight="700" text-anchor="end">14</text>
+<rect x="673.00" y="384.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<text x="952" y="400" font-size="20" fill="#67579B" font-weight="700" text-anchor="end">0</text>
+<text x="151" y="438" font-size="20" fill="#152E45" font-weight="400" text-anchor="start">Record + site</text>
+<rect x="343.00" y="422.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="343.00" y="422.00" width="156.19" height="16.00" fill="#27549B" rx="3"/>
+<text x="622" y="438" font-size="20" fill="#27549B" font-weight="700" text-anchor="end">21</text>
+<rect x="673.00" y="422.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="673.00" y="422.00" width="7.44" height="16.00" fill="#67579B" rx="3"/>
+<text x="952" y="438" font-size="20" fill="#67579B" font-weight="700" text-anchor="end">1</text>
+<rect x="32.00" y="459.00" width="936.00" height="1.00" fill="#C3D6DD" rx="0"/>
+<text x="36" y="492" font-size="20" fill="#152E45" font-weight="700" text-anchor="start">1.7B</text>
+<text x="151" y="492" font-size="20" fill="#152E45" font-weight="400" text-anchor="start">Letter</text>
+<rect x="343.00" y="476.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="343.00" y="476.00" width="111.56" height="16.00" fill="#27549B" rx="3"/>
+<text x="622" y="492" font-size="20" fill="#27549B" font-weight="700" text-anchor="end">15</text>
+<rect x="673.00" y="476.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="673.00" y="476.00" width="7.44" height="16.00" fill="#67579B" rx="3"/>
+<text x="952" y="492" font-size="20" fill="#67579B" font-weight="700" text-anchor="end">1</text>
+<text x="151" y="530" font-size="20" fill="#152E45" font-weight="400" text-anchor="start">Site name</text>
+<rect x="343.00" y="514.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="343.00" y="514.00" width="66.94" height="16.00" fill="#27549B" rx="3"/>
+<text x="622" y="530" font-size="20" fill="#27549B" font-weight="700" text-anchor="end">9</text>
+<rect x="673.00" y="514.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="673.00" y="514.00" width="7.44" height="16.00" fill="#67579B" rx="3"/>
+<text x="952" y="530" font-size="20" fill="#67579B" font-weight="700" text-anchor="end">1</text>
+<text x="151" y="568" font-size="20" fill="#152E45" font-weight="400" text-anchor="start">Record + site</text>
+<rect x="343.00" y="552.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<rect x="343.00" y="552.00" width="104.12" height="16.00" fill="#27549B" rx="3"/>
+<text x="622" y="568" font-size="20" fill="#27549B" font-weight="700" text-anchor="end">14</text>
+<rect x="673.00" y="552.00" width="238.00" height="16.00" fill="#E5EEF3" rx="3"/>
+<text x="952" y="568" font-size="20" fill="#67579B" font-weight="700" text-anchor="end">0</text>
+<text x="34" y="610" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Eight paired scenarios, repeated under four layouts. A changed answer can be right or wrong.</text>
+</g></svg>
