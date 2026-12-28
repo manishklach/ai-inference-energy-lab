@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="682" viewBox="0 0 1060 682" role="img" aria-labelledby="t d">
+<title id="t">How many workers should run at once?</title>
+<desc id="d">1 worker took 227.7 seconds with at least 16.86 GiB available in samples, 1 peak streams, 0 failed calls and 2 correct decisions out of 8. 2 workers took 157.9 seconds with at least 16.85 GiB available in samples, 2 peak streams, 0 failed calls and 2 correct decisions out of 8. 4 workers took 99.8 seconds with at least 16.85 GiB available in samples, 4 peak streams, 0 failed calls and 2 correct decisions out of 8. 8 workers took 65.8 seconds with at least 16.84 GiB available in samples, 8 peak streams, 0 failed calls and 2 correct decisions out of 8. Adaptive took 269.6 seconds with at least 16.84 GiB available in samples, 8 peak streams, 0 failed calls and 2 correct decisions out of 8. Only the adaptive test uses a simulated co-tenant reservation.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="682" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V12     •     GRAVITON4     /     PARALLEL INFERENCE</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">How many workers should run at once?</text>
+<text x="36" y="140" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each of eight matched updates has eight specialist tasks followed by a lead decision.</text>
+<text x="36" y="203" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Worker cap</text>
+<text x="36" y="228" font-size="17" fill="#476078" font-weight="400" text-anchor="start">Requested</text>
+<text x="185" y="203" font-size="20" fill="#315c89" font-weight="700" text-anchor="start">Elapsed time</text>
+<text x="185" y="228" font-size="17" fill="#476078" font-weight="400" text-anchor="start">Total seconds</text>
+<text x="450" y="203" font-size="20" fill="#087268" font-weight="700" text-anchor="start">Memory available</text>
+<text x="450" y="228" font-size="17" fill="#476078" font-weight="400" text-anchor="start">Minimum GiB of 32</text>
+<text x="747" y="203" font-size="20" fill="#162d46" font-weight="700" text-anchor="middle">Peak</text>
+<text x="747" y="228" font-size="17" fill="#476078" font-weight="400" text-anchor="middle">Streams</text>
+<text x="867" y="203" font-size="20" fill="#162d46" font-weight="700" text-anchor="middle">Failed</text>
+<text x="867" y="228" font-size="17" fill="#476078" font-weight="400" text-anchor="middle">Calls</text>
+<text x="982" y="203" font-size="20" fill="#162d46" font-weight="700" text-anchor="middle">Correct</text>
+<text x="982" y="228" font-size="17" fill="#476078" font-weight="400" text-anchor="middle">Out of 8</text>
+<path d="M36 244 H1024" stroke="#c5d6e6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="283" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">1 worker</text>
+<rect x="185" y="266" width="153" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="185" y="266" width="129.224" height="20" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="417" y="283" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">227.7</text>
+<rect x="450" y="266" width="148" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="450" y="266" width="77.963" height="20" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="677" y="283" font-size="20" fill="#087268" font-weight="700" text-anchor="end">16.86</text>
+<text x="747" y="283" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">1</text>
+<text x="867" y="283" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">0</text>
+<text x="982" y="283" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">2 / 8</text>
+<text x="36" y="339" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">2 workers</text>
+<rect x="185" y="322" width="153" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="185" y="322" width="89.623" height="20" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="417" y="339" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">157.9</text>
+<rect x="450" y="322" width="148" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="450" y="322" width="77.942" height="20" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="677" y="339" font-size="20" fill="#087268" font-weight="700" text-anchor="end">16.85</text>
+<text x="747" y="339" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">2</text>
+<text x="867" y="339" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">0</text>
+<text x="982" y="339" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">2 / 8</text>
+<text x="36" y="395" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">4 workers</text>
+<rect x="185" y="378" width="153" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="185" y="378" width="56.646" height="20" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="417" y="395" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">99.8</text>
+<rect x="450" y="378" width="148" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="450" y="378" width="77.939" height="20" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="677" y="395" font-size="20" fill="#087268" font-weight="700" text-anchor="end">16.85</text>
+<text x="747" y="395" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">4</text>
+<text x="867" y="395" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">0</text>
+<text x="982" y="395" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">2 / 8</text>
+<text x="36" y="451" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">8 workers</text>
+<rect x="185" y="434" width="153" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="185" y="434" width="37.343" height="20" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="417" y="451" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">65.8</text>
+<rect x="450" y="434" width="148" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="450" y="434" width="77.895" height="20" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="677" y="451" font-size="20" fill="#087268" font-weight="700" text-anchor="end">16.84</text>
+<text x="747" y="451" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">8</text>
+<text x="867" y="451" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">0</text>
+<text x="982" y="451" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">2 / 8</text>
+<rect x="22" y="481" width="1016" height="102" rx="11" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="36" y="514" font-size="18" fill="#315c89" font-weight="700" text-anchor="start">Separate test</text>
+<text x="185" y="514" font-size="18" fill="#315c89" font-weight="400" text-anchor="start">Only this policy has a simulated co-tenant reservation.</text>
+<text x="36" y="562" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Adaptive</text>
+<rect x="185" y="545" width="153" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="185" y="545" width="153.0" height="20" rx="4" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="417" y="562" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">269.6</text>
+<rect x="450" y="545" width="148" height="20" rx="4" fill="#d3dfeb" stroke="none" stroke-width="1.5"/>
+<rect x="450" y="545" width="77.868" height="20" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="677" y="562" font-size="20" fill="#087268" font-weight="700" text-anchor="end">16.84</text>
+<text x="747" y="562" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">8</text>
+<text x="867" y="562" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">0</text>
+<text x="982" y="562" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">2 / 8</text>
+<text x="36" y="620" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Peak streams count overlapping content intervals observed by the client.</text>
+<text x="36" y="652" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Time bars scale to the longest run. Memory bars show observed headroom on the 32 GiB host.</text>
+</g></svg>

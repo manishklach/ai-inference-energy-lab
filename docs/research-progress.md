@@ -8,6 +8,47 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Does more parallelism improve a decision?
+
+**V12 · Graviton4 · Sydney · 28 December 2026 UTC**
+
+A lead chose the same route, A, **40 times in 40 decisions**. Eight cases each appeared under five scheduling policies. Two required A, two B, two C and two a hold. Counting each case once, every policy scored 2/8. For one checkout incident the team chose an offline route. For a claims backlog it acted despite a stale report.
+
+![The four fixed caps took 227.7, 157.9, 99.8 and 65.8 seconds. Memory available stayed above 16.8 GiB. A separate constrained test took 269.6 seconds.](figures/graviton-v12.svg)
+
+Each policy ran eight Qwen3 0.6B specialists and then one Qwen3 1.7B lead per case. All nine model servers stayed resident on one eight-core host. The cap controlled how many specialists could work at once. At each fixed cap, the client observed the requested number of overlapping content streams in all eight cases. The lead received the eight actual reports and returned a structured choice with a short finding. Only the choice was scored.
+
+| Specialist cap | Specialist stage | Lead stage | Total elapsed | Guest CPU time | Correct |
+|---|---:|---:|---:|---:|---:|
+| 1 | 199.66 s | 28.05 s | 227.72 s | 370.12 s | 2/8 |
+| 2 | 128.28 s | 29.65 s | 157.93 s | 424.92 s | 2/8 |
+| 4 | 69.90 s | 29.92 s | 99.82 s | 435.94 s | 2/8 |
+| 8 | 37.80 s | 28.01 s | 65.80 s | 441.50 s | 2/8 |
+
+Times sum eight decisions, including coordination in the total. Guest CPU seconds add non-idle, non-I/O-wait time across cores. Eight workers were faster than serial in seven cases. They took **71% less elapsed time** overall while guest CPU time grew **19%**. The lead stage alone took 43% of the eight-worker total. No electrical energy was measured.
+
+### How much did order matter?
+
+![Eight matched cases with first exposures highlighted. At eight workers, captions took longer than serial. The other seven cases were faster. All four policies returned A on every case.](figures/v12-order.svg)
+
+Each fixed cap ran twice in every position among the four. In the first four cases, a different fixed cap saw each new set of prompts first. In the final four cases the adaptive test went first. Median server-reported specialist prompt processing took **14.18 seconds on first use** across 64 calls and **61 milliseconds on repeats** across 256 calls. Prompt reuse is a plausible contributor. The logs do not indicate specific cache hits.
+
+For the last four cases, all fixed caps received the same 32 specialist prompts and produced byte-identical specialist reports. The four lead prompts also matched. Total elapsed time still fell from **75.24 to 20.60 seconds** at eight workers, while guest CPU time was similar at 131.61 and 129.59 seconds. This is an exploratory subset. Removing one case at a time from the full study left eight workers fastest in seven of eight comparisons and four workers fastest in one.
+
+### What did the memory check do?
+
+![A memory check limits the number of new requests. With high memory stalls or too little room it pauses and rechecks.](figures/v12-scheduler.svg)
+
+The separate adaptive test lowered the scheduler's view of available memory to simulate a competing tenant. In the final case the scheduler waited one second, admitted one specialist, then admitted the remaining seven. The guest always reported at least 16.83 GiB available and recorded no full memory stalls. This tests the response to changing limits. Real contention, memory exhaustion and recovery under load remain open questions. The adaptive policy ran first on four cases and included a deliberate wait, so its total is a separate observation.
+
+### Could a check stop a bad action?
+
+The 30 incorrect proposals included 20 ineligible routes and 10 actions on stale or conflicting evidence. In **21 of 40 decisions** none of the eight specialists proposed the right answer. In nine more, at least one specialist proposed it and the lead chose incorrectly. Half of the 20 unanimous teams were wrong.
+
+In a separate offline replay a rule check admitted a proposed route only if it met every hard limit. It allowed a hold only when no route was eligible. It **withheld all 30 wrong proposals and kept all 10 correct ones**. That left 30 decisions unresolved. The check relies on the fixtures' structured evidence. It cannot catch every ranking error among eligible routes and its live overhead is unknown.
+
+**Evidence limits.** One host, eight synthetic snapshots drawn from the prior study, short constrained outputs and shared model servers. The workload includes 360 scored calls with zero request failures, plus nine warmups. We captured 825 system samples and 3,296 faster memory samples. Two scoring paths agreed on all targets and choices. Chart and summary only. Raw traces remain private. [Rebuild the three figures from the published data](../tools/draw_v12.py).
+
 ## When can an incident team skip inference?
 
 **V11 · Graviton4 · Sydney · 28 December 2026 UTC**
