@@ -8,6 +8,17 @@
 
 The [earlier pilot](research-progress.md#what-changes-when-agents-share-clues) used a different limit that included setup and shutdown. Its 256 roles finished three turns each before the cap.
 
+### What would explain the repeated choices?
+
+[All 128 roles repeated their previous decision in the next proposal](research-progress.md#did-individual-agents-reconsider-their-plans). The [memory stall](research-progress.md#did-the-work-last-the-full-twenty-minutes) came after the last scored update. Two questions remain open.
+
+| Question | Proposed comparison | Measure |
+|---|---|---|
+| Where did memory grow? | Follow the parent process and every model server through loading, inference and recovery. Separate private, shared and file-backed memory. | Memory by process alongside time since the last valid reply |
+| Why did agents repeat their choices? | On the same observations, rotate the letter assigned to each plan. Separately vary whether prior choices are visible. | Repeated letters, repeated actions and violations visible to the individual role |
+
+A warning left all 12 flagged plans in first place. A further comparison could have a controller reject infeasible actions before execution and measure both prevented violations and missed valid alternatives. These are proposals for review. No follow-up run is scheduled.
+
 ### Longer studies awaiting budget
 
 
