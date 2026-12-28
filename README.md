@@ -18,6 +18,12 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **New on Graviton4** · [Who gained a place in the queue?](docs/research-progress.md#who-gained-a-place-in-the-queue) A scheduling change admitted 43 more requests overall, while 471 previously admitted requests lost their place in a synthetic workload.
 
+## What changes when agents share clues?
+
+**256 of 256 logical agents finished all three turns.** They identified the exact cause 108 times with one clue, 108 times after exchanging evidence and 108 times after seeing the team vote. Peak concurrency was 2 requests on one Graviton4 host.
+
+[See the three-turn investigation, corrections, reversals and team outcomes](docs/research-progress.md#what-changes-when-agents-share-clues).
+
 ## When should a model hand off a decision?
 
 **The same messages produced different permission decisions when we reordered the choices.** Qwen3 0.6B changed its answer in 45–48 of 48 groups per host when we rotated the list in the instruction. When only the allowed output list rotated, answers varied in 2–4 of 48 groups.
