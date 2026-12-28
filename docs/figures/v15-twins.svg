@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="695" viewBox="0 0 1000 695" role="img" aria-labelledby="t d">
+<title id="t">Did the team get both cases right?</title><desc id="d">Full team cold. Both right in 0 permission and 0 preference pairs. Guided cold. Both right in 8 permission and 0 preference pairs. Full team repeat. Both right in 0 permission and 0 preference pairs. Guided repeat. Both right in 8 permission and 0 preference pairs. Rules only. Both right in 8 permission and 0 preference pairs. Lowest latency. Both right in 8 permission and 0 preference pairs.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="695" rx="20" fill="#f4f7fb"/>
+<text x="32" y="42" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V15     •     GRAVITON4     /     AUTHORIZATION</text>
+<text x="32" y="93" font-size="39" fill="#162d46" font-weight="700" text-anchor="start">Did the team get both cases right?</text>
+<text x="32" y="134" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each pair changes one detail that reverses the right decision. A filled square means both were right.</text>
+<text x="390" y="190" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">Permission changed</text>
+<text x="752" y="190" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">Preference changed</text>
+<rect x="24.00" y="211.00" width="952.00" height="54" rx="9" fill="#ffffff"/>
+<text x="42" y="247" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Full team cold</text>
+<rect x="256.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="288.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="320.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="352.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="384.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="416.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="448.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="480.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="572" y="247" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<rect x="616.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="648.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="680.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="712.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="744.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="776.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="808.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="840.00" y="227.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="932" y="247" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<rect x="24.00" y="272.00" width="952.00" height="54" rx="9" fill="#ffffff"/>
+<text x="42" y="308" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Guided cold</text>
+<rect x="256.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="288.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="320.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="352.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="384.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="416.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="448.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="480.00" y="288.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<text x="572" y="308" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">8 / 8</text>
+<rect x="616.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="648.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="680.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="712.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="744.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="776.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="808.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="840.00" y="288.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="932" y="308" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<rect x="24.00" y="333.00" width="952.00" height="54" rx="9" fill="#ffffff"/>
+<text x="42" y="369" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Full team repeat</text>
+<rect x="256.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="288.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="320.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="352.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="384.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="416.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="448.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="480.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="572" y="369" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<rect x="616.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="648.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="680.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="712.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="744.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="776.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="808.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="840.00" y="349.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="932" y="369" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<rect x="24.00" y="394.00" width="952.00" height="54" rx="9" fill="#ffffff"/>
+<text x="42" y="430" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Guided repeat</text>
+<rect x="256.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="288.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="320.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="352.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="384.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="416.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="448.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="480.00" y="410.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<text x="572" y="430" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">8 / 8</text>
+<rect x="616.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="648.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="680.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="712.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="744.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="776.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="808.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="840.00" y="410.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="932" y="430" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<text x="33" y="486" font-size="17" fill="#476078" font-weight="700" text-anchor="start">OFFLINE REFERENCES</text>
+<rect x="24.00" y="505.00" width="952.00" height="54" rx="9" fill="#ffffff"/>
+<text x="42" y="541" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Rules only</text>
+<rect x="256.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="288.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="320.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="352.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="384.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="416.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="448.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="480.00" y="521.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<text x="572" y="541" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">8 / 8</text>
+<rect x="616.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="648.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="680.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="712.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="744.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="776.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="808.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="840.00" y="521.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="932" y="541" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<rect x="24.00" y="566.00" width="952.00" height="54" rx="9" fill="#ffffff"/>
+<text x="42" y="602" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Lowest latency</text>
+<rect x="256.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="288.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="320.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="352.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="384.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="416.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="448.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<rect x="480.00" y="582.00" width="26.00" height="25" rx="4" fill="#087268"/>
+<text x="572" y="602" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">8 / 8</text>
+<rect x="616.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="648.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="680.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="712.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="744.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="776.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="808.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<rect x="840.00" y="582.00" width="26.00" height="25" rx="4" fill="#e4edf7"/>
+<text x="932" y="602" font-size="20" fill="#162d46" font-weight="700" text-anchor="end">0 / 8</text>
+<text x="32" y="663" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Counts are grouped by result. Each row uses the same 16 pairs of handoffs.</text>
+</g></svg>

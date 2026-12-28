@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1020" viewBox="0 0 700 1020" role="img" aria-labelledby="t d">
+<title id="t">When to ask specialists</title>
+<desc id="d">Design for 32 fresh synthetic handoffs. Verify the owner's current permission and check site health, locality, latency and capacity. The gate handles 16 without a vote. Review 2 with expired or conflicting authority, hold 5 with no qualifying site and route 9 with exactly one. In the other 16, two sites qualify. Ask two specialists which site the brief favors. Add two more if needed, then four more if still needed. Route when resolved. Send any choice still unresolved after eight specialists for review.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="700" height="1020" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="26" y="41" font-size="20" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V15     •     GRAVITON4   /   DESIGN</text>
+<text x="24" y="102" font-size="46" fill="#162d46" font-weight="700" text-anchor="start">When to ask specialists</text>
+<text x="26" y="146" font-size="26" fill="#476078" font-weight="400" text-anchor="start">Test design for 32 fresh synthetic handoffs</text>
+<rect x="22" y="176" width="656" height="142" rx="16" fill="#162d46" stroke="none" stroke-width="1.5"/>
+<text x="350" y="219" font-size="31" fill="#ffffff" font-weight="700" text-anchor="middle">Verify permission and fit</text>
+<text x="350" y="260" font-size="25" fill="#ffffff" font-weight="400" text-anchor="middle">Check the owner’s current instructions, then</text>
+<text x="350" y="293" font-size="25" fill="#ffffff" font-weight="400" text-anchor="middle">site health, locality, latency and capacity.</text>
+<path d="M350 318 V345 M180 345 H520" fill="none" stroke="#315c89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180 345 V367" fill="none" stroke="#315c89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180 374 l-8 -12 h16 Z" fill="#315c89"/>
+<rect x="22" y="378" width="316" height="617" rx="16" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<rect x="23" y="379" width="314" height="63" rx="15" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<rect x="23" y="409" width="314" height="33" rx="0" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="180" y="420" font-size="27" fill="#315c89" font-weight="700" text-anchor="middle">16 need no vote</text>
+<text x="180" y="481" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">The gate determines</text>
+<text x="180" y="513" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">the next step.</text>
+<path d="M520 345 V367" fill="none" stroke="#315c89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 374 l-8 -12 h16 Z" fill="#315c89"/>
+<rect x="362" y="378" width="316" height="617" rx="16" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<rect x="363" y="379" width="314" height="63" rx="15" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<rect x="363" y="409" width="314" height="33" rx="0" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="520" y="420" font-size="27" fill="#315c89" font-weight="700" text-anchor="middle">16 need a vote</text>
+<text x="520" y="481" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">Two sites qualify. Use</text>
+<text x="520" y="513" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">the brief to choose.</text>
+<rect x="44" y="544" width="272" height="2" rx="0" fill="#c5d6e6" stroke="none" stroke-width="1.5"/>
+<text x="180" y="591" font-size="32" fill="#6a51a3" font-weight="700" text-anchor="middle">2  REVIEW</text>
+<text x="180" y="630" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">Expired or conflicting</text>
+<text x="180" y="661" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">owner permissions</text>
+<rect x="44" y="690" width="272" height="2" rx="0" fill="#c5d6e6" stroke="none" stroke-width="1.5"/>
+<text x="180" y="737" font-size="32" fill="#a84324" font-weight="700" text-anchor="middle">5  HOLD</text>
+<text x="180" y="776" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">No permitted site</text>
+<text x="180" y="807" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">meets all limits.</text>
+<rect x="44" y="836" width="272" height="2" rx="0" fill="#c5d6e6" stroke="none" stroke-width="1.5"/>
+<text x="180" y="883" font-size="32" fill="#087268" font-weight="700" text-anchor="middle">9  ROUTE</text>
+<text x="180" y="922" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">Exactly one site</text>
+<text x="180" y="953" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">qualifies.</text>
+<rect x="382" y="544" width="276" height="58" rx="10" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="520" y="582" font-size="25" fill="#315c89" font-weight="700" text-anchor="middle">Ask 2 specialists</text>
+<path d="M520 603 V626" fill="none" stroke="#315c89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 633 l-8 -12 h16 Z" fill="#315c89"/>
+<rect x="382" y="637" width="276" height="58" rx="10" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="520" y="675" font-size="25" fill="#315c89" font-weight="700" text-anchor="middle">If needed, add 2</text>
+<path d="M520 696 V719" fill="none" stroke="#315c89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 726 l-8 -12 h16 Z" fill="#315c89"/>
+<rect x="382" y="730" width="276" height="58" rx="10" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="520" y="768" font-size="25" fill="#315c89" font-weight="700" text-anchor="middle">If needed, add 4</text>
+<rect x="384" y="808" width="272" height="2" rx="0" fill="#c5d6e6" stroke="none" stroke-width="1.5"/>
+<text x="520" y="843" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">Clear at any stage</text>
+<text x="520" y="879" font-size="27" fill="#087268" font-weight="700" text-anchor="middle">ROUTE</text>
+<rect x="384" y="898" width="272" height="2" rx="0" fill="#c5d6e6" stroke="none" stroke-width="1.5"/>
+<text x="520" y="933" font-size="24" fill="#162d46" font-weight="400" text-anchor="middle">Unresolved after 8</text>
+<text x="520" y="969" font-size="27" fill="#6a51a3" font-weight="700" text-anchor="middle">REVIEW</text>
+</g></svg>

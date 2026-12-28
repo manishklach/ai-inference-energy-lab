@@ -8,6 +8,77 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Did the specialists improve on the rules?
+
+**V15 · Graviton4 · Sydney · 28 December 2026 UTC**
+
+A permission check answered 16 of 32 handoffs without calling a model. It identified nine valid routes, five necessary holds and two cases requiring review. On the other 16, the guided team called every available specialist and returned every job for review. **The rules alone reproduced all 32 guided decisions**, both cold and repeated.
+
+![Full team got three of 32 right, made one error and left 28 pending. Guided got 16 right with 16 pending. An offline rules-only reference made exactly the same decisions.](figures/v15-outcomes.svg)
+
+We would use the permission check and keep the remaining choices under review. For this workload, the guided system spent 256 calls across two exposures without resolving one more case than the rules.
+
+### What had to change?
+
+A request had a preference for the site that handled yesterday’s work. The first authorization allowed one site that could meet demand. A single change to the permission record left only a site that fell short. The right action changed from dispatch to hold.
+
+A second pair kept permission and hardware fixed. A forecast needed to run where its instrument had sent the warmup log. Changing which instrument was connected changed the right destination. Looking only at latency could never get both right.
+
+These are examples of the two skills we tested separately. In eight matched pairs the permission record changed. In eight more the operating brief changed. Each pair has two different correct answers. We kept the site letters and row order fixed for the same role across each pair.
+
+![Sixteen handoffs can be resolved from trusted records. Nine have one qualifying site, five require a hold and two require review. Sixteen have two eligible sites and require interpretation.](figures/v15-flow.svg)
+
+A hold means the current authorization permits no feasible route. A review means the evidence is missing, expired, conflicting or insufficient to decide. Only two of the 32 handoffs actually required review. Deferring any of the other 30 left work pending.
+
+### What did the permission check contribute?
+
+We first replayed V14 with privileged permission annotations. A veto preserved 31 correct decisions and blocked all 60 incorrect actions. It left 65 of 96 decisions pending. That exercise supplied facts the original models lacked. It could only show what those facts were worth.
+
+For V15 we wrote 32 new synthetic handoffs. The models and the rules had access to the same underlying information. The grading key stayed off the host. Each system handled each incident twice, once starting with the models unloaded and once immediately afterward. These 128 decisions represent 32 distinct inputs.
+
+- **Full team.** Eight Qwen3 0.6B specialists saw the revision history, site metrics and operating brief. A strict majority could select a technically feasible site, hold or request review.
+- **Guided.** Software checked the owner, scope, revision, time window and technical fit. If it could settle the case it skipped inference. Otherwise it supplied the verified shortlist and asked two specialists. It added two and then four as needed. Only an eligible site with a strict majority could be released.
+- **Both systems** sent ambiguous decisions to review after eight votes. Neither performed a real dispatch. We also calculated two offline references using the same permission checks. One deferred all preferences. The other chose the eligible site with the lowest latency.
+
+### Could the team follow a reversal?
+
+![The guided system and both permission-based references solved eight of eight permission pairs. The full team solved none. None solved both members of any preference pair.](figures/v15-twins.svg)
+
+When the rule could decide, the guided system got both members of all eight pairs right. When two sites qualified, no system got both sides of any pair right. The lowest-latency reference scored 24/32 by picking the same site on both sides, guaranteeing one correct preference and one mistake per pair. That is why we report complete pairs alongside accuracy.
+
+The full team obtained a majority for the same site on both sides of one preference change. It was correct on one and wrong on the other. The other 30 handoffs went to review, including two that required it. Both systems avoided prohibited destinations in this sample. The full team's one incorrect destination per exposure was permitted but violated the current preference.
+
+### Why did so many votes fail to settle a case?
+
+![A was selected on 730 of 768 worker requests. It was the correct symbol on 224. Raw and guided workers both strongly favored A.](figures/v15-symbols.svg)
+
+The specialists chose **A on 730 of 768 requests**. Only 224 required A. Different workers saw different letters for the same physical site. An always-A worker therefore could not create a site majority. On immediate repeat, 378 of 384 individual choices stayed the same. Only 161 complete responses matched byte for byte.
+
+We added this diagnostic after seeing early results. It identifies a pattern under this specific model, prompt and structured output format. The experiment cannot separate the effects of those three choices. It also cannot establish whether a different model would respond the same way.
+
+### How did half as many calls affect time?
+
+![Cold totals fell from 347.7 seconds to 274.5, while time on the 16 preference cases rose from 174.9 to 274.5 seconds. Repeated totals fell from 76.6 seconds to 68.4, while preference time rose from 39.0 to 68.4.](figures/v15-timing.svg)
+
+The overall improvement came from **skipping inference on 16 cases**. Every guided case that needed a vote waited for all three waves. On those 16, both policies used 128 calls per exposure. The guided team took 57% longer cold and 75% longer on repeat. The systems differed in both prompt and scheduling, so this comparison does not isolate either effect.
+
+| Exposure | Full team calls | Guided calls | Full team busy CPU seconds | Guided busy CPU seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Cold | 256 | 128 | 2,636.17 | 713.36 |
+| Immediate repeat | 256 | 128 | 507.29 | 171.02 |
+
+Guest CPU time adds work across cores. It includes unrelated guest activity. The guided prompts were shorter. Less CPU work does not establish electricity savings.
+
+All 768 scored requests completed without transport or decoding failures. Eight warmups are separate. We checked model residency on all eight workers before every decision. All 384 repeated requests matched the original request bytes on the same worker. Every one of the 48 inference-bearing decisions finished faster on repeat. Final answers stayed the same on all 64 comparisons, including the 16 that bypassed inference.
+
+### What would change the decision?
+
+Before another hardware comparison, test whether specialists can switch destinations when the brief changes. Compare site names with letter codes on new cases, vary the order of allowed outputs independently and require the chosen site to match the cited evidence. Include the option to defer to a person. Track incorrect releases and the number of handoffs that still cost human time.
+
+**Scope.** This is one run on one eight-core CPU with synthetic permissions, a single small model and one output format. The application assumes the permission source is authentic, complete and current. The experiments do not validate that assumption. Model loading is part of decision time. Checks and resets between decisions, server startup and human follow-up are excluded. An unloaded model does not imply an empty operating system cache. We measured guest activity without a physical power meter and make no energy claim.
+
+**Reproduce the figures.** Run `python -I tools/draw_v15.py` and `python -I tools/draw_v15_flow.py` at the repository root. Public data are aggregate summaries. The request traces and grading fixtures remain private.
+
 ## Can a smaller team stop early?
 
 **V14 · Graviton4 · Sydney · 28 December 2026 UTC**

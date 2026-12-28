@@ -60,6 +60,14 @@ In a separate CPU study, adding Qwen confirmation sent 22 timely correct answers
 
 Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
 
+## Did the specialists improve on the rules?
+
+**The permission check settled 16 of 32 handoffs. The specialists settled none of the other 16.** With the models unloaded, checking permission first cut requests from 256 to 128 and overall decision time from 347.7 to 274.5 seconds. A rules-only replay reached the same final decisions as the guided team with zero model calls.
+
+![Guided dispatch and the offline rules each got all eight permission pairs right. No system got both sides of any preference pair right.](docs/figures/v15-twins.svg)
+
+The harder cases still had two valid destinations. On those, the guided team took 57% longer in the cold run. [See the paired challenges, response pattern and measured cost of waiting for more votes](docs/research-progress.md#did-the-specialists-improve-on-the-rules).
+
 ## Can a smaller team stop early?
 
 **All four policies agreed on 20 handoffs and got 13 of them wrong.** In a Graviton4 test, two specialists could stop the team early if they agreed. With fixed answer order, the staged team used 135 calls instead of 209 and got nine of 24 cases right, up from seven. It also took 32.5 seconds longer in total.
