@@ -34,9 +34,27 @@ The first three counts partition each row. Ties are already included. Every revi
 
 **What would a simple rule do?** Picking the lowest listed price would have solved 8 of 32 updates. That price-only rule would have violated a constraint in 24 cases, compared with 12 for the teams. Testing every plan against the eight constraints before comparing cost solves all 32 by construction. This gives a practical reason to enforce the rules when a violation matters.
 
+### Did individual agents reconsider their plans?
+
+**All 128 roles repeated their previous final choice when the second update began.** That includes 96 roles on the 12 teams whose best plan changed. A role could see only one new observation at the proposal stage, so it could have missed a change elsewhere.
+
+Seven roles had enough information to rule out their earlier plan using their own new observation alone. All seven proposed it again. Six still chose it after seeing the shared evidence and the check on the leading plan.
+
+| Second update | Kept the first update’s final choice | Picked a different plan |
+|---|---:|---:|
+| Proposal | 128 | 0 |
+| Review | 122 | 6 |
+| Final vote | 125 | 3 |
+
+Each row compares the same 128 roles with the same starting point. Across all three stages, 119 roles kept their earlier choice throughout. The remaining nine changed at least once. Across both updates, 34 of 256 individual votes changed between review and the final decision. Those changes were spread across 19 of 32 team decisions. None changed the winner.
+
+These exploratory counts compare the selected plan letters. A handoff note could change even when the letter stayed the same. The design leaves several possible explanations open, including the fixed labels and the prior choices in the prompt. [See the proposed comparisons](research-roadmap.md#what-would-explain-the-repeated-choices).
+
 ### Did the work last the full twenty minutes?
 
 **The clock ran for 20 minutes. Progress stalled near the end.** Available memory fell from 26.3 GiB at the first sample to approximately 11.6 GiB at ten minutes. It first read zero after 18 minutes and 7 seconds. Then **67.75 seconds** elapsed between valid replies, from 18:07.31 to 19:15.07 on the measurement clock.
+
+**Did the stall affect the scored votes?** The last of the 768 scored replies arrived at 17:39.29, before the gap began. All 51 replies after recovery were proposals in unfinished updates. They count toward throughput and are excluded from the paired decision scores. The earlier decisions predate the stall, although memory pressure was building throughout the run.
 
 ![Memory readings and per-second completions around the Linux out-of-memory event.](figures/sustained-memory.svg)
 
