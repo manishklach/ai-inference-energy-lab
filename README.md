@@ -60,6 +60,14 @@ In a separate CPU study, adding Qwen confirmation sent 22 timely correct answers
 
 Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
 
+## When can an incident team skip inference?
+
+On 32 synthetic routing decisions, a parser and an eligibility check solved all 32 without model calls. Eight parallel specialists and a lead solved 8 with 288 calls. The rules depended on a predictable input format. A separate test found that extra spaces could hide a conflicting update.
+
+![Correct, incorrect and withheld decisions, model calls and selective verification flow](docs/figures/graviton-v11.svg)
+
+[See the eight-worker timeline, format failures and V11 results](docs/research-progress.md#when-can-an-incident-team-skip-inference)
+
 ## When holding looks like accuracy
 
 A reviewer that always declined to choose scored 25% overall. It handled all 72 evidence conflicts correctly and missed every one of the 216 requests with an eligible plan.

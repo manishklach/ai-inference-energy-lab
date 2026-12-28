@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="810" viewBox="0 0 1000 810" role="img" aria-labelledby="t d">
+<title id="t">When can the team skip inference?</title>
+<desc id="d">Rules only recorded 32 correct, 0 wrong and 0 unresolved with 0 model calls. Lead only recorded 8 correct, 23 wrong and 1 unresolved with 32 model calls. Full team recorded 8 correct, 24 wrong and 0 unresolved with 288 model calls. Selective recorded 17 correct, 0 wrong and 15 unresolved with 76 model calls. The selective policy routes complete facts to the rules. For missing fields, three parallel extractors must agree with supporting evidence. Otherwise a larger reviewer gets one chance. Unsupported answers are withheld.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1000" height="810" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V11     •     GRAVITON4     /     QWEN3</text>
+<text x="36" y="99" font-size="42" fill="#162d46" font-weight="700" text-anchor="start">When can the team skip inference?</text>
+<text x="36" y="141" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">Every policy saw the same eight synthetic incidents with four updates each.</text>
+<text x="36" y="195" font-size="18" fill="#315c89" font-weight="700" text-anchor="start">Policy</text>
+<text x="183" y="195" font-size="18" fill="#315c89" font-weight="700" text-anchor="start">32 decisions</text>
+<text x="552" y="195" font-size="17" fill="#087268" font-weight="700" text-anchor="middle">Correct</text>
+<text x="636" y="195" font-size="17" fill="#a84324" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="741" y="195" font-size="17" fill="#596884" font-weight="700" text-anchor="middle">Unresolved</text>
+<text x="963" y="195" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">Model calls</text>
+<text x="36" y="240" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Rules only</text>
+<text x="552" y="240" font-size="21" fill="#087268" font-weight="700" text-anchor="middle">32</text>
+<rect x="183" y="219" width="320" height="28" rx="0" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="636" y="240" font-size="21" fill="#a84324" font-weight="700" text-anchor="middle">0</text>
+<text x="741" y="240" font-size="21" fill="#596884" font-weight="700" text-anchor="middle">0</text>
+<rect x="820" y="226" width="92" height="14" rx="3" fill="#dce5ef" stroke="none" stroke-width="1.5"/>
+<text x="963" y="240" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">0</text>
+<text x="36" y="294" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Lead only</text>
+<text x="552" y="294" font-size="21" fill="#087268" font-weight="700" text-anchor="middle">8</text>
+<rect x="183" y="273" width="80" height="28" rx="0" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="636" y="294" font-size="21" fill="#a84324" font-weight="700" text-anchor="middle">23</text>
+<rect x="263" y="273" width="230" height="28" rx="0" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="741" y="294" font-size="21" fill="#596884" font-weight="700" text-anchor="middle">1</text>
+<rect x="493" y="273" width="10" height="28" rx="0" fill="#596884" stroke="none" stroke-width="1.5"/>
+<rect x="820" y="280" width="92" height="14" rx="3" fill="#dce5ef" stroke="none" stroke-width="1.5"/>
+<rect x="820" y="280" width="10.22" height="14" rx="3" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="963" y="294" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">32</text>
+<text x="36" y="348" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Full team</text>
+<text x="552" y="348" font-size="21" fill="#087268" font-weight="700" text-anchor="middle">8</text>
+<rect x="183" y="327" width="80" height="28" rx="0" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="636" y="348" font-size="21" fill="#a84324" font-weight="700" text-anchor="middle">24</text>
+<rect x="263" y="327" width="240" height="28" rx="0" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="741" y="348" font-size="21" fill="#596884" font-weight="700" text-anchor="middle">0</text>
+<rect x="820" y="334" width="92" height="14" rx="3" fill="#dce5ef" stroke="none" stroke-width="1.5"/>
+<rect x="820" y="334" width="92.0" height="14" rx="3" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="963" y="348" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">288</text>
+<text x="36" y="402" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Selective</text>
+<text x="552" y="402" font-size="21" fill="#087268" font-weight="700" text-anchor="middle">17</text>
+<rect x="183" y="381" width="170" height="28" rx="0" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="636" y="402" font-size="21" fill="#a84324" font-weight="700" text-anchor="middle">0</text>
+<text x="741" y="402" font-size="21" fill="#596884" font-weight="700" text-anchor="middle">15</text>
+<rect x="353" y="381" width="150" height="28" rx="0" fill="#596884" stroke="none" stroke-width="1.5"/>
+<rect x="820" y="388" width="92" height="14" rx="3" fill="#dce5ef" stroke="none" stroke-width="1.5"/>
+<rect x="820" y="388" width="24.28" height="14" rx="3" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="963" y="402" font-size="20" fill="#315c89" font-weight="700" text-anchor="end">76</text>
+<text x="36" y="450" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">A required hold counts as correct. Unresolved decisions remain in the total.</text>
+<rect x="26" y="481" width="948" height="303" rx="17" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="48" y="521" font-size="24" fill="#162d46" font-weight="700" text-anchor="start">How the selective policy routes a decision</text>
+<rect x="48" y="547" width="150" height="58" rx="10" fill="#ffffff" stroke="#b4c7db" stroke-width="1.5"/>
+<text x="123.0" y="571.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">All facts</text>
+<text x="123.0" y="592.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">present</text>
+<rect x="48" y="649" width="150" height="58" rx="10" fill="#ffffff" stroke="#b4c7db" stroke-width="1.5"/>
+<text x="123.0" y="673.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">Field</text>
+<text x="123.0" y="694.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">missing</text>
+<rect x="234" y="649" width="141" height="58" rx="10" fill="#ffffff" stroke="#b4c7db" stroke-width="1.5"/>
+<text x="304.5" y="673.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">3 parallel</text>
+<text x="304.5" y="694.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">extractors</text>
+<rect x="411" y="649" width="198" height="58" rx="10" fill="#ffffff" stroke="#b4c7db" stroke-width="1.5"/>
+<text x="510.0" y="673.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">All three agree</text>
+<text x="510.0" y="694.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">with evidence?</text>
+<rect x="659" y="649" width="130" height="58" rx="10" fill="#ffffff" stroke="#b4c7db" stroke-width="1.5"/>
+<text x="724.0" y="673.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">Larger</text>
+<text x="724.0" y="694.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">reviewer</text>
+<rect x="825" y="649" width="127" height="58" rx="10" fill="#ffffff" stroke="#b4c7db" stroke-width="1.5"/>
+<text x="888.5" y="673.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">Evidence</text>
+<text x="888.5" y="694.5" font-size="17" fill="#162d46" font-weight="700" text-anchor="middle">verified?</text>
+<rect x="825" y="547" width="127" height="58" rx="10" fill="#087268" stroke="#087268" stroke-width="1.5"/>
+<text x="888.5" y="571.5" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">Apply</text>
+<text x="888.5" y="592.5" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">rules</text>
+<path d="M199 576 H816" stroke="#087268" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(822 576) rotate(0)" fill="#087268"/>
+<text x="342" y="564" font-size="17" fill="#087268" font-weight="700" text-anchor="middle">No model calls</text>
+<path d="M199 678 H226" stroke="#315c89" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(232 678) rotate(0)" fill="#315c89"/>
+<path d="M376 678 H403" stroke="#315c89" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(409 678) rotate(0)" fill="#315c89"/>
+<path d="M510 648 V576" stroke="#087268" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(510 578) rotate(-90)" fill="#087268"/>
+<text x="521" y="620" font-size="16" fill="#087268" font-weight="700" text-anchor="start">Yes</text>
+<path d="M610 678 H651" stroke="#a84324" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(657 678) rotate(0)" fill="#a84324"/>
+<text x="634" y="666" font-size="16" fill="#a84324" font-weight="700" text-anchor="middle">No</text>
+<path d="M790 678 H817" stroke="#315c89" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(823 678) rotate(0)" fill="#315c89"/>
+<path d="M888 648 V614" stroke="#087268" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(888 608) rotate(-90)" fill="#087268"/>
+<text x="900" y="634" font-size="16" fill="#087268" font-weight="700" text-anchor="start">Yes</text>
+<path d="M888 708 V737" stroke="#a84324" stroke-width="2.5" fill="none"/><path d="M-10 -5 L0 0 L-10 5 Z" transform="translate(888 743) rotate(90)" fill="#a84324"/>
+<text x="900" y="731" font-size="16" fill="#a84324" font-weight="700" text-anchor="start">No</text>
+<text x="888" y="764" font-size="17" fill="#a84324" font-weight="700" text-anchor="middle">Withhold</text>
+<text x="48" y="757" font-size="18" fill="#315c89" font-weight="400" text-anchor="start">The full team asks eight specialists in parallel, then a lead.</text>
+</g></svg>
