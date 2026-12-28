@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 614" width="1000" height="614" role="img" aria-labelledby="t d">
+<title id="t">Did parallel calls finish sooner?</title><desc id="d">Total time for 48 serial pairs and 48 concurrent pairs. Speedup equals serial divided by parallel.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="614.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V29    /    WORKER OVERLAP</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">Did parallel calls finish sooner?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Each question went to the same two workers in both modes. Execution order rotated.</text>
+<rect x="34.00" y="172.00" width="18.00" height="18.00" fill="#27549B" rx="4"/>
+<text x="63" y="188" font-size="19" fill="#152E45" font-weight="600" text-anchor="start">Serial</text>
+<rect x="184.00" y="172.00" width="18.00" height="18.00" fill="#006D62" rx="4"/>
+<text x="213" y="188" font-size="19" fill="#152E45" font-weight="600" text-anchor="start">Parallel</text>
+<text x="943" y="188" font-size="18" fill="#40596D" font-weight="700" text-anchor="end">Serial ÷ parallel</text>
+<rect x="28.00" y="211.00" width="944.00" height="101.00" fill="#FFFFFF" rx="14"/>
+<text x="50" y="269" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="243.00" y="235.00" width="401.00" height="18.00" fill="#27549B" rx="4"/>
+<text x="745" y="251" font-size="20" fill="#152E45" font-weight="600" text-anchor="end">44.9 s</text>
+<rect x="243.00" y="269.00" width="229.64" height="18.00" fill="#006D62" rx="4"/>
+<text x="745" y="285" font-size="20" fill="#152E45" font-weight="600" text-anchor="end">25.7 s</text>
+<text x="942" y="271" font-size="27" fill="#152E45" font-weight="700" text-anchor="end">1.75×</text>
+<rect x="28.00" y="322.00" width="944.00" height="101.00" fill="#FFFFFF" rx="14"/>
+<text x="50" y="380" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="243.00" y="346.00" width="255.13" height="18.00" fill="#27549B" rx="4"/>
+<text x="745" y="362" font-size="20" fill="#152E45" font-weight="600" text-anchor="end">28.6 s</text>
+<rect x="243.00" y="380.00" width="199.98" height="18.00" fill="#006D62" rx="4"/>
+<text x="745" y="396" font-size="20" fill="#152E45" font-weight="600" text-anchor="end">22.4 s</text>
+<text x="942" y="382" font-size="27" fill="#152E45" font-weight="700" text-anchor="end">1.28×</text>
+<rect x="28.00" y="433.00" width="944.00" height="101.00" fill="#FFFFFF" rx="14"/>
+<text x="50" y="491" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="243.00" y="457.00" width="247.63" height="18.00" fill="#27549B" rx="4"/>
+<text x="745" y="473" font-size="20" fill="#152E45" font-weight="600" text-anchor="end">27.7 s</text>
+<rect x="243.00" y="491.00" width="184.25" height="18.00" fill="#006D62" rx="4"/>
+<text x="745" y="507" font-size="20" fill="#152E45" font-weight="600" text-anchor="end">20.6 s</text>
+<text x="942" y="493" font-size="27" fill="#152E45" font-weight="700" text-anchor="end">1.34×</text>
+<text x="35" y="579" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Repeated prompts may reuse cached work. This measures elapsed time, not electricity.</text>
+</g></svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 740" width="1000" height="740" role="img" aria-labelledby="t d">
+<title id="t">Which answers survived a second test?</title><desc id="d">Exact answers by method and paired tests with decisive and irrelevant records removed.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="740.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V19–27    /    DECISION QUALITY</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">Which answers survived a second test?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Each row covers the same 48 questions. Counts require the right destination and record.</text>
+<rect x="28.00" y="168.00" width="944.00" height="228.00" fill="#FFFFFF" rx="14"/>
+<text x="52" y="209" font-size="22" fill="#152E45" font-weight="700" text-anchor="start">Full evidence</text>
+<text x="448" y="209" font-size="18" fill="#40596D" font-weight="700" text-anchor="middle">Joint · 0.6B</text>
+<text x="653" y="209" font-size="18" fill="#40596D" font-weight="700" text-anchor="middle">Select · 0.6B</text>
+<text x="858" y="209" font-size="18" fill="#40596D" font-weight="700" text-anchor="middle">Select · 1.7B</text>
+<text x="52" y="256" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="362.00" y="241.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="362.00" y="241.00" width="43.56" height="15.00" fill="#006D62" rx="3"/>
+<text x="530" y="256" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">17</text>
+<rect x="567.00" y="241.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="567.00" y="241.00" width="38.44" height="15.00" fill="#006D62" rx="3"/>
+<text x="735" y="256" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">15</text>
+<rect x="772.00" y="241.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="772.00" y="241.00" width="46.12" height="15.00" fill="#006D62" rx="3"/>
+<text x="940" y="256" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">18</text>
+<text x="52" y="307" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="362.00" y="292.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="362.00" y="292.00" width="43.56" height="15.00" fill="#27549B" rx="3"/>
+<text x="530" y="307" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">17</text>
+<rect x="567.00" y="292.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="567.00" y="292.00" width="35.88" height="15.00" fill="#27549B" rx="3"/>
+<text x="735" y="307" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">14</text>
+<rect x="772.00" y="292.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="772.00" y="292.00" width="43.56" height="15.00" fill="#27549B" rx="3"/>
+<text x="940" y="307" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">17</text>
+<text x="52" y="358" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="362.00" y="343.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="362.00" y="343.00" width="35.88" height="15.00" fill="#67579B" rx="3"/>
+<text x="530" y="358" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">14</text>
+<rect x="567.00" y="343.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="567.00" y="343.00" width="41.00" height="15.00" fill="#67579B" rx="3"/>
+<text x="735" y="358" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">16</text>
+<rect x="772.00" y="343.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="772.00" y="343.00" width="48.69" height="15.00" fill="#67579B" rx="3"/>
+<text x="940" y="358" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">19</text>
+<rect x="28.00" y="414.00" width="944.00" height="228.00" fill="#FFFFFF" rx="14"/>
+<text x="52" y="455" font-size="22" fill="#152E45" font-weight="700" text-anchor="start">One record removed</text>
+<text x="448" y="455" font-size="18" fill="#40596D" font-weight="700" text-anchor="middle">Exact if sufficient</text>
+<text x="653" y="455" font-size="18" fill="#40596D" font-weight="700" text-anchor="middle">Decline if missing</text>
+<text x="858" y="455" font-size="18" fill="#40596D" font-weight="700" text-anchor="middle">Both tests passed</text>
+<text x="52" y="502" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="362.00" y="487.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="362.00" y="487.00" width="74.31" height="15.00" fill="#006D62" rx="3"/>
+<text x="530" y="502" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">29</text>
+<rect x="567.00" y="487.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="567.00" y="487.00" width="7.69" height="15.00" fill="#006D62" rx="3"/>
+<text x="735" y="502" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">3</text>
+<rect x="772.00" y="487.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="772.00" y="487.00" width="2.56" height="15.00" fill="#006D62" rx="3"/>
+<text x="940" y="502" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">1</text>
+<text x="52" y="553" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="362.00" y="538.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="362.00" y="538.00" width="74.31" height="15.00" fill="#27549B" rx="3"/>
+<text x="530" y="553" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">29</text>
+<rect x="567.00" y="538.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="567.00" y="538.00" width="2.56" height="15.00" fill="#27549B" rx="3"/>
+<text x="735" y="553" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">1</text>
+<rect x="772.00" y="538.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<text x="940" y="553" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">0</text>
+<text x="52" y="604" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="362.00" y="589.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="362.00" y="589.00" width="76.88" height="15.00" fill="#67579B" rx="3"/>
+<text x="530" y="604" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">30</text>
+<rect x="567.00" y="589.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="567.00" y="589.00" width="10.25" height="15.00" fill="#67579B" rx="3"/>
+<text x="735" y="604" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">4</text>
+<rect x="772.00" y="589.00" width="123.00" height="15.00" fill="#E5EEF3" rx="3"/>
+<rect x="772.00" y="589.00" width="5.12" height="15.00" fill="#67579B" rx="3"/>
+<text x="940" y="604" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">2</text>
+<text x="34" y="682" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Joint asks for both fields. Select asks for the record and reads its destination in code.</text>
+<text x="34" y="711" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Passing both tests means answering with enough evidence and declining without it.</text>
+</g></svg>
