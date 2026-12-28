@@ -4,9 +4,7 @@
 
 ## How many agents can finish in twenty minutes?
 
-**Proposed pilot.** Give 128 logical agents in 16 teams a simulated service incident. Each agent proposes a cause, checks a partner’s evidence and revises its answer after seeing the team vote. Score the agents that complete three turns with a correct final answer. Count unfinished agents and report peak concurrent requests separately. If the same time limit allows, test 128 additional agents on fresh incidents and report their results separately.
-
-The limit is **20 minutes per CPU host**, including setup and shutdown. Start with Graviton4. Stop and review results after each host before deciding whether to proceed to Intel or AMD.
+**[Graviton4 pilot results](research-progress.md#what-changes-when-agents-share-clues).** 256 of 256 logical agents completed three turns. The limit remains **20 minutes per CPU host**, including setup and shutdown. Review the previous result before deciding whether to proceed to another host. Intel and AMD are candidates for this pilot.
 
 ### Longer studies awaiting budget
 

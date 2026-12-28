@@ -8,6 +8,42 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## What changes when agents share clues?
+
+**Graviton4 · Single-host pilot · December 28, 2026**
+
+**256 of 256 logical agents finished all three turns.** They identified the exact cause 108 times with one clue, 108 times after exchanging evidence and 108 times after seeing the team vote.
+
+Each team of eight diagnosed a synthetic service incident. Every agent saw four possible causes and a clue that narrowed the field to two. A partner then shared a complementary clue and an initial guess. Finally, all eight agents saw the tally of revised choices and submitted individual answers. Each new request carried the relevant earlier replies.
+
+![Exact diagnoses by turn and final answers per team on one Graviton4 host.](figures/cpu-pilot.svg)
+
+| Group | Finished | Initial exact | Revised exact | Final exact | Final wrong | Unfinished |
+|---|---:|---:|---:|---:|---:|---:|
+| First | 128/128 | 58 | 59 | 59 | 69 | 0 |
+| Additional | 128/128 | 50 | 49 | 49 | 79 | 0 |
+
+The first group finished within the time allowance for another 16 teams, so the same host processed 128 more agents on new examples from the same incident templates. Each group is one sequence of linked decisions. The same small model served every role.
+
+### Which answers changed?
+
+| Transition | Wrong to correct | Correct to wrong |
+|---|---:|---:|
+| First clue to partner evidence | 1 | 1 |
+| Partner evidence to team tally | 0 | 0 |
+
+After partner evidence, 2 of 256 agents changed their selected cause. After the team tally, 2 changed it. A different wrong answer counts as a change but earns no credit.
+
+A strict majority requires five of eight final answers. Of 32 teams, 11 had a correct majority, 14 had a wrong majority, 7 lacked a majority and 0 were incomplete. In 5 teams all eight agents chose the same wrong cause.
+
+**A simple check could resolve every pair.** For example, if one clue permits A or B and the other permits B or C, only B fits both. Each paired set was constructed with exactly one shared option. The first clue alone is ambiguous. A correct first guess does not establish that the agent solved the incident. We observed the same agents at different turns. There was no parallel control without the tally, so these changes cannot isolate the effect of voting.
+
+### How much ran at once?
+
+Two Qwen3 0.6B inference workers shared an eight-vCPU host. At most **2 client requests** were active together. The pilot recorded 768 scored calls with 0 request errors. The paired decision windows totaled 258.0 seconds, excluding setup and warm-ups. Each worker selected one cause label. This tests evidence exchange under a short deadline. It cannot establish sustained open-ended reasoning, successful service repair or energy savings.
+
+[Aggregate data](figures/cpu-pilot.json) · [Rebuild the figure](../tools/draw_cpu_pilot.py) · [CPU roadmap](research-roadmap.md#how-many-agents-can-finish-in-twenty-minutes)
+
 ## When should a model hand off a decision?
 
 **V35–V38 · Sydney · 28 December 2026 · Graviton4, Intel Xeon and AMD EPYC**
