@@ -8,6 +8,42 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## When does a second review help?
+
+**Graviton4 · Sydney · Qwen3 0.6B · 27 December 2026 Pacific**
+
+On 1,008 paired visits, the second answer fixed **189** mistakes and replaced **200** correct answers with mistakes. That left a net change of -11 correct decisions. A structured check can preserve a good first answer while still allowing a second attempt.
+
+![Comparing model calls and outcomes on repeated synthetic reports. Verification reduces calls and withholds decisions that fail the check.](figures/graviton-v8.svg)
+
+| Across the same 1,008 visits | Always review | Verify first |
+|---|---:|---:|
+| Model calls | 2,016 | 1,645 |
+| Correct, including required abstentions | 359 | 562 |
+| Wrong | 649 | 0 |
+| Unresolved | 0 | 446 |
+| Valid switch recommendations | 74 | 155 |
+| Prohibited switch recommendations | 94 | 0 |
+| Median elapsed time | 485.3 ms | 315.8 ms |
+| 95th percentile | 657.6 ms | 653.4 ms |
+| Sum of decision times | 491.0 s | 377.6 s |
+
+**The tradeoff.** Checking first used 18.4% fewer calls and 23.1% less total decision time. It left 44.2% unresolved. If each unresolved case needs one more model call, total calls rise to 2,091, versus 2,016 with routine review. At an average of 254 ms per unresolved case, the added time would erase the observed time advantage. These are break-even calculations. No fallback was run. The check sees trusted structured facts and can solve this synthetic task directly. Zero wrong accepted answers follows from that design. We measured no physical switches or electrical energy savings.
+
+### What changed on review?
+
+| Required action | Visits | First answer correct | Fixed | Spoiled | Review correct | Verify first correct |
+|---|---:|---:|---:|---:|---:|---:|
+| Switch | 336 | 88 | 65 | 79 | 74 | 155 |
+| Keep | 336 | 161 | 97 | 80 | 178 | 259 |
+| Abstain | 336 | 121 | 27 | 41 | 107 | 148 |
+
+The first answer and review come from the same two-call trace. Across 126 distinct reports, review increased the number of correct answers on 26, reduced it on 29 and left it unchanged on 71. The last column uses the separately executed policy.
+
+**Design.** One eight-vCPU instance ran a local model on 126 synthetic energy reports for 17.4 minutes including warmup. Each report asks whether to switch configurations, keep the current one or abstain because measurements are unreliable. The first short attempt lacked a verified final archive and is excluded. The endurance run logged 1,221 paired visits. We compare 8 whole passes, the largest even number, so both policies go first equally often on each report. The remaining 213 visits are outside this comparison. Repeated visits share a warm server and are not independent reports.
+
+**Cross-check.** The two live policies produced different first choices on 11 visits. Replaying the check against only the always-review trace gives 559 correct and 449 unresolved. The separate live verification path produced 562 correct. Timing includes model calls and the check, excluding setup. Order mattered. When executed first, always review and verify first averaged 604 and 492 ms respectively. When executed second they averaged 370 and 257 ms. These times reflect shared server state. [Rebuild the chart](../tools/draw_graviton_v8.py).
+
 ## Which decision should get a second look?
 
 **Offline simulation · 27 December 2026 · 32 synthetic files with eight linked decisions each**
