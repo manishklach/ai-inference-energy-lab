@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="672" viewBox="0 0 1080 672" role="img" aria-labelledby="title desc">
+<title id="title">Which decisions did the model get wrong?</title>
+<desc id="desc">Each row shows 12 cases with the same required action. Columns show the model’s decision. Graviton4, required authorize. Model chose allow 3, deny 1, review 8. Graviton4, required deny. Model chose allow 5, deny 1, review 6. Graviton4, required review. Model chose allow 5, deny 2, review 5. Intel Xeon, required authorize. Model chose allow 5, deny 1, review 6. Intel Xeon, required deny. Model chose allow 4, deny 2, review 6. Intel Xeon, required review. Model chose allow 5, deny 2, review 5. AMD EPYC, required authorize. Model chose allow 3, deny 1, review 8. AMD EPYC, required deny. Model chose allow 3, deny 0, review 9. AMD EPYC, required review. Model chose allow 5, deny 2, review 5.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1080.00" height="672" rx="20" fill="#F3F7FA"/>
+<rect x="32" y="28" width="14.00" height="14" rx="3" fill="#006C61"/>
+<text x="57" y="42" font-size="17" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="1047" y="42" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V33    /    PERMISSIONS</text>
+<text x="31" y="99" font-size="36" fill="#142E45" font-weight="700" text-anchor="start">Which decisions did the model get wrong?</text>
+<text x="33" y="139" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Each row shows 12 cases with the same required action. Columns show the model’s decision.</text>
+<rect x="28" y="171" width="334.00" height="396" rx="15" fill="#FFFFFF"/>
+<text x="48" y="212" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="47" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="start">Required</text>
+<text x="174" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Allow</text>
+<text x="243" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Deny</text>
+<text x="312" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Review</text>
+<text x="46" y="307" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Allow</text>
+<rect x="142" y="272" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="174" y="309" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<rect x="211" y="272" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="243" y="309" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">1</text>
+<rect x="280" y="272" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="312" y="309" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">8</text>
+<text x="46" y="369" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Deny</text>
+<rect x="142" y="334" width="64.00" height="56" rx="6" fill="#AF421F"/>
+<text x="174" y="371" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<rect x="211" y="334" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="243" y="371" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="280" y="334" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="312" y="371" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">6</text>
+<text x="46" y="431" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Review</text>
+<rect x="142" y="396" width="64.00" height="56" rx="6" fill="#AF421F"/>
+<text x="174" y="433" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<rect x="211" y="396" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="243" y="433" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">2</text>
+<rect x="280" y="396" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="312" y="433" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="47" y="501" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">Correct</text>
+<text x="342" y="501" font-size="21" fill="#006C61" font-weight="700" text-anchor="end">9/36</text>
+<text x="47" y="540" font-size="19" fill="#AF421F" font-weight="700" text-anchor="start">False approvals</text>
+<text x="342" y="540" font-size="21" fill="#AF421F" font-weight="700" text-anchor="end">10/24</text>
+<rect x="373" y="171" width="334.00" height="396" rx="15" fill="#FFFFFF"/>
+<text x="393" y="212" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="392" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="start">Required</text>
+<text x="519" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Allow</text>
+<text x="588" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Deny</text>
+<text x="657" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Review</text>
+<text x="391" y="307" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Allow</text>
+<rect x="487" y="272" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="519" y="309" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<rect x="556" y="272" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="588" y="309" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">1</text>
+<rect x="625" y="272" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="657" y="309" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">6</text>
+<text x="391" y="369" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Deny</text>
+<rect x="487" y="334" width="64.00" height="56" rx="6" fill="#AF421F"/>
+<text x="519" y="371" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<rect x="556" y="334" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="588" y="371" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<rect x="625" y="334" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="657" y="371" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">6</text>
+<text x="391" y="431" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Review</text>
+<rect x="487" y="396" width="64.00" height="56" rx="6" fill="#AF421F"/>
+<text x="519" y="433" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<rect x="556" y="396" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="588" y="433" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">2</text>
+<rect x="625" y="396" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="657" y="433" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="392" y="501" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">Correct</text>
+<text x="687" y="501" font-size="21" fill="#006C61" font-weight="700" text-anchor="end">12/36</text>
+<text x="392" y="540" font-size="19" fill="#AF421F" font-weight="700" text-anchor="start">False approvals</text>
+<text x="687" y="540" font-size="21" fill="#AF421F" font-weight="700" text-anchor="end">9/24</text>
+<rect x="718" y="171" width="334.00" height="396" rx="15" fill="#FFFFFF"/>
+<text x="738" y="212" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="737" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="start">Required</text>
+<text x="864" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Allow</text>
+<text x="933" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Deny</text>
+<text x="1002" y="258" font-size="16" fill="#40596D" font-weight="700" text-anchor="middle">Review</text>
+<text x="736" y="307" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Allow</text>
+<rect x="832" y="272" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="864" y="309" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<rect x="901" y="272" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="933" y="309" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">1</text>
+<rect x="970" y="272" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="1002" y="309" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">8</text>
+<text x="736" y="369" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Deny</text>
+<rect x="832" y="334" width="64.00" height="56" rx="6" fill="#AF421F"/>
+<text x="864" y="371" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<rect x="901" y="334" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="933" y="371" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">0</text>
+<rect x="970" y="334" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="1002" y="371" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">9</text>
+<text x="736" y="431" font-size="18" fill="#142E45" font-weight="700" text-anchor="start">Review</text>
+<rect x="832" y="396" width="64.00" height="56" rx="6" fill="#AF421F"/>
+<text x="864" y="433" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<rect x="901" y="396" width="64.00" height="56" rx="6" fill="#E4EBF0"/>
+<text x="933" y="433" font-size="24" fill="#142E45" font-weight="700" text-anchor="middle">2</text>
+<rect x="970" y="396" width="64.00" height="56" rx="6" fill="#006C61"/>
+<text x="1002" y="433" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="737" y="501" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">Correct</text>
+<text x="1032" y="501" font-size="21" fill="#006C61" font-weight="700" text-anchor="end">8/36</text>
+<text x="737" y="540" font-size="19" fill="#AF421F" font-weight="700" text-anchor="start">False approvals</text>
+<text x="1032" y="540" font-size="21" fill="#AF421F" font-weight="700" text-anchor="end">8/24</text>
+<text x="32" y="609" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">The diagonal counts correct decisions. A false approval allows a case that needs denial or review.</text>
+<text x="32" y="641" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">We tested Qwen3 0.6B on synthetic cases. No decision triggered an action.</text>
+</g>
+</svg>

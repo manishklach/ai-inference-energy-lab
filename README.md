@@ -18,6 +18,14 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **New on Graviton4** · [Who gained a place in the queue?](docs/research-progress.md#who-gained-a-place-in-the-queue) A scheduling change admitted 43 more requests overall, while 471 previously admitted requests lost their place in a synthetic workload.
 
+## Does hiding a distractor help?
+
+**Qwen3 0.6B got 34 of 36 right on all three CPU hosts with every record visible.** When we hid an irrelevant record and kept the numbering fixed, it got 24–25 right. When we hid the decisive record instead, it never declined to answer.
+
+![The third position fell from ten correct answers out of twelve to three on Graviton4 and Intel and two on AMD when one distractor was hidden.](docs/figures/v31-position.svg)
+
+[Explore the four tests of record order, missing evidence, simulated permissions and independent prompting](docs/research-progress.md#does-hiding-a-distractor-help).
+
 ## Can a model tell when evidence is missing?
 
 **Two workers agreed 140 times. In 96 of those agreements, they chose the same wrong record.** We tested the same 48 questions across Graviton4, Intel Xeon and AMD EPYC with identical model settings.
