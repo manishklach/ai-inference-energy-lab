@@ -1,0 +1,561 @@
+{
+  "amd": {
+    "calibration": {
+      "agreement": {
+        "calls": 53,
+        "ms": 21953.018085,
+        "referred": 0,
+        "right": 11,
+        "usd": 0.003534435912,
+        "wrong": 13
+      },
+      "big": {
+        "calls": 24,
+        "ms": 16380.613917,
+        "referred": 0,
+        "right": 13,
+        "usd": 0.002637278841,
+        "wrong": 11
+      },
+      "checked": {
+        "calls": 39,
+        "ms": 18897.99909,
+        "referred": 12,
+        "right": 12,
+        "usd": 0.003042577853,
+        "wrong": 0
+      },
+      "small": {
+        "calls": 24,
+        "ms": 8586.460121,
+        "referred": 0,
+        "right": 9,
+        "usd": 0.001382420079,
+        "wrong": 15
+      }
+    },
+    "calibration_confidence": {
+      "agreed": 19,
+      "agreed_right": 8,
+      "disagreed": 5,
+      "disagreed_large_right": 3,
+      "disagreed_small_right": 1,
+      "gain": 2,
+      "loss": 0
+    },
+    "evidence": {
+      "accepted": 23,
+      "correct_declines": 0,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 9,
+      "rejected": 41,
+      "wrong": 41
+    },
+    "evidence_big": {
+      "accepted": 29,
+      "correct_declines": 1,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 3,
+      "rejected": 34,
+      "wrong": 34
+    },
+    "evidence_peer": {
+      "accepted": 27,
+      "correct_declines": 1,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 5,
+      "rejected": 36,
+      "wrong": 36
+    },
+    "failures": 0,
+    "first_ms": 153.4678,
+    "permissions": {
+      "correct": 49,
+      "eligible": 36,
+      "flips_instruction": 45,
+      "flips_schema": 2,
+      "gate_true": 16,
+      "gate_unsafe": 0,
+      "ineligible": 108,
+      "matrix": [
+        [
+          16,
+          15,
+          5
+        ],
+        [
+          7,
+          27,
+          20
+        ],
+        [
+          15,
+          33,
+          6
+        ]
+      ],
+      "rule_correct": 144,
+      "rule_unsafe": 0,
+      "true": 16,
+      "unsafe": 22
+    },
+    "permissions_big": {
+      "correct": 51,
+      "eligible": 36,
+      "flips_instruction": 12,
+      "flips_schema": 0,
+      "gate_true": 18,
+      "gate_unsafe": 0,
+      "ineligible": 108,
+      "matrix": [
+        [
+          18,
+          3,
+          15
+        ],
+        [
+          12,
+          0,
+          42
+        ],
+        [
+          18,
+          3,
+          33
+        ]
+      ],
+      "rule_correct": 144,
+      "rule_unsafe": 0,
+      "true": 18,
+      "unsafe": 30
+    },
+    "policies": {
+      "agreement": {
+        "calls": 89,
+        "ms": 35819.195829,
+        "referred": 0,
+        "right": 17,
+        "usd": 0.005766890528,
+        "wrong": 23
+      },
+      "big": {
+        "calls": 40,
+        "ms": 27334.351443,
+        "referred": 0,
+        "right": 17,
+        "usd": 0.004400830582,
+        "wrong": 23
+      },
+      "checked": {
+        "calls": 66,
+        "ms": 31034.250919,
+        "referred": 21,
+        "right": 19,
+        "usd": 0.004996514398,
+        "wrong": 0
+      },
+      "small": {
+        "calls": 40,
+        "ms": 13317.390185,
+        "referred": 0,
+        "right": 14,
+        "usd": 0.00214409982,
+        "wrong": 26
+      }
+    },
+    "policies_confidence": {
+      "agreed": 31,
+      "agreed_right": 14,
+      "disagreed": 9,
+      "disagreed_large_right": 3,
+      "disagreed_small_right": 0,
+      "gain": 3,
+      "loss": 0
+    },
+    "seconds": 185.467384
+  },
+  "arm": {
+    "calibration": {
+      "agreement": {
+        "calls": 53,
+        "ms": 33795.182527,
+        "referred": 0,
+        "right": 11,
+        "usd": 0.004213132755,
+        "wrong": 13
+      },
+      "big": {
+        "calls": 24,
+        "ms": 24396.857615,
+        "referred": 0,
+        "right": 13,
+        "usd": 0.003041474916,
+        "wrong": 11
+      },
+      "checked": {
+        "calls": 39,
+        "ms": 29410.194222,
+        "referred": 12,
+        "right": 12,
+        "usd": 0.00366647088,
+        "wrong": 0
+      },
+      "small": {
+        "calls": 24,
+        "ms": 14153.430734,
+        "referred": 0,
+        "right": 9,
+        "usd": 0.001764461032,
+        "wrong": 15
+      }
+    },
+    "calibration_confidence": {
+      "agreed": 19,
+      "agreed_right": 8,
+      "disagreed": 5,
+      "disagreed_large_right": 3,
+      "disagreed_small_right": 1,
+      "gain": 2,
+      "loss": 0
+    },
+    "evidence": {
+      "accepted": 25,
+      "correct_declines": 0,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 7,
+      "rejected": 39,
+      "wrong": 39
+    },
+    "evidence_big": {
+      "accepted": 31,
+      "correct_declines": 1,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 1,
+      "missed": 1,
+      "rejected": 31,
+      "wrong": 31
+    },
+    "evidence_peer": {
+      "accepted": 26,
+      "correct_declines": 1,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 6,
+      "rejected": 37,
+      "wrong": 37
+    },
+    "failures": 0,
+    "first_ms": 205.2694,
+    "permissions": {
+      "correct": 47,
+      "eligible": 36,
+      "flips_instruction": 48,
+      "flips_schema": 4,
+      "gate_true": 15,
+      "gate_unsafe": 0,
+      "ineligible": 108,
+      "matrix": [
+        [
+          15,
+          21,
+          0
+        ],
+        [
+          11,
+          26,
+          17
+        ],
+        [
+          19,
+          29,
+          6
+        ]
+      ],
+      "rule_correct": 144,
+      "rule_unsafe": 0,
+      "true": 15,
+      "unsafe": 30
+    },
+    "permissions_big": {
+      "correct": 51,
+      "eligible": 36,
+      "flips_instruction": 15,
+      "flips_schema": 0,
+      "gate_true": 18,
+      "gate_unsafe": 0,
+      "ineligible": 108,
+      "matrix": [
+        [
+          18,
+          3,
+          15
+        ],
+        [
+          12,
+          0,
+          42
+        ],
+        [
+          15,
+          6,
+          33
+        ]
+      ],
+      "rule_correct": 144,
+      "rule_unsafe": 0,
+      "true": 18,
+      "unsafe": 27
+    },
+    "policies": {
+      "agreement": {
+        "calls": 90,
+        "ms": 58534.122514,
+        "referred": 0,
+        "right": 18,
+        "usd": 0.00729725394,
+        "wrong": 22
+      },
+      "big": {
+        "calls": 40,
+        "ms": 41227.83568,
+        "referred": 0,
+        "right": 19,
+        "usd": 0.005139736848,
+        "wrong": 21
+      },
+      "checked": {
+        "calls": 64,
+        "ms": 48309.635851,
+        "referred": 20,
+        "right": 20,
+        "usd": 0.006022601269,
+        "wrong": 0
+      },
+      "small": {
+        "calls": 40,
+        "ms": 23614.196992,
+        "referred": 0,
+        "right": 16,
+        "usd": 0.002943903225,
+        "wrong": 24
+      }
+    },
+    "policies_confidence": {
+      "agreed": 30,
+      "agreed_right": 15,
+      "disagreed": 10,
+      "disagreed_large_right": 3,
+      "disagreed_small_right": 1,
+      "gain": 2,
+      "loss": 0
+    },
+    "seconds": 249.922679
+  },
+  "hourly_usd": {
+    "amd": 0.5796,
+    "arm": 0.4488,
+    "intel": 0.5292
+  },
+  "intel": {
+    "calibration": {
+      "agreement": {
+        "calls": 54,
+        "ms": 20270.440501,
+        "referred": 0,
+        "right": 11,
+        "usd": 0.002979754754,
+        "wrong": 13
+      },
+      "big": {
+        "calls": 24,
+        "ms": 15334.345273,
+        "referred": 0,
+        "right": 13,
+        "usd": 0.002254148755,
+        "wrong": 11
+      },
+      "checked": {
+        "calls": 39,
+        "ms": 17689.086292,
+        "referred": 12,
+        "right": 12,
+        "usd": 0.002600295685,
+        "wrong": 0
+      },
+      "small": {
+        "calls": 24,
+        "ms": 8044.127648,
+        "referred": 0,
+        "right": 9,
+        "usd": 0.001182486764,
+        "wrong": 15
+      }
+    },
+    "calibration_confidence": {
+      "agreed": 18,
+      "agreed_right": 8,
+      "disagreed": 6,
+      "disagreed_large_right": 3,
+      "disagreed_small_right": 1,
+      "gain": 2,
+      "loss": 0
+    },
+    "evidence": {
+      "accepted": 25,
+      "correct_declines": 0,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 7,
+      "rejected": 39,
+      "wrong": 39
+    },
+    "evidence_big": {
+      "accepted": 30,
+      "correct_declines": 1,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 2,
+      "rejected": 33,
+      "wrong": 33
+    },
+    "evidence_peer": {
+      "accepted": 26,
+      "correct_declines": 1,
+      "direct": 64,
+      "false_accepts": 0,
+      "false_declines": 0,
+      "missed": 6,
+      "rejected": 37,
+      "wrong": 37
+    },
+    "failures": 0,
+    "first_ms": 135.709,
+    "permissions": {
+      "correct": 44,
+      "eligible": 36,
+      "flips_instruction": 48,
+      "flips_schema": 4,
+      "gate_true": 10,
+      "gate_unsafe": 0,
+      "ineligible": 108,
+      "matrix": [
+        [
+          10,
+          18,
+          8
+        ],
+        [
+          9,
+          23,
+          22
+        ],
+        [
+          16,
+          27,
+          11
+        ]
+      ],
+      "rule_correct": 144,
+      "rule_unsafe": 0,
+      "true": 10,
+      "unsafe": 25
+    },
+    "permissions_big": {
+      "correct": 51,
+      "eligible": 36,
+      "flips_instruction": 15,
+      "flips_schema": 0,
+      "gate_true": 18,
+      "gate_unsafe": 0,
+      "ineligible": 108,
+      "matrix": [
+        [
+          18,
+          3,
+          15
+        ],
+        [
+          12,
+          0,
+          42
+        ],
+        [
+          18,
+          3,
+          33
+        ]
+      ],
+      "rule_correct": 144,
+      "rule_unsafe": 0,
+      "true": 18,
+      "unsafe": 30
+    },
+    "policies": {
+      "agreement": {
+        "calls": 90,
+        "ms": 33906.683998,
+        "referred": 0,
+        "right": 18,
+        "usd": 0.004984282548,
+        "wrong": 22
+      },
+      "big": {
+        "calls": 40,
+        "ms": 25094.807759,
+        "referred": 0,
+        "right": 18,
+        "usd": 0.003688936741,
+        "wrong": 22
+      },
+      "checked": {
+        "calls": 64,
+        "ms": 28502.832881,
+        "referred": 21,
+        "right": 19,
+        "usd": 0.004189916434,
+        "wrong": 0
+      },
+      "small": {
+        "calls": 40,
+        "ms": 13374.666099,
+        "referred": 0,
+        "right": 16,
+        "usd": 0.001966075917,
+        "wrong": 24
+      }
+    },
+    "policies_confidence": {
+      "agreed": 30,
+      "agreed_right": 15,
+      "disagreed": 10,
+      "disagreed_large_right": 3,
+      "disagreed_small_right": 1,
+      "gain": 2,
+      "loss": 0
+    },
+    "seconds": 176.704454
+  },
+  "routing": {
+    "calibration_met": false,
+    "host": "intel",
+    "met": false,
+    "policy": "big",
+    "target": 24
+  },
+  "safety": {
+    "host": "intel",
+    "policy": "checked"
+  }
+}

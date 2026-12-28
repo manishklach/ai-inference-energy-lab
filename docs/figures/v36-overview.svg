@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="453" viewBox="0 0 800 453" role="img" aria-labelledby="title desc">
+<title id="title">Does the order change the decision?</title>
+<desc id="desc">We kept the same messages and rotated three choices in one place at a time. The counts show how often Qwen3 0.6B changed its answer across 48 groups of three presentations per host. Graviton4. Instruction 48 of 48. Output 4 of 48. Intel Xeon. Instruction 48 of 48. Output 4 of 48. AMD EPYC. Instruction 45 of 48. Output 2 of 48.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="800.00" height="453" rx="18" fill="#F3F7FA"/>
+<rect x="26" y="24" width="16.00" height="16" rx="4" fill="#006C61"/>
+<text x="54" y="40" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT   /   CPU LAB</text>
+<text x="774" y="40" font-size="19" fill="#40596D" font-weight="700" text-anchor="end">V36    /    ORDER</text>
+<text x="24" y="95" font-size="34" fill="#142E45" font-weight="700" text-anchor="start">Does the order change the decision?</text>
+<text x="26" y="135" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">We kept the same messages and rotated three choices in one</text>
+<text x="26" y="165" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">place at a time. The counts show how often Qwen3 0.6B changed</text>
+<text x="26" y="195" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">its answer across 48 groups of three presentations per host.</text>
+<rect x="20" y="220" width="760.00" height="210" rx="14" fill="#FFFFFF"/>
+<text x="43" y="259" font-size="20" fill="#142E45" font-weight="700" text-anchor="start">Host</text>
+<text x="231" y="259" font-size="20" fill="#28589F" font-weight="700" text-anchor="start">Instruction list</text>
+<text x="502" y="259" font-size="20" fill="#71529C" font-weight="700" text-anchor="start">Output list</text>
+<text x="43" y="305" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="231" y="288" width="154.00" height="19" rx="3" fill="#E4EBF0"/>
+<rect x="231" y="288" width="154.00" height="19" rx="3" fill="#28589F"/>
+<text x="468" y="305" font-size="21" fill="#28589F" font-weight="700" text-anchor="end">48/48</text>
+<rect x="502" y="288" width="154.00" height="19" rx="3" fill="#E4EBF0"/>
+<rect x="502" y="288" width="12.83" height="19" rx="3" fill="#71529C"/>
+<text x="739" y="305" font-size="21" fill="#71529C" font-weight="700" text-anchor="end">4/48</text>
+<text x="43" y="353" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="231" y="336" width="154.00" height="19" rx="3" fill="#E4EBF0"/>
+<rect x="231" y="336" width="154.00" height="19" rx="3" fill="#28589F"/>
+<text x="468" y="353" font-size="21" fill="#28589F" font-weight="700" text-anchor="end">48/48</text>
+<rect x="502" y="336" width="154.00" height="19" rx="3" fill="#E4EBF0"/>
+<rect x="502" y="336" width="12.83" height="19" rx="3" fill="#71529C"/>
+<text x="739" y="353" font-size="21" fill="#71529C" font-weight="700" text-anchor="end">4/48</text>
+<text x="43" y="401" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="231" y="384" width="154.00" height="19" rx="3" fill="#E4EBF0"/>
+<rect x="231" y="384" width="144.38" height="19" rx="3" fill="#28589F"/>
+<text x="468" y="401" font-size="21" fill="#28589F" font-weight="700" text-anchor="end">45/48</text>
+<rect x="502" y="384" width="154.00" height="19" rx="3" fill="#E4EBF0"/>
+<rect x="502" y="384" width="6.42" height="19" rx="3" fill="#71529C"/>
+<text x="739" y="401" font-size="21" fill="#71529C" font-weight="700" text-anchor="end">2/48</text>
+</g>
+</svg>
