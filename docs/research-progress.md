@@ -8,6 +8,28 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Can a team agree and still be wrong?
+
+**Graviton4 · Sydney · Qwen3 0.6B · 28 December 2026 UTC**
+
+A team had to pick the most energy-efficient eligible deployment. Then one constraint changed, evidence became contradictory and finally the original winner became available again. During the conflict, the right answer was to hold. We asked whether a larger team would notice these changes more reliably.
+
+![Calls, correct votes and frequency of answer C across three team policies.](figures/graviton-v9.svg)
+
+**Agreement was a poor signal.** In the adaptive policy, the first two agents agreed 58 times. They agreed on a wrong answer 47 times. The policy escalated when they disagreed or a call failed. This left shared errors largely unchallenged.
+
+| Policy | Calls | Correct / 144 | All four correct / 36 | Correct holds / 36 | Decision seconds | Busy CPU seconds per correct decision |
+|---|---:|---:|---:|---:|---:|---:|
+| Ten roles | 1,440 | 37 | 0 | 2 | 1137.5 | 177.6 |
+| Five roles | 720 | 41 | 0 | 0 | 491.0 | 68.8 |
+| Adaptive | 690 | 42 | 0 | 0 | 449.4 | 61.3 |
+
+**Quality comes first.** The adaptive policy used 52.1% fewer calls than the ten-role policy. A fixed answer of C, examined after observing early responses, would get 42 correct. The teams chose C on 126, 120 and 136 decisions respectively. The cause is unresolved. We did not rerun the model with shuffled labels. A simple rule with the structured inputs solved every decision. Use that rule when those inputs are trustworthy.
+
+**How to read the trial.** Each scenario contributed four related decisions. Ten logical roles shared one local model, taking turns with separate vote histories and short messages. Five fixed roles formed the smaller team. Adaptive teams used three or six roles. We ran 42 complete scenarios, rotating team order. We used the first 36 to balance execution order within each type of constraint change. Including every complete scenario gives 47, 51 and 52 correct decisions respectively out of 168. The comparison is descriptive and specific to this model, prompt and shared server.
+
+The archive contains 3,330 calls excluding warmup and 2,426 one-second system samples. Busy CPU seconds include all guest activity during a decision, summed across cores. All unsuccessful work counts. The energy values in the exercises were synthetic. We measured no electrical energy and made no deployment changes. [Reproduce the chart](../tools/draw_graviton_v9.py).
+
 ## When does a second review help?
 
 **Graviton4 · Sydney · Qwen3 0.6B · 27 December 2026 Pacific**
