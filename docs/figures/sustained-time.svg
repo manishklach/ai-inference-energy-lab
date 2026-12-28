@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="920" viewBox="0 0 880 920" role="img" aria-labelledby="title desc">
+<title id="title">How often were all four clients active?</title>
+<desc id="desc">Four clients shared requests from 128 logical agents for 20 minutes. Valid responses 853. Client time in use 99.99%. All four active 1,199.5 s. Minute 1, 59.9545 seconds with four requests, 239.95 active client seconds, 95 responses. Minute 2, 59.9731 seconds with four requests, 239.973 active client seconds, 56 responses. Minute 3, 59.9804 seconds with four requests, 239.98 active client seconds, 40 responses. Minute 4, 59.9806 seconds with four requests, 239.981 active client seconds, 40 responses. Minute 5, 59.9811 seconds with four requests, 239.981 active client seconds, 38 responses. Minute 6, 59.9788 seconds with four requests, 239.979 active client seconds, 41 responses. Minute 7, 59.9809 seconds with four requests, 239.981 active client seconds, 37 responses. Minute 8, 59.98 seconds with four requests, 239.98 active client seconds, 39 responses. Minute 9, 59.9603 seconds with four requests, 239.96 active client seconds, 72 responses. Minute 10, 59.9711 seconds with four requests, 239.971 active client seconds, 60 responses. Minute 11, 59.978 seconds with four requests, 239.978 active client seconds, 32 responses. Minute 12, 59.9841 seconds with four requests, 239.984 active client seconds, 32 responses. Minute 13, 59.9791 seconds with four requests, 239.979 active client seconds, 31 responses. Minute 14, 59.984 seconds with four requests, 239.984 active client seconds, 32 responses. Minute 15, 59.9838 seconds with four requests, 239.984 active client seconds, 31 responses. Minute 16, 59.9824 seconds with four requests, 239.982 active client seconds, 33 responses. Minute 17, 59.9818 seconds with four requests, 239.982 active client seconds, 34 responses. Minute 18, 59.9731 seconds with four requests, 239.973 active client seconds, 49 responses. Minute 19, 59.9629 seconds with four requests, 239.963 active client seconds, 10 responses. Minute 20, 59.9555 seconds with four requests, 239.955 active client seconds, 51 responses. Four clients can log up to 4,800 active seconds in 20 minutes. The upper bars count time when every client had a request in flight. The lower bars count responses in the minute they finished.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.000" y="0.000" width="880.000" height="920.000" rx="18" fill="#F3F7FA"/>
+<rect x="26.000" y="24.000" width="16.000" height="16.000" rx="4" fill="#006C61"/>
+<text x="54" y="40" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT   /   GRAVITON4</text>
+<text x="854" y="40" font-size="19" fill="#40596D" font-weight="700" text-anchor="end">A02   /   CONCURRENCY</text>
+<text x="24" y="96" font-size="35" fill="#142E45" font-weight="700" text-anchor="start">How often were all four clients active?</text>
+<text x="26" y="138" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">Four clients shared requests from 128 logical agents for 20 minutes.</text>
+<rect x="20.000" y="166.000" width="840.000" height="101.000" rx="14" fill="#142E45"/>
+<text x="160" y="211" font-size="32" fill="#FFFFFF" font-weight="700" text-anchor="middle">853</text>
+<text x="160" y="244" font-size="20" fill="#DFEDF5" font-weight="400" text-anchor="middle">Valid responses</text>
+<text x="440" y="211" font-size="32" fill="#FFFFFF" font-weight="700" text-anchor="middle">99.99%</text>
+<text x="440" y="244" font-size="20" fill="#DFEDF5" font-weight="400" text-anchor="middle">Client time in use</text>
+<rect x="300.000" y="187.000" width="1.000" height="59.000" rx="0" fill="#557084"/>
+<text x="720" y="211" font-size="32" fill="#FFFFFF" font-weight="700" text-anchor="middle">1,199.5 s</text>
+<text x="720" y="244" font-size="20" fill="#DFEDF5" font-weight="400" text-anchor="middle">All four active</text>
+<rect x="580.000" y="187.000" width="1.000" height="59.000" rx="0" fill="#557084"/>
+<rect x="20.000" y="285.000" width="840.000" height="521.000" rx="15" fill="#FFFFFF"/>
+<text x="44" y="332" font-size="24" fill="#142E45" font-weight="700" text-anchor="start">Seconds with all four clients active</text>
+<text x="830" y="332" font-size="21" fill="#006C61" font-weight="700" text-anchor="end">59.95–59.98 s</text>
+<rect x="95.000" y="483.000" width="738.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="81" y="490" font-size="18" fill="#40596D" font-weight="500" text-anchor="end">0</text>
+<rect x="95.000" y="421.000" width="738.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="81" y="428" font-size="18" fill="#40596D" font-weight="500" text-anchor="end">30</text>
+<rect x="95.000" y="359.000" width="738.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="81" y="366" font-size="18" fill="#40596D" font-weight="500" text-anchor="end">60</text>
+<rect x="101.000" y="359.094" width="26.000" height="123.906" rx="0" fill="#006C61"/>
+<rect x="137.800" y="359.055" width="26.000" height="123.945" rx="0" fill="#006C61"/>
+<rect x="174.600" y="359.040" width="26.000" height="123.960" rx="0" fill="#006C61"/>
+<rect x="211.400" y="359.040" width="26.000" height="123.960" rx="0" fill="#006C61"/>
+<rect x="248.200" y="359.039" width="26.000" height="123.961" rx="0" fill="#006C61"/>
+<rect x="285.000" y="359.044" width="26.000" height="123.956" rx="0" fill="#006C61"/>
+<rect x="321.800" y="359.040" width="26.000" height="123.960" rx="0" fill="#006C61"/>
+<rect x="358.600" y="359.041" width="26.000" height="123.959" rx="0" fill="#006C61"/>
+<rect x="395.400" y="359.082" width="26.000" height="123.918" rx="0" fill="#006C61"/>
+<rect x="432.200" y="359.060" width="26.000" height="123.940" rx="0" fill="#006C61"/>
+<rect x="469.000" y="359.046" width="26.000" height="123.954" rx="0" fill="#006C61"/>
+<rect x="505.800" y="359.033" width="26.000" height="123.967" rx="0" fill="#006C61"/>
+<rect x="542.600" y="359.043" width="26.000" height="123.957" rx="0" fill="#006C61"/>
+<rect x="579.400" y="359.033" width="26.000" height="123.967" rx="0" fill="#006C61"/>
+<rect x="616.200" y="359.033" width="26.000" height="123.967" rx="0" fill="#006C61"/>
+<rect x="653.000" y="359.036" width="26.000" height="123.964" rx="0" fill="#006C61"/>
+<rect x="689.800" y="359.038" width="26.000" height="123.962" rx="0" fill="#006C61"/>
+<rect x="726.600" y="359.056" width="26.000" height="123.944" rx="0" fill="#006C61"/>
+<rect x="763.400" y="359.077" width="26.000" height="123.923" rx="0" fill="#006C61"/>
+<rect x="800.200" y="359.092" width="26.000" height="123.908" rx="0" fill="#006C61"/>
+<text x="44" y="567" font-size="24" fill="#142E45" font-weight="700" text-anchor="start">Valid responses per minute</text>
+<text x="830" y="567" font-size="21" fill="#28589F" font-weight="700" text-anchor="end">10–95 per minute</text>
+<rect x="95.000" y="718.000" width="738.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="81" y="725" font-size="18" fill="#40596D" font-weight="500" text-anchor="end">0</text>
+<rect x="95.000" y="656.000" width="738.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="81" y="663" font-size="18" fill="#40596D" font-weight="500" text-anchor="end">50</text>
+<rect x="95.000" y="594.000" width="738.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="81" y="601" font-size="18" fill="#40596D" font-weight="500" text-anchor="end">100</text>
+<rect x="101.000" y="600.200" width="26.000" height="117.800" rx="0" fill="#28589F"/>
+<text x="114" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">1</text>
+<rect x="137.800" y="648.560" width="26.000" height="69.440" rx="0" fill="#28589F"/>
+<text x="150.8" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">2</text>
+<rect x="174.600" y="668.400" width="26.000" height="49.600" rx="0" fill="#28589F"/>
+<text x="187.6" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">3</text>
+<rect x="211.400" y="668.400" width="26.000" height="49.600" rx="0" fill="#28589F"/>
+<text x="224.4" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">4</text>
+<rect x="248.200" y="670.880" width="26.000" height="47.120" rx="0" fill="#28589F"/>
+<text x="261.2" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">5</text>
+<rect x="285.000" y="667.160" width="26.000" height="50.840" rx="0" fill="#28589F"/>
+<text x="298" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">6</text>
+<rect x="321.800" y="672.120" width="26.000" height="45.880" rx="0" fill="#28589F"/>
+<text x="334.8" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">7</text>
+<rect x="358.600" y="669.640" width="26.000" height="48.360" rx="0" fill="#28589F"/>
+<text x="371.6" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">8</text>
+<rect x="395.400" y="628.720" width="26.000" height="89.280" rx="0" fill="#28589F"/>
+<text x="408.4" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">9</text>
+<rect x="432.200" y="643.600" width="26.000" height="74.400" rx="0" fill="#28589F"/>
+<text x="445.2" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">10</text>
+<rect x="469.000" y="678.320" width="26.000" height="39.680" rx="0" fill="#28589F"/>
+<text x="482" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">11</text>
+<rect x="505.800" y="678.320" width="26.000" height="39.680" rx="0" fill="#28589F"/>
+<text x="518.8" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">12</text>
+<rect x="542.600" y="679.560" width="26.000" height="38.440" rx="0" fill="#28589F"/>
+<text x="555.6" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">13</text>
+<rect x="579.400" y="678.320" width="26.000" height="39.680" rx="0" fill="#28589F"/>
+<text x="592.4" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">14</text>
+<rect x="616.200" y="679.560" width="26.000" height="38.440" rx="0" fill="#28589F"/>
+<text x="629.2" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">15</text>
+<rect x="653.000" y="677.080" width="26.000" height="40.920" rx="0" fill="#28589F"/>
+<text x="666" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">16</text>
+<rect x="689.800" y="675.840" width="26.000" height="42.160" rx="0" fill="#28589F"/>
+<text x="702.8" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">17</text>
+<rect x="726.600" y="657.240" width="26.000" height="60.760" rx="0" fill="#28589F"/>
+<text x="739.6" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">18</text>
+<rect x="763.400" y="705.600" width="26.000" height="12.400" rx="0" fill="#28589F"/>
+<text x="776.4" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">19</text>
+<rect x="800.200" y="654.760" width="26.000" height="63.240" rx="0" fill="#28589F"/>
+<text x="813.2" y="748" font-size="18" fill="#40596D" font-weight="500" text-anchor="middle">20</text>
+<text x="463" y="785" font-size="20" fill="#40596D" font-weight="600" text-anchor="middle">Minute after warm-up</text>
+<text x="26" y="845" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Four clients can log up to 4,800 active seconds in 20 minutes.</text>
+<text x="26" y="875" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">The upper bars count time when every client had a request in flight.</text>
+<text x="26" y="905" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">The lower bars count responses in the minute they finished.</text>
+</g>
+</svg>

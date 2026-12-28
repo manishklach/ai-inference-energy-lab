@@ -18,6 +18,16 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **New on Graviton4** · [Who gained a place in the queue?](docs/research-progress.md#who-gained-a-place-in-the-queue) A scheduling change admitted 43 more requests overall, while 471 previously admitted requests lost their place in a synthetic workload.
 
+## Can a team reject a plan that fails a check?
+
+**12 of 12 flagged plans still won the final vote.** In a 20-minute Graviton4 test, 16 teams of eight agents managed simulated service disruptions. Teams picked the cheapest workable plan in 9 of 32 completed updates.
+
+**Four requests stayed in flight for almost the entire window. Yet 67.75 seconds passed between valid replies.** Available memory fell to zero, Linux killed a model server, and replies resumed before the cutoff.
+
+![Memory pressure, sparse samples and a gap between completions near the end of the measured window.](docs/figures/sustained-memory.svg)
+
+[Inspect the 20-minute timeline, team votes and scoring](docs/research-progress.md#can-a-team-reject-a-plan-that-fails-a-check) · [Study roadmap](docs/research-roadmap.md#how-many-agents-can-finish-in-twenty-minutes)
+
 ## What changes when agents share clues?
 
 **256 of 256 logical agents finished all three turns.** They identified the exact cause 108 times with one clue, 108 times after exchanging evidence and 108 times after seeing the team vote. Peak concurrency was 2 requests on one Graviton4 host.

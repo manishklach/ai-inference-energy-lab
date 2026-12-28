@@ -8,6 +8,60 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Can a team reject a plan that fails a check?
+
+**Graviton4 · One 8-vCPU host · December 28, 2026**
+
+**12 of 12 flagged plans still won the final vote.** In a 20-minute Graviton4 test, 16 teams of eight agents managed simulated service disruptions. Teams picked the cheapest workable plan in 9 of 32 completed updates.
+
+**A separate operational failure surfaced late in the run.** [See the gap between valid replies](#did-the-work-last-the-full-twenty-minutes).
+
+Each service had eight constraints and four candidate actions. Specialists first saw one observation apiece. They then reviewed all eight observations, a partner’s message and the vote count. Before the final decision, a deterministic check named any constraints the leading plan violated. The team could override that warning.
+
+The most popular plan became the simulated action. Ties favored the earliest letter. The next update carried each specialist’s previous choice, the team action and its check result. Conditions changed on a fixed schedule, independent of those choices. No live service was modified.
+
+![How team outcomes changed after the leading plan was checked.](figures/sustained-votes.svg)
+
+| Team vote | Cheapest feasible | Costlier feasible | Infeasible | Tied for first |
+|---|---:|---:|---:|---:|
+| Propose | 8 | 12 | 12 | 2 |
+| Review | 9 | 11 | 12 | 4 |
+| Decide | 9 | 11 | 12 | 0 |
+
+The first three counts partition each row. Ties are already included. Every review leader won its final vote, including all 12 plans that failed the check. All eight agents backed the same blocked plan in 6 of the 12 flagged updates. In 11 updates all eight final votes agreed on a suboptimal or infeasible plan. These comparisons are descriptive. There was no control group without the warning.
+
+**Did the teams adapt to new conditions?** Each team completed two updates. The cheapest valid plan changed for 12 of the 16 teams. All 16 kept their earlier choice, including four whose previous plan now failed a check.
+
+**What would a simple rule do?** Picking the lowest listed price would have solved 8 of 32 updates. That price-only rule would have violated a constraint in 24 cases, compared with 12 for the teams. Testing every plan against the eight constraints before comparing cost solves all 32 by construction. This gives a practical reason to enforce the rules when a violation matters.
+
+### Did the work last the full twenty minutes?
+
+**The clock ran for 20 minutes. Progress stalled near the end.** Available memory fell from 26.3 GiB at the first sample to approximately 11.6 GiB at ten minutes. It first read zero after 18 minutes and 7 seconds. Then **67.75 seconds** elapsed between valid replies, from 18:07.31 to 19:15.07 on the measurement clock.
+
+![Memory readings and per-second completions around the Linux out-of-memory event.](figures/sustained-memory.svg)
+
+The kernel recorded a system-wide out-of-memory event and killed a model server at about 19:14.78. The memory sampler captured a single reading between two large gaps. That part of the curve is deliberately left open. The host returned 51 more valid replies before the cutoff. The evidence does not identify which component caused memory to grow. A memory leak is one hypothesis to test.
+
+All 128 logical agents participated. Four copies of Qwen3 0.6B served one request each at a time, using two vCPUs apiece. The measured clock began after model loading and warm-up. Across 1,200 seconds all four clients had a request in flight together for **1,199.51 seconds**. Even the lowest minute had 59.95 seconds of four-way overlap. Request overlap includes time waiting on the server.
+
+![Seconds of four-way overlap and valid responses in each of twenty minutes.](figures/sustained-time.svg)
+
+Across all 20 minutes the workers returned 853 valid replies, with 10 to 95 per minute. One call failed with an HTTP error. The deadline interrupted 4 more. The earlier [three-turn pilot](#what-changes-when-agents-share-clues) finished well before its limit and used a different task. Its throughput is not directly comparable.
+
+**How much work did the second proposal take?** Each of the 128 roles made both proposals. The first proposal round had a median of 148 server-reported prompt evaluation tokens and a median latency of 2.47 seconds. With prior decisions in the second update, the medians were 194 tokens and 3.38 seconds. The service conditions also changed, so the difference cannot be attributed to memory alone.
+
+### Did individual answers improve?
+
+![Individual proposals, reviews and decisions scored against the full set of constraints.](figures/sustained-quality.svg)
+
+Each scored update required all 24 responses across three rounds. The quality comparison excludes 85 valid responses in 12 incomplete updates. Initial proposals had less evidence. From review to final decision, 9 individual answers became exact and 8 moved away from an exact answer. The same roles and model recur throughout, so individual answers are correlated.
+
+**Two limits on interpretation.** The plan field was constrained to four choices. Across all valid replies, the model chose A 276 times, B 0 times, C 0 times and D 577 times. Each letter was the cheapest feasible answer in eight completed updates. Plan labels and action descriptions were fixed, so these counts cannot isolate a position effect. Only 26 replies followed the requested handoff length of three to seven words. A valid reply means the plan and note parsed successfully.
+
+This run measured repeated constrained decisions with short shared memory. Extended thinking was off. It cannot establish open-ended reasoning ability, transfer to other processors or energy savings. The hardware provided no direct energy measurement for this study.
+
+[Published aggregates](figures/sustained.json) · [Figure generator](../tools/draw_sustained.py). Rebuild with `python -I tools/draw_sustained.py` or add `--check` to verify the timing, quality and vote figures. Use `python -I tools/draw_sustained_memory.py --check` for the [memory figure](../tools/draw_sustained_memory.py). The individual records remain private.
+
 ## What changes when agents share clues?
 
 **Graviton4 · Single-host pilot · December 28, 2026**

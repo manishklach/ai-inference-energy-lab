@@ -4,7 +4,9 @@
 
 ## How many agents can finish in twenty minutes?
 
-**[Graviton4 pilot results](research-progress.md#what-changes-when-agents-share-clues).** 256 of 256 logical agents completed three turns. The limit remains **20 minutes per CPU host**, including setup and shutdown. Review the previous result before deciding whether to proceed to another host. Intel and AMD are candidates for this pilot.
+**[Sustained service recovery](research-progress.md#can-a-team-reject-a-plan-that-fails-a-check)** used a 20-minute measurement window on Graviton4, with setup and shutdown outside the measurement. Four workers served 128 persistent roles. They completed 32 team updates. A 67.75-second gap between valid completions coincided with memory exhaustion. The study is paused for review. No other CPU or GPU run is scheduled for this study.
+
+The [earlier pilot](research-progress.md#what-changes-when-agents-share-clues) used a different limit that included setup and shutdown. Its 256 roles finished three turns each before the cap.
 
 ### Longer studies awaiting budget
 

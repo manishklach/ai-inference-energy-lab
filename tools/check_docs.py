@@ -177,7 +177,7 @@ runpy.run_path("verification/decision.py")["verify_math"]()
 for name, data in runpy.run_path("tools/draw_evidence.py")["figures"]():
     enforce((Path("docs") / (name + ".svg")).read_text(encoding="utf8") == data,
             "Regenerate teaching diagrams with python -I tools/draw_evidence.py")
-for generator in ("tools/draw_v16_v18.py", "tools/draw_v19_v30.py", "tools/draw_v31_v34.py", "tools/draw_v35_v38.py", "tools/draw_cpu_pilot.py"):
+for generator in ("tools/draw_v16_v18.py", "tools/draw_v19_v30.py", "tools/draw_v31_v34.py", "tools/draw_v35_v38.py", "tools/draw_cpu_pilot.py", "tools/draw_sustained.py", "tools/draw_sustained_memory.py"):
     subprocess.run([sys.executable, "-I", generator, "--check"], check=True)
 r = registry()
 out = json.dumps(r, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()

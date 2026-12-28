@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1110" viewBox="0 0 880 1110" role="img" aria-labelledby="title desc">
+<title id="title">Memory pressure and a pause in replies</title>
+<desc id="desc">Available memory first read zero at 18:06.79. Two sampling gaps from 18:07.58 to 19:14.90 flank one 0 GiB reading at 18:28.67. No valid reply between 18:07.31 and 19:15.07. The kernel logged an out-of-memory event at 19:14.78. These observations cannot establish a memory leak. Elapsed time and available GiB. 0:00.25 26.315, 0:30.08 25.754, 0:59.91 24.990, 1:29.99 24.171, 2:00.06 23.388, 2:29.90 22.649, 2:59.98 21.992, 3:30.08 21.298, 3:59.91 20.528, 4:29.99 19.829, 5:00.08 19.137, 5:29.91 18.510, 6:00.01 17.877, 6:30.10 17.093, 6:59.93 16.450, 7:30.00 15.758, 8:00.09 14.977, 8:29.92 14.091, 9:00.01 13.204, 9:30.11 12.341, 9:59.95 11.588, 10:30.03 10.814, 11:00.11 10.056, 11:29.94 9.326, 12:00.02 8.575, 12:30.11 7.803, 12:59.94 7.064, 13:30.03 6.317, 14:00.12 5.599, 14:29.94 4.912, 15:00.03 4.118, 15:30.11 3.386, 15:59.94 2.812, 16:30.03 2.170, 17:00.12 1.479, 17:29.95 0.955, 18:00.03 0.083, 18:07.58 0.000, 19:14.90 2.746, 19:29.94 6.286, 19:59.78 5.394. Valid replies in each successive second starting at 17:00. 0, 1, 1, 2, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 2, 1, 1, 0, 0, 1, 0, 0, 1, 2, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 3, 1, 0, 1, 2, 1, 0, 3, 1, 0, 1, 3, 0, 0, 3, 1, 0, 1, 3, 0, 1, 3, 0, 0, 4, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 2, 1, 0, 2, 2, 0, 1, 2, 1, 0, 2, 2, 0, 2, 2, 0, 1, 2, 1, 1, 1, 2, 0, 1, 3, 0, 1, 3, 0, 1, 1, 2, 0, 1, 2, 1, 1, 1, 2, 1, 0.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.000" y="0.000" width="880.000" height="1110.000" rx="18" fill="#F3F7FA"/>
+<rect x="26.000" y="24.000" width="16.000" height="16.000" rx="4" fill="#006C61"/>
+<text x="54.000" y="40" text-anchor="start" font-size="19" font-weight="700" fill="#006C61">ENERGYPILOT   /   GRAVITON4</text>
+<text x="854.000" y="40" text-anchor="end" font-size="19" font-weight="700" fill="#40596D">A02   /   MEMORY</text>
+<text x="24.000" y="95" text-anchor="start" font-size="35" font-weight="700" fill="#142E45">Memory pressure and a pause in replies</text>
+<text x="26.000" y="134" text-anchor="start" font-size="22" font-weight="400" fill="#40596D">Elapsed time after warm-up on a single host with four clients.</text>
+<rect x="20.000" y="161.000" width="840.000" height="336.000" rx="15" fill="#FFFFFF"/>
+<text x="44.000" y="202" text-anchor="start" font-size="24" font-weight="700" fill="#142E45">Available memory in GiB</text>
+<text x="834.000" y="202" text-anchor="end" font-size="20" font-weight="400" fill="#40596D">Samples near 30-second marks</text>
+<rect x="745.800" y="231.000" width="40.837" height="198.000" rx="0" fill="#E2E9F3"/>
+<rect x="86.000" y="429.000" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="436.0" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">0</text>
+<rect x="86.000" y="363.000" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="370.0" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">10</text>
+<rect x="86.000" y="297.000" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="304.0" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">20</text>
+<rect x="86.000" y="231.000" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="238.0" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">30</text>
+<text x="86.000" y="467" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">0:00</text>
+<text x="268.000" y="467" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">5:00</text>
+<text x="450.000" y="467" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">10:00</text>
+<text x="632.000" y="467" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">15:00</text>
+<text x="814.000" y="467" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">20:00</text>
+<polyline points="86.152,255.319 104.249,259.024 122.344,264.065 140.592,269.475 158.834,274.639 176.938,279.518 195.188,283.851 213.447,288.435 231.545,293.515 249.796,298.126 268.046,302.696 286.144,306.836 304.409,311.012 322.660,316.184 340.757,320.428 359.002,325.000 377.257,330.151 395.351,336.001 413.603,341.856 431.868,347.550 449.971,352.521 468.221,357.631 486.466,362.631 504.563,367.446 522.813,372.404 541.067,377.499 559.165,382.379 577.421,387.305 595.671,392.045 613.765,396.584 632.016,401.824 650.266,406.650 668.363,410.438 686.618,414.678 704.870,419.238 722.967,422.694 741.220,428.453 745.800,429.000" fill="none" stroke="#006C61" stroke-width="3"/>
+<circle cx="86.152" cy="255.319" r="3.5" fill="#006C61"/>
+<circle cx="104.249" cy="259.024" r="3.5" fill="#006C61"/>
+<circle cx="122.344" cy="264.065" r="3.5" fill="#006C61"/>
+<circle cx="140.592" cy="269.475" r="3.5" fill="#006C61"/>
+<circle cx="158.834" cy="274.639" r="3.5" fill="#006C61"/>
+<circle cx="176.938" cy="279.518" r="3.5" fill="#006C61"/>
+<circle cx="195.188" cy="283.851" r="3.5" fill="#006C61"/>
+<circle cx="213.447" cy="288.435" r="3.5" fill="#006C61"/>
+<circle cx="231.545" cy="293.515" r="3.5" fill="#006C61"/>
+<circle cx="249.796" cy="298.126" r="3.5" fill="#006C61"/>
+<circle cx="268.046" cy="302.696" r="3.5" fill="#006C61"/>
+<circle cx="286.144" cy="306.836" r="3.5" fill="#006C61"/>
+<circle cx="304.409" cy="311.012" r="3.5" fill="#006C61"/>
+<circle cx="322.660" cy="316.184" r="3.5" fill="#006C61"/>
+<circle cx="340.757" cy="320.428" r="3.5" fill="#006C61"/>
+<circle cx="359.002" cy="325.000" r="3.5" fill="#006C61"/>
+<circle cx="377.257" cy="330.151" r="3.5" fill="#006C61"/>
+<circle cx="395.351" cy="336.001" r="3.5" fill="#006C61"/>
+<circle cx="413.603" cy="341.856" r="3.5" fill="#006C61"/>
+<circle cx="431.868" cy="347.550" r="3.5" fill="#006C61"/>
+<circle cx="449.971" cy="352.521" r="3.5" fill="#006C61"/>
+<circle cx="468.221" cy="357.631" r="3.5" fill="#006C61"/>
+<circle cx="486.466" cy="362.631" r="3.5" fill="#006C61"/>
+<circle cx="504.563" cy="367.446" r="3.5" fill="#006C61"/>
+<circle cx="522.813" cy="372.404" r="3.5" fill="#006C61"/>
+<circle cx="541.067" cy="377.499" r="3.5" fill="#006C61"/>
+<circle cx="559.165" cy="382.379" r="3.5" fill="#006C61"/>
+<circle cx="577.421" cy="387.305" r="3.5" fill="#006C61"/>
+<circle cx="595.671" cy="392.045" r="3.5" fill="#006C61"/>
+<circle cx="613.765" cy="396.584" r="3.5" fill="#006C61"/>
+<circle cx="632.016" cy="401.824" r="3.5" fill="#006C61"/>
+<circle cx="650.266" cy="406.650" r="3.5" fill="#006C61"/>
+<circle cx="668.363" cy="410.438" r="3.5" fill="#006C61"/>
+<circle cx="686.618" cy="414.678" r="3.5" fill="#006C61"/>
+<circle cx="704.870" cy="419.238" r="3.5" fill="#006C61"/>
+<circle cx="722.967" cy="422.694" r="3.5" fill="#006C61"/>
+<circle cx="741.220" cy="428.453" r="3.5" fill="#006C61"/>
+<circle cx="745.800" cy="429.000" r="3.5" fill="#006C61"/>
+<polyline points="786.637,410.874 795.765,387.514 813.869,393.398" fill="none" stroke="#006C61" stroke-width="3"/>
+<circle cx="786.637" cy="410.874" r="3.5" fill="#006C61"/>
+<circle cx="795.765" cy="387.514" r="3.5" fill="#006C61"/>
+<circle cx="813.869" cy="393.398" r="3.5" fill="#006C61"/>
+<circle cx="758.592" cy="429.000" r="5" fill="#28589F"/>
+<text x="117.000" y="252" text-anchor="start" font-size="20" font-weight="700" fill="#006C61">26.32</text>
+<text x="816.000" y="350" text-anchor="end" font-size="20" font-weight="700" fill="#006C61">5.39</text>
+<rect x="812.869" y="356.000" width="2.000" height="37.398" rx="0" fill="#006C61"/>
+<text x="726.000" y="278" text-anchor="end" font-size="19" font-weight="700" fill="#28589F">Sparse sampling</text>
+<rect x="734.000" y="272.000" width="11.800" height="2.000" rx="0" fill="#28589F"/>
+<rect x="20.000" y="517.000" width="840.000" height="444.000" rx="15" fill="#FFFFFF"/>
+<text x="44.000" y="559" text-anchor="start" font-size="24" font-weight="700" fill="#142E45">Final three minutes</text>
+<text x="834.000" y="559" text-anchor="end" font-size="20" font-weight="400" fill="#40596D">Elapsed minutes and seconds</text>
+<text x="44.000" y="606" text-anchor="start" font-size="21" font-weight="700" fill="#142E45">Memory sampling gaps</text>
+<text x="834.000" y="606" text-anchor="end" font-size="20" font-weight="700" fill="#28589F">One reading at 18:28.7 · 0 GiB</text>
+<rect x="86.000" y="627.000" width="728.000" height="12.000" rx="6" fill="#006C61"/>
+<rect x="359.334" y="623.000" width="272.248" height="20.000" rx="0" fill="#E2E9F3"/>
+<circle cx="444.613" cy="633.000" r="7" fill="#28589F"/>
+<text x="401.974" y="664" text-anchor="middle" font-size="18" font-weight="600" fill="#28589F">21.1 s</text>
+<text x="538.098" y="664" text-anchor="middle" font-size="18" font-weight="600" fill="#28589F">46.2 s</text>
+<text x="44.000" y="702" text-anchor="start" font-size="21" font-weight="700" fill="#142E45">Valid replies per second</text>
+<text x="834.000" y="702" text-anchor="end" font-size="20" font-weight="700" fill="#A23C19">18:07.31 to 19:15.07</text>
+<rect x="358.241" y="717.000" width="274.022" height="134.000" rx="0" fill="#FFF0E6"/>
+<rect x="86.000" y="851.000" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="857.0" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">0</text>
+<rect x="86.000" y="817.500" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="823.5" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">1</text>
+<rect x="86.000" y="784.000" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="790.0" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">2</text>
+<rect x="86.000" y="750.500" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="756.5" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">3</text>
+<rect x="86.000" y="717.000" width="728.000" height="1.000" rx="0" fill="#D6E2E9"/>
+<text x="70.000" y="723.0" text-anchor="end" font-size="18" font-weight="400" fill="#40596D">4</text>
+<rect x="90.394" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="94.439" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="98.483" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="110.617" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="122.750" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="130.839" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="134.883" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="138.928" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="142.972" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="147.017" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="159.150" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="163.194" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="167.239" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="179.372" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="191.506" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="195.550" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="207.683" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="211.728" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="223.861" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="227.906" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="235.994" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="244.083" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="248.128" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="256.217" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="260.261" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="264.306" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="272.394" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="276.439" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="284.528" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="288.572" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="300.706" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="304.750" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="312.839" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="316.883" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="324.972" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="329.017" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="341.150" y="717.000" width="3.344" height="134.000" rx="0" fill="#28589F"/>
+<rect x="357.328" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="632.350" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="636.394" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="648.528" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="652.572" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="660.661" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="664.706" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="672.794" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="676.839" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="680.883" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="688.972" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="693.017" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="701.106" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="705.150" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="713.239" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="717.283" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="721.328" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="725.372" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="729.417" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="733.461" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="741.550" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="745.594" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="753.683" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="757.728" y="750.500" width="3.344" height="100.500" rx="0" fill="#28589F"/>
+<rect x="765.817" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="769.861" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="773.906" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="781.994" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="786.039" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="790.083" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="794.128" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="798.172" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="802.217" y="784.000" width="3.344" height="67.000" rx="0" fill="#28589F"/>
+<rect x="806.261" y="817.500" width="3.344" height="33.500" rx="0" fill="#28589F"/>
+<rect x="362.241" y="749.000" width="266.022" height="72.000" rx="0" fill="#FFF0E6"/>
+<text x="495.252" y="780" text-anchor="middle" font-size="28" font-weight="700" fill="#A23C19">67.75 s</text>
+<text x="495.252" y="809" text-anchor="middle" font-size="20" font-weight="500" fill="#A23C19">between valid replies</text>
+<text x="86.000" y="884" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">17:00</text>
+<text x="207.333" y="884" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">17:30</text>
+<text x="328.667" y="884" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">18:00</text>
+<text x="450.000" y="884" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">18:30</text>
+<text x="571.333" y="884" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">19:00</text>
+<text x="692.667" y="884" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">19:30</text>
+<text x="814.000" y="884" text-anchor="middle" font-size="19" font-weight="500" fill="#40596D">20:00</text>
+<rect x="89.000" y="900.000" width="236.667" height="41.000" rx="7" fill="#F3F7FA"/>
+<text x="207.333" y="928" text-anchor="middle" font-size="21" font-weight="700" fill="#142E45">49 replies</text>
+<rect x="331.667" y="900.000" width="236.667" height="41.000" rx="7" fill="#F3F7FA"/>
+<text x="450.000" y="928" text-anchor="middle" font-size="21" font-weight="700" fill="#142E45">10 replies</text>
+<rect x="574.333" y="900.000" width="236.667" height="41.000" rx="7" fill="#F3F7FA"/>
+<text x="692.667" y="928" text-anchor="middle" font-size="21" font-weight="700" fill="#142E45">51 replies</text>
+<text x="26.000" y="1000" text-anchor="start" font-size="20" font-weight="400" fill="#40596D">Available memory first read zero at 18:06.79. The sampler then had two gaps.</text>
+<text x="26.000" y="1034" text-anchor="start" font-size="21" font-weight="700" fill="#142E45">The kernel logged an out-of-memory event at 19:14.78.</text>
+<text x="26.000" y="1068" text-anchor="start" font-size="20" font-weight="400" fill="#40596D">These observations cannot establish a memory leak.</text>
+</g>
+</svg>
