@@ -8,6 +8,70 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## Can a model tell when evidence is missing?
+
+**V19–V30 · Sydney · 28 December 2026**
+
+The small model selected the right record on 14–16 of 48 questions with all records visible. After we removed one distractor, it got **29–30 of 48** right. But when we removed the decisive record instead, it declined only **1–4 times** per host. A shorter prompt helped only when it kept the right information.
+
+We reused 24 synthetic scenarios with two related questions each. Every question had three records. In one version we removed an irrelevant record. In another we removed the decisive record. The remaining lists were the same length. We gave the model a way to decline in both versions.
+
+![Exact answers for three response formats, then performance with one record removed.](figures/v19-evidence.svg)
+
+**Why the distinction matters.** The answer key helped us construct the test. In production a system would have to identify the irrelevant record itself. The removal result measures the potential benefit of a good filter. It does not establish that such a filter works.
+
+### When did a larger model help?
+
+V19–21 ran on Graviton4, V22–24 on Intel and V25–27 on AMD. In the joint task a 0.6B model returned both the record and the destination. In selection it chose a record or declined. Code read the destination from that record. These tasks differ in prompt, output format and ability to decline.
+
+We also ran a 1.7B selector on every question to see which exact answers a switch would gain and lose. A correct answer requires both fields.
+
+| Host | Small only | Both exact | Larger only | Neither exact |
+|---|---:|---:|---:|---:|
+| Graviton4 | 3 | 12 | 6 | 27 |
+| Intel | 3 | 11 | 6 | 28 |
+| AMD | 4 | 12 | 7 | 25 |
+
+Across the three replays, escalating only when the small selector declined would have triggered a single extra call. The larger model got that question wrong.
+
+### V28 · Same inputs across three hosts
+
+![Total decision time and median wait for first content on each host, followed by pairwise agreement.](figures/v28-hosts.svg)
+
+Each host ran 336 timed decisions with 432 scored requests, plus three warm-ups. The request bodies matched byte for byte across hosts. We pinned Qwen3 model digests, used Ollama 0.40.26 on Amazon Linux 2023 with Linux 6.18, and set four inference threads per request. We rotated task order. Prefix caches could be reused.
+
+| CPU | Guest cores × threads | Decision time | Median first content | Median chunk gap | Guest busy time |
+|---|---:|---:|---:|---:|---:|
+| AWS Graviton4 | 8 × 1 | 235.6 s | 218 ms | 25.4 ms | 948.9 s |
+| Xeon 6975P-C | 4 × 2 | 153.6 s | 120 ms | 25.1 ms | 745.4 s |
+| EPYC 9R14 | 8 × 1 | 157.9 s | 142 ms | 22.6 ms | 758.6 s |
+
+Guest busy time sums CPU seconds across vCPUs during decisions, including background activity. Chunks can contain more than one token. Hardware counters vary in meaning and availability across CPUs. This single run per configuration does not establish a processor ranking or measure electricity.
+
+### V29 · What did a second worker buy?
+
+![Serial and parallel time for the same 48 pairs of requests.](figures/v29-workers.svg)
+
+Both workers used the same small model, prompt, seed and temperature. On Graviton4 and AMD the workers had separate sets of cores. On Intel the two four-thread masks shared the same physical cores through simultaneous multithreading. We measured paired response time. This test did not measure independent user throughput.
+
+![Exact agreements and agreements on the same wrong record among parallel workers.](figures/v29-agreement.svg)
+
+Among 144 parallel pairs, 140 agreed and 96 chose the same wrong record. That is **69% of agreements**. These are repeated observations of 48 questions. Counting a duplicate vote as independent confirmation would overstate the evidence.
+
+### V30 · Could a scheduler beat one fixed host?
+
+Using the 12 odd-numbered scenarios, we selected the fastest host by total time for each of seven tasks. A second policy chose one host for all tasks using the same training data. We replayed both on the remaining 12 scenarios. We assumed no switching overhead. Each policy covers 168 timed decisions. The quality column covers the 72 single-call questions with full evidence.
+
+| Policy | Test time | Exact / 72 |
+|---|---:|---:|
+| One host · Intel | 77.50 s | 24 |
+| Per task | 76.75 s | 26 |
+
+Intel handled joint answers, larger selection and the first deletion slot. AMD handled the remaining tasks. Each deletion slot mixes sufficient and insufficient cases. **The time advantage was 0.75 seconds across 168 decisions.** Routing overhead averaging about 4.5 ms per decision would erase it. The two additional exact answers merit a fresh test on independent questions before any deployment.
+
+**Scope and reproduction.** This is an offline replay of measured calls. The same examples appear on all three machines. Raw requests, logs and infrastructure details stay private. [Aggregate results](figures/v19-v30.json) · [Chart source](../tools/draw_v19_v30.py). Run `python tools/draw_v19_v30.py --check` to verify the four plots.
+
+
 ## When should a model ask for help?
 
 **V18 · Graviton4 · 28 December 2026 · 24 unseen scenarios**

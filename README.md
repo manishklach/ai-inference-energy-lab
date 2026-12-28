@@ -18,6 +18,14 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **New on Graviton4** · [Who gained a place in the queue?](docs/research-progress.md#who-gained-a-place-in-the-queue) A scheduling change admitted 43 more requests overall, while 471 previously admitted requests lost their place in a synthetic workload.
 
+## Can a model tell when evidence is missing?
+
+**Two workers agreed 140 times. In 96 of those agreements, they chose the same wrong record.** We tested the same 48 questions across Graviton4, Intel Xeon and AMD EPYC with identical model settings.
+
+![Two parallel workers chose the same wrong record on 31, 32 and 33 questions out of 48 across the three hosts.](docs/figures/v29-agreement.svg)
+
+[See what changed when we removed one record, switched CPUs and replayed a scheduler](docs/research-progress.md#can-a-model-tell-when-evidence-is-missing).
+
 ## When should a model ask for help?
 
 A larger model solved 22 of 48 new questions. Even a selector with the answer key could reach only 25 by choosing between the two measured routes. **On 23 questions, neither route produced a correct destination with decisive evidence.**

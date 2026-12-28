@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 669" width="1000" height="669" role="img" aria-labelledby="t d">
+<title id="t">How long did the same workload take?</title><desc id="d">Graviton4 235.62 s, median time to first content 218.2 ms. Intel Xeon 153.58 s, median time to first content 119.8 ms. AMD EPYC 157.86 s, median time to first content 142.0 ms.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="669.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V28    /    MATCHED REQUESTS</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">How long did the same workload take?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">432 scored calls on each host. Each bar sums the time spent on 336 decisions.</text>
+<rect x="28.00" y="170.00" width="944.00" height="255.00" fill="#FFFFFF" rx="14"/>
+<text x="54" y="206" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Host</text>
+<text x="264" y="206" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Decision time</text>
+<text x="946" y="206" font-size="18" fill="#40596D" font-weight="700" text-anchor="end">First content</text>
+<text x="54" y="250" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="54" y="272" font-size="16" fill="#40596D" font-weight="400" text-anchor="start">m8g.2xlarge</text>
+<rect x="264.00" y="238.00" width="375.00" height="21.00" fill="#E5EEF3" rx="4"/>
+<rect x="264.00" y="238.00" width="375.00" height="21.00" fill="#006D62" rx="4"/>
+<text x="742" y="255" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">235.6 s</text>
+<text x="946" y="255" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">218 ms</text>
+<text x="54" y="315" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="54" y="337" font-size="16" fill="#40596D" font-weight="400" text-anchor="start">m8i.2xlarge</text>
+<rect x="264.00" y="303.00" width="375.00" height="21.00" fill="#E5EEF3" rx="4"/>
+<rect x="264.00" y="303.00" width="244.44" height="21.00" fill="#27549B" rx="4"/>
+<text x="742" y="320" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">153.6 s</text>
+<text x="946" y="320" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">120 ms</text>
+<text x="54" y="380" font-size="21" fill="#152E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="54" y="402" font-size="16" fill="#40596D" font-weight="400" text-anchor="start">m7a.2xlarge</text>
+<rect x="264.00" y="368.00" width="375.00" height="21.00" fill="#E5EEF3" rx="4"/>
+<rect x="264.00" y="368.00" width="251.24" height="21.00" fill="#67579B" rx="4"/>
+<text x="742" y="385" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">157.9 s</text>
+<text x="946" y="385" font-size="21" fill="#152E45" font-weight="700" text-anchor="end">142 ms</text>
+<text x="33" y="467" font-size="24" fill="#152E45" font-weight="700" text-anchor="start">How often did the outputs match?</text>
+<rect x="32.00" y="488.00" width="302.00" height="93.00" fill="#FFFFFF" rx="12"/>
+<text x="48" y="520" font-size="18" fill="#40596D" font-weight="600" text-anchor="start">Graviton4 × Intel</text>
+<text x="48" y="559" font-size="26" fill="#152E45" font-weight="700" text-anchor="start">402 / 432</text>
+<rect x="348.00" y="488.00" width="302.00" height="93.00" fill="#FFFFFF" rx="12"/>
+<text x="364" y="520" font-size="18" fill="#40596D" font-weight="600" text-anchor="start">Graviton4 × AMD</text>
+<text x="364" y="559" font-size="26" fill="#152E45" font-weight="700" text-anchor="start">401 / 432</text>
+<rect x="664.00" y="488.00" width="302.00" height="93.00" fill="#FFFFFF" rx="12"/>
+<text x="680" y="520" font-size="18" fill="#40596D" font-weight="600" text-anchor="start">Intel × AMD</text>
+<text x="680" y="559" font-size="26" fill="#152E45" font-weight="700" text-anchor="start">398 / 432</text>
+<text x="35" y="618" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">First content is the median client wait. Matching decoded replies can still be wrong.</text>
+<text x="35" y="645" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Eight vCPUs each. Graviton4 and AMD exposed eight cores each. Intel exposed four.</text>
+</g></svg>

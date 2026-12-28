@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 608" width="1000" height="608" role="img" aria-labelledby="t d">
+<title id="t">When both workers agree, are they right?</title><desc id="d">Each block represents one question. Compare exact agreement, wrong agreement and other outcomes.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="608.00" fill="#F3F7FA" rx="20"/>
+<rect x="34.00" y="31.00" width="14.00" height="14.00" fill="#006D62" rx="3"/>
+<text x="60" y="45" font-size="17" fill="#006D62" font-weight="700" text-anchor="start">ENERGYPILOT    /    CPU LAB</text>
+<text x="966" y="45" font-size="17" fill="#40596D" font-weight="700" text-anchor="end">V29   /   REDUNDANT WORKERS</text>
+<text x="32" y="99" font-size="37" fill="#152E45" font-weight="700" text-anchor="start">When both workers agree, are they right?</text>
+<text x="34" y="140" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Two small workers received the same prompt in parallel. Each row contains 48 pairs.</text>
+<rect x="36.00" y="169.00" width="18.00" height="18.00" fill="#006D62" rx="3"/>
+<text x="64" y="185" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Both exact</text>
+<rect x="254.00" y="169.00" width="18.00" height="18.00" fill="#B54923" rx="3"/>
+<text x="282" y="185" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Same wrong record</text>
+<rect x="565.00" y="169.00" width="18.00" height="18.00" fill="#E5EEF3" rx="3"/>
+<text x="593" y="185" font-size="18" fill="#40596D" font-weight="700" text-anchor="start">Other</text>
+<rect x="28.00" y="214.00" width="944.00" height="98.00" fill="#FFFFFF" rx="14"/>
+<text x="52" y="270" font-size="22" fill="#152E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="245.00" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="265.20" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="285.40" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="305.60" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="325.80" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="346.00" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="366.20" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="386.40" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="406.60" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="426.80" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="447.00" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="467.20" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="487.40" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="507.60" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="527.80" y="238.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="548.00" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="568.20" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="588.40" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="608.60" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="628.80" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="649.00" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="669.20" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="689.40" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="709.60" y="238.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="245.00" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="265.20" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="285.40" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="305.60" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="325.80" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="346.00" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="366.20" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="386.40" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="406.60" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="426.80" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="447.00" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="467.20" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="487.40" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="507.60" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="527.80" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="548.00" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="568.20" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="588.40" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="608.60" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="628.80" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="649.00" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="669.20" y="264.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="689.40" y="264.00" width="17.00" height="21.00" fill="#E5EEF3" rx="3"/>
+<rect x="709.60" y="264.00" width="17.00" height="21.00" fill="#E5EEF3" rx="3"/>
+<text x="947" y="259" font-size="20" fill="#006D62" font-weight="700" text-anchor="end">15 both exact</text>
+<text x="947" y="287" font-size="20" fill="#B54923" font-weight="700" text-anchor="end">31 same wrong</text>
+<rect x="28.00" y="325.00" width="944.00" height="98.00" fill="#FFFFFF" rx="14"/>
+<text x="52" y="381" font-size="22" fill="#152E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="245.00" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="265.20" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="285.40" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="305.60" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="325.80" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="346.00" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="366.20" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="386.40" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="406.60" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="426.80" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="447.00" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="467.20" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="487.40" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="507.60" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="527.80" y="349.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="548.00" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="568.20" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="588.40" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="608.60" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="628.80" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="649.00" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="669.20" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="689.40" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="709.60" y="349.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="245.00" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="265.20" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="285.40" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="305.60" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="325.80" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="346.00" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="366.20" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="386.40" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="406.60" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="426.80" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="447.00" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="467.20" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="487.40" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="507.60" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="527.80" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="548.00" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="568.20" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="588.40" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="608.60" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="628.80" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="649.00" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="669.20" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="689.40" y="375.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="709.60" y="375.00" width="17.00" height="21.00" fill="#E5EEF3" rx="3"/>
+<text x="947" y="370" font-size="20" fill="#006D62" font-weight="700" text-anchor="end">15 both exact</text>
+<text x="947" y="398" font-size="20" fill="#B54923" font-weight="700" text-anchor="end">32 same wrong</text>
+<rect x="28.00" y="436.00" width="944.00" height="98.00" fill="#FFFFFF" rx="14"/>
+<text x="52" y="492" font-size="22" fill="#152E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="245.00" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="265.20" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="285.40" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="305.60" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="325.80" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="346.00" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="366.20" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="386.40" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="406.60" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="426.80" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="447.00" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="467.20" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="487.40" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="507.60" y="460.00" width="17.00" height="21.00" fill="#006D62" rx="3"/>
+<rect x="527.80" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="548.00" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="568.20" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="588.40" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="608.60" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="628.80" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="649.00" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="669.20" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="689.40" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="709.60" y="460.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="245.00" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="265.20" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="285.40" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="305.60" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="325.80" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="346.00" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="366.20" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="386.40" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="406.60" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="426.80" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="447.00" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="467.20" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="487.40" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="507.60" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="527.80" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="548.00" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="568.20" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="588.40" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="608.60" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="628.80" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="649.00" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="669.20" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="689.40" y="486.00" width="17.00" height="21.00" fill="#B54923" rx="3"/>
+<rect x="709.60" y="486.00" width="17.00" height="21.00" fill="#E5EEF3" rx="3"/>
+<text x="947" y="481" font-size="20" fill="#006D62" font-weight="700" text-anchor="end">14 both exact</text>
+<text x="947" y="509" font-size="20" fill="#B54923" font-weight="700" text-anchor="end">33 same wrong</text>
+<text x="35" y="576" font-size="18" fill="#40596D" font-weight="400" text-anchor="start">Other pairs disagreed or both declined. These workers shared model weights and settings.</text>
+</g></svg>

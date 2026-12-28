@@ -1,0 +1,313 @@
+{
+  "amd": {
+    "big": {
+      "both": 3,
+      "exact": 19,
+      "none": 1,
+      "seconds": 43.117613856
+    },
+    "busy": 59.60845792069743,
+    "cpu_s": {
+      "big": 190.83,
+      "cutA": 63.07,
+      "cutB": 67.42,
+      "joint": 85.56,
+      "parallel": 156.96,
+      "pick": 61.03,
+      "serial": 133.72
+    },
+    "decode": 92.073089997,
+    "fallback": {
+      "extra": 0,
+      "rescues": 0,
+      "wrong": 0
+    },
+    "first_ms": 142.0431275,
+    "gap_ms": 22.550653,
+    "inputs": 63760,
+    "joint": {
+      "both": 0,
+      "exact": 14,
+      "none": 0,
+      "seconds": 20.241244269
+    },
+    "joint_pick": [
+      7,
+      7,
+      9,
+      25
+    ],
+    "large_cost_per_exact": 0.0003653650437271579,
+    "min_gib": 24.364402770996094,
+    "missing": {
+      "both": 0,
+      "exact": 0,
+      "none": 4,
+      "seconds": 15.618703405
+    },
+    "outputs": 4570,
+    "parallel": {
+      "agree": 47,
+      "agree_incorrect": 33,
+      "all_exact": 14,
+      "overlap": 48,
+      "seconds": 20.623655692
+    },
+    "pick": {
+      "both": 2,
+      "exact": 16,
+      "none": 0,
+      "seconds": 15.063593979
+    },
+    "pick_big": [
+      4,
+      12,
+      7,
+      25
+    ],
+    "prefill": 79.454539991,
+    "retained": {
+      "both": 7,
+      "exact": 30,
+      "none": 1,
+      "seconds": 15.472554493
+    },
+    "seconds_by_arm": {
+      "big": 43.117613856,
+      "cutA": 15.72637308,
+      "cutB": 15.364884818,
+      "joint": 20.241244269,
+      "parallel": 20.623655692,
+      "pick": 15.063593979,
+      "serial": 27.718593004
+    },
+    "serial": {
+      "agree": 46,
+      "agree_incorrect": 31,
+      "all_exact": 15,
+      "overlap": 0,
+      "seconds": 27.718593004
+    },
+    "sufficient_pair": 2,
+    "wall_s": 157.855958698
+  },
+  "arm": {
+    "big": {
+      "both": 2,
+      "exact": 18,
+      "none": 0,
+      "seconds": 64.343080389
+    },
+    "busy": 50.10154451815825,
+    "cpu_s": {
+      "big": 252.98,
+      "cutA": 96.83,
+      "cutB": 95.33,
+      "joint": 90.96,
+      "parallel": 159.18,
+      "pick": 90.14,
+      "serial": 163.46
+    },
+    "decode": 94.217490994,
+    "fallback": {
+      "extra": 1,
+      "rescues": 0,
+      "wrong": 1
+    },
+    "first_ms": 218.2253105,
+    "gap_ms": 25.3791835,
+    "inputs": 63760,
+    "joint": {
+      "both": 0,
+      "exact": 17,
+      "none": 0,
+      "seconds": 24.152023378
+    },
+    "joint_pick": [
+      10,
+      7,
+      8,
+      23
+    ],
+    "large_cost_per_exact": 0.0004456354086201111,
+    "min_gib": 24.518863677978516,
+    "missing": {
+      "both": 0,
+      "exact": 0,
+      "none": 3,
+      "seconds": 26.634663946
+    },
+    "outputs": 4580,
+    "parallel": {
+      "agree": 46,
+      "agree_incorrect": 31,
+      "all_exact": 15,
+      "overlap": 48,
+      "seconds": 25.705167693
+    },
+    "pick": {
+      "both": 1,
+      "exact": 15,
+      "none": 1,
+      "seconds": 24.485715617
+    },
+    "pick_big": [
+      3,
+      12,
+      6,
+      27
+    ],
+    "prefill": 156.864877996,
+    "retained": {
+      "both": 7,
+      "exact": 29,
+      "none": 1,
+      "seconds": 25.409241463
+    },
+    "seconds_by_arm": {
+      "big": 64.343080389,
+      "cutA": 26.344450209,
+      "cutB": 25.6994552,
+      "joint": 24.152023378,
+      "parallel": 25.705167693,
+      "pick": 24.485715617,
+      "serial": 44.885695633
+    },
+    "serial": {
+      "agree": 46,
+      "agree_incorrect": 31,
+      "all_exact": 15,
+      "overlap": 0,
+      "seconds": 44.885695633
+    },
+    "sufficient_pair": 1,
+    "wall_s": 235.615588119
+  },
+  "intel": {
+    "big": {
+      "both": 1,
+      "exact": 17,
+      "none": 0,
+      "seconds": 38.371775215
+    },
+    "busy": 60.129905700982114,
+    "cpu_s": {
+      "big": 169.73,
+      "cutA": 60.46,
+      "cutB": 67.07,
+      "joint": 82.62,
+      "parallel": 172.61,
+      "pick": 59.19,
+      "serial": 133.76
+    },
+    "decode": 102.847279997,
+    "fallback": {
+      "extra": 0,
+      "rescues": 0,
+      "wrong": 0
+    },
+    "first_ms": 119.76560749999999,
+    "gap_ms": 25.077799,
+    "inputs": 63760,
+    "joint": {
+      "both": 1,
+      "exact": 17,
+      "none": 0,
+      "seconds": 19.22984373
+    },
+    "joint_pick": [
+      11,
+      6,
+      8,
+      23
+    ],
+    "large_cost_per_exact": 0.000331802997447353,
+    "min_gib": 24.541175842285156,
+    "missing": {
+      "both": 0,
+      "exact": 0,
+      "none": 1,
+      "seconds": 15.354718555
+    },
+    "outputs": 4575,
+    "parallel": {
+      "agree": 47,
+      "agree_incorrect": 32,
+      "all_exact": 15,
+      "overlap": 48,
+      "seconds": 22.384568048
+    },
+    "pick": {
+      "both": 1,
+      "exact": 14,
+      "none": 0,
+      "seconds": 14.504200736
+    },
+    "pick_big": [
+      3,
+      11,
+      6,
+      28
+    ],
+    "prefill": 67.129675989,
+    "retained": {
+      "both": 7,
+      "exact": 29,
+      "none": 1,
+      "seconds": 15.178778951
+    },
+    "seconds_by_arm": {
+      "big": 38.371775215,
+      "cutA": 15.081524601,
+      "cutB": 15.451972905,
+      "joint": 19.22984373,
+      "parallel": 22.384568048,
+      "pick": 14.504200736,
+      "serial": 28.558133495
+    },
+    "serial": {
+      "agree": 46,
+      "agree_incorrect": 31,
+      "all_exact": 15,
+      "overlap": 0,
+      "seconds": 28.558133495
+    },
+    "sufficient_pair": 0,
+    "wall_s": 153.58201873
+  },
+  "matches": {
+    "arm-amd": 401,
+    "arm-intel": 402,
+    "intel-amd": 398
+  },
+  "replay": {
+    "adaptive": {
+      "exact": 26,
+      "seconds": 76.754496111
+    },
+    "fixed": "intel",
+    "fixed_choices": {
+      "amd": {
+        "exact": 24,
+        "seconds": 80.299704717
+      },
+      "arm": {
+        "exact": 24,
+        "seconds": 122.779470587
+      },
+      "intel": {
+        "exact": 24,
+        "seconds": 77.504019156
+      }
+    },
+    "mapping": {
+      "big": "intel",
+      "cutA": "intel",
+      "cutB": "amd",
+      "joint": "intel",
+      "parallel": "amd",
+      "pick": "amd",
+      "serial": "amd"
+    }
+  }
+}
