@@ -8,6 +8,31 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## When holding looks like accuracy
+
+**Graviton4 · Sydney · Qwen3 · 28 December 2026 UTC**
+
+The 1.7B reviewer selected a correct plan 28 times when shown the lead vote. With the vote hidden, it always held. The lead alone selected 29 correct plans, so adding the visible reviewer did not improve on the lead. All three roles on 0.6B always held.
+
+![Plan decisions and conflict holds on two Qwen3 models](figures/graviton-v10.svg)
+
+| Model and role | Correct plan | Wrong plan | Unnecessary hold | Correct hold | Busy CPU seconds per correct decision |
+|---|---:|---:|---:|---:|---:|
+| 0.6B · Lead | 0 | 0 | 216 | 72 | 8.5 |
+| 0.6B · Blind | 0 | 0 | 216 | 72 | 17.2 |
+| 0.6B · Visible | 0 | 0 | 216 | 72 | 17.3 |
+| 1.7B · Lead | 29 | 47 | 140 | 72 | 13.1 |
+| 1.7B · Blind | 0 | 0 | 216 | 72 | 37.7 |
+| 1.7B · Visible | 28 | 45 | 143 | 72 | 29.3 |
+
+**Why the denominator matters.** Each role had 216 chances to choose a plan. Another 72 required a hold. Always holding scores 25% overall while solving zero actionable requests. CPU time includes guest activity on failed decisions and charges the lead call to each review policy. Correct holds count in the last column. If only useful plan choices count, the 1.7B lead used 45.5 busy CPU seconds per correct plan and the visible policy used 104.5. The always-hold policies have no finite cost per correct plan.
+
+**Does seeing a vote help?** Among 187 incorrect 1.7B lead votes, the blind reviewer shared 140 errors. The visible reviewer shared 168. Showing the vote moved 39 reviews toward a wrong lead and 11 away from one. The blind reviewer always held, so low agreement alone would be a misleading success measure.
+
+**How stable were the choices?** When only labels changed, the 1.7B lead changed its underlying choice in 47 of 96 groups of three. Moving rows while keeping labels attached to plans also changed 47 of 96 groups. The blind reviewer was perfectly stable because it always held. The direct rule solved every structured presentation. These results do not establish a general effect of model size.
+
+**Design and limits.** Four synthetic scenarios supplied 16 states. Each was presented 18 ways using two label sets and crossed row and label rotations. Every presentation received a lead vote and two separate reviewer requests in counterbalanced order. H always meant hold. Each model ran on a separate eight-vCPU host of the same type with the same runtime. The 1,728 model requests succeeded. The larger panel was recovered from its encrypted disk after checkpoint uploads failed and was replayed in full. The 1,098 one-second samples and multiplexed counters measure system activity. No electrical energy was measured. [Rebuild the chart](../tools/draw_graviton_v10.py).
+
 ## Can a team agree and still be wrong?
 
 **Graviton4 · Sydney · Qwen3 0.6B · 28 December 2026 UTC**
@@ -38,7 +63,7 @@ We replayed the recorded V9 votes without rerunning the model. All 47 wrong agre
 
 The same small model powered every role. C was also a reason code, and the second agent could see the first vote. These observations leave several explanations open, including position, label preference and influence from an earlier vote.
 
-**V10 is prepared for testing.** We will change the labels while keeping the rows fixed, move the rows while keeping the labels attached to the same plans, and compare a reviewer who sees a prior vote with one who does not. Each comparison scores the underlying plan. Only offline controls have run. [Regenerate this figure](../tools/draw_consensus.py).
+[V10 tested label changes, row order and vote visibility](#when-holding-looks-like-accuracy). [Regenerate this figure](../tools/draw_consensus.py).
 
 ## When does a second review help?
 

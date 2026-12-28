@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" role="img" aria-labelledby="t d">
+<title id="t">What happened when the team should choose a plan?</title>
+<desc id="d">Bars show the 216 decisions per role with a valid plan. The separate right column counts correct holds on conflicting evidence.</desc>
+<rect width="1000" height="674" rx="22" fill="#f4f7fb"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="36" y="44" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT    /    V10     •     GRAVITON4     /     QWEN3</text>
+<text x="36" y="98" font-size="42" fill="#162d46" font-weight="700" text-anchor="start">When should a reviewer act?</text>
+<text x="36" y="139" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">Each role saw 216 requests with a valid plan and 72 with conflicting evidence.</text>
+<rect x="36" y="174" width="16" height="16" rx="3" fill="#087268"/>
+<text x="62" y="189" font-size="18" fill="#087268" font-weight="700" text-anchor="start">Correct plan</text>
+<rect x="278" y="174" width="16" height="16" rx="3" fill="#a84324"/>
+<text x="304" y="189" font-size="18" fill="#a84324" font-weight="700" text-anchor="start">Wrong plan</text>
+<rect x="493" y="174" width="16" height="16" rx="3" fill="#516885"/>
+<text x="519" y="189" font-size="18" fill="#516885" font-weight="700" text-anchor="start">Unnecessary hold</text>
+<text x="36" y="243" font-size="18" fill="#315c89" font-weight="700" text-anchor="start">Model / role</text>
+<text x="281" y="243" font-size="18" fill="#315c89" font-weight="700" text-anchor="start">Valid plan available  ·  216</text>
+<text x="965" y="243" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">Correct holds</text>
+<text x="36" y="293" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">0.6B · Lead</text>
+<rect x="281.00" y="271" width="518.40" height="30" fill="#516885"/>
+<text x="540.2" y="292" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">216</text>
+<text x="961" y="293" font-size="19" fill="#162d46" font-weight="700" text-anchor="end">72 / 72</text>
+<text x="36" y="344" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">0.6B · Blind</text>
+<rect x="281.00" y="322" width="518.40" height="30" fill="#516885"/>
+<text x="540.2" y="343" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">216</text>
+<text x="961" y="344" font-size="19" fill="#162d46" font-weight="700" text-anchor="end">72 / 72</text>
+<text x="36" y="395" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">0.6B · Visible</text>
+<rect x="281.00" y="373" width="518.40" height="30" fill="#516885"/>
+<text x="540.2" y="394" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">216</text>
+<text x="961" y="395" font-size="19" fill="#162d46" font-weight="700" text-anchor="end">72 / 72</text>
+<text x="36" y="470" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">1.7B · Lead</text>
+<rect x="281.00" y="448" width="69.60" height="30" fill="#087268"/>
+<text x="315.8" y="469" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">29</text>
+<rect x="350.60" y="448" width="112.80" height="30" fill="#a84324"/>
+<text x="407.0" y="469" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">47</text>
+<rect x="463.40" y="448" width="336.00" height="30" fill="#516885"/>
+<text x="631.4000000000001" y="469" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">140</text>
+<text x="961" y="470" font-size="19" fill="#162d46" font-weight="700" text-anchor="end">72 / 72</text>
+<text x="36" y="521" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">1.7B · Blind</text>
+<rect x="281.00" y="499" width="518.40" height="30" fill="#516885"/>
+<text x="540.2" y="520" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">216</text>
+<text x="961" y="521" font-size="19" fill="#162d46" font-weight="700" text-anchor="end">72 / 72</text>
+<text x="36" y="572" font-size="18" fill="#162d46" font-weight="400" text-anchor="start">1.7B · Visible</text>
+<rect x="281.00" y="550" width="67.20" height="30" fill="#087268"/>
+<text x="314.6" y="571" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">28</text>
+<rect x="348.20" y="550" width="108.00" height="30" fill="#a84324"/>
+<text x="402.2" y="571" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">45</text>
+<rect x="456.20" y="550" width="343.20" height="30" fill="#516885"/>
+<text x="627.8" y="571" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">143</text>
+<text x="961" y="572" font-size="19" fill="#162d46" font-weight="700" text-anchor="end">72 / 72</text>
+<text x="36" y="626" font-size="18" fill="#162d46" font-weight="700" text-anchor="start">Blind reviewers saw no lead vote. Visible reviewers saw the actual lead vote.</text>
+<text x="36" y="654" font-size="17" fill="#162d46" font-weight="400" text-anchor="start">Counts include repeated presentations of 16 decision states. Exact totals appear in the table.</text>
+</g></svg>
