@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="927" viewBox="0 0 800 927" role="img" aria-labelledby="title desc">
+<title id="title">What did the extra calls buy?</title>
+<desc id="desc">Each policy replayed the same 40 test requests per host. Correct declines count as right. A referral leaves the case open. Graviton4, Small. 16 right, 24 wrong, 0 referred, 40 calls. Graviton4, Large. 19 right, 21 wrong, 0 referred, 40 calls. Graviton4, Fallback. 18 right, 22 wrong, 0 referred, 90 calls. Graviton4, Checked. 20 right, 0 wrong, 20 referred, 64 calls. Intel Xeon, Small. 16 right, 24 wrong, 0 referred, 40 calls. Intel Xeon, Large. 18 right, 22 wrong, 0 referred, 40 calls. Intel Xeon, Fallback. 18 right, 22 wrong, 0 referred, 90 calls. Intel Xeon, Checked. 19 right, 0 wrong, 21 referred, 64 calls. AMD EPYC, Small. 14 right, 26 wrong, 0 referred, 40 calls. AMD EPYC, Large. 17 right, 23 wrong, 0 referred, 40 calls. AMD EPYC, Fallback. 17 right, 23 wrong, 0 referred, 89 calls. AMD EPYC, Checked. 19 right, 0 wrong, 21 referred, 66 calls. Small and large use Qwen3 0.6B and 1.7B. Fallback calls the larger model when two small workers disagree. Checked validates a small answer, then tries the larger model or refers.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="800.00" height="927" rx="18" fill="#F3F7FA"/>
+<rect x="26" y="24" width="16.00" height="16" rx="4" fill="#006C61"/>
+<text x="54" y="40" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT   /   CPU LAB</text>
+<text x="774" y="40" font-size="19" fill="#40596D" font-weight="700" text-anchor="end">V37    /    ESCALATION</text>
+<text x="24" y="95" font-size="34" fill="#142E45" font-weight="700" text-anchor="start">What did the extra calls buy?</text>
+<text x="26" y="135" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">Each policy replayed the same 40 test requests per host.</text>
+<text x="26" y="165" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">Correct declines count as right. A referral leaves the case open.</text>
+<rect x="20" y="189" width="760.00" height="201" rx="14" fill="#FFFFFF"/>
+<text x="42" y="225" font-size="24" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="441" y="225" font-size="20" fill="#006C61" font-weight="700" text-anchor="middle">Right</text>
+<text x="535" y="225" font-size="20" fill="#AF421F" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="627" y="225" font-size="20" fill="#71529C" font-weight="700" text-anchor="middle">Refer</text>
+<text x="723" y="225" font-size="20" fill="#142E45" font-weight="700" text-anchor="middle">Calls</text>
+<rect x="42" y="238" width="716.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="42" y="270" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Small</text>
+<rect x="205" y="253" width="73.60" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="270" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">16</text>
+<rect x="278.6" y="253" width="110.40" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="270" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">24</text>
+<text x="627" y="270" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="270" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">40</text>
+<text x="42" y="304" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Large</text>
+<rect x="205" y="287" width="87.40" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="304" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">19</text>
+<rect x="292.4" y="287" width="96.60" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="304" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">21</text>
+<text x="627" y="304" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="304" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">40</text>
+<text x="42" y="338" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Fallback</text>
+<rect x="205" y="321" width="82.80" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="338" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">18</text>
+<rect x="287.8" y="321" width="101.20" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="338" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">22</text>
+<text x="627" y="338" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="338" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">90</text>
+<text x="42" y="372" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Checked</text>
+<rect x="205" y="355" width="92.00" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="372" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">20</text>
+<text x="535" y="372" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">0</text>
+<rect x="297" y="355" width="92.00" height="18" rx="0" fill="#71529C"/>
+<text x="627" y="372" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">20</text>
+<text x="723" y="372" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">64</text>
+<rect x="20" y="400" width="760.00" height="201" rx="14" fill="#FFFFFF"/>
+<text x="42" y="436" font-size="24" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="441" y="436" font-size="20" fill="#006C61" font-weight="700" text-anchor="middle">Right</text>
+<text x="535" y="436" font-size="20" fill="#AF421F" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="627" y="436" font-size="20" fill="#71529C" font-weight="700" text-anchor="middle">Refer</text>
+<text x="723" y="436" font-size="20" fill="#142E45" font-weight="700" text-anchor="middle">Calls</text>
+<rect x="42" y="449" width="716.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="42" y="481" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Small</text>
+<rect x="205" y="464" width="73.60" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="481" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">16</text>
+<rect x="278.6" y="464" width="110.40" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="481" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">24</text>
+<text x="627" y="481" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="481" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">40</text>
+<text x="42" y="515" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Large</text>
+<rect x="205" y="498" width="82.80" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="515" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">18</text>
+<rect x="287.8" y="498" width="101.20" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="515" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">22</text>
+<text x="627" y="515" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="515" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">40</text>
+<text x="42" y="549" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Fallback</text>
+<rect x="205" y="532" width="82.80" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="549" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">18</text>
+<rect x="287.8" y="532" width="101.20" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="549" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">22</text>
+<text x="627" y="549" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="549" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">90</text>
+<text x="42" y="583" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Checked</text>
+<rect x="205" y="566" width="87.40" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="583" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">19</text>
+<text x="535" y="583" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">0</text>
+<rect x="292.4" y="566" width="96.60" height="18" rx="0" fill="#71529C"/>
+<text x="627" y="583" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">21</text>
+<text x="723" y="583" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">64</text>
+<rect x="20" y="611" width="760.00" height="201" rx="14" fill="#FFFFFF"/>
+<text x="42" y="647" font-size="24" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="441" y="647" font-size="20" fill="#006C61" font-weight="700" text-anchor="middle">Right</text>
+<text x="535" y="647" font-size="20" fill="#AF421F" font-weight="700" text-anchor="middle">Wrong</text>
+<text x="627" y="647" font-size="20" fill="#71529C" font-weight="700" text-anchor="middle">Refer</text>
+<text x="723" y="647" font-size="20" fill="#142E45" font-weight="700" text-anchor="middle">Calls</text>
+<rect x="42" y="660" width="716.00" height="1" rx="0" fill="#E4EBF0"/>
+<text x="42" y="692" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Small</text>
+<rect x="205" y="675" width="64.40" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="692" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">14</text>
+<rect x="269.4" y="675" width="119.60" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="692" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">26</text>
+<text x="627" y="692" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="692" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">40</text>
+<text x="42" y="726" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Large</text>
+<rect x="205" y="709" width="78.20" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="726" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">17</text>
+<rect x="283.2" y="709" width="105.80" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="726" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">23</text>
+<text x="627" y="726" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="726" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">40</text>
+<text x="42" y="760" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Fallback</text>
+<rect x="205" y="743" width="78.20" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="760" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">17</text>
+<rect x="283.2" y="743" width="105.80" height="18" rx="0" fill="#AF421F"/>
+<text x="535" y="760" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">23</text>
+<text x="627" y="760" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">0</text>
+<text x="723" y="760" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">89</text>
+<text x="42" y="794" font-size="21" fill="#142E45" font-weight="600" text-anchor="start">Checked</text>
+<rect x="205" y="777" width="87.40" height="18" rx="0" fill="#006C61"/>
+<text x="441" y="794" font-size="22" fill="#006C61" font-weight="700" text-anchor="middle">19</text>
+<text x="535" y="794" font-size="22" fill="#AF421F" font-weight="700" text-anchor="middle">0</text>
+<rect x="292.4" y="777" width="96.60" height="18" rx="0" fill="#71529C"/>
+<text x="627" y="794" font-size="22" fill="#71529C" font-weight="700" text-anchor="middle">21</text>
+<text x="723" y="794" font-size="22" fill="#142E45" font-weight="700" text-anchor="middle">66</text>
+<text x="26" y="856" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Small and large use Qwen3 0.6B and 1.7B. Fallback calls</text>
+<text x="26" y="885" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">the larger model when two small workers disagree. Checked</text>
+<text x="26" y="914" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">validates a small answer, then tries the larger model or refers.</text>
+</g>
+</svg>

@@ -18,6 +18,14 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **New on Graviton4** · [Who gained a place in the queue?](docs/research-progress.md#who-gained-a-place-in-the-queue) A scheduling change admitted 43 more requests overall, while 471 previously admitted requests lost their place in a synthetic workload.
 
+## When should a model hand off a decision?
+
+**The same messages produced different permission decisions when we reordered the choices.** Qwen3 0.6B changed its answer in 45–48 of 48 groups per host when we rotated the list in the instruction. When only the allowed output list rotated, answers varied in 2–4 of 48 groups.
+
+![The small model changed its permission decision in 45–48 of 48 groups with instruction rotations and 2–4 of 48 with output rotations.](docs/figures/v36-overview.svg)
+
+[See all four tests of evidence, permission rules, fallback calls and CPU cost](docs/research-progress.md#when-should-a-model-hand-off-a-decision).
+
 ## Does hiding a distractor help?
 
 **Qwen3 0.6B got 34 of 36 right on all three CPU hosts with every record visible.** When we hid an irrelevant record and kept the numbering fixed, it got 24–25 right. When we hid the decisive record instead, it never declined to answer.

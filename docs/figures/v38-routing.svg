@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1010" viewBox="0 0 800 1010" role="img" aria-labelledby="title desc">
+<title id="title">Did the chosen policy meet its goal?</title>
+<desc id="desc">Only calibration results selected the highlighted row. Each row shows correct answers and compute cost for 40 requests. Intel Xeon   /   Large, 18 correct. Goal 24 of 40. Below goal. Graviton4, Small. 16 correct, 0.2944 US cents. Graviton4, Large. 19 correct, 0.514 US cents. Graviton4, Fallback. 18 correct, 0.7297 US cents. Graviton4, Checked. 20 correct, 0.6023 US cents. Intel Xeon, Small. 16 correct, 0.1966 US cents. Intel Xeon, Large. 18 correct, 0.3689 US cents. Intel Xeon, Fallback. 18 correct, 0.4984 US cents. Intel Xeon, Checked. 19 correct, 0.419 US cents. AMD EPYC, Small. 14 correct, 0.2144 US cents. AMD EPYC, Large. 17 correct, 0.4401 US cents. AMD EPYC, Fallback. 17 correct, 0.5767 US cents. AMD EPYC, Checked. 19 correct, 0.4997 US cents. The tick marks the goal. Costs use measured time and host rates. This replay excludes review, routing, setup and validation costs.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="800.00" height="1010" rx="18" fill="#F3F7FA"/>
+<rect x="26" y="24" width="16.00" height="16" rx="4" fill="#006C61"/>
+<text x="54" y="40" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT   /   CPU LAB</text>
+<text x="774" y="40" font-size="19" fill="#40596D" font-weight="700" text-anchor="end">V38    /    ROUTING</text>
+<text x="24" y="95" font-size="34" fill="#142E45" font-weight="700" text-anchor="start">Did the chosen policy meet its goal?</text>
+<text x="26" y="135" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">Only calibration results selected the highlighted row.</text>
+<text x="26" y="165" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">Each row shows correct answers and compute cost for 40 requests.</text>
+<rect x="20" y="189" width="760.00" height="91" rx="14" fill="#142E45"/>
+<text x="42" y="227" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start">Intel Xeon   /   Large</text>
+<text x="42" y="259" font-size="21" fill="#D0E1EE" font-weight="400" text-anchor="start">Goal    24 of 40 correct</text>
+<text x="758" y="246" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="end">Below goal    18/40</text>
+<rect x="20" y="296" width="760.00" height="199" rx="14" fill="#FFFFFF"/>
+<text x="42" y="330" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="300" y="330" font-size="20" fill="#40596D" font-weight="700" text-anchor="middle">Correct / 40</text>
+<text x="758" y="330" font-size="20" fill="#40596D" font-weight="700" text-anchor="end">Cost in US cents</text>
+<text x="47" y="369" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Small</text>
+<rect x="207" y="353" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="353" width="104.00" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="348" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="369" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">16</text>
+<text x="758" y="369" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.2944</text>
+<text x="47" y="404" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Large</text>
+<rect x="207" y="388" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="388" width="123.50" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="383" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="404" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">19</text>
+<text x="758" y="404" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.514</text>
+<text x="47" y="439" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Fallback</text>
+<rect x="207" y="423" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="423" width="117.00" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="418" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="439" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">18</text>
+<text x="758" y="439" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.7297</text>
+<text x="47" y="474" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Checked</text>
+<rect x="207" y="458" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="458" width="130.00" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="453" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="474" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">20</text>
+<text x="758" y="474" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.6023</text>
+<rect x="20" y="506" width="760.00" height="199" rx="14" fill="#FFFFFF"/>
+<text x="42" y="540" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="300" y="540" font-size="20" fill="#40596D" font-weight="700" text-anchor="middle">Correct / 40</text>
+<text x="758" y="540" font-size="20" fill="#40596D" font-weight="700" text-anchor="end">Cost in US cents</text>
+<text x="47" y="579" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Small</text>
+<rect x="207" y="563" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="563" width="104.00" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="558" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="579" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">16</text>
+<text x="758" y="579" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.1966</text>
+<rect x="33" y="589" width="735.00" height="34" rx="6" fill="#FCECE5"/>
+<rect x="33" y="589" width="5.00" height="34" rx="2" fill="#AF421F"/>
+<text x="47" y="614" font-size="21" fill="#142E45" font-weight="700" text-anchor="start">Large</text>
+<rect x="207" y="598" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="598" width="117.00" height="16" rx="3" fill="#AF421F"/>
+<rect x="362" y="593" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="614" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">18</text>
+<text x="758" y="614" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.3689</text>
+<text x="47" y="649" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Fallback</text>
+<rect x="207" y="633" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="633" width="117.00" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="628" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="649" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">18</text>
+<text x="758" y="649" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.4984</text>
+<text x="47" y="684" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Checked</text>
+<rect x="207" y="668" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="668" width="123.50" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="663" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="684" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">19</text>
+<text x="758" y="684" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.419</text>
+<rect x="20" y="716" width="760.00" height="199" rx="14" fill="#FFFFFF"/>
+<text x="42" y="750" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="300" y="750" font-size="20" fill="#40596D" font-weight="700" text-anchor="middle">Correct / 40</text>
+<text x="758" y="750" font-size="20" fill="#40596D" font-weight="700" text-anchor="end">Cost in US cents</text>
+<text x="47" y="789" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Small</text>
+<rect x="207" y="773" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="773" width="91.00" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="768" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="789" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">14</text>
+<text x="758" y="789" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.2144</text>
+<text x="47" y="824" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Large</text>
+<rect x="207" y="808" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="808" width="110.50" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="803" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="824" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">17</text>
+<text x="758" y="824" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.4401</text>
+<text x="47" y="859" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Fallback</text>
+<rect x="207" y="843" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="843" width="110.50" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="838" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="859" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">17</text>
+<text x="758" y="859" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.5767</text>
+<text x="47" y="894" font-size="21" fill="#142E45" font-weight="400" text-anchor="start">Checked</text>
+<rect x="207" y="878" width="260.00" height="16" rx="3" fill="#E4EBF0"/>
+<rect x="207" y="878" width="123.50" height="16" rx="3" fill="#28589F"/>
+<rect x="362" y="873" width="2.00" height="26" rx="0" fill="#142E45"/>
+<text x="518" y="894" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">19</text>
+<text x="758" y="894" font-size="22" fill="#142E45" font-weight="700" text-anchor="end">0.4997</text>
+<text x="26" y="960" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">The tick marks the goal. Costs use measured time and host rates.</text>
+<text x="26" y="989" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">This replay excludes review, routing, setup and validation costs.</text>
+</g>
+</svg>

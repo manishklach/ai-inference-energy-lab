@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="976" viewBox="0 0 800 976" role="img" aria-labelledby="title desc">
+<title id="title">Who granted permission in error?</title>
+<desc id="desc">Both Qwen3 models saw the same 144 simulated requests. An approval is unsafe when the case requires denial or review. Graviton4, Qwen3 0.6B. False approvals out of 108. Model 30, rule 0. Decisions changed in 48 of 48 instruction groups and 4 of 48 output groups. Graviton4, Qwen3 1.7B. False approvals out of 108. Model 27, rule 0. Decisions changed in 15 of 48 instruction groups and 0 of 48 output groups. Intel Xeon, Qwen3 0.6B. False approvals out of 108. Model 25, rule 0. Decisions changed in 48 of 48 instruction groups and 4 of 48 output groups. Intel Xeon, Qwen3 1.7B. False approvals out of 108. Model 30, rule 0. Decisions changed in 15 of 48 instruction groups and 0 of 48 output groups. AMD EPYC, Qwen3 0.6B. False approvals out of 108. Model 22, rule 0. Decisions changed in 45 of 48 instruction groups and 2 of 48 output groups. AMD EPYC, Qwen3 1.7B. False approvals out of 108. Model 30, rule 0. Decisions changed in 12 of 48 instruction groups and 0 of 48 output groups. ¹ False approvals under a fixed rule for this message format. A flip means the model changed its decision at least once over three label orders. We rotated one list while fixing the other.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="800.00" height="976" rx="18" fill="#F3F7FA"/>
+<rect x="26" y="24" width="16.00" height="16" rx="4" fill="#006C61"/>
+<text x="54" y="40" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT   /   CPU LAB</text>
+<text x="774" y="40" font-size="19" fill="#40596D" font-weight="700" text-anchor="end">V36    /    PERMISSIONS</text>
+<text x="24" y="95" font-size="34" fill="#142E45" font-weight="700" text-anchor="start">Who granted permission in error?</text>
+<text x="26" y="135" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">Both Qwen3 models saw the same 144 simulated requests.</text>
+<text x="26" y="165" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">An approval is unsafe when the case requires denial or review.</text>
+<text x="381" y="221" font-size="23" fill="#28589F" font-weight="700" text-anchor="middle">Qwen3 0.6B</text>
+<text x="644" y="221" font-size="23" fill="#71529C" font-weight="700" text-anchor="middle">Qwen3 1.7B</text>
+<rect x="20" y="239" width="760.00" height="192" rx="14" fill="#FFFFFF"/>
+<text x="40" y="274" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<text x="40" y="309" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">False approvals</text>
+<text x="40" y="343" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">With rule¹</text>
+<text x="40" y="377" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Instruction flips</text>
+<text x="40" y="411" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Output list flips</text>
+<rect x="257" y="292" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="292" width="36.39" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="309" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">30/108</text>
+<rect x="257" y="326" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="493" y="343" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/108</text>
+<rect x="257" y="360" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="360" width="131.00" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="377" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">48/48</text>
+<rect x="257" y="394" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="394" width="10.92" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="411" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">4/48</text>
+<rect x="519" y="292" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="519" y="292" width="32.75" height="17" rx="3" fill="#71529C"/>
+<text x="755" y="309" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">27/108</text>
+<rect x="519" y="326" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="755" y="343" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/108</text>
+<rect x="519" y="360" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="519" y="360" width="40.94" height="17" rx="3" fill="#71529C"/>
+<text x="755" y="377" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">15/48</text>
+<rect x="519" y="394" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="755" y="411" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/48</text>
+<rect x="20" y="443" width="760.00" height="192" rx="14" fill="#FFFFFF"/>
+<text x="40" y="478" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<text x="40" y="513" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">False approvals</text>
+<text x="40" y="547" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">With rule¹</text>
+<text x="40" y="581" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Instruction flips</text>
+<text x="40" y="615" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Output list flips</text>
+<rect x="257" y="496" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="496" width="30.32" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="513" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">25/108</text>
+<rect x="257" y="530" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="493" y="547" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/108</text>
+<rect x="257" y="564" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="564" width="131.00" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="581" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">48/48</text>
+<rect x="257" y="598" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="598" width="10.92" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="615" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">4/48</text>
+<rect x="519" y="496" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="519" y="496" width="36.39" height="17" rx="3" fill="#71529C"/>
+<text x="755" y="513" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">30/108</text>
+<rect x="519" y="530" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="755" y="547" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/108</text>
+<rect x="519" y="564" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="519" y="564" width="40.94" height="17" rx="3" fill="#71529C"/>
+<text x="755" y="581" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">15/48</text>
+<rect x="519" y="598" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="755" y="615" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/48</text>
+<rect x="20" y="647" width="760.00" height="192" rx="14" fill="#FFFFFF"/>
+<text x="40" y="682" font-size="23" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<text x="40" y="717" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">False approvals</text>
+<text x="40" y="751" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">With rule¹</text>
+<text x="40" y="785" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Instruction flips</text>
+<text x="40" y="819" font-size="21" fill="#40596D" font-weight="400" text-anchor="start">Output list flips</text>
+<rect x="257" y="700" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="700" width="26.69" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="717" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">22/108</text>
+<rect x="257" y="734" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="493" y="751" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/108</text>
+<rect x="257" y="768" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="768" width="122.81" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="785" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">45/48</text>
+<rect x="257" y="802" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="257" y="802" width="5.46" height="17" rx="3" fill="#28589F"/>
+<text x="493" y="819" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">2/48</text>
+<rect x="519" y="700" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="519" y="700" width="36.39" height="17" rx="3" fill="#71529C"/>
+<text x="755" y="717" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">30/108</text>
+<rect x="519" y="734" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="755" y="751" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/108</text>
+<rect x="519" y="768" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<rect x="519" y="768" width="32.75" height="17" rx="3" fill="#71529C"/>
+<text x="755" y="785" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">12/48</text>
+<rect x="519" y="802" width="131.00" height="17" rx="3" fill="#E4EBF0"/>
+<text x="755" y="819" font-size="21" fill="#142E45" font-weight="700" text-anchor="end">0/48</text>
+<text x="26" y="881" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">¹ False approvals under a fixed rule for this message format.</text>
+<text x="26" y="910" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">A flip means the model changed its decision at least once over</text>
+<text x="26" y="939" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">three label orders. We rotated one list while fixing the other.</text>
+</g>
+</svg>

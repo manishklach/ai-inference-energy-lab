@@ -8,6 +8,84 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## When should a model hand off a decision?
+
+**V35–V38 · Sydney · 28 December 2026 · Graviton4, Intel Xeon and AMD EPYC**
+
+**The same messages produced different permission decisions when we reordered the choices.** Qwen3 0.6B changed its answer in 45–48 of 48 groups per host when we rotated the list in the instruction. When only the allowed output list rotated, answers varied in 2–4 of 48 groups.
+
+In the [previous experiment](#does-hiding-a-distractor-help), the smaller model kept choosing a record even when the evidence was missing. We tested two ways to catch unsupported decisions. One used the agreement of two workers. The other checked the actual fields of the record.
+
+### V35 · Does the selected record match?
+
+Each catalog contained three records. One request had a unique match. The second request combined three values that all appeared in the catalog, but never on the same row. For example, a catalog might offer a blue metal chair, a red wooden chair and a blue wooden table. A blue wooden chair would have no match. We used 32 catalogs, for 64 requests per host. A worker could return a record number or decline. The validator accepted a proposed record only if all three fields matched and the match was unique.
+
+![Supported record selections, missed matches and blocked unsupported selections on three CPU hosts.](figures/v35-evidence.svg)
+
+| Host | 0.6B correct declines / 32 | 1.7B correct declines / 32 | 1.7B supported / 32 | 1.7B unsupported / 64 | Rule alone / 64 |
+|---|---:|---:|---:|---:|---:|
+| Graviton4 | 0 | 1 | 31 | 31 | 64 |
+| Intel Xeon | 0 | 1 | 30 | 33 | 64 |
+| AMD EPYC | 0 | 1 | 29 | 34 | 64 |
+
+The rule alone tried each record against the request and declined if none matched. That rule solved all 64 requests on each host without calling a model. Exact matching works here because the fields are already structured. Deciding whether two natural-language statements mean the same thing would be a different task.
+
+### V36 · Does the order of choices matter?
+
+Each of 16 synthetic transcripts named an owner and a scope. Only messages from that owner about that scope counted. Conflicts and unresolved cases required review. We varied the order of the three choices in the last instruction and independently varied the order in the structured response format. The definitions themselves stayed fixed. A flip records a difference across presentations. Without identical repeats as a control, we cannot assign each flip solely to ordering. Each model saw nine versions of each transcript per host.
+
+![False approvals and changes in model replies when the instruction order or response list order rotated.](figures/v36-permissions.svg)
+
+| Host | 0.6B true approvals / 36 | After veto / 36 | 1.7B true approvals / 36 | After veto / 36 |
+|---|---:|---:|---:|---:|
+| Graviton4 | 15 | 15 | 18 | 18 |
+| Intel Xeon | 10 | 10 | 18 | 18 |
+| AMD EPYC | 16 | 16 | 18 | 18 |
+
+Across both models on all three hosts, the check blocked **164 of 164 false approvals** and retained **95 of 95 true approvals** the models proposed. These totals count repeated presentations of the 16 transcripts. It can stop an unsupported grant but cannot recover a valid grant that the model missed. The deterministic rule reads only this exact synthetic message format. No real permission changed.
+
+### V37 · Can a second worker spot a bad answer?
+
+We set aside 20 catalogs for evaluation. Of the 40 requests, 20 had a unique match. Small uses Qwen3 0.6B and Large uses Qwen3 1.7B. For **Fallback**, two small workers saw the same records with different instructions. They could not see each other’s answers. When they disagreed, the larger model supplied the answer. For **Checked**, a failed check or decline triggered the larger worker. If neither worker produced a supported record, the request went to review. A correct decline earns credit. A referral remains unresolved even if no match exists.
+
+![Correct, incorrect and referred cases side by side with model call counts for each of four policies.](figures/v37-escalation.svg)
+
+| Host | Agreements | Shared errors | Larger calls | Corrections | Regressions |
+|---|---:|---:|---:|---:|---:|
+| Graviton4 | 30 | 15 | 10 | 2 | 0 |
+| Intel Xeon | 30 | 15 | 10 | 2 | 0 |
+| AMD EPYC | 31 | 17 | 9 | 3 | 0 |
+
+Corrections and regressions compare the fallback answer against the original small worker on the same request. The two small workers agreed on 30–31 requests per host. In 15–17 of those agreements they were both wrong, so the larger worker never saw those cases under this policy.
+
+### V38 · Which CPU and policy would the router choose?
+
+We used the other 12 catalogs, with 24 requests, to select one of 12 CPU and policy combinations. The primary rule picks the lowest compute cost among those getting at least 60% right. If none qualifies, the highest score wins, then the lowest cost. The same 60% threshold requires 24 out of 40 on the held-out set.
+
+![The route chosen using calibration data and how all twelve combinations performed on held-out requests.](figures/v38-routing.svg)
+
+No pair cleared 15 of 24 on calibration. The tiebreaker selected the cheapest route among the highest scorers.
+
+**Intel Xeon · Large** scored 13/24 on calibration. On the 40 held-out requests it produced **18 correct, 22 wrong and 0 referred** in 40 model calls. The replay adds up to 25.09 seconds and an estimated 0.369¢ of compute.
+
+We also asked which policy resolved the most calibration requests without an error, breaking ties by cost. **Intel Xeon · Checked** scored 12/24 on calibration. On the 40 held-out requests it produced **19 correct, 0 wrong and 21 referred** in 64 model calls. The replay adds up to 28.50 seconds and an estimated 0.419¢ of compute.
+
+Checked refers every absent case by design. It can resolve at most half of this balanced set, so it can never reach the primary 60% target. As a simple reference added after the run, always declining would score 20 of 40 and return no records. That illustrates why the counts of useful records and correct declines matter separately.
+
+### What the clocks measured
+
+| Host | 480 decision windows | Median wait for first content | Request errors |
+|---|---:|---:|---:|
+| Graviton4 | 249.9 s | 205 ms | 0 |
+| Intel Xeon | 176.7 s | 136 ms | 0 |
+| AMD EPYC | 185.5 s | 153 ms | 0 |
+
+All 1,440 scored calls completed without request errors. Each host received the same shuffled sequence of 480 serial calls with four inference threads, plus three warm-ups. We replayed policies offline by adding the measured windows of the calls each would use. Calibration and evaluation prompts were interleaved. We kept families separate when scoring. Prefix reuse was possible. Costs use Sydney Linux On-Demand compute rates and exclude startup, storage, transfers, queuing, rule evaluation and human review. A referral has unmeasured downstream cost.
+
+The runs repeat the same synthetic material. Each host ran once. Variations can reflect prompt order, caching and host configuration. We did not measure electrical energy or run a live cross-host router.
+
+[Aggregate counts, timing and prices](figures/v35-v38.json) · [Rebuild the figures](../tools/draw_v35_v38.py) with `python -I tools/draw_v35_v38.py --check`. Request-level evidence remains private.
+
 ## Does hiding a distractor help?
 
 **V31–V34 · Graviton4, Intel Xeon and AMD EPYC · Sydney · 28 December 2026**

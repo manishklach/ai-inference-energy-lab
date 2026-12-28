@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="780" viewBox="0 0 800 780" role="img" aria-labelledby="title desc">
+<title id="title">Which answers passed the check?</title>
+<desc id="desc">Qwen3 0.6B saw 64 requests per host. Only 32 had a unique match. A rule checked each proposed record against all three fields. Graviton4 accepted 25 and missed 7 of 32 matches. Of 39 wrong record choices across 64 requests, the rule blocked 39. Intel Xeon accepted 25 and missed 7 of 32 matches. Of 39 wrong record choices across 64 requests, the rule blocked 39. AMD EPYC accepted 23 and missed 9 of 32 matches. Of 41 wrong record choices across 64 requests, the rule blocked 41. Missed means the model failed to select the correct record. A wrong choice on an answerable request also counts as a miss.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="800.00" height="780" rx="18" fill="#F3F7FA"/>
+<rect x="26" y="24" width="16.00" height="16" rx="4" fill="#006C61"/>
+<text x="54" y="40" font-size="19" fill="#006C61" font-weight="700" text-anchor="start">ENERGYPILOT   /   CPU LAB</text>
+<text x="774" y="40" font-size="19" fill="#40596D" font-weight="700" text-anchor="end">V35    /    EVIDENCE</text>
+<text x="24" y="95" font-size="34" fill="#142E45" font-weight="700" text-anchor="start">Which answers passed the check?</text>
+<text x="26" y="135" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">Qwen3 0.6B saw 64 requests per host. Only 32 had a unique</text>
+<text x="26" y="165" font-size="22" fill="#40596D" font-weight="400" text-anchor="start">match. A rule checked each proposed record against all three fields.</text>
+<rect x="20" y="192" width="760.00" height="264" rx="14" fill="#FFFFFF"/>
+<text x="42" y="235" font-size="25" fill="#142E45" font-weight="700" text-anchor="start">Requests with a match</text>
+<text x="582" y="235" font-size="21" fill="#006C61" font-weight="700" text-anchor="middle">Accepted</text>
+<text x="712" y="235" font-size="21" fill="#40596D" font-weight="700" text-anchor="middle">Missed</text>
+<rect x="20" y="472" width="760.00" height="219" rx="14" fill="#FFFFFF"/>
+<text x="42" y="512" font-size="25" fill="#142E45" font-weight="700" text-anchor="start">Unsupported record choices</text>
+<text x="570" y="512" font-size="21" fill="#AF421F" font-weight="700" text-anchor="middle">Model</text>
+<text x="707" y="512" font-size="21" fill="#142E45" font-weight="700" text-anchor="middle">Blocked</text>
+<text x="42" y="295" font-size="22" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="221" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="238" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="255" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="272" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="289" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="306" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="323" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="340" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="357" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="374" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="391" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="408" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="425" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="442" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="459" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="476" y="271" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="221" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="238" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="255" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="272" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="289" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="306" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="323" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="340" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="357" y="289" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="374" y="289" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="391" y="289" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="408" y="289" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="425" y="289" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="442" y="289" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="459" y="289" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="476" y="289" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<text x="582" y="295" font-size="26" fill="#006C61" font-weight="700" text-anchor="middle">25</text>
+<text x="712" y="295" font-size="26" fill="#40596D" font-weight="700" text-anchor="middle">7</text>
+<text x="42" y="560" font-size="22" fill="#142E45" font-weight="700" text-anchor="start">Graviton4</text>
+<rect x="221" y="543" width="269.00" height="18" rx="4" fill="#E4EBF0"/>
+<rect x="221" y="543" width="163.92" height="18" rx="4" fill="#AF421F"/>
+<text x="570" y="560" font-size="23" fill="#AF421F" font-weight="700" text-anchor="middle">39/64</text>
+<text x="707" y="560" font-size="23" fill="#142E45" font-weight="700" text-anchor="middle">39</text>
+<text x="42" y="355" font-size="22" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="221" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="238" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="255" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="272" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="289" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="306" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="323" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="340" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="357" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="374" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="391" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="408" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="425" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="442" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="459" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="476" y="331" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="221" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="238" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="255" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="272" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="289" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="306" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="323" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="340" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="357" y="349" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="374" y="349" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="391" y="349" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="408" y="349" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="425" y="349" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="442" y="349" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="459" y="349" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="476" y="349" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<text x="582" y="355" font-size="26" fill="#006C61" font-weight="700" text-anchor="middle">25</text>
+<text x="712" y="355" font-size="26" fill="#40596D" font-weight="700" text-anchor="middle">7</text>
+<text x="42" y="610" font-size="22" fill="#142E45" font-weight="700" text-anchor="start">Intel Xeon</text>
+<rect x="221" y="593" width="269.00" height="18" rx="4" fill="#E4EBF0"/>
+<rect x="221" y="593" width="163.92" height="18" rx="4" fill="#AF421F"/>
+<text x="570" y="610" font-size="23" fill="#AF421F" font-weight="700" text-anchor="middle">39/64</text>
+<text x="707" y="610" font-size="23" fill="#142E45" font-weight="700" text-anchor="middle">39</text>
+<text x="42" y="415" font-size="22" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="221" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="238" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="255" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="272" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="289" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="306" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="323" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="340" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="357" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="374" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="391" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="408" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="425" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="442" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="459" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="476" y="391" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="221" y="409" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="238" y="409" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="255" y="409" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="272" y="409" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="289" y="409" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="306" y="409" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="323" y="409" width="14.00" height="15" rx="2" fill="#006C61"/>
+<rect x="340" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="357" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="374" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="391" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="408" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="425" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="442" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="459" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<rect x="476" y="409" width="14.00" height="15" rx="2" fill="#E4EBF0"/>
+<text x="582" y="415" font-size="26" fill="#006C61" font-weight="700" text-anchor="middle">23</text>
+<text x="712" y="415" font-size="26" fill="#40596D" font-weight="700" text-anchor="middle">9</text>
+<text x="42" y="660" font-size="22" fill="#142E45" font-weight="700" text-anchor="start">AMD EPYC</text>
+<rect x="221" y="643" width="269.00" height="18" rx="4" fill="#E4EBF0"/>
+<rect x="221" y="643" width="172.33" height="18" rx="4" fill="#AF421F"/>
+<text x="570" y="660" font-size="23" fill="#AF421F" font-weight="700" text-anchor="middle">41/64</text>
+<text x="707" y="660" font-size="23" fill="#142E45" font-weight="700" text-anchor="middle">41</text>
+<text x="26" y="729" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">Missed means the model failed to select the correct record.</text>
+<text x="26" y="758" font-size="20" fill="#40596D" font-weight="400" text-anchor="start">A wrong choice on an answerable request also counts as a miss.</text>
+</g>
+</svg>
