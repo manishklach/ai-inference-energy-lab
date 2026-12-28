@@ -64,7 +64,7 @@ For each of 36 unseen reports, we rotated the answer labels so the correct answe
 | Missed required abstentions | 2/36 | 9/36 |
 | Switches recommended when prohibited | 0/36 | 7/36 |
 
-**Why the zero needs context.** Before training the model abstained on all 54 energy prompts. Afterward it recommended a prohibited switch on five distinct reports, including one where it chose the wrong switch in every order. Requiring agreement across answer orders would still let that error through.
+**Why the zero needs context.** Before training the model abstained on all 54 energy prompts. Afterward it recommended a prohibited switch on five distinct reports, with two reports accounting for two violations each. Requiring agreement across all three orders would have blocked every prohibited switch here. It would also have blocked every valid switch. One report consistently received a keep decision when the rules required abstention.
 
 **What to use.** Keep the model advisory. Require independent checks on valid readings, energy per good reply, minimum successful replies and latency. Manual transcription gave the rules baseline structured facts, an advantage over text-only methods. Nearest text matched word and number overlap within each task. The adapter beat that simple baseline by just one report. This single run measured no live switches, hardware power or energy savings.
 
