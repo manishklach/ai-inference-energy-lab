@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="798" viewBox="0 0 1060 798" role="img" aria-labelledby="t d">
+<title id="t">How memory limits the next group</title>
+<desc id="d">Use the lower of measured MemAvailable and the simulated co-tenant ceiling. Reserve 4 GiB for the host and allow 1 GiB per active worker. Below 1% full memory stall time, allow the largest group that fits from 1, 2, 4 or 8. At 1% or more, cap the group at one. At 10% or more, or if no worker fits, defer. Recheck after one second and abort after three consecutive deferrals. Only release pending tasks. Run the lead once all eight workers finish.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="798" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V12     •     GRAVITON4     /     PARALLEL INFERENCE</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">How memory limits the next group</text>
+<text x="36" y="139" font-size="21" fill="#162d46" font-weight="400" text-anchor="start">The adaptive policy checks memory before each group of specialist requests.</text>
+<rect x="36" y="172" width="472" height="88" rx="13" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="272" y="208" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">Measured on the host</text>
+<text x="272" y="238" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">Read Linux MemAvailable.</text>
+<rect x="552" y="172" width="472" height="88" rx="13" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="788" y="208" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">Simulated co-tenant</text>
+<text x="788" y="238" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">Apply a ceiling without allocating RAM.</text>
+<path d="M272 261 V284 H788 V261" stroke="#315c89" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M530 284 V304" stroke="#315c89" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M524 300 h12 l-6 10 Z" fill="#315c89"/>
+<rect x="36" y="312" width="988" height="128" rx="14" fill="#e1ebf6" stroke="none" stroke-width="1.5"/>
+<text x="530" y="351" font-size="24" fill="#315c89" font-weight="700" text-anchor="middle">Start with the lower value and reserve 4 GiB for the host.</text>
+<text x="530" y="388" font-size="20" fill="#162d46" font-weight="400" text-anchor="middle">Allow 1 GiB of additional memory per active worker. Models are already loaded.</text>
+<text x="530" y="419" font-size="19" fill="#162d46" font-weight="400" text-anchor="middle">Check the percentage of time all active tasks stalled on memory.</text>
+<path d="M193 441 V472" stroke="#087268" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M187 468 h12 l-6 10 Z" fill="#087268"/>
+<rect x="36" y="480" width="314" height="177" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="193" y="518" font-size="20" fill="#087268" font-weight="700" text-anchor="middle">Below 1%</text>
+<text x="193" y="560" font-size="24" fill="#162d46" font-weight="700" text-anchor="middle">Release a group</text>
+<text x="193" y="600" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">Choose the largest group</text>
+<text x="193" y="627" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">that fits (1, 2, 4 or 8).</text>
+<path d="M530 441 V472" stroke="#315c89" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M524 468 h12 l-6 10 Z" fill="#315c89"/>
+<rect x="373" y="480" width="314" height="177" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="530" y="518" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">1% to below 10%</text>
+<text x="530" y="560" font-size="24" fill="#162d46" font-weight="700" text-anchor="middle">Limit to one</text>
+<text x="530" y="600" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">Release a single worker</text>
+<text x="530" y="627" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">if there is room.</text>
+<path d="M867 441 V472" stroke="#a84324" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M861 468 h12 l-6 10 Z" fill="#a84324"/>
+<rect x="710" y="480" width="314" height="177" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<text x="867" y="518" font-size="20" fill="#a84324" font-weight="700" text-anchor="middle">10% or more, or no room</text>
+<text x="867" y="560" font-size="24" fill="#162d46" font-weight="700" text-anchor="middle">Defer the group</text>
+<text x="867" y="600" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">Retry after 1 second. Stop</text>
+<text x="867" y="627" font-size="18" fill="#476078" font-weight="400" text-anchor="middle">after 3 consecutive pauses.</text>
+<text x="530" y="706" font-size="21" fill="#315c89" font-weight="700" text-anchor="middle">Only release as many requests as remain in the queue.</text>
+<text x="530" y="749" font-size="19" fill="#162d46" font-weight="400" text-anchor="middle">After all eight specialists finish, the lead runs under the host memory checks</text>
+<text x="530" y="776" font-size="19" fill="#162d46" font-weight="400" text-anchor="middle">without the simulated ceiling.</text>
+</g></svg>

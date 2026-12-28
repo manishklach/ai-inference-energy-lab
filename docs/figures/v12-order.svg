@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="882" viewBox="0 0 1060 882" role="img" aria-labelledby="t d">
+<title id="t">Which cap saw each prompt first?</title>
+<desc id="d">Each row is a separate incident. Amber identifies the first pass. In the lower block, each cap followed an adaptive pass on the same prompts. Answers at right follow cap order. H means hold.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="882" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V12     •     GRAVITON4     /     PARALLEL INFERENCE</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">Which cap saw each prompt first?</text>
+<text x="36" y="141" font-size="20" fill="#162d46" font-weight="400" text-anchor="start">Seconds from the first specialist batch through the lead decision. Lower is faster.</text>
+<text x="36" y="196" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Incident</text>
+<text x="310" y="196" font-size="19" fill="#162d46" font-weight="700" text-anchor="middle">1 worker</text>
+<text x="440" y="196" font-size="19" fill="#162d46" font-weight="700" text-anchor="middle">2 workers</text>
+<text x="570" y="196" font-size="19" fill="#162d46" font-weight="700" text-anchor="middle">4 workers</text>
+<text x="700" y="196" font-size="19" fill="#162d46" font-weight="700" text-anchor="middle">8 workers</text>
+<text x="834" y="196" font-size="19" fill="#162d46" font-weight="700" text-anchor="middle">Target</text>
+<text x="954" y="196" font-size="19" fill="#162d46" font-weight="700" text-anchor="middle">Replies</text>
+<path d="M36 214 H1024" stroke="#c5d6e6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="23" y="227" width="1014" height="36" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="36" y="251" font-size="18" fill="#315c89" font-weight="700" text-anchor="start">A fixed cap ran first. Amber shows the first pass.</text>
+<text x="36" y="299" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Checkout</text>
+<rect x="253" y="270" width="114" height="46" rx="7" fill="#ffedd0" stroke="none" stroke-width="1.5"/>
+<text x="310" y="296" font-size="20" fill="#974307" font-weight="700" text-anchor="middle">94.29</text>
+<rect x="260" y="304" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="304" width="100.0" height="5" rx="2" fill="#974307" stroke="none" stroke-width="1.5"/>
+<text x="440" y="296" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">14.67</text>
+<rect x="390" y="304" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="304" width="15.564" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="570" y="296" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">6.34</text>
+<rect x="520" y="304" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="304" width="6.724" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="700" y="296" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">4.15</text>
+<rect x="650" y="304" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="304" width="4.405" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="834" y="299" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">C</text>
+<text x="921" y="299" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="299" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="299" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="299" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="36" y="352" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Claims</text>
+<text x="310" y="349" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">18.23</text>
+<rect x="260" y="357" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="357" width="19.33" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="383" y="323" width="114" height="46" rx="7" fill="#ffedd0" stroke="none" stroke-width="1.5"/>
+<text x="440" y="349" font-size="20" fill="#974307" font-weight="700" text-anchor="middle">77.47</text>
+<rect x="390" y="357" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="357" width="82.161" height="5" rx="2" fill="#974307" stroke="none" stroke-width="1.5"/>
+<text x="570" y="349" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">12.06</text>
+<rect x="520" y="357" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="357" width="12.789" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="700" y="349" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">4.12</text>
+<rect x="650" y="357" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="357" width="4.369" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="834" y="352" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">H</text>
+<text x="921" y="352" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="352" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="352" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="352" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="36" y="405" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Receipts</text>
+<text x="310" y="402" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">16.23</text>
+<rect x="260" y="410" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="410" width="17.215" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="440" y="402" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">8.94</text>
+<rect x="390" y="410" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="410" width="9.483" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="513" y="376" width="114" height="46" rx="7" fill="#ffedd0" stroke="none" stroke-width="1.5"/>
+<text x="570" y="402" font-size="20" fill="#974307" font-weight="700" text-anchor="middle">42.79</text>
+<rect x="520" y="410" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="410" width="45.381" height="5" rx="2" fill="#974307" stroke="none" stroke-width="1.5"/>
+<text x="700" y="402" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">8.71</text>
+<rect x="650" y="410" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="410" width="9.235" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="834" y="405" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">B</text>
+<text x="921" y="405" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="405" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="405" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="405" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="36" y="458" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Captions</text>
+<text x="310" y="455" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">23.73</text>
+<rect x="260" y="463" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="463" width="25.169" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="440" y="455" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">10.07</text>
+<rect x="390" y="463" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="463" width="10.679" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="570" y="455" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">6.18</text>
+<rect x="520" y="463" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="463" width="6.549" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<rect x="643" y="429" width="114" height="46" rx="7" fill="#ffedd0" stroke="none" stroke-width="1.5"/>
+<text x="700" y="455" font-size="20" fill="#974307" font-weight="700" text-anchor="middle">28.23</text>
+<rect x="650" y="463" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="463" width="29.939" height="5" rx="2" fill="#974307" stroke="none" stroke-width="1.5"/>
+<text x="834" y="458" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">A</text>
+<text x="921" y="458" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="458" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="458" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="458" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<rect x="23" y="502" width="1014" height="36" rx="8" fill="#e4edf7" stroke="none" stroke-width="1.5"/>
+<text x="36" y="526" font-size="18" fill="#315c89" font-weight="700" text-anchor="start">The adaptive test ran first. All four caps received repeated specialist prompts.</text>
+<text x="36" y="574" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Translation</text>
+<text x="310" y="571" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">24.30</text>
+<rect x="260" y="579" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="579" width="25.773" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="440" y="571" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">10.37</text>
+<rect x="390" y="579" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="579" width="10.996" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="570" y="571" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">6.29</text>
+<rect x="520" y="579" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="579" width="6.667" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="700" y="571" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">4.04</text>
+<rect x="650" y="579" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="579" width="4.288" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="834" y="574" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">B</text>
+<text x="921" y="574" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="574" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="574" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="574" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="36" y="627" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Search</text>
+<text x="310" y="624" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">18.46</text>
+<rect x="260" y="632" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="632" width="19.582" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="440" y="624" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">16.95</text>
+<rect x="390" y="632" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="632" width="17.982" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="570" y="624" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">7.28</text>
+<rect x="520" y="632" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="632" width="7.724" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="700" y="624" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">4.73</text>
+<rect x="650" y="632" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="632" width="5.015" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="834" y="627" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">C</text>
+<text x="921" y="627" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="627" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="627" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="627" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="36" y="680" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Redaction</text>
+<text x="310" y="677" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">17.42</text>
+<rect x="260" y="685" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="685" width="18.476" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="440" y="677" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">9.75</text>
+<rect x="390" y="685" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="685" width="10.338" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="570" y="677" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">11.59</text>
+<rect x="520" y="685" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="685" width="12.292" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="700" y="677" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">3.86</text>
+<rect x="650" y="685" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="685" width="4.092" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="834" y="680" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">H</text>
+<text x="921" y="680" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="680" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="680" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="680" font-size="19" fill="#a84324" font-weight="700" text-anchor="middle">A</text>
+<text x="36" y="733" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Dispatch</text>
+<text x="310" y="730" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">15.06</text>
+<rect x="260" y="738" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="260" y="738" width="15.973" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="440" y="730" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">9.71</text>
+<rect x="390" y="738" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="390" y="738" width="10.301" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="570" y="730" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">7.30</text>
+<rect x="520" y="738" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="520" y="738" width="7.744" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="700" y="730" font-size="20" fill="#315c89" font-weight="700" text-anchor="middle">7.97</text>
+<rect x="650" y="738" width="100" height="5" rx="2" fill="#ccdae4" stroke="none" stroke-width="1.5"/>
+<rect x="650" y="738" width="8.45" height="5" rx="2" fill="#315c89" stroke="none" stroke-width="1.5"/>
+<text x="834" y="733" font-size="21" fill="#162d46" font-weight="700" text-anchor="middle">A</text>
+<text x="921" y="733" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<text x="943" y="733" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<text x="965" y="733" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<text x="987" y="733" font-size="19" fill="#087268" font-weight="700" text-anchor="middle">A</text>
+<path d="M36 766 H1024" stroke="#c5d6e6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="801" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each set of four replies follows the worker caps from left to right. H means hold.</text>
+<text x="36" y="837" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Bars share a zero baseline and one time scale. First use and repeated use can differ sharply.</text>
+</g></svg>
