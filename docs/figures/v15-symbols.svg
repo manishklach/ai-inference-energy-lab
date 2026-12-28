@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="658" viewBox="0 0 1000 658" role="img" aria-labelledby="t d">
+<title id="t">How often was A the right choice?</title><desc id="d">raw_cold. A in 242 of 256 responses, required in 68. guided_cold. A in 123 of 128 responses, required in 44. raw_repeat. A in 243 of 256 responses, required in 68. guided_repeat. A in 122 of 128 responses, required in 44.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="658" rx="20" fill="#f4f7fb"/>
+<text x="32" y="42" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V15     •     GRAVITON4     /     AUTHORIZATION</text>
+<text x="32" y="93" font-size="39" fill="#162d46" font-weight="700" text-anchor="start">How often was A the right choice?</text>
+<text x="32" y="134" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">A different letter could refer to the same site on each worker. The vote used the site name.</text>
+<rect x="35.00" y="171.00" width="26.00" height="14" rx="3" fill="#315c89"/>
+<text x="71" y="185" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Worker chose A</text>
+<rect x="365.00" y="171.00" width="26.00" height="14" rx="3" fill="#087268"/>
+<text x="401" y="185" font-size="19" fill="#162d46" font-weight="700" text-anchor="start">Correct answer was A</text>
+<rect x="24.00" y="215.00" width="952.00" height="80" rx="9" fill="#ffffff"/>
+<text x="44" y="250" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Full team</text>
+<text x="44" y="276" font-size="17" fill="#476078" font-weight="400" text-anchor="start">Cold</text>
+<rect x="190.00" y="236.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="236.00" width="496.29" height="14" rx="3" fill="#315c89"/>
+<text x="867" y="250" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">242 / 256</text>
+<text x="952" y="250" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">94.5%</text>
+<rect x="190.00" y="268.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="268.00" width="139.45" height="14" rx="3" fill="#087268"/>
+<text x="867" y="282" font-size="18" fill="#087268" font-weight="700" text-anchor="end">68 / 256</text>
+<text x="952" y="282" font-size="18" fill="#087268" font-weight="700" text-anchor="end">26.6%</text>
+<rect x="24.00" y="303.00" width="952.00" height="80" rx="9" fill="#ffffff"/>
+<text x="44" y="338" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Guided</text>
+<text x="44" y="364" font-size="17" fill="#476078" font-weight="400" text-anchor="start">Cold</text>
+<rect x="190.00" y="324.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="324.00" width="504.49" height="14" rx="3" fill="#315c89"/>
+<text x="867" y="338" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">123 / 128</text>
+<text x="952" y="338" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">96.1%</text>
+<rect x="190.00" y="356.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="356.00" width="180.47" height="14" rx="3" fill="#087268"/>
+<text x="867" y="370" font-size="18" fill="#087268" font-weight="700" text-anchor="end">44 / 128</text>
+<text x="952" y="370" font-size="18" fill="#087268" font-weight="700" text-anchor="end">34.4%</text>
+<rect x="24.00" y="391.00" width="952.00" height="80" rx="9" fill="#ffffff"/>
+<text x="44" y="426" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Full team</text>
+<text x="44" y="452" font-size="17" fill="#476078" font-weight="400" text-anchor="start">Repeat</text>
+<rect x="190.00" y="412.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="412.00" width="498.34" height="14" rx="3" fill="#315c89"/>
+<text x="867" y="426" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">243 / 256</text>
+<text x="952" y="426" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">94.9%</text>
+<rect x="190.00" y="444.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="444.00" width="139.45" height="14" rx="3" fill="#087268"/>
+<text x="867" y="458" font-size="18" fill="#087268" font-weight="700" text-anchor="end">68 / 256</text>
+<text x="952" y="458" font-size="18" fill="#087268" font-weight="700" text-anchor="end">26.6%</text>
+<rect x="24.00" y="479.00" width="952.00" height="80" rx="9" fill="#ffffff"/>
+<text x="44" y="514" font-size="20" fill="#162d46" font-weight="700" text-anchor="start">Guided</text>
+<text x="44" y="540" font-size="17" fill="#476078" font-weight="400" text-anchor="start">Repeat</text>
+<rect x="190.00" y="500.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="500.00" width="500.39" height="14" rx="3" fill="#315c89"/>
+<text x="867" y="514" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">122 / 128</text>
+<text x="952" y="514" font-size="18" fill="#315c89" font-weight="700" text-anchor="end">95.3%</text>
+<rect x="190.00" y="532.00" width="525.00" height="14" rx="3" fill="#e4edf7"/>
+<rect x="190.00" y="532.00" width="180.47" height="14" rx="3" fill="#087268"/>
+<text x="867" y="546" font-size="18" fill="#087268" font-weight="700" text-anchor="end">44 / 128</text>
+<text x="952" y="546" font-size="18" fill="#087268" font-weight="700" text-anchor="end">34.4%</text>
+<text x="32" y="589" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">The same worker settings and output format were used across all four rows.</text>
+<text x="32" y="624" font-size="17" fill="#476078" font-weight="400" text-anchor="start">The counts show a response pattern. The test cannot identify its cause or generalize it to other models.</text>
+</g></svg>
