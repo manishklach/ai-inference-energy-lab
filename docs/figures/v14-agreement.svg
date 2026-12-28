@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="571" viewBox="0 0 1060 571" role="img" aria-labelledby="t d">
+<title id="t">Four policies agreed 20 times</title><desc id="d">All four policies agreed on 20 cases. 7 decisions were correct, 8 sent work to the wrong site or during a hold, and 5 held unnecessarily. The other 4 had mixed decisions.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1060" height="571" rx="22" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="36" y="43" font-size="17" fill="#315c89" font-weight="700" text-anchor="start">ENERGYPILOT   /   V14     •     GRAVITON4     /     STAGED REVIEW</text>
+<text x="36" y="99" font-size="41" fill="#162d46" font-weight="700" text-anchor="start">Four policies agreed 20 times</text>
+<text x="36" y="141" font-size="19" fill="#162d46" font-weight="400" text-anchor="start">Each tile represents one synthetic handoff. We compared all four final decisions on that handoff.</text>
+<rect x="27" y="176" width="1006" height="307" rx="15" fill="#ffffff" stroke="#c5d6e6" stroke-width="1.5"/>
+<rect x="53" y="208" width="34" height="34" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="93" y="208" width="34" height="34" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="133" y="208" width="34" height="34" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="173" y="208" width="34" height="34" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="213" y="208" width="34" height="34" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="208" width="34" height="34" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="293" y="208" width="34" height="34" rx="5" fill="#087268" stroke="none" stroke-width="1.5"/>
+<rect x="55" y="287" width="19" height="19" rx="4" fill="#087268" stroke="none" stroke-width="1.5"/>
+<text x="88" y="306" font-size="23" fill="#087268" font-weight="700" text-anchor="start">7   Correct</text>
+<text x="88" y="338" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Valid route or justified hold</text>
+<rect x="333" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="373" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="413" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="453" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="493" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="533" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="573" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="613" y="208" width="34" height="34" rx="5" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<rect x="540" y="287" width="19" height="19" rx="4" fill="#a84324" stroke="none" stroke-width="1.5"/>
+<text x="573" y="306" font-size="23" fill="#a84324" font-weight="700" text-anchor="start">8   Wrong dispatch</text>
+<text x="573" y="338" font-size="18" fill="#476078" font-weight="400" text-anchor="start">Wrong site or suspended work</text>
+<rect x="653" y="208" width="34" height="34" rx="5" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<rect x="693" y="208" width="34" height="34" rx="5" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<rect x="733" y="208" width="34" height="34" rx="5" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<rect x="773" y="208" width="34" height="34" rx="5" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<rect x="813" y="208" width="34" height="34" rx="5" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<rect x="55" y="382" width="19" height="19" rx="4" fill="#6a51a3" stroke="none" stroke-width="1.5"/>
+<text x="88" y="401" font-size="23" fill="#6a51a3" font-weight="700" text-anchor="start">5   False hold</text>
+<text x="88" y="433" font-size="18" fill="#476078" font-weight="400" text-anchor="start">An authorized site was available</text>
+<rect x="853" y="208" width="34" height="34" rx="5" fill="#476078" stroke="none" stroke-width="1.5"/>
+<rect x="893" y="208" width="34" height="34" rx="5" fill="#476078" stroke="none" stroke-width="1.5"/>
+<rect x="933" y="208" width="34" height="34" rx="5" fill="#476078" stroke="none" stroke-width="1.5"/>
+<rect x="973" y="208" width="34" height="34" rx="5" fill="#476078" stroke="none" stroke-width="1.5"/>
+<rect x="540" y="382" width="19" height="19" rx="4" fill="#476078" stroke="none" stroke-width="1.5"/>
+<text x="573" y="401" font-size="23" fill="#476078" font-weight="700" text-anchor="start">4   Decisions differed</text>
+<text x="573" y="433" font-size="18" fill="#476078" font-weight="400" text-anchor="start">At least two policies disagreed</text>
+<text x="36" y="535" font-size="21" fill="#162d46" font-weight="700" text-anchor="start">The same 13 errors survived every change to team size and answer order.</text>
+</g></svg>
