@@ -62,7 +62,7 @@ Reusing earlier computation also needs a quality check. In a separate six-docume
 
 ## Can a team agree and still be wrong?
 
-In 144 deployment decisions on Graviton4, the first two adaptive agents agreed 58 times. On 47 of those occasions both were wrong. The same small model powered every role.
+In 144 deployment decisions on Graviton4, the first two adaptive agents agreed 58 times. On 47 of those occasions both were wrong. In all 47, they chose C. [See what the final reviewer did](docs/research-progress.md#what-happened-after-a-wrong-agreement).
 
 ![Model calls, accuracy and answer concentration for three multi-agent policies](docs/figures/graviton-v9.svg)
 

@@ -30,6 +30,16 @@ A team had to pick the most energy-efficient eligible deployment. Then one const
 
 The archive contains 3,330 calls excluding warmup and 2,426 one-second system samples. Busy CPU seconds include all guest activity during a decision, summed across cores. All unsuccessful work counts. The energy values in the exercises were synthetic. We measured no electrical energy and made no deployment changes. [Reproduce the chart](../tools/draw_graviton_v9.py).
 
+### What happened after a wrong agreement?
+
+![Of 47 wrong agreements on C, the final vote retained C in 43, switched to another wrong answer in two and corrected two.](figures/consensus.svg)
+
+We replayed the recorded V9 votes without rerunning the model. All 47 wrong agreements in the adaptive team involved C. The final vote corrected only two. The pattern persisted when we included all 42 scenarios. Of 66 initial agreements, 54 were wrong, all on C. The final vote kept C in 50 of those 54 cases.
+
+The same small model powered every role. C was also a reason code, and the second agent could see the first vote. These observations leave several explanations open, including position, label preference and influence from an earlier vote.
+
+**V10 is prepared for testing.** We will change the labels while keeping the rows fixed, move the rows while keeping the labels attached to the same plans, and compare a reviewer who sees a prior vote with one who does not. Each comparison scores the underlying plan. Only offline controls have run. [Regenerate this figure](../tools/draw_consensus.py).
+
 ## When does a second review help?
 
 **Graviton4 · Sydney · Qwen3 0.6B · 27 December 2026 Pacific**
