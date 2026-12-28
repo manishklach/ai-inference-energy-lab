@@ -60,6 +60,14 @@ In a separate CPU study, adding Qwen confirmation sent 22 timely correct answers
 
 Reusing earlier computation also needs a quality check. In a separate six-document test, changing one runtime setting sent two previously correct answers to review. [See the retry comparison](docs/research-roadmap.md#when-does-a-retry-help) and [the cache experiment](docs/research-roadmap.md#can-a-runtime-setting-change-the-answer). These CPU studies measured neither GPU behavior nor energy savings.
 
+## Can a team agree and still be wrong?
+
+In 144 deployment decisions on Graviton4, the first two adaptive agents agreed 58 times. On 47 of those occasions both were wrong. The same small model powered every role.
+
+![Model calls, accuracy and answer concentration for three multi-agent policies](docs/figures/graviton-v9.svg)
+
+[Review the conflict test, rules baseline and limitations](docs/research-progress.md#can-a-team-agree-and-still-be-wrong)
+
 ## Can a second review undo a correct answer?
 
 On Graviton4, a second model call corrected 189 decisions and spoiled 200 correct ones. Checking the first answer against structured facts cut model calls by 18.4% while leaving 446 of 1,008 decisions unresolved.
