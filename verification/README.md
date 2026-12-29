@@ -80,6 +80,49 @@ That leaves **2 valid picks in 4 requests** (coverage), **1 supported answer in 
 - **Keep every request.** Separate abstentions, invalid replies and timeouts from wrong rooms and unsupported citations. If every guide abstains, coverage is zero and accuracy among picks is undefined.
 - **Time the service.** Measure from arrival through the final checked reply, including waits and retries. Compare delivery against a declared deadline. Separate time spent on extra evaluation readings from the latency a visitor would experience. This exercise runs no model and collects no timing or energy data.
 
+## Does the second agent have an advantage?
+
+**Synthetic exercise.** A harbor display asks how far the water level changed in centimeters. Readings use one fixed reference height. A fall carries a minus sign. If the log has a gap, the agent should request review. Every number below is invented. The exercise runs offline without inference.
+
+### Decide which replies count
+
+Subtract the opening height from the closing height. A reply qualifies if both readings exist, the signed change is correct and the reply arrives within 75 ms of its own request. Count a justified review separately.
+
+| Trial | Open → close (cm) | Reply (cm) | Elapsed | Result |
+|---|---|---:|---:|---|
+| 1 | −9 → −16 | −7 | 75 ms | Qualified exactly at the deadline |
+| 2 | −9 → −16 | 7 | 28 ms | Wrong direction |
+| 3 | −9 → −9 | 0 | 76 ms | Right value, late |
+| 4 | −9 → missing | 0 | 19 ms | Unsupported |
+| 5 | −9 → missing | Review | 17 ms | Justified review |
+
+The level fell because −16 − (−9) = −7 cm. In trials 3 and 4, the same reply has different meanings. A zero needs evidence that the two readings were equal.
+
+### Reverse the order
+
+Now ask two agents the question from trial 1. Both return −7 cm. Each serves the question once in each position, with a separate deadline per request.
+
+![When A goes first it takes 95 ms and B takes 45 ms. When B goes first it takes 90 ms and A takes 40 ms.](../docs/figures/tide-order.svg)
+
+The first pair makes B look 50 ms faster. Reversing the order makes A look 50 ms faster. Mean latency is (95 + 40) / 2 = (45 + 90) / 2 = 67.5 ms per agent. At 75 ms each qualifies once. Move the deadline to 90 ms and B qualifies twice. A still qualifies once.
+
+Build the [C11 exercise](../examples/tide.c) from the checkout root. The optional argument changes the synthetic deadline in milliseconds for both exercises.
+
+~~~sh
+cc -std=c11 -Wall -Wextra -pedantic examples/tide.c -o tide
+./tide --self-test
+./tide
+./tide 90
+~~~
+
+The default run prints `qualified`, `wrong`, `late`, `unsupported`, `review` in order, followed by the mean and qualified count for A and B. At 90 ms the zero in trial 3 also qualifies. Keep the original score alongside this sensitivity check.
+
+### What would settle the question on a server?
+
+A new conversation can still reach a server that remembers a prompt prefix. Compare independently prepared histories with deliberately shared histories. In each condition swap the order and repeat the same agent against itself. Record the serving process, any restarts, request timing and reported reuse counters when available. Keep preparation time and energy visible. If isolation cannot be verified, mark it unknown.
+
+A timing gap alone cannot distinguish reuse from queueing or a warm runtime. Report each position separately before pooling. These examples measure neither cache traffic nor electricity use. See the [measurement guide](../docs/evaluation-methodology.md) for deadline and energy boundaries.
+
 ## Agent diagnostics
 
 Open [agent_window.html](agent_window.html) from a local checkout in a browser. The file contains the entire exercise. No server, model, compiler or network connection is needed. The timeline uses the six scripted tickets in the [C example](../examples/agent_window.c) and adds a hypothetical meter. The [published Graviton4 rates](../docs/research-progress.md#how-many-correct-decisions-did-the-teams-deliver-per-minute) come from a different workload.
