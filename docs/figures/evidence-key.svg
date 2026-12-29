@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="672" viewBox="0 0 880 672" role="img" aria-labelledby="title desc">
+  <title id="title">Which gallery holds the vase?</title>
+  <desc id="desc">Synthetic exercise. The day sheet controls the answer. D means day sheet.
+  Read across each row to swap the key, keeping the correct room fixed.
+  In the Sun row, reading 1 needs A/D and reading 2 needs B/D.
+  In the Moon row, reading 3 needs B/D and reading 4 needs A/D.
+  Read down each column to change the day sheet while holding the key fixed.
+  A/D is correct in both readings 1 and 4, yet it sends a visitor to different rooms.</desc>
+  <defs>
+    <g id="vase">
+      <path d="M-9-14Q-26-24-24-9Q-22 2-13 5M9-14Q26-24 24-9Q22 2 13 5" stroke="#142E45" stroke-width="4" fill="none"/>
+      <path d="M-12-26H12L8-20V-13C30 3 14 20 7 24L11 29H-11L-7 24C-14 20-30 3-8-13V-20Z" fill="#142E45"/>
+      <path d="M-14-2H14M-13 9H13" stroke="#FFF" stroke-width="2"/>
+      <path d="M-11 3.5L-6 0L0 6L6 0L11 3.5" stroke="#FFF" stroke-width="2" fill="none"/>
+    </g>
+    <g id="ticket">
+      <path d="M14 0H276Q290 0 290 14V36A9 9 0 0 0 290 54V130Q290 144 276 144H14Q0 144 0 130V54A9 9 0 0 0 0 36V14Q0 0 14 0Z" fill="#FFF" stroke="#AEC1CF" stroke-width="2"/>
+      <path d="M18 45H272" fill="none" stroke="#ADC1D1" stroke-width="2" stroke-dasharray="5 6"/>
+      <path d="M124 94H159M150 85L159 94L150 103" stroke="#40596D" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <path id="across" d="M-11 0H11M-4-7L-11 0L-4 7M4-7L11 0L4 7" stroke="#006C61" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </defs>
+  <rect width="880" height="672" rx="18" fill="#F3F7FA"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#142E45" font-weight="700">
+    <rect x="26" y="24" width="16" height="16" rx="4" fill="#006C61"/>
+    <text x="54" y="40" font-size="19" fill="#006C61">ENERGYPILOT  /  VERIFICATION</text>
+    <text x="854" y="40" font-size="19" fill="#40596D" text-anchor="end">SYNTHETIC EXERCISE</text>
+    <text x="24" y="92" font-size="38">Which gallery holds the vase?</text>
+    <text x="26" y="131" font-size="22" font-weight="400" fill="#40596D">Across, swap the letter key. Down, change the room on the day sheet.</text>
+    <g text-anchor="middle">
+      <text x="112" y="183" font-size="19" fill="#40596D">DAY SHEET</text>
+      <text x="112" y="214" font-size="21">Source D</text>
+      <rect x="224" y="156" width="290" height="76" rx="13" fill="#142E45"/>
+      <rect x="564" y="156" width="290" height="76" rx="13" fill="#142E45"/>
+      <g font-size="18" fill="#A5E9DD">
+        <text x="369" y="184">ORIGINAL KEY</text>
+        <text x="709" y="184">SWAPPED KEY</text>
+      </g>
+      <g font-size="21" fill="#FFF">
+        <text x="369" y="215" xml:space="preserve">A = Sun   B = Moon</text>
+        <text x="709" y="215" xml:space="preserve">A = Moon   B = Sun</text>
+      </g>
+      <g transform="translate(26 248)">
+        <rect width="172" height="144" rx="14" fill="#FFE4AE"/>
+        <circle cx="86" cy="56" r="35" fill="#FFBC42"/>
+        <path d="M86 10V16M86 96V102M40 56H46M126 56H132M53 23L58 28M114 84L119 89M53 89L58 84M114 28L119 23" stroke="#8A5100" stroke-width="4" stroke-linecap="round"/>
+        <use href="#vase" x="86" y="56"/>
+        <text x="86" y="132" font-size="26">Sun</text>
+      </g>
+      <g transform="translate(26 440)">
+        <rect width="172" height="144" rx="14" fill="#DCE4FB"/>
+        <path d="M101 18A40 40 0 1 0 120 79A36 36 0 0 1 101 18" fill="#829BDF"/>
+        <path d="M123 20L126 29L135 32L126 35L123 44L120 35L111 32L120 29ZM42 15L44 22L51 24L44 26L42 33L40 26L33 24L40 22Z" fill="#364E91"/>
+        <use href="#vase" x="86" y="56"/>
+        <text x="86" y="132" font-size="26">Moon</text>
+      </g>
+      <use href="#ticket" x="224" y="248"/>
+      <use href="#ticket" x="564" y="248"/>
+      <use href="#ticket" x="224" y="440"/>
+      <use href="#ticket" x="564" y="440"/>
+      <g font-size="18" letter-spacing="1" fill="#40596D">
+        <text x="369" y="278">READING 1</text>
+        <text x="709" y="278">READING 2</text>
+        <text x="369" y="470">READING 3</text>
+        <text x="709" y="470">READING 4</text>
+      </g>
+      <g font-size="37" fill="#006C61">
+        <text x="289" y="355">A/D</text>
+        <text x="629" y="355">B/D</text>
+        <text x="289" y="547">B/D</text>
+        <text x="629" y="547">A/D</text>
+      </g>
+      <g font-size="31">
+        <text x="448" y="353">Sun</text>
+        <text x="788" y="353">Sun</text>
+        <text x="448" y="545">Moon</text>
+        <text x="788" y="545">Moon</text>
+      </g>
+      <use href="#across" x="539" y="320"/>
+      <use href="#across" x="539" y="512"/>
+      <use href="#across" transform="translate(369 416) rotate(90)"/>
+      <use href="#across" transform="translate(709 416) rotate(90)"/>
+      <rect x="26" y="605" width="828" height="49" rx="11" fill="#142E45"/>
+      <text x="440" y="638" font-size="22" fill="#FFF">A/D sends you to Sun in reading 1 and Moon in reading 4.</text>
+    </g>
+  </g>
+</svg>

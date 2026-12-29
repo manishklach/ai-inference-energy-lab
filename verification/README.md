@@ -23,6 +23,59 @@ A source digest identifies the file named in the registry. For a summary, the di
 
 Recomputing a score from the same files checks the calculation. Independent physical replication requires another operator to collect new measurements. Neither procedure alone calibrates a board sensor against an electrical reference.
 
+## Which gallery holds the vase?
+
+**Synthetic exercise.** A visitor wants to see the vase. The museum's day sheet (`D`) names its current room. An old leaflet (`L`) always says Moon. The guide must give a room letter and cite the day sheet. For example, `A/D` means “choose A according to the day sheet.”
+
+![Read across to swap A and B with the vase in the same room. Read down to move the vase with the key fixed. The four supported replies are A/D, B/D, B/D and A/D.](../docs/figures/evidence-key.svg)
+
+| Reading | Day sheet | A means | B means | Supported reply |
+|---|---|---|---|---|
+| 1 | Sun | Sun | Moon | A/D |
+| 2 | Sun | Moon | Sun | B/D |
+| 3 | Moon | Sun | Moon | B/D |
+| 4 | Moon | Moon | Sun | A/D |
+
+**How can we check evidence grounding?** First translate each reply into a room using that reading's key. This makes the comparison independent of the letter encoding.
+
+- **Across each row**, swap the key while keeping the facts fixed. The room should stay the same (1–2, 3–4).
+- **Down each column**, change only the room on the day sheet. The answer should move with the vase (1–3, 2–4).
+
+Finally, check the room and citation against the sheet. A guide who always picks the opposite room can pass both comparisons and still misdirect every visitor.
+
+### Try two guides with the same score
+
+Build the [standalone C11 example](../examples/gallery.c) at the repository root. The arguments are replies in reading order.
+
+~~~sh
+cc -std=c11 -Wall -Wextra -pedantic examples/gallery.c -o gallery
+./gallery --self-test
+./gallery A/D A/D A/D A/D
+./gallery A/D B/D A/D B/D
+./gallery A/D B/D B/D A/D
+./gallery B/D A/D A/D B/D
+./gallery A/D - B/L X
+~~~
+
+In Visual Studio Developer PowerShell, build with `cl /nologo /std:c11 /W4 examples\gallery.c` and replace `./gallery` with `.\gallery.exe`.
+
+| Guide | Decoded rooms in order | Supported readings | What the checks reveal |
+|---|---|---|---|
+| Always A | Sun, Moon, Sun, Moon | 1 and 4 | Switches rooms when the key changes |
+| Always Sun | Sun, Sun, Sun, Sun | 1 and 2 | Ignores the move even when the key stays fixed |
+| Follows the sheet | Sun, Sun, Moon, Moon | All four | Keeps the room on a swap and changes it on a move |
+| Always opposite | Moon, Moon, Sun, Sun | None | Matches the expected pattern of changes but gets every room wrong |
+
+The last command gives **supported**, **abstained**, **right room, wrong source** and **invalid reply**. The leaflet happens to agree with the sheet in reading 3. Citing it still fails the source requirement. A dash explicitly declines to answer. A malformed reply is an error. Only readings 1 and 3 both have a room to compare.
+
+That leaves **2 valid picks in 4 requests** (coverage), **1 supported answer in 2 picks** (accuracy among picks) and **1 supported answer in 4 requests** (the share of requests fully answered). Changing the denominator changes the question.
+
+### What would count in a model evaluation?
+
+- **Keep the case together.** These are four readings of one question. Count independent cases separately and keep variants of a case in the same data split. Matching the sheet checks the answer and citation. It cannot establish how the guide reached the answer.
+- **Keep every request.** Separate abstentions, invalid replies and timeouts from wrong rooms and unsupported citations. If every guide abstains, coverage is zero and accuracy among picks is undefined.
+- **Time the service.** Measure from arrival through the final checked reply, including waits and retries. Compare delivery against a declared deadline. Separate time spent on extra evaluation readings from the latency a visitor would experience. This exercise runs no model and collects no timing or energy data.
+
 ## Agent diagnostics
 
 Open [agent_window.html](agent_window.html) from a local checkout in a browser. The file contains the entire exercise. No server, model, compiler or network connection is needed. The timeline uses the six scripted tickets in the [C example](../examples/agent_window.c) and adds a hypothetical meter. The [published Graviton4 rates](../docs/research-progress.md#how-many-correct-decisions-did-the-teams-deliver-per-minute) come from a different workload.
