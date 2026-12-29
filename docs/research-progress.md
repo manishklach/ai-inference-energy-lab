@@ -8,6 +8,25 @@
 
 **Request inspector · synthetic evidence.** [Reproduce the trace](../verification/README.md#request-inspector) and inspect [six inference questions](evaluation-methodology.md#six-inference-questions). Two scripted repetitions of one burst illustrate four late peers with unchanged service duration. Both repetitions encode the same assumptions and add no independent observations. Neither the example nor its meter discrepancy establishes a physical effect.
 
+## How much work survived the window?
+
+**New analysis of the same published Graviton4 run.** The first ten minutes yielded 518 valid replies and the last ten yielded 335. Equal durations make the change in reply rate `100 × (335 / 518 − 1) = −35.3%`. Four clients had requests in flight together for `100 × 1,199.51 / 1,200 = 99.96%` of the window. Overlap includes waiting. Task mix changed, so the decline cannot be attributed to memory pressure alone.
+
+Open the [service window](../verification/service_window.html) locally. Move the cursor to minute 19, then minute 20. Change the counting rule to see [how replies become decisions](#how-many-correct-decisions-did-the-teams-deliver-per-minute). The per-minute display counts published memory points, not every sample originally taken. No interpolation crosses the two gaps around the isolated observation.
+
+### Which evidence can support a comparison?
+
+| Observed boundary | Retain | Exclude from the claim |
+|---|---|---|
+| Admission fails | Failure category and cleanup receipt | Service duration and performance |
+| Initialization ends early | Time to failure and confirmed resource use | A zero-latency or zero-energy answer |
+| Only a prefix survives | Paired observations with identical task, order and time boundaries | Unseen tail, full-run rate and incomplete recovery energy |
+| Full window closes | Complete, correct, timely results and verified costs | Energy ratios without qualified meters |
+
+This table describes evaluation rules. It adds no physical trials. In a matched comparison, check the individual answers that changed as well as the total score. Fewer model calls alone cannot demonstrate lower cost. Compare answerable cases separately when early reviews can lower the overall median.
+
+Rebuild from the [public aggregate file](figures/sustained.json) with `python -I tools/service_window.py`. Add `--check` to verify the chart and embedded numbers. The [synthetic ticket replay](../verification/agent_window.html) separately demonstrates how missing evidence affects credit.
+
 ## Can a team reject a plan that fails a check?
 
 **Graviton4 · One 8-vCPU host · December 28, 2026**

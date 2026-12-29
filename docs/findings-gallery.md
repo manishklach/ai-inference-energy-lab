@@ -14,6 +14,14 @@ The charts and tables describe the inputs and limits of each comparison.
 
 ---
 
+## How much work survived the window?
+
+![Valid replies fell from 518 to 335 between ten-minute halves. The memory trace has a gap near the end.](figures/service-window.svg)
+
+[Explore each minute offline](../verification/service_window.html) · [Review the arithmetic and limits](research-progress.md#how-much-work-survived-the-window)
+
+The clients stayed busy even as reply rates fell. Of 32 complete team updates, 20 produced feasible decisions and nine minimized cost. The trace cannot establish why available memory declined.
+
 ## When did the model go quiet?
 
 ![Guest CPU activity and normally completed requests in consecutive intervals.](figures/arm-timeline.svg)

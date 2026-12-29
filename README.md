@@ -10,6 +10,8 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
+**[Explore twenty minutes of service](verification/service_window.html)** · Four clients overlapped for 99.96% of the window. Reply counts fell from 518 to 335 across equal halves. [See what counted as useful work](docs/research-progress.md#how-much-work-survived-the-window).
+
 **[When would skipping review lose a correction?](docs/research-progress.md#when-would-skipping-review-lose-a-correction)** · Four roles agreed on 87 proposals across two studies. Of those, 57 were wrong.
 
 **[Did the team change its route?](docs/research-progress.md#did-the-team-change-its-route)** · The cheapest eligible option changed every time. Seven roles sharing one model kept their original choice in 37 of 37 paired decisions on Graviton4.
