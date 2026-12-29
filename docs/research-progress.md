@@ -80,6 +80,46 @@ This run measured repeated constrained decisions with short shared memory. Exten
 
 [Published aggregates](figures/sustained.json) · [Figure generator](../tools/draw_sustained.py). Rebuild with `python -I tools/draw_sustained.py` or add `--check` to verify the timing, quality and vote figures. Use `python -I tools/draw_sustained_memory.py --check` for the [memory figure](../tools/draw_sustained_memory.py). The individual records remain private.
 
+### How many correct decisions did the teams deliver per minute?
+
+**The service returned 42.65 valid replies per minute. The teams delivered 0.45 correct decisions per minute.** Divide each [published count](figures/sustained.json) by the same 20 minutes, including the stall and recovery.
+
+| What counts | Total | Per minute |
+|---|---:|---:|
+| Valid replies | 853 | 42.65 |
+| Complete team updates | 32 | 1.60 |
+| Feasible final plans | 20 | 1.00 |
+| Cheapest feasible final plans | 9 | 0.45 |
+
+The 32 complete updates account for 768 replies (32 × 24). The other 85 replies show work in progress. They add no team decision. Of the 20 feasible plans, 11 cost more than the cheapest feasible option. If the operator requires minimum cost, only nine qualify. Accuracy among completed updates was 9/32, or 28.1%. That fraction alone says nothing about how long the operator waited.
+
+### Can replies resume while correct decisions stay flat?
+
+**Synthetic exercise.** In this [standalone C example](../examples/agent_window.c), three agents locate a jam in a parcel sorter. One identifies the row, another the column and a third picks a station. A complete diagnosis requires both clues before the pick. A correct diagnosis also has to match the station in the answer key. All arrivals and answers are scripted. This exercise adds zero hardware trials and does not replay the Graviton4 workload.
+
+From the checkout root, compile once and inspect two cutoffs on the same timeline.
+
+~~~sh
+cc -std=c11 -Wall -Wextra -pedantic examples/agent_window.c -o agent_window
+./agent_window 60
+./agent_window 120
+~~~
+
+In a Visual Studio Developer PowerShell, use `cl /nologo /std:c11 /W4 examples\agent_window.c`, then `.\agent_window.exe 60` and `.\agent_window.exe 120`.
+
+| First seconds inspected | Replies | Complete | Correct | Partial | Correct per minute |
+|---|---:|---:|---:|---:|---:|
+| 60 | 9 | 3 | 2 | 0 | 2.00 |
+| 120 | 14 | 3 | 2 | 3 | 1.00 |
+
+The last correct pick arrives at second 38. Replies resume at second 90. Five more replies arrive, yet 82 seconds have passed since the last correct pick when the window closes.
+
+- Ticket 4 names the right station with only the row available. The missing column makes the guess ineligible.
+- Ticket 5 has both clues. Its pick arrives too late.
+- Ticket 6 has only one clue. Its second clue lands exactly at the cutoff and falls outside the window.
+
+Try any whole second from 1 to 120. At 24 seconds, the second pick is still outside the window. At 25 seconds, it counts as a complete but wrong answer. To check the example and the separate public rate calculation, run `python -m unittest discover -s tests -p test_agent_window.py -v` with a compiler on your path.
+
 ## What changes when agents share clues?
 
 **Graviton4 · Single-host pilot · December 28, 2026**
