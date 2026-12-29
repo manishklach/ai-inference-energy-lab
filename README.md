@@ -42,7 +42,7 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **[Can you follow the evidence when the letters change?](verification/README.md#which-gallery-holds-the-vase)** In a synthetic museum exercise, two guides get the same number of answers right. One always says A. The other always sends visitors to the Sun gallery. Swap the key and move the vase to tell them apart.
 
-**[Does the second agent have an advantage?](verification/README.md#does-the-second-agent-have-an-advantage)** Try a synthetic tide gauge. Check a missing reading, reverse the serving order and change the deadline to see who qualifies.
+**[Does the second agent have an advantage?](verification/README.md#does-the-second-agent-have-an-advantage)** Try a synthetic tide gauge. Reverse the serving order, then [compare joules per token and per timely answer](verification/README.md#can-higher-power-cost-fewer-joules-per-timely-reply). A 25 ms change in the deadline flips which schedule wins.
 
 ## When should a model hand off a decision?
 
