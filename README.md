@@ -42,6 +42,8 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **[Can you follow the evidence when the letters change?](verification/README.md#which-gallery-holds-the-vase)** In a synthetic museum exercise, two guides get the same number of answers right. One always says A. The other always sends visitors to the Sun gallery. Swap the key and move the vase to tell them apart.
 
+**[Does the second agent have an advantage?](verification/README.md#does-the-second-agent-have-an-advantage)** Try a synthetic tide gauge. Check a missing reading, reverse the serving order and change the deadline to see who qualifies.
+
 ## When should a model hand off a decision?
 
 **The same messages produced different permission decisions when we reordered the choices.** Qwen3 0.6B changed its answer in 45–48 of 48 groups per host when we rotated the list in the instruction. When only the allowed output list rotated, answers varied in 2–4 of 48 groups.

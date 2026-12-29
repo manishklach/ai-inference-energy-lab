@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" role="img" aria-labelledby="title desc">
+<title id="title">Which agent is faster? Swap the order.</title>
+<desc id="desc">Synthetic requests with a 75 millisecond deadline. A takes 95 ms then B takes 45. In reverse order B takes 90 and A takes 40. Only second requests qualify.</desc>
+<rect width="880" height="470" rx="18" fill="#F3F7FA"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142E45">
+<text x="34" y="42" font-size="15" font-weight="bold" letter-spacing="2">SYNTHETIC  /  ORDER CHECK</text>
+<text x="34" y="81" font-size="30" font-weight="bold">The second reply wins both times</text>
+<text x="34" y="111" font-size="17">Each bar starts at its own request arrival. All four replies have the right sign.</text>
+<rect x="28" y="136" width="824" height="255" rx="12" fill="white"/>
+<g font-size="15" fill="#40596D">
+<text x="52" y="166">Run order</text><text x="193" y="166" text-anchor="middle">0</text>
+<text x="445" y="166" text-anchor="middle">50</text>
+<text x="571" y="166" text-anchor="middle" font-weight="bold" fill="#9A4009">75 ms due</text>
+<text x="697" y="166" text-anchor="middle">100 ms</text>
+</g>
+<path d="M193 179V374M445 179V374M697 179V374M47 276H832" stroke="#CBD7E3"/>
+<g font-size="18" font-weight="bold">
+<text x="52" y="211">First</text><text x="52" y="254">Second</text>
+<text x="52" y="312">First</text><text x="52" y="355">Second</text>
+</g>
+<path d="M193 189H671.8V219H193ZM193 333H394.6V363H193Z" fill="#184E77"/>
+<path d="M193 232H419.8V262H193ZM193 290H646.6V320H193Z" fill="#006C61"/>
+<path d="M571 178V375" stroke="white" stroke-width="5"/>
+<path d="M571 178V375" stroke="#AD4A10" stroke-width="2" stroke-dasharray="5 5"/>
+<g font-size="17" font-weight="bold" fill="white">
+<text x="207" y="210">A  •  95 ms</text><text x="207" y="253">B  •  45 ms</text>
+<text x="207" y="311">B  •  90 ms</text><text x="207" y="354">A  •  40 ms</text>
+</g>
+<g font-size="17" font-weight="bold">
+<text x="727" y="210" fill="#9A4009">Late</text><text x="727" y="253" fill="#006C61">On time</text>
+<text x="727" y="311" fill="#9A4009">Late</text><text x="727" y="354" fill="#006C61">On time</text>
+</g>
+<text x="34" y="427" font-weight="bold" font-size="21">A and B each average 67.5 ms. Each qualifies once.</text>
+<text x="34" y="454" fill="#40596D" font-size="17">Order could matter. These invented timings cannot identify the cause.</text>
+</g></svg>
