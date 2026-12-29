@@ -23,6 +23,23 @@ A source digest identifies the file named in the registry. For a summary, the di
 
 Recomputing a score from the same files checks the calculation. Independent physical replication requires another operator to collect new measurements. Neither procedure alone calibrates a board sensor against an electrical reference.
 
+## Agent diagnostics
+
+Open [agent_window.html](agent_window.html) from a local checkout in a browser. The file contains the entire exercise. No server, model, compiler or network connection is needed. The timeline uses the six scripted tickets in the [C example](../examples/agent_window.c) and adds a hypothetical meter. The [published Graviton4 rates](../docs/research-progress.md#how-many-correct-decisions-did-the-teams-deliver-per-minute) come from a different workload.
+
+Select **60 s**, then **120 s**. Five more replies arrive, but the number of correct picks stays at two. Correct picks per minute fall from 2.00 to 1.00. At 120 seconds, change **What did the recorder keep?** to compare four readings of the same work.
+
+| Evidence | What survives | What to check |
+|---|---|---|
+| All records | Two correct picks out of three complete diagnoses. Ticket 2 is wrong. Ticket 4 lacks a required clue. | Inspect the clues and chosen station before assigning blame. |
+| One answer missing | A separate receipt confirms the reply. Between one and two of the three complete diagnoses were correct. | Recover the content before reporting an exact score or efficiency. |
+| Meter offline for 30 seconds | The answer record still supports two correct picks. Total joules are unknown. | Recover the missing interval. Zero filling would undercount energy. |
+| Energy counter reset | The answer record remains intact. Subtracting the start reading from the final reading loses work before the reset. | Check meter continuity, including the final boundary reading. |
+
+With all records, the synthetic meter assigns 2 W for 60 s and 3 W for 60 s, or 300 J. Two qualifying picks give 150 J per correct pick. No physical efficiency claim follows. The missing-answer range gives the two possible scores without estimating their probabilities. [Read about measurement failures](../docs/publications/failure-or-missing-evidence.md).
+
+Run `python -m unittest discover -s tests -p test_agent_window.py -v` for the published arithmetic and local replay checks. A C11 compiler enables the C checks. Node.js enables the dashboard calculations.
+
 ## Request inspector
 
 From the checkout root with Python 3.10+, generate a self-contained report and open it in a browser.

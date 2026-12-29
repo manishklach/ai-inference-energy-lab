@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Agent diagnostics · EnergyEval</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#142e45; --soft:#496175; --line:#d6e2e9; --blue:#28589f; --green:#006c61; --rust:#a13b16 }
+body { margin:0; color:var(--ink); background:#f2f6f8; font:15px/1.48 system-ui,sans-serif;
+       font-variant-numeric:tabular-nums }
+header { background:#102c43; color:white }
+header div, main { width:min(1140px,93%); margin:auto }
+header div { display:flex; align-items:center; gap:14px; padding:16px 0 }
+header b { font-size:19px; letter-spacing:-.6px }
+header span { color:#aeccde; border-left:1px solid #537185; padding-left:14px }
+header strong { margin-left:auto; color:#8ce7d3; text-transform:uppercase; letter-spacing:1px; font-size:12px }
+main { padding:26px 0 38px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(25px,3vw,34px); letter-spacing:-1.1px; line-height:1.18 }
+h2 { font-size:18px; letter-spacing:-.3px }
+p, small, .muted { color:var(--soft) }
+.intro { margin:8px 0 20px }
+.panel, .numbers { background:white; border:1px solid var(--line); border-radius:12px }
+.panel { padding:20px }
+.numbers { display:grid; grid-template-columns:repeat(4,1fr); margin-bottom:16px; overflow:hidden }
+.numbers div { padding:17px 20px; border-right:1px solid var(--line) }
+.numbers div:last-child { border:0 }
+.numbers div:first-child { background:#e1f4ef }
+.numbers b { display:block; font-size:clamp(22px,2.5vw,31px); letter-spacing:-1px; line-height:1.4 }
+.numbers span, label, th, summary { font-weight:600; font-size:14px }
+.numbers div:first-child b, .good { color:var(--green) }
+.bad { color:var(--rust) }
+.unknown { color:#77468a }
+small { font-size:13px }
+.columns { display:grid; grid-template-columns:1.9fr 1fr; gap:16px; margin-bottom:16px }
+.row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:9px }
+button,select { border:1px solid #adc1cd; background:white; color:var(--ink); border-radius:6px;
+                font:inherit; font-size:14px; padding:7px 12px; cursor:pointer }
+button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink) }
+button:hover,select:hover { border-color:var(--blue) }
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid #2670b9; outline-offset:3px }
+select { width:100%; margin:7px 0 12px }
+output { color:var(--blue) }
+input { display:block; width:100%; cursor:pointer; margin:12px 0; accent-color:var(--blue) }
+.lane { display:grid; grid-template-columns:84px 1fr; align-items:center; gap:5px; margin:12px 0; font-size:13px; color:var(--soft) }
+.track { position:relative; height:23px; background:#edf2f6; border-radius:4px }
+.track::before { content:""; display:block; height:100%; width:var(--end); border-right:2px solid var(--ink);
+                 background:repeating-linear-gradient(90deg,#f7fafb 0, #f7fafb calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%); background-size:var(--size) 100% }
+.mark { position:absolute; transform:translate(-50%,-50%); top:50%; color:var(--blue); font-weight:700; font-size:12px }
+.dot { width:7px; height:7px; background:currentColor; border-radius:50% }
+.pick { display:grid; place-content:center; width:19px; height:19px; border-radius:50%; color:white; background:var(--green) }
+.pick.wrong { background:var(--rust) }
+.pick.partial { background:#697c8a }
+.pick.lost { background:#77468a }
+.strip { position:absolute; top:5px; height:13px; background:#8ad4c2 }
+.strip.gap { background:repeating-linear-gradient(-45deg,#ffe4d7 0,#ffe4d7 4px,#cb6538 4px,#cb6538 6px) }
+.strip.reset { background:var(--rust); min-width:3px; transform:translateX(-100%) }
+.scale { display:flex; justify-content:space-between; font-size:12px }
+.readout { background:#f2f6f8; padding:11px 13px; border-radius:6px; margin-top:13px; font-size:14px }
+.readout p { margin-top:3px }
+#diagnosis { margin-top:8px }
+table { border-collapse:collapse; width:100%; margin:10px 0; text-align:left; font-size:14px }
+td, th { border-bottom:1px solid var(--line); padding:9px 8px }
+th { color:var(--soft); background:#f4f7f9 }
+td:last-child { font-weight:600 }
+summary { cursor:pointer; padding:15px 0 4px }
+details p { max-width:86ch; font-size:14px; margin:7px 0 }
+@media(max-width:870px) {
+  .columns { grid-template-columns:1fr }
+  .numbers { grid-template-columns:1fr 1fr }
+  .numbers div { border-bottom:1px solid var(--line); padding:12px }
+  .numbers div:nth-child(even) { border-right:0 }
+}
+@media(max-width:540px) {
+  header span { display:none }
+  header strong { font-size:10px }
+  .panel { padding:14px }
+  .lane { grid-template-columns:54px 1fr }
+  .numbers span, small { font-size:12px }
+  td,th { padding:8px 4px; font-size:12px }
+  .dot { width:5px; height:5px }
+  .pick { width:16px; height:16px }
+}
+</style>
+</head>
+<body>
+<header><div><b>EnergyEval</b><span>Agent diagnostics</span><strong>Synthetic · Offline</strong></div></header>
+<main>
+<h1>How much useful work got through?</h1>
+<p class="intro">Two agents report a jammed sorter’s row and column. A third picks a station. Move the cutoff or remove evidence to see what still counts.</p>
+<noscript>Enable JavaScript for this self-contained simulation. No model or meter runs.</noscript>
+<section class="numbers" aria-label="Window metrics" aria-live="polite">
+  <div><span>Correct per minute</span><b id="rate"></b><small id="basis"></small></div>
+  <div><span>Replies per minute</span><b id="volume"></b><small id="count"></small></div>
+  <div><span>Team accuracy</span><b id="accuracy"></b><small id="denominator"></small></div>
+  <div><span>Joules per correct pick</span><b id="cost"></b><small id="energy"></small></div>
+</section>
+<div class="columns">
+  <section class="panel" aria-labelledby="timeline">
+    <div class="row">
+      <h2 id="timeline">Window · <output id="seconds" for="end">120</output> s</h2>
+      <div><button data-end="60">60 s</button> <button data-end="120">120 s</button></div>
+    </div>
+    <input type="range" id="end" min="1" max="120" value="120" aria-label="Window length in seconds">
+    <div id="chart" aria-hidden="true">
+      <div class="lane"><span>Replies</span><div id="replies" class="track"></div></div>
+      <div class="lane"><span>Picks</span><div id="picks" class="track"></div></div>
+      <div class="lane"><span>Meter</span><div id="meter" class="track"></div></div>
+      <div class="lane"><span></span><div class="scale"><span>0</span><span>30</span><span>60</span><span>90</span><span>120 s</span></div></div>
+    </div>
+    <small>✓ Correct　× Wrong　– Ineligible　? Missing answer</small>
+    <div class="readout" id="gaps"></div>
+  </section>
+  <section class="panel" aria-labelledby="change">
+    <h2 id="change">What did the recorder keep?</h2>
+    <select id="mode" aria-labelledby="change">
+      <option value="all">All records</option>
+      <option value="lost">One answer missing</option>
+      <option value="gap">Meter offline for 30 seconds</option>
+      <option value="reset">Energy counter reset</option>
+    </select>
+    <b id="verdict"></b>
+    <p id="diagnosis"></p>
+    <div id="next" class="readout"></div>
+  </section>
+</div>
+<section class="panel" aria-labelledby="title">
+  <div class="row"><h2 id="title">Ticket evidence</h2><span id="totals" class="muted"></span></div>
+  <table aria-label="Clues, picks and status for tickets with at least one reply">
+    <thead><tr><th>Ticket</th><th>Row</th><th>Column</th><th>Pick</th><th>Outcome</th></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+  <small>Only replies strictly before the cutoff appear. Both clues must arrive before the pick. A lucky guess earns no credit.</small>
+  <details>
+    <summary>How the calculation works</summary>
+    <p>The script counts each clue and each final reply once. Divide counts by all selected seconds and multiply by 60. Accuracy uses only picks made with both clues. A recorded pick with missing content can be right or wrong. The range shows both possibilities.</p>
+    <p>The synthetic meter assigns 2 watts for the first minute and 3 watts for the second. Each watt applied for one second adds one joule, including time without replies. Divide the entire window’s joules by correct picks only when both values are known and the count is positive.</p>
+    <p>All times, answers and power values are scripted. No network, model or hardware observations enter these calculations. The exercise cannot explain the cause of a pause or establish physical efficiency.</p>
+  </details>
+</section>
+</main>
+<script id="model">
+"use strict";
+// Same six tickets as examples/agent_window.c. Times are seconds, null means absent.
+const tickets = [
+  // key, row time, column time, pick time, pick
+  ["NW",   4,    7,  11, "NW"],
+  ["SW",  13,   17,  24, "SE"],
+  ["SE",  29,   33,  38, "SE"],
+  ["NE",  90, null,  98, "NE"],
+  ["SW", 101,  107, 122, "SW"],
+  ["NW", 111,  120, 123, "NW"]
+];
+
+function replay(end, mode) {
+  if (!Number.isInteger(end) || end < 1 || end > 120 || !["all","lost","gap","reset"].includes(mode))
+    throw new RangeError("Unsupported synthetic window");
+  const seen = t => t !== null && t < end;
+  const rows = [], replies = [];
+  for (const [index, [key, row, col, pick, choice]] of tickets.entries()) {
+    const times = [row, col, pick].filter(seen);
+    if (!times.length) continue;
+    replies.push(...times);
+    const received = seen(pick);
+    const missing = mode === "lost" && index === 2;
+    const content = !received ? null : missing ? "?" : choice;
+    const supported = received && seen(row) && seen(col) && row < pick && col < pick;
+    const status = !received ? "waiting" : !supported ? "partial" :
+      missing ? "lost" : content === key ? "correct" : "wrong";
+    rows.push({id:index + 1, row:seen(row) ? key[0] : null, col:seen(col) ? key[1] : null,
+               at:received ? pick : null, content, status});
+  }
+  replies.sort((a,b) => a-b);
+  const count = status => rows.filter(r => r.status === status).length;
+  const correct = count("correct"), wrong = count("wrong"), lost = count("lost");
+  const complete = correct + wrong + lost;
+  const last = Math.max(...rows.filter(r => r.status === "correct").map(r => r.at));
+  const gap = replies.length < 2 ? null : Math.max(...replies.slice(1).map((t,i) => t - replies[i]));
+  const offline = mode === "gap" && end > 60;
+  const reset = mode === "reset" && end >= 90;
+  const joules = offline || reset ? null : 2 * Math.min(end,60) + 3 * Math.max(0,end-60);
+  const cost = joules === null || lost || !correct ? null : joules / correct;
+  return {end, rows, replies, correct, lost, wrong, complete, partial:rows.length - complete,
+          gap, since:correct ? end-last : null, offline, reset, joules, cost};
+}
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const text = (id, value) => { el(id).textContent = value; };
+const labels = {
+  waiting:["Awaiting pick", "muted", ""],
+  partial:["Missing clue at pick", "muted", "–"],
+  lost:["Answer missing", "unknown", "?"],
+  correct:["Correct", "good", "✓"],
+  wrong:["Wrong", "bad", "×"]
+};
+const scale = t => (100*t/120) + "%";
+
+function mark(track, kind, at, caption, width) {
+  const span = document.createElement("span");
+  span.className = "mark " + kind;
+  span.textContent = caption;
+  span.style.left = scale(at);
+  if (width !== undefined) {
+    span.className = "strip " + kind;
+    span.style.width = scale(width);
+  }
+  el(track).append(span);
+}
+
+function draw(s) {
+  el("chart").style.setProperty("--end",scale(s.end));
+  el("chart").style.setProperty("--size",100*120/s.end + "%");
+  for (const id of ["replies","picks","meter","body"]) el(id).replaceChildren();
+  for (const t of s.replies) mark("replies","dot",t,"");
+  for (const r of s.rows) {
+    const [label, color, symbol] = labels[r.status];
+    if (r.at !== null) mark("picks","pick " + r.status,r.at,symbol);
+    const tr = el("body").insertRow();
+    for (const value of [r.id,r.row,r.col,r.content,label]) tr.insertCell().textContent = value ?? "—";
+    tr.lastChild.className = color;
+  }
+  if (!s.rows.length) {
+    const cell = el("body").insertRow().insertCell();
+    cell.colSpan = 5;
+    cell.textContent = "No replies yet";
+  }
+  if (s.offline) {
+    mark("meter","",0,"",60);
+    mark("meter","gap",60,"",Math.min(30,s.end-60));
+    if (s.end > 90) mark("meter","",90,"",s.end-90);
+  } else {
+    mark("meter","",0,"",s.end);
+    if (s.reset) mark("meter","reset",90,"",0);
+  }
+}
+
+function explain(s,mode) {
+  let title,detail,action;
+  if (s.lost) {
+    title = "The score is a range";
+    detail = "Ticket 3 has a receipt and both clues. The recorder lost the pick’s content. The reply still counts, but its correctness is unknown.";
+    action = "Recover the original answer before quoting joules per correct pick.";
+  } else if (s.offline) {
+    title = "Energy is incomplete";
+    detail = "The meter misses seconds 60 to 90. This window lacks " + Math.min(30,s.end-60) +
+      " s of power data. The reply log still supports the team score.";
+    action = "Leave the gap open. Treating missing power as zero would understate the cost.";
+  } else if (s.reset) {
+    title = "Reject the counter difference";
+    detail = "At 90 s the cumulative counter falls to zero. The final reading no longer covers the full window.";
+    action = "Recover a continuous meter record. The counter reset leaves the observed answers unchanged.";
+  } else {
+    title = s.wrong ? "A verified mistake" : s.correct ? "The first pick is correct" : "No complete diagnosis yet";
+    detail = s.wrong ? "Both clues point to SW on ticket 2. The agent picked SE. That is an observed wrong answer." :
+             s.correct ? "Both clues arrived before the pick on ticket 1." :
+             "A rate of zero is valid. Accuracy and joules per correct pick need a positive denominator.";
+    action = mode !== "all" ? "The selected recording fault falls outside this window." :
+      s.end > 98 ? "Ticket 4 is different. The pick matches the key but arrived without a column clue." :
+      "Change the cutoff or hide an observation to test which conclusions survive.";
+  }
+  text("verdict",title);
+  text("diagnosis",detail);
+  text("next",action);
+}
+
+function update() {
+  const mode = el("mode").value;
+  const s = replay(Number(el("end").value),mode);
+  const range = f => f(s.correct) + (s.lost ? "–" + f(s.correct+s.lost) : "");
+  text("seconds",s.end);
+  el("end").setAttribute("aria-valuetext",s.end + " seconds");
+  for (const button of document.querySelectorAll("[data-end]"))
+    button.setAttribute("aria-pressed",Number(button.dataset.end) === s.end);
+  text("rate",range(n => (60*n/s.end).toFixed(2)));
+  text("basis",range(String) + " correct in " + s.end + " s");
+  text("volume",(60*s.replies.length/s.end).toFixed(2));
+  text("count",s.replies.length + " replies in " + s.end + " s");
+  text("accuracy",s.complete ? range(n => (100*n/s.complete).toFixed(1)) + "%" : "Undefined");
+  text("denominator",s.complete + " complete · " + s.partial + " partial");
+  text("cost",s.cost === null ? (!s.correct && !s.lost ? "Undefined" : "Withheld") : s.cost.toFixed(1));
+  text("energy",s.joules === null ? (s.offline ? "Missing power" : "Counter reset") : s.joules + " J total · synthetic");
+  text("totals",s.correct + " confirmed correct · " + s.wrong + " wrong · " + s.lost + " unknown");
+  const gap = s.gap === null ? "Fewer than two replies." : "Longest gap between replies was " + s.gap + " s.";
+  const last = s.since === null ? "No confirmed correct pick yet." : s.since + " s since the last confirmed correct pick.";
+  text("gaps",gap + " " + last);
+  draw(s);
+  explain(s,mode);
+}
+el("end").addEventListener("input",update);
+el("mode").addEventListener("change",update);
+for (const button of document.querySelectorAll("[data-end]")) {
+  button.addEventListener("click",() => { el("end").value = button.dataset.end; update(); });
+}
+update();
+</script>
+</body>
+</html>

@@ -93,9 +93,15 @@ This run measured repeated constrained decisions with short shared memory. Exten
 
 The 32 complete updates account for 768 replies (32 × 24). The other 85 replies show work in progress. They add no team decision. Of the 20 feasible plans, 11 cost more than the cheapest feasible option. If the operator requires minimum cost, only nine qualify. Accuracy among completed updates was 9/32, or 28.1%. That fraction alone says nothing about how long the operator waited.
 
+**What changed between review and the final vote?** Exact individual answers rose from 66 to 67 out of 256. Nine corrections and eight reversals explain the net gain of one. No team changed its winning plan. To evaluate a review step, count corrections and reversals, then check whether they changed the action the team would take. Isolating the effect of the warning would require a comparison without it.
+
+The [timing record](#did-the-work-last-the-full-twenty-minutes) supports a separate conclusion. Every scored vote arrived before the long pause. That interval counts in the service rate, but it came too late to explain the earlier wrong votes. The published data cannot establish energy use.
+
 ### Can replies resume while correct decisions stay flat?
 
 **Synthetic exercise.** In this [standalone C example](../examples/agent_window.c), three agents locate a jam in a parcel sorter. One identifies the row, another the column and a third picks a station. A complete diagnosis requires both clues before the pick. A correct diagnosis also has to match the station in the answer key. All arrivals and answers are scripted. This exercise adds zero hardware trials and does not replay the Graviton4 workload.
+
+[Open the offline dashboard](../verification/README.md#agent-diagnostics) to inspect the same tickets without a compiler. Hide one answer or interrupt the simulated meter to see which conclusions survive.
 
 From the checkout root, compile once and inspect two cutoffs on the same timeline.
 

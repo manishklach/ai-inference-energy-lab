@@ -9,6 +9,20 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+HTML = ROOT / "verification/agent_window.html"
+
+
+def dashboard(mode):
+    """Run the same standalone arithmetic used by the browser for all 120 cutoffs."""
+    node = shutil.which("node")
+    if not node:
+        raise unittest.SkipTest("Node.js required for the dashboard model")
+    script = HTML.read_text(encoding="utf8").split('<script id="model">')[1].split("</script>")[0]
+    command = script + """
+    const runs = Array.from({length:120}, (_, i) => replay(i+1, process.argv[2]));
+    process.stdout.write(JSON.stringify(runs));
+    """
+    return json.loads(subprocess.check_output([node, "-", mode], input=command.encode()))
 
 
 class PublicRates(unittest.TestCase):
@@ -26,6 +40,51 @@ class PublicRates(unittest.TestCase):
         ]:
             rate = n * 60 / data["seconds"]
             self.assertIn(f"| {label} | {n} | {rate:.2f} |", progress)
+        review, decision = data["stages"][-2:]
+        changes = data["transitions"]["review_decision"]
+        self.assertEqual(review["exact"] + changes["corrected"] - changes["regressed"],
+                         decision["exact"])
+        self.assertEqual((review["exact"], decision["exact"], changes["n"]), (66, 67, 256))
+        self.assertEqual((changes["changed"], changes["corrected"], changes["regressed"]), (34, 9, 8))
+        self.assertEqual(data["plurality_transitions"]["review_decision"]["changed"], 0)
+
+
+class Dashboard(unittest.TestCase):
+    def test_offline(self):
+        html = HTML.read_text(encoding="utf8")
+        self.assertIn("default-src 'none'", html)
+        self.assertNotIn("http:", html)
+        self.assertNotIn("https:", html)
+        self.assertNotIn("fetch(", html)
+
+    def test_lost_answer_preserves_receipts_and_unknown_grade(self):
+        for full, lost in zip(dashboard("all"), dashboard("lost")):
+            self.assertEqual(lost["replies"], full["replies"])
+            self.assertEqual(lost["joules"], full["joules"])
+            self.assertEqual(lost["complete"], full["complete"])
+            self.assertEqual(lost["wrong"], full["wrong"])
+            if full["end"] <= 38:
+                self.assertEqual(lost, full)
+            else:
+                self.assertEqual((lost["correct"], lost["lost"], lost["wrong"]), (1, 1, 1))
+                self.assertEqual(lost["rows"][2]["content"], "?")
+                self.assertIsNone(lost["cost"])
+
+    def test_meter_failure_preserves_answers(self):
+        full = dashboard("all")
+        for i, s in enumerate(full, start=1):
+            joules = 2 * i + max(0, i - 60)
+            self.assertEqual(s["joules"], joules)
+            self.assertEqual(s["cost"], joules / s["correct"] if s["correct"] else None)
+        for fault, first in (("gap", 61), ("reset", 90)):
+            for clean, broken in zip(full, dashboard(fault)):
+                self.assertEqual(clean["rows"], broken["rows"])
+                self.assertEqual(clean["replies"], broken["replies"])
+                if clean["end"] < first:
+                    self.assertEqual(broken, clean)
+                else:
+                    self.assertIsNone(broken["joules"])
+                    self.assertIsNone(broken["cost"])
 
 
 class SyntheticSorter(unittest.TestCase):
@@ -63,6 +122,17 @@ class SyntheticSorter(unittest.TestCase):
         self.assertIn("Longest gap between replies 52 s", full)
         self.assertIn("Time since last reply 9 s", full)
         self.assertIn("Time since last correct pick 82 s", full)
+
+    def test_dashboard_matches_c_at_every_cutoff(self):
+        for s in dashboard("all"):
+            with self.subTest(end=s["end"]):
+                actual = self.replay(str(s["end"]))
+                self.assertIn(f"Replies {len(s['replies'])} Complete {s['complete']} "
+                              f"Correct {s['correct']} Partial {s['partial']}", actual)
+                if s["gap"] is not None:
+                    self.assertIn(f"Longest gap between replies {s['gap']} s", actual)
+                if s["since"] is not None:
+                    self.assertIn(f"Time since last correct pick {s['since']} s", actual)
 
     def test_exclusive_cutoff_and_wrong_pick(self):
         self.assertIn("Replies 5 Complete 1 Correct 1 Partial 1", self.replay("24"))
