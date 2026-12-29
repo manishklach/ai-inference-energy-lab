@@ -24,6 +24,10 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **Four requests stayed in flight for almost the entire window. Yet 67.75 seconds passed between valid replies.** Available memory fell to zero, Linux killed a model server, and replies resumed before the cutoff.
 
+**What changed after review?** Agents changed 34 of 256 individual votes. No team changed its winning plan. Across the full window, the service returned **42.65 valid replies per minute** and delivered **0.45 correct team decisions per minute**. [Check the arithmetic](docs/research-progress.md#how-many-correct-decisions-did-the-teams-deliver-per-minute).
+
+[Try the offline agent dashboard](verification/README.md#agent-diagnostics) or [run the C example](docs/research-progress.md#can-replies-resume-while-correct-decisions-stay-flat). Both use a separate synthetic workload.
+
 ![Memory pressure, sparse samples and a gap between completions near the end of the measured window.](docs/figures/sustained-memory.svg)
 
 [Inspect the 20-minute timeline, team votes and scoring](docs/research-progress.md#can-a-team-reject-a-plan-that-fails-a-check) · [Study roadmap](docs/research-roadmap.md#how-many-agents-can-finish-in-twenty-minutes)
