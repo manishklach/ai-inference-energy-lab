@@ -1,5 +1,9 @@
 # EnergyEval verification kit
 
+## Inspect measured service
+
+Open [service_window.html](service_window.html) from the checkout. Select a minute with the arrow keys, then change the full-window counting rule. The graph uses [published summaries](../docs/figures/sustained.json). It loads without a server. It never estimates unobserved energy. Run `python -I tools/service_window.py --check` to verify those inputs and the figure.
+
 ## Check the evidence coverage
 
 Start with the [public claim ledger](../docs/research-progress.md#public-claim-ledger). Each row describes what a reader can inspect. From a Git checkout, run the following commands at the repository root. Use a fresh output path for the JSON file.
