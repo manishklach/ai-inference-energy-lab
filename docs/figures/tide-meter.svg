@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 636" width="960" height="636" role="img" aria-labelledby="title description">
+<title id="title">Two agents, one shared meter</title>
+<desc id="description">Synthetic example. Serial A finishes in 50 ms and serial B in 100 ms. Overlap finishes both in 60 ms. At a 75 ms deadline, serial uses 6.40 J per qualifying reply and overlap uses 4.20 J. At 100 ms, serial wins with 3.20 J versus 4.20 J.</desc>
+<rect width="960" height="636" rx="20" fill="#f0f5f8"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112f45">
+  <text x="34" y="37" font-size="15" letter-spacing="2" font-weight="bold">SYNTHETIC   /   TWO AGENTS   /   ONE DEVICE</text>
+  <text x="34" y="79" font-size="31" font-weight="bold">Which schedule uses fewer joules per timely answer?</text>
+  <rect x="26" y="101" width="908" height="342" fill="#fff" rx="12"/>
+  <g font-size="16" fill="#354e62">
+    <circle cx="59" cy="130" r="6" fill="#112f45"/><text x="74" y="136">First token</text>
+    <rect x="190" y="123" width="24" height="14" rx="3" fill="#184e77"/><text x="222" y="136">Serving</text>
+    <rect x="313" y="123" width="24" height="14" rx="3" fill="#dce5ec"/><text x="345" y="136">After service</text>
+    <text x="598" y="136" font-weight="bold" text-anchor="middle" fill="#964200">75 ms deadline</text>
+    <text x="897" y="136" text-anchor="end">Meter closes at 120 ms</text>
+  </g>
+  <path d="M185 155V398M350 155V398M515 155V398M680 155V398M845 155V398M45 275H910" stroke="#c6d5de"/>
+  <g font-size="18" font-weight="bold">
+    <text x="50" y="184">Serial</text><text x="50" y="212" fill="#184e77">60 W</text>
+    <text x="50" y="305">Overlap</text><text x="50" y="333" fill="#006c61">120 W</text>
+    <text x="156" y="186">A</text><text x="156" y="224">B</text>
+    <text x="156" y="307">A</text><text x="156" y="345">B</text>
+  </g>
+  <g fill="#184e77">
+    <rect id="serial-a" x="185" y="164" width="275" height="30" rx="5"/>
+    <rect id="serial-b" x="460" y="202" width="275" height="30" rx="5"/>
+  </g>
+  <g fill="#006c61">
+    <rect id="overlap-a" x="185" y="285" width="330" height="30" rx="5"/>
+    <rect id="overlap-b" x="185" y="323" width="330" height="30" rx="5"/>
+  </g>
+  <g fill="#dce5ec">
+    <rect x="735" y="164" width="110" height="68" rx="4"/>
+    <rect x="515" y="285" width="330" height="68" rx="4"/>
+  </g>
+  <g font-size="16" font-weight="bold" fill="#fff" text-anchor="end">
+    <text x="446" y="185">50 ms</text><text x="721" y="223">100 ms</text>
+    <text x="501" y="306">60 ms</text><text x="501" y="344">60 ms</text>
+  </g>
+  <g stroke="#fff" stroke-width="3">
+    <circle cx="240" cy="179" r="7"/><circle cx="515" cy="217" r="7"/>
+    <circle cx="267.5" cy="300" r="7"/><circle cx="267.5" cy="338" r="7"/>
+  </g>
+  <g font-size="16" fill="#354e62">
+    <text x="790" y="204" text-anchor="middle">20 W</text><text x="680" y="325" text-anchor="middle">20 W</text>
+    <text x="185" y="257">6.00 J serving + 0.40 J tail</text>
+    <text x="845" y="257" text-anchor="end">1 of 2 on time</text>
+    <text x="185" y="379">7.20 J serving + 1.20 J tail</text>
+    <text x="845" y="379" text-anchor="end">2 of 2 on time</text>
+    <g text-anchor="middle">
+      <text x="185" y="424">0</text><text x="350" y="424">30</text><text x="515" y="424">60</text>
+      <text x="680" y="424">90</text><text x="845" y="424">120 ms</text>
+    </g>
+  </g>
+  <path d="M597.5 151V398" stroke="white" stroke-width="5"/>
+  <path d="M597.5 151V398" stroke="#a74400" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <g font-size="19" font-weight="bold">
+    <text x="42" y="483">At 75 ms, overlap wins</text><text x="500" y="483">At 100 ms, serial wins</text>
+  </g>
+  <g font-size="17">
+    <text x="42" y="521">Serial</text><text x="42" y="557">Overlap</text>
+    <text x="500" y="521">Serial</text><text x="500" y="557">Overlap</text>
+    <path d="M128 515h224M586 515h112" stroke="#184e77" stroke-width="19"/>
+    <path d="M128 551h147M586 551h147" stroke="#006c61" stroke-width="19"/>
+    <text x="365" y="521">6.40 J</text><text x="288" y="557" font-weight="bold">4.20 J</text>
+    <text x="711" y="521" font-weight="bold">3.20 J</text><text x="746" y="557">4.20 J</text>
+  </g>
+  <path d="M34 582H926" stroke="#b2c7d4"/>
+  <text x="42" y="614" font-size="17">Bars show window joules per correct, on-time reply. Only the scoring deadline changes.</text>
+</g>
+</svg>

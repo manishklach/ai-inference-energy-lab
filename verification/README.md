@@ -123,6 +123,36 @@ A new conversation can still reach a server that remembers a prompt prefix. Comp
 
 A timing gap alone cannot distinguish reuse from queueing or a warm runtime. Report each position separately before pooling. These examples measure neither cache traffic nor electricity use. See the [measurement guide](../docs/evaluation-methodology.md) for deadline and energy boundaries.
 
+### Can higher power cost fewer joules per timely reply?
+
+**Synthetic exercise.** Two tide stations ask for signed changes at the same instant. Agent A reports −7 cm for the first station, which fell from −9 to −16 cm. Agent B reports +6 cm for the second, which rose from +4 to +10 cm. Both are correct. The service can run the two requests serially or overlap them on a shared device. All times, token counts and power levels here are invented.
+
+![Two requests arrive together. Serial finishes at 50 and 100 ms. Overlap finishes both at 60 ms. The preferred schedule reverses when the deadline changes.](../docs/figures/tide-meter.svg)
+
+**Read the clocks.** Time to first token (TTFT) begins at arrival. Agent B waits 50 ms in the serial queue and another 10 ms for the first token. Serial median TTFT is (10 + 60) / 2 = 35 ms. Overlap gives both agents a first token at 15 ms. A 75 ms deadline applies to the **last** token. Both agents start streaming in time, yet B finishes too late in the serial schedule.
+
+**Count the work.** Each request has 100 input tokens, including 64 positions already present in its own key and value (KV) cache. The server evaluates 2 × (100 − 64) = 72 prompt tokens. Reuse is 128 / 200 = 64%. These are logical positions. They reveal neither memory traffic in bytes nor electricity used by memory. Each reply emits four tokens, including any late reply.
+
+| Quantity | Serial | Overlap |
+|---|---:|---:|
+| Mean power during service | 60 W | 120 W |
+| Energy during service, watts × seconds | 60 × 0.100 = 6.00 J | 120 × 0.060 = 7.20 J |
+| Service joules per output token | 6.00 / 8 = 0.750 | 7.20 / 8 = 0.900 |
+| Service joules per completed request | 6.00 / 2 = 3.00 | 7.20 / 2 = 3.60 |
+| After service, 20 W until 120 ms | 0.40 J | 1.20 J |
+| Window joules per qualified reply at 75 ms | 6.40 / 1 = **6.40** | 8.40 / 2 = **4.20** |
+| Window joules per qualified reply at 100 ms | 6.40 / 2 = **3.20** | 8.40 / 2 = **4.20** |
+
+Count shared device power once during overlap. Dividing the total joules by two gives a batch average. It cannot tell you how much energy agent A consumed. Both schedules begin with prepared caches and exclude setup. To evaluate a restart, include the cost of filling those caches.
+
+Try the same [C11 program](../examples/tide.c) with a different deadline. At 49 ms neither schedule qualifies a reply, so both report `J/qualified unavailable`. Changing the scoring rule leaves the energy and latency records untouched.
+
+~~~sh
+./tide --meter
+./tide --meter 100
+./tide --meter 49
+~~~
+
 ## Agent diagnostics
 
 Open [agent_window.html](agent_window.html) from a local checkout in a browser. The file contains the entire exercise. No server, model, compiler or network connection is needed. The timeline uses the six scripted tickets in the [C example](../examples/agent_window.c) and adds a hypothetical meter. The [published Graviton4 rates](../docs/research-progress.md#how-many-correct-decisions-did-the-teams-deliver-per-minute) come from a different workload.

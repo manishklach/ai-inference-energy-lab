@@ -68,14 +68,73 @@ static int replay(int due, int test) {
     return 0;
 }
 
+/* Both requests arrive at t=0. Each stream has its own cached prefix.
+   Power is for the entire device. Use the union of overlapping time. */
+enum { HORIZON_MS = 120, TAIL_W = 20 };
+struct stream {
+    int start, first, end;
+    int prompt, reused, output;
+};
+struct schedule {
+    const char *name;
+    int watts;
+    struct stream agent[2];
+};
+static const struct schedule schedules[] = {
+    {"Serial",  60, {{0,10,50,100,64,4}, {50,60,100,100,64,4}}},
+    {"Overlap",120, {{0,15,60,100,64,4}, { 0,15, 60,100,64,4}}}
+};
+
+static int meter(int due, int test) {
+    const int expected_mj[] = {6400,8400};
+    const int expected_first_sum[] = {70,30};
+    for (int i = 0; i < 2; i++) {
+        const struct schedule *s = &schedules[i];
+        struct example tasks[] = {examples[0], {"4","10","6",0}};
+        int finish = 0, first_sum = 0, input = 0, retained = 0, tokens = 0, good = 0;
+        for (int j = 0; j < 2; j++) {
+            struct stream r = s->agent[j];
+            if (r.start < 0 || r.start > finish || r.start > r.first ||
+                r.first > r.end || r.end > HORIZON_MS || r.output <= 0 ||
+                r.reused < 0 || r.reused > r.prompt) return 1;
+            if (finish < r.end) finish = r.end;
+            first_sum += r.first;
+            input += r.prompt;
+            retained += r.reused;
+            tokens += r.output;
+            tasks[j].ms = r.end;
+            good += score(tasks[j], due) == GOOD;
+        }
+        int service = s->watts * finish; /* W times ms gives mJ. */
+        int total = service + TAIL_W * (HORIZON_MS - finish);
+        if (test) {
+            if (first_sum != expected_first_sum[i] || total != expected_mj[i] ||
+                input != 200 || retained != 128 || tokens != 8 || good != i + 1)
+                return 1;
+        } else {
+            printf("%s  TTFT %.1f ms  KV %d/%d  prefill %d  output %d\n",
+                   s->name, first_sum / 2.0, retained, input, input-retained, tokens);
+            printf("service %d W  %.2f J  %.3f J/token  %.2f J/request\n",
+                   s->watts, service / 1000.0, service / (1000.0 * tokens), service / 2000.0);
+            printf("window %.2f J  qualified %d/2  ", total / 1000.0, good);
+            if (good) printf("%.2f J/qualified\n", total / (1000.0 * good));
+            else puts("J/qualified unavailable");
+        }
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) {
     int due = 75;
-    if (argc == 2 && !strcmp(argv[1], "--self-test")) return replay(due, 1);
-    if (argc > 2 || (argc == 2 && (!*argv[1] || strlen(argv[1]) > 4 ||
-        strspn(argv[1], "0123456789") != strlen(argv[1])))) {
-        fputs("usage: tide [deadline_ms (0-9999) | --self-test]\n", stderr);
+    if (argc == 2 && !strcmp(argv[1], "--self-test"))
+        return meter(due, 1) || replay(due, 1);
+    int accounting = argc >= 2 && !strcmp(argv[1], "--meter");
+    int pos = 1 + accounting;
+    if (argc > pos+1 || (argc == pos+1 && (!*argv[pos] || strlen(argv[pos]) > 4 ||
+        strspn(argv[pos], "0123456789") != strlen(argv[pos])))) {
+        fputs("usage: tide [--meter] [deadline_ms (0-9999)] or tide --self-test\n", stderr);
         return 2;
     }
-    if (argc == 2) due = atoi(argv[1]);
-    return replay(due, 0);
+    if (argc == pos+1) due = atoi(argv[pos]);
+    return accounting ? meter(due, 0) : replay(due, 0);
 }

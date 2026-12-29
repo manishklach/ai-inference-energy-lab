@@ -87,21 +87,51 @@ class Dashboard(unittest.TestCase):
                     self.assertIsNone(broken["cost"])
 
 
-class SyntheticSorter(unittest.TestCase):
+class CExercise(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         folder = tempfile.TemporaryDirectory()
         cls.addClassCleanup(folder.cleanup)
-        cls.exe = Path(folder.name) / ("sorter.exe" if sys.platform == "win32" else "sorter")
-        source = str(ROOT / "examples/agent_window.c")
+        cls.exe = Path(folder.name) / (cls.program + (".exe" if sys.platform == "win32" else ""))
+        source = str(ROOT / "examples" / (cls.program + ".c"))
         cc = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
         if cc:
             command = [cc, "-std=c11", "-Wall", "-Wextra", "-pedantic", source, "-o", cls.exe]
         elif shutil.which("cl"):
             command = ["cl", "/nologo", "/std:c11", "/W4", source, f"/Fe{cls.exe}"]
         else:
-            raise unittest.SkipTest("Install a C11 compiler for the sorter exercise")
+            raise unittest.SkipTest("Install a C11 compiler for the synthetic exercises")
         subprocess.run(command, cwd=folder.name, check=True)
+
+class TideMeter(CExercise):
+    program = "tide"
+
+    def test_shared_meter(self):
+        subprocess.run([self.exe, "--self-test"], check=True)
+        figure = (ROOT / "docs/figures/tide-meter.svg").read_text(encoding="utf8")
+        output = subprocess.check_output([self.exe, "--meter"], text=True)
+        self.assertIn("Serial  TTFT 35.0 ms  KV 128/200  prefill 72  output 8", output)
+        self.assertIn("Overlap  TTFT 15.0 ms  KV 128/200  prefill 72  output 8", output)
+        self.assertIn("service 60 W  6.00 J  0.750 J/token  3.00 J/request", output)
+        self.assertIn("service 120 W  7.20 J  0.900 J/token  3.60 J/request", output)
+        for deadline, serial, overlap in [(49, None, None), (50, "6.40", None),
+                                          (60, "6.40", "4.20"), (75, "6.40", "4.20"),
+                                          (99, "6.40", "4.20"), (100, "3.20", "4.20")]:
+            with self.subTest(deadline=deadline):
+                text = subprocess.check_output([self.exe, "--meter", str(deadline)], text=True)
+                windows = [s for s in text.splitlines() if s.startswith("window")]
+                self.assertEqual(len(windows), 2)
+                for row, total, expected in zip(windows, ["6.40", "8.40"], [serial, overlap]):
+                    self.assertTrue(row.startswith(f"window {total} J"))
+                    if expected is None:
+                        self.assertTrue(row.endswith("J/qualified unavailable"))
+                    else:
+                        self.assertTrue(row.endswith(f"{expected} J/qualified"))
+                        self.assertIn(f">{expected} J<", figure)
+
+
+class SyntheticSorter(CExercise):
+    program = "agent_window"
 
     def replay(self, *args):
         text = subprocess.check_output([self.exe, *args], text=True)
