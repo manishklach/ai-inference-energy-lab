@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which wrong reply arrived first? · EnergyEval</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#112c43; --muted:#486071; --line:#d5e1e6; --wrong:#a33e1f; --right:#006c5e; --paper:#f3f7f8 }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.45 system-ui,sans-serif;
+       font-variant-numeric:tabular-nums }
+header { background:var(--ink); color:white }
+header div,main { width:min(1080px,94%); margin:auto }
+header div { display:flex; align-items:center; gap:12px; padding:15px 0 }
+header strong { font-size:18px; letter-spacing:-.5px }
+header span { margin-left:auto; color:#98efdc; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase }
+.film { width:30px; height:23px; border-block:4px dashed var(--ink); background:#98efdc }
+main { padding:26px 0 }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(26px,3vw,37px); line-height:1.16; letter-spacing:-1.2px }
+h2 { font-size:19px; letter-spacing:-.4px; line-height:1.3 }
+p { color:var(--muted); margin-top:6px }
+.panel { background:white; border:1px solid var(--line); border-radius:14px; margin:20px 0 16px }
+.controls, .options, .order { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+.controls { padding:16px 20px; justify-content:space-between; font-size:14px; border-bottom:1px solid var(--line) }
+.options { gap:16px }
+label,button { cursor:pointer; color:inherit }
+label { display:flex; align-items:center; gap:6px; min-height:36px }
+input { margin:0; accent-color:var(--right); width:17px; height:17px }
+button { padding:8px 14px; background:white; font:inherit; font-weight:600; border-radius:7px; border:1px solid #98afbe }
+button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink) }
+:focus-visible { outline:3px solid #2265b4; outline-offset:3px }
+#timeline { padding:0 20px }
+.row { display:grid; grid-template-columns:144px 1fr 120px 94px; align-items:center; gap:16px;
+       padding:11px 0; border-bottom:1px solid var(--line) }
+.axis { font-size:13px; color:var(--muted); font-weight:600 }
+.ticks { display:grid; grid-template-columns:repeat(5,20%) 0; white-space:nowrap }
+.ticks span { width:max-content; transform:translateX(-50%) }
+.ticks span:first-child { transform:none }
+.ticks span:last-child { transform:translateX(-100%) }
+.track { position:relative; height:32px; border-right:1px solid var(--line);
+         background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20% 100% }
+.bar { position:absolute; top:10px; height:12px; background:currentColor; border-radius:3px }
+.bar::after { content:""; position:absolute; right:-10px; top:-4px; width:16px; height:16px;
+              background:currentColor; border-radius:50%; border:2px solid white }
+.wrong { color:var(--wrong) }
+.right { color:var(--right) }
+.unknown { color:#6e5388 }
+small { display:block; font-size:13px; color:var(--muted) }
+.end { text-align:right }
+.first { padding:14px 20px; background:#fff3e7; color:#803314; border-radius:0 0 14px 14px }
+.notes { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+article { border:1px solid var(--line); border-radius:12px; background:white; padding:18px 20px }
+article:first-child { background:#e3f5f1; border-color:#beded8 }
+article p,footer p { font-size:15px }
+footer { padding:18px 2px 0 }
+@media (max-width:750px) {
+  .notes { grid-template-columns:1fr }
+  .row { grid-template-columns:114px 1fr 90px 68px; gap:10px; font-size:14px }
+  .options { gap:10px }
+  .controls { gap:6px }
+}
+@media (max-width:630px) {
+  body { font-size:15px }
+  main { padding-top:18px }
+  header span { font-size:10px }
+  .controls,article,.first { padding:12px }
+  #timeline { padding:0 12px }
+  .row { grid-template-columns:1fr auto 1fr; gap:3px 8px }
+  .track,.ticks { grid-column:1/-1; grid-row:2; height:22px }
+  .bar { top:5px }
+  .axis { font-size:12px }
+  .order { gap:7px }
+  .options b { width:100% }
+  .options { gap:0 14px }
+  .options label { font-size:13px }
+}
+</style>
+</head>
+<body>
+<header><div><i class="film" aria-hidden="true"></i><strong>EnergyEval</strong><span>Synthetic exercise</span></div></header>
+<main>
+<h1>Which wrong reply arrived first?</h1>
+<p>The cinema booked <b>Hall 1</b>. Three agents check the booking. A fourth posts <b>Hall 2</b> on the foyer sign.</p>
+<section class="panel" aria-label="Cinema timeline">
+  <div class="controls">
+    <div class="order" role="group" aria-label="Sort rows">
+      <b>Sort by</b>
+      <button id="sent" aria-pressed="true">Dispatch</button>
+      <button id="arrival" aria-pressed="false">Reply</button>
+    </div>
+    <div class="options" role="group" aria-label="Evidence retained">
+      <b>Keep in the log</b>
+      <label><input type="checkbox" id="answer" checked>Usher’s reply text</label>
+      <label><input type="checkbox" id="receipt" checked>Input receipt</label>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to explore the log. The verification guide includes the full example as a table.</noscript>
+  <div id="timeline">
+    <div class="row axis">
+      <span>Agent</span>
+      <div class="ticks" aria-label="Milliseconds since booking request"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100 ms</span></div>
+      <span>Reply</span><span class="end">Elapsed</span>
+    </div>
+    <div id="rows"></div>
+  </div>
+  <div class="first" aria-live="polite"><strong id="first"></strong> <span id="reason"></span></div>
+</section>
+<div class="notes">
+  <article aria-live="polite">
+    <h2>What reached the sign agent?</h2>
+    <p id="handoff"></p>
+  </article>
+  <article>
+    <h2>Would a correction fix the sign?</h2>
+    <p>Unknown. The sign agent could have picked Hall 2 independently. Repeat the task with the original and corrected messages, then compare the signs and delivery times.</p>
+  </article>
+</div>
+<footer>
+  <p><b>One clock.</b> Each bar runs from dispatch to the recorded reply. The visitor waited 80 ms for a sign that met the deadline but gave the wrong hall. The box office replied 10 ms later. Adding the durations would count some time more than once.</p>
+  <p>All events are invented. No model or meter ran. The log cannot tell us how many joules a correction would cost.</p>
+</footer>
+</main>
+<script id="model">
+function readLog(keepText, keepReceipt, order) {
+  const booking = 1;
+  const calls = [
+    {agent:"Box office", sent:0, arrival:90, hall:2},
+    {agent:"Usher", sent:10, arrival:40, hall:keepText ? 2 : null},
+    {agent:"Projection", sent:20, arrival:30, hall:1},
+    {agent:"Sign", sent:50, arrival:80, hall:2}
+  ];
+  const rows = calls.map(call => ({
+    ...call,
+    elapsed:call.arrival - call.sent,
+    grade:call.hall === null ? "unknown" : call.hall === booking ? "right" : "wrong"
+  }));
+  const first = rows.filter(row => row.grade === "wrong").sort((a,b) => a.arrival - b.arrival)[0];
+  const receipt = keepReceipt ? {from:"Usher", to:"Sign", at:50} : null;
+  return {rows:rows.sort((a,b) => a[order] - b[order]), first, receipt};
+}
+</script>
+<script>
+const byId = id => document.getElementById(id);
+function display(order) {
+  const {rows, first, receipt} = readLog(byId("answer").checked, byId("receipt").checked, order);
+  byId("sent").setAttribute("aria-pressed", order === "sent");
+  byId("arrival").setAttribute("aria-pressed", order === "arrival");
+  byId("rows").innerHTML = rows.map(row => `
+    <div class="row">
+      <div><b>${row.agent}</b><small>${row.sent} → ${row.arrival} ms</small></div>
+      <div class="track ${row.grade}" aria-hidden="true">
+        <div class="bar" style="left:${row.sent}%;width:${row.elapsed}%"></div>
+      </div>
+      <div class="${row.grade}"><b>${row.hall === null ? "Missing" : "Hall " + row.hall}</b><small>${row.grade}</small></div>
+      <div class="end">${row.elapsed} ms</div>
+    </div>`).join("");
+  const missing = rows.some(row => row.grade === "unknown");
+  byId("first").textContent = `First confirmed error · ${first.agent} at ${first.arrival} ms.`;
+  byId("reason").textContent = missing
+    ? "The usher replied at 40 ms. The missing text could hide an earlier error."
+    : "The box office started first and answered last.";
+  byId("handoff").textContent = !receipt
+    ? "The input receipt is missing. An earlier reply could have reached the sign agent, but timing alone cannot confirm delivery."
+    : `At ${receipt.at} ms the sign agent received the usher’s reply. ` + (missing
+      ? "The receipt identifies the message. It does not preserve the missing hall number."
+      : "Both said Hall 2. The receipt confirms delivery. It cannot show whether the sign agent relied on the message.");
+}
+for (const order of ["sent","arrival"]) byId(order).onclick = () => display(order);
+for (const control of ["answer","receipt"]) {
+  byId(control).onchange = () => display(document.querySelector("button[aria-pressed=true]").id);
+}
+display("sent");
+</script>
+</body>
+</html>
