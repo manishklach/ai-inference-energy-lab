@@ -44,6 +44,8 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 **[Does the second agent have an advantage?](verification/README.md#does-the-second-agent-have-an-advantage)** Try a synthetic tide gauge. Reverse the serving order, then [compare joules per token and per timely answer](verification/README.md#can-higher-power-cost-fewer-joules-per-timely-reply). A 25 ms change in the deadline flips which schedule wins.
 
+**[Which seat is yours?](verification/README.md#which-seat-is-yours)** Separate a harmless change of order from a real change of evidence with a synthetic ticket exchange.
+
 **[Which wrong reply arrived first?](verification/README.md#which-wrong-reply-arrived-first)** Sort a fictional cinema log by dispatch or reply time. Hide one receipt to see what the log can tell you about a sign pointing visitors to the wrong hall.
 
 ## When should a model hand off a decision?
