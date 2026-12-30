@@ -153,6 +153,30 @@ Try the same [C11 program](../examples/tide.c) with a different deadline. At 49 
 ./tide --meter 49
 ~~~
 
+## Which wrong reply arrived first?
+
+**Synthetic exercise.** A cinema booked Hall 1. A visitor asks for directions at 0 ms. Three agents check the booking. A fourth must put the right hall on the foyer sign by 80 ms. Open [reply_order.html](reply_order.html) locally and switch from **Dispatch** to **Reply**. The rows move. The events stay put.
+
+| Agent | Dispatch | Recorded reply | Elapsed | Answer |
+|---|---:|---:|---:|---|
+| Box office | 0 ms | 90 ms | 90 ms | Hall 2 |
+| Usher | 10 ms | 40 ms | 30 ms | Hall 2 |
+| Projection | 20 ms | 30 ms | 10 ms | Hall 1 |
+| Sign | 50 ms | 80 ms | 30 ms | Hall 2 |
+
+**Read the common clock.** Projection answered first and got it right. The usher made the first visible error at 40 ms, after 40 − 10 = 30 ms of work and waiting. The box office started first but replied after the sign went up. If two wrong replies share the earliest timestamp, report the tie. With unsynchronized clocks, the order may be unknown.
+
+**Check the input receipt.** At 50 ms the sign agent received the usher’s reply. The sign repeated Hall 2. That match leaves open whether the message influenced the decision. Projection’s correct reply arrived earlier, but the log has no receipt for its delivery to the sign agent.
+
+- Clear **Input receipt**. The first error stays at 40 ms. Direct delivery is now unknown.
+- Restore the receipt and clear **Usher’s reply text**. The receipt still identifies the message. The first error you can confirm moves to the sign at 80 ms. The earlier answer could be right or wrong.
+
+**Would correcting the usher fix the sign?** Changing a log entry cannot tell us what another agent would have done. Compare repeated runs with the original and corrected message under the same booking, timing rules and deadline. Check the final sign and how long the visitor waited in each run.
+
+The visitor waited 80 ms in this example. Adding the four overlapping durations gives 160 ms. The sign was on time and wrong, so no correct sign qualifies. No model or meter ran. A claim about energy would require [whole-window readings](#can-higher-power-cost-fewer-joules-per-timely-reply) for both conditions, including work after the sign appeared.
+
+Run `python -m unittest discover -s tests -p test_reply_order.py -v` with Node.js available to check [all eight views](../tests/test_reply_order.py) of this invented log. The [agent dashboard](#agent-diagnostics) explores what survives a gap in the meter.
+
 ## Agent diagnostics
 
 Open [agent_window.html](agent_window.html) from a local checkout in a browser. The file contains the entire exercise. No server, model, compiler or network connection is needed. The timeline uses the six scripted tickets in the [C example](../examples/agent_window.c) and adds a hypothetical meter. The [published Graviton4 rates](../docs/research-progress.md#how-many-correct-decisions-did-the-teams-deliver-per-minute) come from a different workload.
