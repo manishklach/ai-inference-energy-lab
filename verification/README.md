@@ -153,6 +153,14 @@ Try the same [C11 program](../examples/tide.c) with a different deadline. At 49 
 ./tide --meter 49
 ~~~
 
+## Which seat is yours?
+
+Open [the offline ticket exercise](seat_controls.html) from a checkout. All three rules choose the right seat on the opening screen. Rearrange the rows and relabel the passes independently. A reliable answer should survive both changes. Now exchange the ticket. A reliable answer must change.
+
+Three rows give six orders. Three labels give six assignments. Across both booking states that makes 72 layouts. The first row and the ticket marked X each identify the current seat in one third of them. The rule that reads the status succeeds in every layout because **this exercise assumes exactly one trustworthy current ticket**. Missing or conflicting records would need a separate test.
+
+Run `node tests/seat_controls.cjs` to check every displayed choice. This public teaching example uses invented tickets and programmed rules. It measures neither model accuracy nor energy consumption.
+
 ## Which wrong reply arrived first?
 
 **Synthetic exercise.** A cinema booked Hall 1. A visitor asks for directions at 0 ms. Three agents check the booking. A fourth must put the right hall on the foyer sign by 80 ms. Open [reply_order.html](reply_order.html) locally and switch from **Dispatch** to **Reply**. The rows move. The events stay put.

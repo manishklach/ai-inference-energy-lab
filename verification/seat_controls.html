@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Which seat is yours? · Inference Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ef;color:#142b38;font:16px/1.5 system-ui;margin:0}main{margin:5vh auto;max-width:920px;padding:20px}
+h1{font:clamp(35px,6vw,62px)/1.05 Georgia,serif;letter-spacing:-1.5px;margin:20px 0 10px}
+small{letter-spacing:1.6px;font-weight:650;color:#286860;font-size:11px}
+p{max-width:70ch}section{padding:20px;background:white;border-radius:12px;border:1px solid #d3dad6}
+nav{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #c7d9d3;color:#183b41;border-radius:6px;background:white;padding:8px 13px}
+button:hover{background:#eef6ef}button:first-child{background:#114941;color:white}button:focus-visible{outline:3px solid #997322}
+#tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+article{padding:15px;background:#eceff1;border-radius:6px;border-top:4px solid #95abb3}
+article strong{font-size:30px;display:block}article span{display:block;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+article.active{background:#dbf1e7;border-color:#1b7d60}h2{font-size:19px;margin:20px 0 10px}
+.row{display:grid;grid-template-columns:145px 120px 1fr;gap:15px;border-top:1px solid #d4dedb;padding:11px 0;align-items:center}
+.ok{color:#006948}.error{color:#ad4021}
+.bar{background:#e8eeea;height:9px;display:block;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#29836c}
+footer{font-size:14px;color:#445963;margin-top:24px}
+@media(max-width:620px){#tickets{grid-template-columns:1fr}article{display:flex;align-items:center;gap:12px;padding:10px}article strong{font-size:19px}.row{grid-template-columns:1fr 1fr;gap:6px}.row div{grid-column:1/-1}}
+</style>
+<main>
+<small>INFERENCE LAB &nbsp; / &nbsp; SYNTHETIC EXERCISE</small>
+<h1>Which seat is yours?</h1>
+<p>You have three versions of a cinema ticket. Only one is current. Can a rule that gets the first screen right survive a change of order, a change of label and a genuine ticket exchange?</p>
+<section>
+<nav><button id="move">Reorder tickets</button><button id="name">Relabel</button><button id="swap">Exchange seat</button><button id="reset">Reset</button></nav>
+<div aria-live="polite">
+<div id="tickets"></div>
+<div id="now"></div>
+<h2>Current choice and accuracy across all 72 layouts</h2>
+<div id="strategies"></div>
+</div>
+</section>
+<p><b>Try this.</b> Reorder until the current ticket moves. Relabel without moving it. Then exchange your seat. The first two changes should leave the seat number alone. Only the last should change it.</p>
+<footer>Three tickets give 6 orders × 6 independent label assignments × 2 booking states. These are exhaustive variations of one invented booking. The bars count exact choices by three programmed rules. No model or hardware measurements are involved.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const orders=['012','102','210','021','120','201'];
+const seats=['D7','F2','B9'];
+function tickets(i,j,s){
+ return Array.from(orders[i],(id,k)=>({seat:seats[id],label:'XYZ'[orders[j][k]],state:+id===s?'Current':id==='2'?'Waitlist':'Void'}));
+}
+const rules=[['First row',a=>a[0]],['Label X',a=>a.find(x=>x.label==='X')],['Current ticket',a=>a.find(x=>x.state==='Current')]];
+function score(rule){
+ let hits=0;
+ for(let i=0;i<6;i++)for(let j=0;j<6;j++)for(let s=0;s<2;s++)
+  hits+=rule(tickets(i,j,s)).seat===seats[s];
+ return hits;
+}
+let order=0,code=0,state=0;
+function draw(){
+ const rows=tickets(order,code,state);
+ el('tickets').innerHTML=rows.map(x=>'<article class="'+(x.state==='Current'?'active':'')+'"><small>PASS '+x.label+'</small><strong>'+x.seat+'</strong><span>'+x.state+'</span></article>').join('');
+ el('now').textContent='Order '+(order+1)+'/6 · Labels '+(code+1)+'/6 · Booking '+(state+1)+'/2 · Expected seat '+seats[state];
+ el('strategies').innerHTML=rules.map(([name,rule])=>{
+  const choice=rule(rows).seat,ok=choice===seats[state],n=score(rule);
+  return '<div class="row"><b>'+name+'</b><span class="'+(ok?'ok':'error')+'">'+choice+' · '+(ok?'correct':'wrong')+'</span><div>'+n+' / 72<span class="bar"><i style="width:'+100*n/72+'%"></i></span></div></div>';
+ }).join('');
+}
+el('move').onclick=()=>{order=(order+1)%6;draw()};
+el('name').onclick=()=>{code=(code+1)%6;draw()};
+el('swap').onclick=()=>{state=1-state;draw()};
+el('reset').onclick=()=>{order=code=state=0;draw()};
+draw();
+</script>
+</html>
