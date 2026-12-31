@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Outcome Lab · EnergyEval</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#10263e;--muted:#52657b;--line:#dbe4ed;--mint:#057a68;--rust:#ac3c2a;--blue:#3154b2}
+body{margin:0;background:#f0f4f9;color:var(--ink);font:15px/1.52 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1240px;margin:auto;padding:0 clamp(14px,4vw,54px)}
+header{background:linear-gradient(115deg,#101c34,#103546);color:white;padding:25px 0 61px}
+.brand{display:flex;align-items:center;gap:10px;color:#f4f9ff}
+.brand b{font-size:17px}.brand span{border-left:1px solid #7a90a9;padding-left:12px;color:#a9bed0}
+.brand a{margin-left:auto;color:#c7e6f6;font-size:13px}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{margin:25px 0 6px;font-size:clamp(28px,3.6vw,44px);line-height:1.13;letter-spacing:-.045em}
+header p{max-width:780px;color:#cee1ed;font-size:16px}h2{font-size:23px;line-height:1.23;letter-spacing:-.025em;margin:5px 0 11px}
+h3{font-size:15px}main{margin-top:-34px}section,.control{background:white;border-radius:16px;border:1px solid var(--line);box-shadow:0 5px 18px #152a4510}
+section{padding:clamp(15px,2vw,25px);min-width:0}.control{padding:15px 21px;display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+fieldset{margin:0;padding:0;border:0;min-width:0}legend,.tag{font-size:11px;text-transform:uppercase;color:var(--mint);font-weight:760;letter-spacing:1.35px;padding:0}
+legend{color:var(--muted);margin-bottom:6px}.options{display:flex;gap:4px;flex-wrap:wrap}
+button{cursor:pointer;background:#edf2f8;color:#274267;font:inherit;font-size:14px;font-weight:600;border:1px solid transparent;padding:9px 13px;border-radius:8px}
+button[aria-pressed=true]{background:var(--ink);color:white}button:hover{border-color:#528ccf}
+:focus-visible{outline:3px solid #458afa;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin:18px 0;align-items:stretch}
+.fine{font-size:13px;color:var(--muted)}svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
+#flow{margin:10px 0 5px}.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 20px;font-size:13px}
+i{display:inline-block;vertical-align:middle;width:10px;height:10px;margin-right:5px;border-radius:3px}
+.split{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.detail{border-top:1px solid var(--line);padding-top:15px}.detail strong{color:var(--mint)}
+#peer{margin:12px 0;background:#edf4fc;padding:13px 15px;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;font-size:14px}
+#peer button{padding:0;border:none;color:var(--blue);background:none;text-decoration:underline;text-underline-offset:3px}
+#outcomes{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0;gap:10px}
+#outcomes div{padding:10px;border-radius:9px;background:#f4f7fb;display:grid;font-size:13px}
+#outcomes b{font-size:23px}
+.sim{background:#10253b;color:#f8fbff;border:0}.sim .tag{color:#78e7d4}.sim .fine{color:#c4d4e6}
+.sim h2{margin-bottom:10px}.sim output{font-size:24px;color:#85eedc;font-weight:700}
+.sim label{font-size:14px;font-weight:600}.sim input{width:100%;accent-color:#76ebd2;cursor:pointer;margin:5px 0 0}
+#curve{margin:14px 0 8px}.sim .detail{border-color:#37516a}.sim b{font-size:19px}
+#delta{margin-bottom:5px}.sim .reset{background:transparent;color:#e9f2ff;border-color:#648299;font-size:12px;padding:5px 10px}
+#formula{font:13px/1.65 ui-monospace,monospace;color:#b5cfed;margin:15px 0;overflow-wrap:anywhere}
+#scope{color:var(--muted);max-width:237px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}.notes p{margin:6px 0;color:var(--muted);font-size:14px}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}summary{cursor:pointer;font-weight:650;color:var(--blue)}
+table{width:100%;font-size:14px;text-align:right;border-collapse:collapse;margin-top:8px}td,th{padding:7px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+footer{font-size:13px;padding:22px 0 36px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}#scope{max-width:none}}
+@media(max-width:680px){.control{padding:14px;gap:12px}.sim,.notes{display:block}.notes div+div{margin-top:17px}.brand span{display:none}header p{font-size:14px}button{font-size:12px;padding:10px 8px}.grid{gap:12px;margin:12px 0}.legend{font-size:12px;gap:7px 12px}.sim .detail{margin-top:8px}th,td{padding:6px 3px}table{font-size:12px}#outcomes div{padding:8px;font-size:12px}#outcomes{gap:5px}#flow svg text{font-weight:600}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg aria-hidden="true" style="width:29px" viewBox="0 0 28 24" fill="#72dec9"><rect x="1" y="11" width="6" height="12" rx="2"/><rect x="11" y="1" width="6" height="22" rx="2"/><rect x="21" y="6" width="6" height="17" rx="2"/></svg>
+<b>EnergyEval</b><span>Outcome Lab</span><a href="../docs/evaluation-methodology.md#outcome-lab">Field guide ↗</a></div>
+<h1>Did another round change the outcome?</h1>
+<p>Follow votes from proposal to decision in a 20-minute Graviton4 study. See how much extra energy each gain in accuracy could justify.</p>
+</div></header>
+<main>
+<div class="control">
+<fieldset><legend>Count by</legend><div class="options" id="units">
+<button data-unit="roles" aria-pressed="true">Role votes</button><button data-unit="teams" aria-pressed="false">Team winners</button></div></fieldset>
+<fieldset><legend>Compare rounds</legend><div class="options" id="rounds">
+<button data-round="0" aria-pressed="false">Propose → Review</button><button data-round="1" aria-pressed="true">Review → Decide</button><button data-round="2" aria-pressed="false">Propose → Decide</button></div></fieldset>
+<span id="scope" class="fine"></span>
+</div>
+<div class="grid">
+<section>
+<div class="tag">Published counts · complete updates</div>
+<h2 id="headline" aria-live="polite"></h2>
+<div id="flow"></div>
+<div id="legend" class="legend"></div>
+<div class="detail"><h3 id="moves"></h3>
+<div id="outcomes"></div>
+<p id="other" class="fine"></p></div>
+<div id="peer"></div>
+<p class="fine">Exact means the cheapest plan that passes every check. A costlier feasible plan also counts as incorrect. Ribbons group outcomes by correctness. Their width encodes counts, with a minimum stroke for visibility.</p>
+</section>
+<section class="sim"><div>
+<div class="tag">Hypothetical energy · sensitivity</div>
+<h2 id="budget"></h2>
+<p class="fine">Choose a change in total window energy. Assume equal workloads. Round-level joules were unavailable.</p>
+<div id="curve"></div>
+<div class="split"><label for="extra">Extra gross energy</label><output for="extra" id="percent"></output></div>
+<input type="range" id="extra" min="0" max="2000" value="500" step="1">
+<div class="split fine"><span>0%</span><span>10%</span><span>20%</span></div>
+</div><div class="detail">
+<div id="delta" aria-live="polite"></div>
+<p class="fine" id="ratio"></p>
+<div id="formula"></div>
+<div class="split"><button id="tie" class="reset">Show break-even</button><button id="reset" class="reset">Reset to 5%</button></div>
+</div></section>
+</div>
+<section>
+<div class="notes"><div><h3>Why two units?</h3><p>Eight roles voted in each of 32 completed updates. The most popular option became the team plan. Ties went to the earliest letter. An individual correction may leave that winner unchanged.</p></div>
+<div><h3>What remains unknown?</h3><p>The same roles recur. There was no paired run that stopped a round earlier. Exact choices alone tell us neither whether a deadline was met nor how much energy another round used.</p></div></div>
+<details><summary>Check all six comparisons</summary><table><thead><tr><th>Unit and rounds</th><th>Before</th><th>Fixed</th><th>Lost</th><th>After</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="fine">Each row counts exact choices before and after. Fixed and lost refer to changes in correctness. Compare within one row only.</p></details>
+</section>
+<footer><a href="../docs/figures/sustained.json">Public source data</a><a href="service_window.html">Service timeline</a><a href="outcome.c">C reference</a><a href="../docs/research-progress.md#can-a-team-reject-a-plan-that-fails-a-check">Study limitations</a></footer>
+</main>
+<script id="data" type="application/json">{"stages":[{"exact":63,"infeasible":99,"label":"Propose","n":256,"other":94},{"exact":66,"infeasible":100,"label":"Review","n":256,"other":90},{"exact":67,"infeasible":102,"label":"Decide","n":256,"other":87}],"team_votes":[{"exact":8,"infeasible":12,"label":"Propose","n":32,"other":12,"tied":2,"unanimous":10},{"exact":9,"infeasible":12,"label":"Review","n":32,"other":11,"tied":4,"unanimous":12},{"exact":9,"infeasible":12,"label":"Decide","n":32,"other":11,"tied":0,"unanimous":14}],"transitions":{"proposal_decision":{"became_infeasible":12,"changed":29,"corrected":9,"left_infeasible":9,"n":256,"regressed":5},"proposal_review":{"became_infeasible":11,"changed":35,"corrected":12,"left_infeasible":10,"n":256,"regressed":9},"review_decision":{"became_infeasible":10,"changed":34,"corrected":9,"left_infeasible":8,"n":256,"regressed":8}},"plurality_transitions":{"proposal_decision":{"became_infeasible":2,"changed":4,"corrected":2,"left_infeasible":2,"n":32,"regressed":1},"proposal_review":{"became_infeasible":2,"changed":4,"corrected":2,"left_infeasible":2,"n":32,"regressed":1},"review_decision":{"became_infeasible":0,"changed":0,"corrected":0,"left_infeasible":0,"n":32,"regressed":0}}}</script>
+<script id="model">
+'use strict';
+const intervals = [
+  ['proposal_review',0,1],['review_decision',1,2],['proposal_decision',0,2]
+];
+function comparison(data,unit,index){
+  const [key,i,j]=intervals[index], team=unit==='teams';
+  const stages=team?data.team_votes:data.stages;
+  const a=stages[i], b=stages[j], t=(team?data.plurality_transitions:data.transitions)[key];
+  const n=t.n, fixed=t.corrected, lost=t.regressed, changed=t.changed;
+  const right=a.exact-lost, wrong=n-a.exact-fixed, other=changed-fixed-lost;
+  if (n!==a.n || n!==b.n || right+fixed!==b.exact || other>wrong ||
+      a.infeasible+t.became_infeasible-t.left_infeasible!==b.infeasible ||
+      [right,wrong,fixed,lost,other,n-changed].some(x=>!Number.isSafeInteger(x)||x<0))
+    throw Error('Inconsistent aggregate');
+  return {n,team,fixed,lost,changed,right,wrong,other,a,b};
+}
+function energy(q0,q1,bp){
+  if(!q0||!q1)return null;
+  const x=(10000+bp)*q0, y=10000*q1;
+  return {delta:100*(x-y)/y, limit:100*(q1-q0)/q0};
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent);
+let unit='roles', round=1, showTie=false;
+const shade=['#158e7f','#ae4934','#2d5fcc','#9caebf'];
+const sign=x=>(x>0?'+':'')+x;
+const fmt=x=>x.toFixed(2)+'%';
+function svg(w,h,desc,contents){
+  return `<svg role="img" viewBox="0 0 ${w} ${h}" aria-label="${desc}"><title>${desc}</title>${contents}</svg>`;
+}
+function flow(c){
+  const h=140, s=h/c.n, bottom=198, y=33;
+  const path=(a,b,v,i)=>{
+    if(!v)return '';
+    return `<path d="M18 ${a+v*s/2} C 212 ${a+v*s/2} 235 ${b+v*s/2} 430 ${b+v*s/2}" stroke="${shade[i]}" stroke-width="${Math.max(1.5,v*s)}" opacity="${i===3 ? .34 : .85}" fill="none"/>`;
+  };
+  const w0=bottom-(c.n-c.a.exact)*s,w1=bottom-(c.n-c.b.exact)*s;
+  let body=path(w0+c.fixed*s,w1+c.lost*s,c.wrong,3)+path(y,y,c.right,0)
+     +path(y+c.right*s,w1,c.lost,1)+path(w0,y+c.right*s,c.fixed,2);
+  [c.a,c.b].forEach((v,i)=>{
+    const bx=i?430:8, tx=i?440:8, anchor=i?'end':'start';
+    body+=`<rect x="${bx}" y="${y}" width="10" height="${v.exact*s}" rx="2" fill="#116457"/>
+      <rect x="${bx}" y="${bottom-(c.n-v.exact)*s}" width="10" height="${(c.n-v.exact)*s}" rx="2" fill="#6a829a"/>
+      <g font-size="15" fill="#153451" font-weight="650" text-anchor="${anchor}">
+      <text x="${tx}" y="20">${v.label} · ${v.exact} exact</text>
+      <text x="${tx}" y="219">${c.n-v.exact} incorrect</text></g>`;
+  });
+  $('flow').innerHTML=svg(448,229,`${c.a.exact} to ${c.b.exact} exact out of ${c.n}. ${c.fixed} corrected, ${c.lost} lost.`,body);
+  $('legend').innerHTML=['Stayed exact','Lost','Fixed','Still incorrect'].map((x,i)=>
+     `<span><i style="background:${shade[i]}"></i>${[c.right,c.lost,c.fixed,c.wrong][i]} ${x}</span>`).join('');
+}
+function drawPrice(){
+  const {a,b,team}=comparison(data,unit,round),base=energy(a.exact,b.exact,0);
+  const cap=base.limit;
+  const bp=showTie?cap*100:+$('extra').value;
+  const change=showTie?0:energy(a.exact,b.exact,bp).delta;
+  const per=team?'team plan':'role vote';
+  $('budget').textContent=cap===0?'No extra energy margin':cap.toFixed(3)+'% to break even';
+  $('percent').textContent=showTie?'Break-even':fmt(bp/100);
+  $('extra').setAttribute('aria-valuetext',showTie?'Exact break-even':fmt(bp/100));
+  $('delta').innerHTML=`<b>${change===0?'Equal energy':fmt(Math.abs(change))+(change>0?' more':' less')+' energy'} per exact ${per}</b>`;
+  $('ratio').textContent=`${a.exact} exact before and ${b.exact} after. ${cap>0?'Below the crossover, energy per exact outcome falls.':'With the same number correct, any extra energy raises the ratio.'} The marker shows a scenario only.`;
+  $('formula').textContent=showTie?`At equality · gross ratio = ${b.exact}/${a.exact}`:
+     `(${(1+bp/10000).toFixed(4)} × ${a.exact} / ${b.exact} − 1) × 100 = ${sign(change.toFixed(2))}%`;
+  const X=p=>43+15.5*p,Y=d=>126-4.55*d;
+  const px=X(bp/100),py=Y(change),x=X(cap);
+  const grid=[-10,0,10,20].map(t=>`<path d="M43 ${Y(t)}H353" stroke="${t===0?'#90a8bf':'#31475e'}" stroke-dasharray="${t===0?'none':'3 4'}"/>
+     <text x="35" y="${Y(t)+4}" fill="#d6e3f0" text-anchor="end" font-size="12">${sign(t)}%</text>`).join('');
+  const end=Y(energy(a.exact,b.exact,2000).delta);
+  $('curve').innerHTML=svg(367,190,`Energy per exact outcome changes by ${change.toFixed(2)} percent with ${(bp/100).toFixed(2)} percent extra gross energy.`,
+    `<text fill="#d6e5f5" font-size="13" x="0" y="14">Change in energy per exact outcome</text>${grid}
+     <path d="M43 ${Y(base.delta)}L${x} 126L43 126Z" fill="#55debe" opacity=".2"/>
+     <path d="M${x} 126L353 ${end}V126Z" fill="#f69e81" opacity=".12"/>
+     <path d="M43 ${Y(base.delta)}L${x} 126" stroke="#55debe" stroke-width="3"/>
+     <path d="M${x} 126L353 ${end}" stroke="#ffad8c" stroke-width="3"/>
+     <circle cx="${x}" cy="126" r="4" fill="#f0fbff"/>
+     <path d="M${px} 184V${py}" stroke="#d4dfec" stroke-dasharray="3 4"/>
+     <circle cx="${px}" cy="${py}" r="5" fill="#10253b" stroke="white" stroke-width="3"/>
+     <text x="${px>231?px-10:px+10}" y="${py-(px>231?10:29)}" text-anchor="${px>231?'end':'start'}" fill="#fff" font-size="14" font-weight="bold" stroke="#10253b" stroke-width="3" paint-order="stroke">${sign(change.toFixed(2))}%</text>`);
+}
+function draw(){
+  const c=comparison(data,unit,round),peer=c.team?'roles':'teams',d=comparison(data,peer,round);
+  const noun=c.team?'winners':'votes';
+  $('scope').textContent=c.team?'16 teams · 2 updates each':'128 roles · 2 updates each';
+  $('headline').textContent=`${c.changed} of ${c.n} ${noun} changed`;
+  $('moves').textContent=`What changed among those ${noun}?`;
+  $('outcomes').innerHTML=[['Fixed',c.fixed],['Lost',c.lost],['Wrong → wrong',c.other]].map(
+     ([s,n])=>`<div><b>${n}</b>${s}</div>`).join('');
+  $('other').textContent=`Net change in exact choices · ${sign(c.fixed-c.lost)}. ${c.b.infeasible} of ${c.n} ${noun} ended on an infeasible plan.`;
+  $('peer').innerHTML=`<b>${c.team?'Individual votes':'Team winners'}</b> · ${d.changed} of ${d.n} changed over these same rounds. <button id="switch">Switch view →</button>`;
+  $('switch').onclick=()=>{unit=peer;draw();$('switch').focus()};
+  document.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===unit));
+  document.querySelectorAll('[data-round]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.round===round));
+  if(showTie)$('extra').value=100*energy(c.a.exact,c.b.exact,0).limit;
+  flow(c);drawPrice();
+}
+document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{unit=b.dataset.unit;draw()});
+document.querySelectorAll('[data-round]').forEach(b=>b.onclick=()=>{round=+b.dataset.round;draw()});
+$('extra').oninput=()=>{showTie=false;drawPrice()};
+$('tie').onclick=()=>{showTie=true;draw()};
+$('reset').onclick=()=>{showTie=false;$('extra').value=500;drawPrice()};
+$('rows').innerHTML=['roles','teams'].map(u=>intervals.map((_,i)=>{
+  const c=comparison(data,u,i);
+  return `<tr><td>${c.team?'Team':'Role'} · ${c.a.label} → ${c.b.label}</td><td>${c.a.exact}</td><td>${c.fixed}</td><td>${c.lost}</td><td>${c.b.exact}</td></tr>`;
+}).join('')).join('');
+draw();
+</script>
+</body>
+</html>
