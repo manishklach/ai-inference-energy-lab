@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which replies count? · EnergyEval</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#142e3c; background:#f5f4ed; font:16px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:1080px; padding:clamp(16px,4vw,40px); margin:auto }
+header, .actions, footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px }
+header, footer { font-weight:650; font-size:.88rem; color:#365668 }
+h1 { margin:.38em 0 0; font:normal clamp(2.3rem,6vw,4rem)/1.14 Georgia,serif; letter-spacing:-.04em }
+p { margin:.65em 0 1.15em; max-width:82ch }
+.controls { display:grid; grid-template-columns:1fr 1fr; gap:12px 36px; margin-bottom:12px }
+label { display:flex; flex-wrap:wrap; justify-content:space-between; font-weight:650 }
+output { color:#006659 }
+input { width:100%; margin:6px 0 0; height:32px; accent-color:#006f64; cursor:pointer }
+button { font:inherit; font-size:.92rem; padding:9px 15px; background:transparent; color:inherit; border:1px solid #849ba3; border-radius:24px; cursor:pointer }
+button:hover { background:#e0e8e6 }
+button:first-child { background:#00675b; color:white; border-color:#00675b }
+button:first-child:hover { background:#005048 }
+:focus-visible { outline:3px solid #1261af; outline-offset:3px }
+.actions { justify-content:flex-start; margin-bottom:18px }
+#save { margin-left:auto }
+svg { width:100%; height:auto; display:block }
+#result { font-size:1.08rem; font-weight:650; margin-top:1em }
+footer { padding-top:15px; border-top:1px solid #bdc9c7; justify-content:flex-start; gap:10px 20px }
+a { color:#006259; text-underline-offset:3px }
+table { width:100%; border-collapse:collapse; font-size:.92rem }
+caption { font-weight:650; padding:8px }
+th, td { padding:9px 4px; border-bottom:1px solid #becacb; text-align:left }
+td:last-child { color:#953f23 }
+td.pass { color:#00675b; font-weight:700 }
+@media(min-width:741px) {
+  table { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+@media(max-width:740px) {
+  #chart { display:none }
+  .controls { grid-template-columns:1fr }
+  #save { margin-left:0 }
+  table { background:#fff; font-size:.85rem }
+  caption { color:white; background:#102c3c; border-radius:10px 10px 0 0 }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>EnergyEval &nbsp; / &nbsp; ev-open/1</span><span>Synthetic exercise · Offline</span></header>
+<h1>Which replies count?</h1>
+<p>Four requests ask for the next integer. A reply must start on time, finish on time and give the right number. Both clocks start when the request is due. Landing exactly on a limit counts.</p>
+<noscript>Enable JavaScript to change the limits and export the example.</noscript>
+<div class="controls">
+  <div><label for="first">First visible token <output id="firstValue" for="first"></output></label>
+    <input type="range" id="first" min="0" max="60" value="30"></div>
+  <div><label for="end">Complete reply <output id="endValue" for="end"></output></label>
+    <input type="range" id="end" min="60" max="120" value="90"></div>
+</div>
+<div class="actions">
+  <button id="loose">Try 31 / 91 ms</button>
+  <button id="reset">Reset to 30 / 90 ms</button>
+  <button id="save">Save current JSON ↓</button>
+</div>
+<div id="chart" aria-hidden="true"></div>
+<table>
+  <caption>Elapsed milliseconds from each due time</caption>
+  <thead><tr><th>Reply</th><th>Input → answer</th><th>First</th><th>End</th><th>Result</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p id="result" role="status"></p>
+<p>Only the scoring limits move. The four replies and the simulated 7.2 J across 210 ms stay fixed. D returns 14 instead of 13, so the service always fails the requirement that every reply qualify. This exercise cannot show a hardware saving.</p>
+<footer>
+  <a href="README.md#which-replies-count">Check the exported file</a>
+  <a href="SPEC.md#ev-qual">Scoring rule</a>
+  <a href="reference.py">Python verifier</a>
+  <a href="cpp/README.md">C++17 verifier</a>
+</footer>
+</main>
+<script id="model">
+// Fixed teaching example. Times in the envelope are absolute within the window.
+function example(ttft, deadline) {
+  const roster = [
+    {id:"A", due:0, input:5}, {id:"B", due:17, input:8},
+    {id:"C", due:36, input:10}, {id:"D", due:58, input:12}
+  ];
+  const rows = [
+    {id:"A", status:"returned", admit:2, dispatch:6, first:30, end:90, answer:6},
+    {id:"B", status:"returned", admit:20, dispatch:27, first:48, end:89, answer:9},
+    {id:"C", status:"returned", admit:37, dispatch:42, first:50, end:127, answer:11},
+    {id:"D", status:"returned", admit:60, dispatch:65, first:76, end:112, answer:14}
+  ];
+  const contract = {task:"plus-one/1", clock:"origin-ms", meter:"interval-mJ/1",
+                    scope:"simulation", ttft, deadline, horizon:210, roster};
+  return {profile:"ev-open/1", op:"single", windows:[{config:"demo", offset:0,
+          contract, rows, energy:[{start:0, stop:210, mj:7200}]}]};
+}
+
+function score({windows:[w]}) {
+  const {roster, ttft, deadline} = w.contract;
+  const lines = roster.map(({id, due, input}) => {
+    const row = w.rows.find(r => r.id === id);
+    const first = row.first - due, end = row.end - due;
+    const misses = [];
+    if (first > ttft) misses.push("first");
+    if (end > deadline) misses.push("finish");
+    if (row.answer !== input + 1) misses.push("wrong");
+    return {id, input, answer:row.answer, first, end, misses};
+  });
+  const count = lines.filter(r => !r.misses.length).length;
+  const joules = w.energy.reduce((sum, interval) => sum + interval.mj, 0) / 1000;
+  return {ttft, deadline, lines, count, joules, jqa:count ? joules / count : null};
+}
+
+function verdict({misses}) {
+  return misses.length ? misses.map(m => m === "wrong" ? "Wrong answer" : (m === "first" ? "First token late" : "Finish late")).join(" · ") : "Qualifies";
+}
+
+function chart({ttft, deadline, lines, count, joules, jqa}) {
+  const mint = "#67e6c4", sky = "#91c9ff", warm = "#ffb696", faint = "#bed1dc";
+  const x = ms => 254 + 4 * ms;
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 376" width="1000" height="376" role="img">',
+    '<title>Which replies count? Synthetic streaming example</title>',
+    `<desc>First token limit ${ttft} ms, completion limit ${deadline} ms. ${lines.map(r => r.id + " " + verdict(r)).join(". ")}.</desc>`,
+    '<rect width="1000" height="376" rx="16" fill="#102c3c"/>',
+    '<g font-family="DejaVu Sans, sans-serif" fill="white">'
+  ];
+  function label(px, y, text, color="white", size=16, anchor="start") {
+    svg.push(`<text x="${px}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" stroke="#102c3c" stroke-width="4" paint-order="stroke">${text}</text>`);
+  }
+  label(30, 37, "SYNTHETIC  /  +1", faint, 14);
+  label(254, 37, "●  First token ≤ " + ttft + " ms", mint, 17);
+  label(541, 37, "◆  Finish ≤ " + deadline + " ms", sky, 17);
+  label(786, 37, "From due time", faint, 15);
+  label(30, 84, "ID", faint, 14);
+  label(90, 84, "Input → answer", faint, 14);
+  label(786, 84, "Result", faint, 14);
+  for (let ms = 0; ms <= 120; ms += 30) {
+    label(x(ms), 84, ms + " ms", faint, 14, "middle");
+    svg.push(`<path d="M${x(ms)} 96v205" stroke="#345465"/>`);
+  }
+  for (const [ms, color] of [[ttft, mint], [deadline, sky]]) {
+    svg.push(`<path d="M${x(ms)} 96v205" stroke="${color}" stroke-width="2" stroke-dasharray="4 5"/>`);
+  }
+  lines.forEach((r, i) => {
+    const y = 121 + i * 51, a = x(r.first), b = x(r.end);
+    const startColor = r.first <= ttft ? mint : warm, endColor = r.end <= deadline ? sky : warm;
+    label(30, y + 6, r.id, "white", 19);
+    label(90, y + 6, r.input + " → " + r.answer, r.misses.includes("wrong") ? warm : "white", 18);
+    svg.push(`<path d="M254 ${y}h480" stroke="#36586a" stroke-width="3"/>`,
+      `<path d="M${a} ${y}H${b}" stroke="#b2ccda" stroke-width="5"/>`,
+      `<circle cx="${a}" cy="${y}" r="7" fill="${startColor}"/>`,
+      `<path d="M${b} ${y-9}l9 9-9 9-9-9z" fill="${endColor}"/>`);
+    label(a - 13, y - 8, r.first, startColor, 16, "end");
+    label(b + 13, y - 8, r.end, endColor);
+    const reasons = verdict(r).split(" · ");
+    reasons.forEach((text, n) =>
+      label(786, y + 6 + (n - (reasons.length - 1) / 2) * 20, text, r.misses.length ? warm : mint));
+  });
+  svg.push('<path d="M30 318H970" stroke="#426171"/>');
+  label(30, 353, count + " / 4 qualified", mint, 19);
+  label(254, 353, joules + " J total", "white", 18);
+  label(515, 353, jqa === null ? "J per qualified reply undefined" : jqa.toFixed(2) + " J per qualified reply", "white", 18);
+  return svg.concat("</g></svg>").join("\n") + "\n";
+}
+</script>
+<script>
+const get = id => document.getElementById(id);
+const current = () => example(get("first").valueAsNumber, get("end").valueAsNumber);
+function draw() {
+  const result = score(current());
+  const {ttft, deadline, lines, count, joules, jqa} = result;
+  get("firstValue").value = ttft + " ms";
+  get("first").setAttribute("aria-valuetext", ttft + " milliseconds");
+  get("endValue").value = deadline + " ms";
+  get("end").setAttribute("aria-valuetext", deadline + " milliseconds");
+  get("chart").innerHTML = chart(result);
+  get("rows").innerHTML = lines.map(r =>
+    `<tr><th scope="row">${r.id}</th><td>${r.input} → ${r.answer}</td><td>${r.first}</td><td>${r.end}</td><td class="${r.misses.length ? "" : "pass"}">${verdict(r)}</td></tr>`
+  ).join("");
+  const ids = lines.filter(r => !r.misses.length).map(r => r.id).join(", ");
+  get("result").textContent = count
+    ? `${count} of 4 ${count === 1 ? "qualifies" : "qualify"} (${ids}). ${joules} J ÷ ${count} = ${jqa.toFixed(2)} J per qualified reply.`
+    : "0 of 4 qualify. The full 7.2 J still counts. The ratio is undefined.";
+}
+function setLimits(first, end) {
+  get("first").value = first;
+  get("end").value = end;
+  draw();
+}
+get("first").oninput = get("end").oninput = draw;
+get("loose").onclick = () => setLimits(31, 91);
+get("reset").onclick = () => setLimits(30, 90);
+get("save").onclick = () => {
+  const file = new Blob([JSON.stringify(current())], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file);
+  a.download = `replies-${get("first").value}-${get("end").value}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+draw();
+</script>
+</body>
+</html>

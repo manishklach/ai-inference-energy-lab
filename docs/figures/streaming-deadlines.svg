@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 376" width="1000" height="376" role="img">
+<title>Which replies count? Synthetic streaming example</title>
+<desc>First token limit 30 ms, completion limit 90 ms. A Qualifies. B First token late. C Finish late. D Wrong answer.</desc>
+<rect width="1000" height="376" rx="16" fill="#102c3c"/>
+<g font-family="DejaVu Sans, sans-serif" fill="white">
+<text x="30" y="37" font-size="14" fill="#bed1dc" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">SYNTHETIC  /  +1</text>
+<text x="254" y="37" font-size="17" fill="#67e6c4" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">●  First token ≤ 30 ms</text>
+<text x="541" y="37" font-size="17" fill="#91c9ff" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">◆  Finish ≤ 90 ms</text>
+<text x="786" y="37" font-size="15" fill="#bed1dc" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">From due time</text>
+<text x="30" y="84" font-size="14" fill="#bed1dc" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">ID</text>
+<text x="90" y="84" font-size="14" fill="#bed1dc" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">Input → answer</text>
+<text x="786" y="84" font-size="14" fill="#bed1dc" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">Result</text>
+<text x="254" y="84" font-size="14" fill="#bed1dc" text-anchor="middle" stroke="#102c3c" stroke-width="4" paint-order="stroke">0 ms</text>
+<path d="M254 96v205" stroke="#345465"/>
+<text x="374" y="84" font-size="14" fill="#bed1dc" text-anchor="middle" stroke="#102c3c" stroke-width="4" paint-order="stroke">30 ms</text>
+<path d="M374 96v205" stroke="#345465"/>
+<text x="494" y="84" font-size="14" fill="#bed1dc" text-anchor="middle" stroke="#102c3c" stroke-width="4" paint-order="stroke">60 ms</text>
+<path d="M494 96v205" stroke="#345465"/>
+<text x="614" y="84" font-size="14" fill="#bed1dc" text-anchor="middle" stroke="#102c3c" stroke-width="4" paint-order="stroke">90 ms</text>
+<path d="M614 96v205" stroke="#345465"/>
+<text x="734" y="84" font-size="14" fill="#bed1dc" text-anchor="middle" stroke="#102c3c" stroke-width="4" paint-order="stroke">120 ms</text>
+<path d="M734 96v205" stroke="#345465"/>
+<path d="M374 96v205" stroke="#67e6c4" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M614 96v205" stroke="#91c9ff" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="30" y="127" font-size="19" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">A</text>
+<text x="90" y="127" font-size="18" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">5 → 6</text>
+<path d="M254 121h480" stroke="#36586a" stroke-width="3"/>
+<path d="M374 121H614" stroke="#b2ccda" stroke-width="5"/>
+<circle cx="374" cy="121" r="7" fill="#67e6c4"/>
+<path d="M614 112l9 9-9 9-9-9z" fill="#91c9ff"/>
+<text x="361" y="113" font-size="16" fill="#67e6c4" text-anchor="end" stroke="#102c3c" stroke-width="4" paint-order="stroke">30</text>
+<text x="627" y="113" font-size="16" fill="#91c9ff" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">90</text>
+<text x="786" y="127" font-size="16" fill="#67e6c4" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">Qualifies</text>
+<text x="30" y="178" font-size="19" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">B</text>
+<text x="90" y="178" font-size="18" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">8 → 9</text>
+<path d="M254 172h480" stroke="#36586a" stroke-width="3"/>
+<path d="M378 172H542" stroke="#b2ccda" stroke-width="5"/>
+<circle cx="378" cy="172" r="7" fill="#ffb696"/>
+<path d="M542 163l9 9-9 9-9-9z" fill="#91c9ff"/>
+<text x="365" y="164" font-size="16" fill="#ffb696" text-anchor="end" stroke="#102c3c" stroke-width="4" paint-order="stroke">31</text>
+<text x="555" y="164" font-size="16" fill="#91c9ff" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">72</text>
+<text x="786" y="178" font-size="16" fill="#ffb696" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">First token late</text>
+<text x="30" y="229" font-size="19" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">C</text>
+<text x="90" y="229" font-size="18" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">10 → 11</text>
+<path d="M254 223h480" stroke="#36586a" stroke-width="3"/>
+<path d="M310 223H618" stroke="#b2ccda" stroke-width="5"/>
+<circle cx="310" cy="223" r="7" fill="#67e6c4"/>
+<path d="M618 214l9 9-9 9-9-9z" fill="#ffb696"/>
+<text x="297" y="215" font-size="16" fill="#67e6c4" text-anchor="end" stroke="#102c3c" stroke-width="4" paint-order="stroke">14</text>
+<text x="631" y="215" font-size="16" fill="#ffb696" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">91</text>
+<text x="786" y="229" font-size="16" fill="#ffb696" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">Finish late</text>
+<text x="30" y="280" font-size="19" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">D</text>
+<text x="90" y="280" font-size="18" fill="#ffb696" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">12 → 14</text>
+<path d="M254 274h480" stroke="#36586a" stroke-width="3"/>
+<path d="M326 274H470" stroke="#b2ccda" stroke-width="5"/>
+<circle cx="326" cy="274" r="7" fill="#67e6c4"/>
+<path d="M470 265l9 9-9 9-9-9z" fill="#91c9ff"/>
+<text x="313" y="266" font-size="16" fill="#67e6c4" text-anchor="end" stroke="#102c3c" stroke-width="4" paint-order="stroke">18</text>
+<text x="483" y="266" font-size="16" fill="#91c9ff" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">54</text>
+<text x="786" y="280" font-size="16" fill="#ffb696" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">Wrong answer</text>
+<path d="M30 318H970" stroke="#426171"/>
+<text x="30" y="353" font-size="19" fill="#67e6c4" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">1 / 4 qualified</text>
+<text x="254" y="353" font-size="18" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">7.2 J total</text>
+<text x="515" y="353" font-size="18" fill="white" text-anchor="start" stroke="#102c3c" stroke-width="4" paint-order="stroke">7.20 J per qualified reply</text>
+</g></svg>
