@@ -18,7 +18,7 @@ Use these as entry points. The linked essays retain their original citations. Ea
 
 [Execution assurance and synthetic CPU controls](execution-assurance.md)
 
-[Methods and CPU walkthrough](../research-release.md)
+[Methods and CPU walkthrough](../research-release.md) · [Would you ship a 14 J answer?](../research-release.md#verify-the-cheaper-answer)
 
 Read [The Energy Cost of Moving Intelligence](storage-to-silicon.md), a three-part series on storage, KV transfer and residency.
 

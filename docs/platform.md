@@ -2,7 +2,7 @@
 
 *Public methods map 1.0. The names below describe research responsibilities. The public checkout ships an inference harness and read-only Observatory. It does not ship a hosted decision service or an optimizer.*
 
-A faster batch is useful only if the right answers arrive on time. When a rollout fails, a reviewer needs to know which inputs were attempted, which answers qualified, which measurements were valid and which change to test next.
+A faster batch is useful only if the right answers arrive on time. [Try the three decisions for a 7 W reading](research-release.md#verify-the-cheaper-answer). When a rollout fails, a reviewer needs to know which inputs were attempted, which answers qualified, which measurements were valid and which change to test next.
 
 ```mermaid
 flowchart TD
