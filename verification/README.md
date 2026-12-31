@@ -1,5 +1,9 @@
 # EnergyEval verification kit
 
+## Follow changed decisions
+
+Open [Outcome Lab](outcome_lab.html) locally. Start with **Review → Decide**. Change the unit from votes to winners. The same completed updates show one additional exact vote and zero additional correct team plans. Use **Show break-even** for the exact threshold, then adjust the hypothetical extra energy with the arrow keys. [See both charts and verify the C calculator](../docs/evaluation-methodology.md#outcome-lab). Energy is a scenario assumption. No further hardware runs are included.
+
 ## Inspect measured service
 
 Open [service_window.html](service_window.html) from the checkout. Select a minute with the arrow keys, then change the full-window counting rule. The graph uses [published summaries](../docs/figures/sustained.json). It loads without a server. It never estimates unobserved energy. Run `python -I tools/service_window.py --check` to verify those inputs and the figure.

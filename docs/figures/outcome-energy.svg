@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 494" role="img" aria-labelledby="title desc">
+  <title id="title">What if the longer run used five percent more energy?</title>
+  <desc id="desc">Hypothetical percent change in energy per exact outcome. From review to decision energy per exact vote would rise 3.43 percent and energy per correct team plan would rise five percent. No measured energy comparison.</desc>
+  <style>text{font-family:Arial,sans-serif;fill:#19334e;font-size:16px}.bold{font-weight:bold}.small{font-size:14px;fill:#435b74}.label{font-weight:bold;font-size:13px;letter-spacing:1.2px}.tick{font-size:14px;fill:#60728a}</style>
+  <rect width="1040" height="494" rx="18" fill="#f6f9fc"/>
+  <text x="32" y="39" class="label" style="fill:#14665e">ENERGY SENSITIVITY   /   HYPOTHETICAL SCENARIO</text>
+  <text x="32" y="78" class="bold" style="font-size:29px">What if the longer run used 5% more energy?</text>
+  <text x="32" y="106" class="small">Change in joules per exact outcome for the same workload. Left of zero means less energy per success.</text>
+  <rect x="17" y="239" width="1006" height="86" rx="8" fill="#e6eef9"/>
+  <g class="bold"><text x="32" y="149">Rounds</text><text x="220" y="149">Unit</text><text x="327" y="149">Exact</text></g>
+  <path d="M448 158v265" stroke="#cbd8e5" stroke-dasharray="4 3"/><text class="tick" text-anchor="middle" x="448" y="147">-8%</text>
+  <path d="M584 158v265" stroke="#cbd8e5" stroke-dasharray="4 3"/><text class="tick" text-anchor="middle" x="584" y="147">-4%</text>
+  <path d="M720 158v265" stroke="#486581" stroke-dasharray="none"/><text class="tick" text-anchor="middle" x="720" y="147">0%</text>
+  <path d="M856 158v265" stroke="#cbd8e5" stroke-dasharray="4 3"/><text class="tick" text-anchor="middle" x="856" y="147">+4%</text>
+  <path d="M992 158v265" stroke="#cbd8e5" stroke-dasharray="4 3"/><text class="tick" text-anchor="middle" x="992" y="147">+8%</text>
+  <g transform="translate(0 187)"><text x="32" y="6" class="bold">Propose → Review</text><text x="220" y="6">Vote</text><text x="327" y="6">63 → 66</text><path d="M720 0H727.73" stroke="#b64127" stroke-width="8" stroke-linecap="round"/><circle cx="727.73" r="7" fill="#b64127" stroke="#fff" stroke-width="2"/><text class="bold" style="fill:#b64127" x="740.73" y="-9">+0.23%</text></g>
+  <g transform="translate(0 226)"><text x="220" y="6">Winner</text><text x="327" y="6">8 → 9</text><path d="M720 0H493.33" stroke="#0c7c70" stroke-width="8" stroke-linecap="round"/><circle cx="493.33" r="7" fill="#0c7c70" stroke="#fff" stroke-width="2"/><text class="bold" style="fill:#0c7c70" x="507.33" y="-9">-6.67%</text></g>
+  <g transform="translate(0 278)"><text x="32" y="6" class="bold">Review → Decide</text><text x="220" y="6">Vote</text><text x="327" y="6">66 → 67</text><path d="M720 0H836.72" stroke="#b64127" stroke-width="8" stroke-linecap="round"/><circle cx="836.72" r="7" fill="#b64127" stroke="#fff" stroke-width="2"/><text class="bold" style="fill:#b64127" x="849.72" y="-9">+3.43%</text></g>
+  <g transform="translate(0 317)"><text x="220" y="6">Winner</text><text x="327" y="6">9 → 9</text><path d="M720 0H890.00" stroke="#b64127" stroke-width="8" stroke-linecap="round"/><circle cx="890.00" r="7" fill="#b64127" stroke="#fff" stroke-width="2"/><text class="bold" style="fill:#b64127" x="903.00" y="-9">+5.00%</text></g>
+  <g transform="translate(0 369)"><text x="32" y="6" class="bold">Propose → Decide</text><text x="220" y="6">Vote</text><text x="327" y="6">63 → 67</text><path d="M720 0H676.87" stroke="#0c7c70" stroke-width="8" stroke-linecap="round"/><circle cx="676.87" r="7" fill="#0c7c70" stroke="#fff" stroke-width="2"/><text class="bold" style="fill:#0c7c70" x="690.87" y="-9">-1.27%</text></g>
+  <g transform="translate(0 408)"><text x="220" y="6">Winner</text><text x="327" y="6">8 → 9</text><path d="M720 0H493.33" stroke="#0c7c70" stroke-width="8" stroke-linecap="round"/><circle cx="493.33" r="7" fill="#0c7c70" stroke="#fff" stroke-width="2"/><text class="bold" style="fill:#0c7c70" x="507.33" y="-9">-6.67%</text></g>
+  <text x="32" y="466" class="small">Source · Published Graviton4 vote counts. Energy is an assumption. These comparisons reuse the same updates.</text>
+</svg>

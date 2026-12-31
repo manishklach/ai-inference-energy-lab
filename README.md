@@ -4,9 +4,9 @@
 
 EnergyEval is an open benchmark for tracing inference requests, checking deadlines and measuring energy per useful answer. Try the examples on a CPU, then explore what the hardware studies found.
 
-![Include idle time and retries in board energy, then divide by correct answers delivered on time.](docs/visuals/hero-more-intelligence-per-watt.svg)
+[![34 role votes changed but all 32 team winners stayed the same. Nine of those winners were optimal.](docs/figures/decision-shift.svg)](docs/evaluation-methodology.md#outcome-lab)
 
-*The goal: more correct, timely answers for each joule consumed. Conceptual illustration, not a measurement.*
+**[Try Outcome Lab](verification/outcome_lab.html)** · Switch between individual votes and team decisions. See why the same round can improve one score and leave the other unchanged. [Read the illustrated guide](docs/evaluation-methodology.md#outcome-lab) or [check the arithmetic in C](verification/outcome.c). The vote counts come from a published study. The energy slider is hypothetical.
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
@@ -259,6 +259,10 @@ python -I tools/useful_work_demo.py
 **Try a different deadline.** [Rescore at 550 ms](verification/README.md#challenge-a-claim). One more reply qualifies. B now uses 9.60 J per qualified answer, beating A on energy while still missing two deadlines.
 
 ## Explore the evidence
+
+![Include idle time and retries in board energy, then divide by correct answers delivered on time.](docs/visuals/hero-more-intelligence-per-watt.svg)
+
+*Measurement concept · Include all work in a shared window and count only correct, timely answers.*
 
 **What can I check myself?** The [replay guide](verification/README.md#check-the-evidence-coverage) separates runnable examples from hardware summaries. The one-window challenge uses synthetic data. We have yet to publish a physical capture that lets readers recompute board joules per correct, on-time answer.
 

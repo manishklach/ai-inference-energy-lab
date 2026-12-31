@@ -2,6 +2,12 @@
 
 **Latest studies** · [Route revisions](research-progress.md#did-the-team-change-its-route) · [First token delivery](research-progress.md#who-waited-longer-for-the-first-token) · [Prompt reuse](research-progress.md#what-did-a-larger-cache-save) · [Memory limits](research-progress.md#what-happens-when-the-cache-outgrows-memory) · [Rules, models and review](#when-can-rules-handle-the-whole-task) · [Restart readiness](#when-is-a-restarted-worker-ready) · [Batching and cancellations](#what-can-go-wrong-while-waiting-for-a-batch) · [Retries](#when-does-a-retry-help) · [Cache behavior](#can-a-runtime-setting-change-the-answer) · [Unfamiliar documents](#ep65-where-does-a-model-add-value)
 
+## Can an earlier stop preserve the final decision?
+
+[Outcome Lab](evaluation-methodology.md#outcome-lab) shows why an individual correction and a useful team outcome can diverge. A prospective comparison should match the workload and arrivals, freeze the stopping rule, and recheck each originally correct choice. Count gains, losses and infeasible actions separately. Keep interrupted runs in the service denominator. Measure preparation, service and recovery over the same boundaries and check that independent meters support the same conclusion.
+
+Two useful controls require no hardware. Reorder a [fixed set of choices](../verification/README.md#which-seat-is-yours) without changing their meaning. Then replay a late correction after a simulated failure. Check whether the restored decision still refers to current evidence and whether a repeated delivery would create a second effect. These are proposed evaluation questions.
+
 ## How many agents can finish in twenty minutes?
 
 **[Sustained service recovery](research-progress.md#can-a-team-reject-a-plan-that-fails-a-check)** used a 20-minute measurement window on Graviton4, with setup and shutdown outside the measurement. Four workers served 128 persistent roles. They completed 32 team updates. A 67.75-second gap between valid completions coincided with memory exhaustion. The study is paused for review. No other CPU or GPU run is scheduled for this study.

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 464" role="img" aria-labelledby="name details">
+<title id="name">Thirty-four votes changed. Every winning plan stayed the same.</title>
+<desc id="details">Published Graviton4 summary, review to decision. Of 256 votes, nine became correct, eight lost correctness and seventeen changed between wrong plans. The 32 team winners included nine cheapest workable plans, eleven other workable plans and twelve infeasible plans.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".55"><stop stop-color="#101d34"/><stop offset="1" stop-color="#102b40"/></linearGradient>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#452f41"/><path d="M-2 2L2-2M0 7L7 0M5 9L9 5" stroke="#ff8e78" stroke-width="2"/></pattern>
+  <style>text{font-family:Inter,Arial,sans-serif;fill:#f5f9ff} .meta{font-size:14px;font-weight:bold;letter-spacing:2px;fill:#8be1d9}.title{font-size:35px;font-weight:bold;letter-spacing:-.7px}.sub{font-size:17px;fill:#b1c8df}.stat{font-size:54px;font-weight:bold}.lbl{font-size:17px}.small{font-size:15px;fill:#b1c8df}.n{font-size:17px;font-weight:bold;font-variant-numeric:tabular-nums}</style>
+</defs>
+<rect width="1120" height="464" rx="22" fill="url(#bg)"/>
+<g transform="translate(42 40)">
+<g fill="#65dfcb"><rect width="5" height="9" y="-8"/><rect x="9" width="5" height="17" y="-16"/><rect x="18" width="5" height="12" y="-11"/></g>
+<text class="meta" x="37">ENERGYEVAL   /   DECISION TRACES</text><text class="small" x="1036" text-anchor="end">Graviton4   ·   20 minutes   ·   Review → Decision</text>
+<text class="title" y="56">34 votes changed. Every winning plan stayed the same.</text>
+<path d="M0 85H1036M518 109V347M0 369H1036" stroke="#33536a"/>
+<text class="stat" y="155">34<tspan class="sub" dx="9">of 256 role votes changed</tspan></text>
+<text class="stat" x="559" y="155">0<tspan class="sub" dx="9">of 32 team winners changed</tspan></text>
+<!-- One segment per changed vote, grouped by outcome. -->
+<rect x="0" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="14" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="28" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="42" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="56" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="70" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="84" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="98" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="112" y="184" width="11" height="39" rx="2" fill="#64e3cb"/>
+<rect x="126" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="140" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="154" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="168" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="182" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="196" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="210" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="224" y="184" width="11" height="39" rx="2" fill="url(#hatch)"/>
+<rect x="238" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="252" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="266" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="280" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="294" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="308" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="322" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="336" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="350" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="364" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="378" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="392" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="406" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="420" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="434" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="448" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<rect x="462" y="184" width="11" height="39" rx="2" fill="#90a6df"/>
+<!-- Each square represents one final plan. Position does not indicate order. -->
+<rect x="559" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="589" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="619" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="649" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="679" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="709" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="739" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="769" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="799" y="181" width="25" height="20" rx="3" fill="#64e3cb"/>
+<rect x="829" y="181" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="859" y="181" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="889" y="181" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="919" y="181" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="949" y="181" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="979" y="181" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="1009" y="181" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="559" y="206" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="589" y="206" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="619" y="206" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="649" y="206" width="25" height="20" rx="3" fill="#90a6df"/>
+<rect x="679" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="709" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="739" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="769" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="799" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="829" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="859" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="889" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="919" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="949" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="979" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<rect x="1009" y="206" width="25" height="20" rx="3" fill="url(#hatch)"/>
+<g transform="translate(0 264)"><rect width="16" height="16" y="-13" rx="3" fill="#64e3cb"/><text class="lbl" x="29">Became correct</text><text x="473" class="n" text-anchor="end">9</text></g>
+<g transform="translate(0 299)"><rect width="16" height="16" y="-13" rx="3" fill="url(#hatch)"/><text class="lbl" x="29">Lost a correct answer</text><text x="473" class="n" text-anchor="end">8</text></g>
+<g transform="translate(0 334)"><rect width="16" height="16" y="-13" rx="3" fill="#90a6df"/><text class="lbl" x="29">Changed to another wrong plan</text><text x="473" class="n" text-anchor="end">17</text></g>
+<g transform="translate(559 264)"><rect width="16" height="16" y="-13" rx="3" fill="#64e3cb"/><text class="lbl" x="29">Cheapest workable plan</text><text x="473" class="n" text-anchor="end">9</text></g>
+<g transform="translate(559 299)"><rect width="16" height="16" y="-13" rx="3" fill="#90a6df"/><text class="lbl" x="29">Costlier workable plan</text><text x="473" class="n" text-anchor="end">11</text></g>
+<g transform="translate(559 334)"><rect width="16" height="16" y="-13" rx="3" fill="url(#hatch)"/><text class="lbl" x="29">Infeasible plan</text><text x="473" class="n" text-anchor="end">12</text></g>
+<text class="small" y="400">Grouped counts from complete updates. The study did not measure the energy of each round.</text>
+</g></svg>

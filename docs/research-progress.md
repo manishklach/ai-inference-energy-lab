@@ -29,6 +29,8 @@ Rebuild from the [public aggregate file](figures/sustained.json) with `python -I
 
 ## Can a team reject a plan that fails a check?
 
+[**Outcome Lab**](evaluation-methodology.md#outcome-lab) adds an interactive reading of these published aggregates. Of 34 individual changes between review and decision, nine corrected an answer, eight lost a correct answer and 17 moved from one wrong choice to another. No team winner changed. [Compare all six views](../verification/outcome_lab.html) and test hypothetical energy allowances. This reanalysis adds no physical trials or measured energy claims.
+
 **Graviton4 · One 8-vCPU host · December 28, 2026**
 
 **12 of 12 flagged plans still won the final vote.** In a 20-minute Graviton4 test, 16 teams of eight agents managed simulated service disruptions. Teams picked the cheapest workable plan in 9 of 32 completed updates.
