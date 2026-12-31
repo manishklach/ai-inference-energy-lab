@@ -35,11 +35,13 @@ Open [service_window.html](service_window.html) from the checkout. Select a minu
 
 ## Check the evidence coverage
 
-Start with the [public claim ledger](../docs/research-progress.md#public-claim-ledger). Each row describes what a reader can inspect. From a Git checkout, run the following commands at the repository root. Use a fresh output path for the JSON file.
+**8 of 56 claims have runnable checks across 7 distinct commands.** These cover synthetic inputs and simulations. The remaining rows in the [public claim ledger](../docs/research-progress.md#public-claim-ledger) describe published summaries, charts or protocols. No row offers a physical capture for independent replay.
+
+Run these commands from the root of a Git checkout. The first validates the source pins, recounts the registry and lists the commands by claim ID. It does not run the listed tests. The second prints the full JSON registry to standard output.
 
 ~~~sh
-python -I tools/check_docs.py --registry > review-claims.json
-python -c "import json; rows=json.load(open('review-claims.json'))['entries']; print('Rows with checks:',sum(bool(r['replay']) for r in rows.values()),'of',len(rows)); print(*[k for k,r in rows.items() if r['replay']],sep=', ')"
+python -I tools/check_docs.py --coverage
+python -I tools/check_docs.py --registry
 ~~~
 
 At the [23 December review snapshot](https://github.com/manishklach/ai-inference-energy-lab/tree/1a55e5dd950a426aa4a094b9589a43ed6c951199), 8 of 24 rows had runnable checks. All eight concern simulated or synthetic examples. The count is by claim. Some claims share a test command.
