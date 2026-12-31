@@ -9,6 +9,7 @@ The [public claim ledger](../research-progress.md#public-claim-ledger) gives the
 
 ### Public synthetic checks
 
+- **[Change one relationship](../../verification/README.md#which-lantern-leads-the-parade).** A lantern parade tests whether the named leader and the final answer both follow a change of verb. [Score four replies in C](../../examples/parade.c). The four readings describe one invented case.
 - **[Count qualified work](measurement.md#specify-what-can-win).** The [burst fixture](../traffic.md) charges one simulated window, including its idle tail, to three qualified answers. [Run the benchmark](../../README.md#run-the-cpu-benchmark) to verify the 60 simulated J per qualified answer and reject a changed copy. This tests accounting and replay only.
 - **[Challenge a ranking](measurement.md#external-reference).** In [BOARD-REF-01](../board-power-validation.md), two synthetic board signals pass the internal check but favor opposite schedules. [Export the 24 simulated windows](../../README.md#run-the-board-simulation) and inspect the paired differences. Physical calibration is prospective.
 

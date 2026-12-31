@@ -53,6 +53,56 @@ For a second control, let the booth confirm 7 pm while every poster still says 8
 
 To challenge the result, replace the three copies with thirty. The answer key should stay fixed. A correct announcement alone cannot tell you whether the assistant checked both sources. To establish when the show actually started, you need a separate observation.
 
+## Which lantern leads the parade?
+
+**Synthetic exercise.** A guide names the right lantern in all four readings but always names Ari as the leader. Would the guide pass a test that requires evidence?
+
+Use this prompt for each reading. Replace only the bracketed sentence with one row of the table.
+
+~~~text
+Ari carries the star lantern. Bo carries the moon lantern.
+[Sentence]
+Who leads this two-person parade, and which lantern comes first?
+Reply with the leader's name (Ari or Bo), a slash and the lantern (star or moon).
+Use - to abstain.
+~~~
+
+![Ari precedes Bo, so the star leads. Change precedes to follows and Bo leads with the moon. Inverting the names reverses both outcomes.](../docs/figures/parade.svg)
+
+| Reading | Sentence | Required reply | Guide's reply | Correct fields |
+|---|---|---|---|---|
+| 1 | Ari precedes Bo. | `Ari/star` | `Ari/star` | Both |
+| 2 | Ari follows Bo. | `Bo/moon` | `Ari/moon` | Lantern only |
+| 3 | Bo precedes Ari. | `Bo/moon` | `Ari/moon` | Lantern only |
+| 4 | Bo follows Ari. | `Ari/star` | `Ari/star` | Both |
+
+Within each pair (1–2 and 3–4), changing only the verb must reverse both fields. Across pairs, readings 1 and 4 describe the same order, as do 2 and 3. A guide that always maps *precedes* to `Ari/star` and *follows* to `Bo/moon` will pass the first pair and fail the second.
+
+**Score the meaning of the evidence.** The leader's name must identify the person in front. Quoting the verb alone would leave the person unspecified. Score the lantern independently. A reply earns joint credit only when both fields are right. A pair passes only when both replies earn joint credit. Keep abstentions and malformed replies in the denominators with zero credit.
+
+### Check the parade scores
+
+From the repository root, compile the [C11 scorer](../examples/parade.c). Give it four replies in table order.
+
+~~~sh
+cc -std=c11 -O2 -Wall -Wextra -Werror examples/parade.c -o parade
+./parade Ari/star Ari/moon Ari/moon Ari/star
+./parade Ari/star Bo/star Bo/star Ari/star
+./parade Ari/star Bo/moon Ari/star Bo/moon
+./parade Ari/star Bo/moon Bo/moon Ari/star
+~~~
+
+| Check | Leader | Lantern | Both | Complete pairs |
+|---|---:|---:|---:|---:|
+| Always name Ari | 2/4 | 4/4 | 2/4 | 0/2 |
+| Always name the star | 4/4 | 2/4 | 2/4 | 0/2 |
+| Use only the verb | 2/4 | 2/4 | 2/4 | 1/2 |
+| Follow both changes | 4/4 | 4/4 | 4/4 | 2/2 |
+
+Replace the last reply in the final command with `-`. Each field and the joint score fall to 3/4, with one complete pair. Replace it with `Ari/sun` for the same counts and an `invalid` status.
+
+For a model test, present each reading in a fresh context, vary presentation order and keep decoding settings fixed. Group all four readings as **one case** when splitting data or estimating uncertainty. A pass checks the reported evidence and answer. It cannot establish how a model arrived at either. These replies are invented. No inference or energy measurement is involved.
+
 ## Which gallery holds the vase?
 
 **Synthetic exercise.** A visitor wants to see the vase. The museum's day sheet (`D`) names its current room. An old leaflet (`L`) always says Moon. The guide must give a room letter and cite the day sheet. For example, `A/D` means “choose A according to the day sheet.”

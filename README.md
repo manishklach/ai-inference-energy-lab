@@ -40,6 +40,8 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [See the three-turn investigation, corrections, reversals and team outcomes](docs/research-progress.md#what-changes-when-agents-share-clues).
 
+**[Which lantern leads the parade?](verification/README.md#which-lantern-leads-the-parade)** A fictional guide names the right lantern four times and the right person only twice. Change one verb and [score both parts in C](examples/parade.c).
+
 **[Can you follow the evidence when the letters change?](verification/README.md#which-gallery-holds-the-vase)** In a synthetic museum exercise, two guides get the same number of answers right. One always says A. The other always sends visitors to the Sun gallery. Swap the key and move the vase to tell them apart.
 
 **[Does the second agent have an advantage?](verification/README.md#does-the-second-agent-have-an-advantage)** Try a synthetic tide gauge. Reverse the serving order, then [compare joules per token and per timely answer](verification/README.md#can-higher-power-cost-fewer-joules-per-timely-reply). A 25 ms change in the deadline flips which schedule wins.
