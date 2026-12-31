@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 464" role="img" aria-labelledby="title desc">
+  <title id="title">Which 7 watt observation merits another test?</title>
+  <desc id="desc">Synthetic reference of 20 joules for a qualified response. Reject the wrong type even at 14 joules. Abstain when the final sample is missing. Replicate the correct response at 14 joules before acting.</desc>
+  <rect width="1024" height="464" fill="#f3f7fb" rx="20"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#142d46">
+  <text x="26" y="44" font-size="30" font-weight="bold">Which 7 W reading merits another test?</text>
+  <text x="26" y="77" font-size="18" fill="#425970">Synthetic reference  ·  One correct integer  ·  10 W for 2 seconds = 20 J</text>
+  <g transform="translate(24 106)">
+    <rect width="316" height="300" rx="14" fill="#fff" stroke="#d8e1eb"/>
+    <text x="19" y="32" font-weight="bold" font-size="19">Wrong value type</text>
+    <text x="19" y="57" fill="#475b70" font-size="16">String  “12”  instead of integer</text>
+    <path d="M26 94H290" stroke="#768598" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <text x="290" y="87" text-anchor="end" fill="#526379" font-size="13">10 W</text>
+    <rect x="26" y="117" width="264" height="54" fill="#aa3842" opacity=".09"/>
+    <path d="M26 117H290" stroke="#aa3842" stroke-width="2.7"/>
+    <circle cx="290" cy="117" r="5" fill="#aa3842"/>
+    <text x="158" y="152" text-anchor="middle" fill="#aa3842" font-size="21" font-weight="bold">14 J</text>
+    <text x="38" y="112" fill="#aa3842" font-size="13">7 W</text>
+    <circle cx="26" cy="117" r="5" fill="#aa3842"/>
+    <path d="M26 171H290" stroke="#adbbc9"/>
+    <g fill="#526379" font-size="14"><text x="20" y="188">0 s</text><text x="298" y="188" text-anchor="end">2 s</text></g>
+    <text x="19" y="226" font-weight="bold" letter-spacing="1" font-size="19" fill="#aa3842">REJECT</text>
+    <text x="19" y="253" font-size="17">No qualified answer.</text>
+    <text x="19" y="277" font-size="17">The window still cost 14 J.</text>
+  </g>
+  <g transform="translate(354 106)">
+    <rect width="316" height="300" rx="14" fill="#fff" stroke="#d8e1eb"/>
+    <text x="19" y="32" font-weight="bold" font-size="19">Final sample missing</text>
+    <text x="19" y="57" fill="#475b70" font-size="16">Integer  12  ·  Correct</text>
+    <path d="M26 94H290" stroke="#768598" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <text x="290" y="87" text-anchor="end" fill="#526379" font-size="13">10 W</text>
+    <text x="158" y="140" text-anchor="middle" fill="#86500a" font-size="18" font-weight="bold">Unknown</text>
+    <!-- No sample at t=2. -->
+    <text x="38" y="112" fill="#86500a" font-size="13">7 W</text>
+    <circle cx="26" cy="117" r="5" fill="#86500a"/>
+    <path d="M26 171H290" stroke="#adbbc9"/>
+    <g fill="#526379" font-size="14"><text x="20" y="188">0 s</text><text x="298" y="188" text-anchor="end">2 s</text></g>
+    <text x="19" y="226" font-weight="bold" letter-spacing="1" font-size="19" fill="#86500a">ABSTAIN</text>
+    <text x="19" y="253" font-size="17">The answer passes.</text>
+    <text x="19" y="277" font-size="17">Energy stays unknown.</text>
+  </g>
+  <g transform="translate(684 106)">
+    <rect width="316" height="300" rx="14" fill="#fff" stroke="#d8e1eb"/>
+    <text x="19" y="32" font-weight="bold" font-size="19">Both checks pass</text>
+    <text x="19" y="57" fill="#475b70" font-size="16">Integer  12  ·  Correct</text>
+    <path d="M26 94H290" stroke="#768598" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <text x="290" y="87" text-anchor="end" fill="#526379" font-size="13">10 W</text>
+    <rect x="26" y="117" width="264" height="54" fill="#086b60" opacity=".09"/>
+    <path d="M26 117H290" stroke="#086b60" stroke-width="2.7"/>
+    <circle cx="290" cy="117" r="5" fill="#086b60"/>
+    <text x="158" y="152" text-anchor="middle" fill="#086b60" font-size="21" font-weight="bold">14 J</text>
+    <text x="38" y="112" fill="#086b60" font-size="13">7 W</text>
+    <circle cx="26" cy="117" r="5" fill="#086b60"/>
+    <path d="M26 171H290" stroke="#adbbc9"/>
+    <g fill="#526379" font-size="14"><text x="20" y="188">0 s</text><text x="298" y="188" text-anchor="end">2 s</text></g>
+    <text x="19" y="226" font-weight="bold" letter-spacing="1" font-size="19" fill="#086b60">REPLICATE</text>
+    <text x="19" y="253" font-size="17">6 J below the reference.</text>
+    <text x="19" y="277" font-size="17">Repeat before rollout.</text>
+  </g>
+  <text x="26" y="441" font-size="16" fill="#425970">Dots mark samples. Shading shows integrated energy under constant power. No device was measured.</text>
+  </g>
+</svg>

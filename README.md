@@ -6,7 +6,7 @@ EnergyEval is an open benchmark for tracing inference requests, checking deadlin
 
 [![34 role votes changed but all 32 team winners stayed the same. Nine of those winners were optimal.](docs/figures/decision-shift.svg)](docs/evaluation-methodology.md#outcome-lab)
 
-**[Try Outcome Lab](verification/outcome_lab.html)** · Switch between individual votes and team decisions. See why the same round can improve one score and leave the other unchanged. [Read the illustrated guide](docs/evaluation-methodology.md#outcome-lab) or [check the arithmetic in C](verification/outcome.c). The vote counts come from a published study. The energy slider is hypothetical.
+**[Try Outcome Lab](verification/outcome_lab.html)** · Switch between individual votes and team decisions. See why the same round can improve one score and leave the other unchanged. [Read the illustrated guide](docs/evaluation-methodology.md#outcome-lab) or [check the arithmetic in C](verification/outcome.c). The vote counts come from a published study. The energy slider is hypothetical. [Test how a wrong answer or a missing sample changes the energy decision](docs/research-release.md#verify-the-cheaper-answer).
 
 [Try the inspector](#quick-start) · [Hardware findings](#findings-from-gpu-inference-lab) · [Research roadmap](#research-roadmap) · [Work with the lab](#work-with-the-lab) · [v0.7.0](docs/RELEASE-0.7.0.md) · [Research findings gallery](docs/findings-gallery.md)
 
