@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What did the last 10 joules buy? · EnergyEval</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#122d37; background:#f7f6f0; font:1rem/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(100%, 1024px); margin:auto; padding:clamp(16px,4vw,40px) }
+header, footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 18px; font-size:.9rem; font-weight:650 }
+header { color:#17605c; padding-bottom:12px; border-bottom:1px solid #b6ccc5 }
+h1 { text-wrap:balance; font:normal clamp(2rem,5.5vw,3.7rem)/1.1 Georgia,serif; letter-spacing:-.04em; margin:.5em 0 .2em }
+p { max-width:80ch; margin:.5em 0 1em }
+fieldset { border:0; padding:0; margin:0 0 18px; display:flex; gap:8px; flex-wrap:wrap }
+legend, summary { font-weight:650; padding:5px 0 }
+label { border:1px solid #74948e; display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:6px; cursor:pointer }
+label:hover { background:#e0eddf }
+label:has(:checked) { background:#115a54; color:white; border-color:#115a54 }
+input { accent-color:#1b6d63; margin:0; height:1.1rem; width:1.1rem }
+label:has(:focus-visible), a:focus-visible, summary:focus-visible { outline:3px solid #2860b6; outline-offset:3px }
+#mini { display:none }
+svg { display:block; width:100%; height:auto }
+#score { color:#07564f; font-size:1.18rem; font-weight:700; margin:1em 0 .35em }
+table { width:100%; text-align:left; border-collapse:collapse }
+caption { text-align:left; font-size:.92rem; padding:.5em 0 }
+th,td { padding:.5em .25em; border-bottom:1px solid #b6ccc5 }
+th { font-weight:650 }
+td:last-child { color:#993d1a; font-weight:650 }
+td.pass { color:#006257 }
+summary { cursor:pointer; width:fit-content }
+details { margin:1em 0 }
+code { display:block; color:#e1f6fb; background:#102a38; padding:12px; border-radius:6px; overflow-wrap:anywhere }
+a { color:#00665c; text-underline-offset:3px }
+footer { justify-content:flex-start; border-top:1px solid #b6ccc5; padding-top:14px }
+@media(max-width:650px) {
+  fieldset { display:grid; grid-template-columns:1fr }
+  #chart { display:none }
+  #mini { display:flex; gap:5px; max-width:25rem; color:#6f2d0a }
+  #mini span { display:block; text-align:center; flex:1; font-size:1.15rem; font-weight:bold; border-radius:5px; background:#ffd3b4 }
+  #mini .yes { background:#a0eacc; color:#074e3d }
+  #score { margin-top:.55em; text-wrap:balance }
+  table { font-size:.88rem }
+  td,th { padding:.48em .15em }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>EnergyEval / ev-open/1</span><span>Offline · Synthetic records</span></header>
+<h1>What did the last 10 joules buy?</h1>
+<p>Each request asks for the next integer. Every reply lands exactly on both time limits. Compare three fixed examples to see how wrong answers affect joules per qualified answer (JQA).</p>
+<noscript>Use the <a href="README.md#pencil-check-for-pooling">written calculation</a> or enable JavaScript to switch examples.</noscript>
+<fieldset>
+  <legend>Choose a record</legend>
+  <label><input type="radio" name="case" value="weighted">Two windows</label>
+  <label><input type="radio" name="case" value="keep-zero" checked>Three windows</label>
+  <label><input type="radio" name="case" value="all-zero">No correct answers</label>
+</fieldset>
+<div id="chart" aria-hidden="true"></div>
+<div id="mini" aria-hidden="true"></div>
+<div role="status" aria-atomic="true"><p id="score"></p><p id="lesson"></p></div>
+<table>
+  <caption id="caption"></caption>
+  <thead><tr><th scope="col">Window</th><th scope="col">Energy</th><th scope="col">Replies</th><th scope="col">Qualified</th><th scope="col">Service</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<details>
+  <summary>Trace the calculation in Python</summary>
+  <p>In every window the requests are due at 1 ms. Both limits include equality. The first token arrives at 3 ms (2 ms elapsed) and the reply ends at 5 ms (4 ms elapsed). Service passes only if all answers qualify. A failed window can still have complete energy data.</p>
+  <p>Run this command from the checkout root with Python 3.10+. Compare the window verdicts and the exact fraction in <strong>pool.jqa</strong> with the calculation above. The page illustrates the cases. The verifier reads the original bytes and checks the pin.</p>
+  <code id="command"></code>
+</details>
+<footer>
+  <a id="source">View the record</a>
+  <a href="expected.json">Expected reports</a>
+  <a href="SPEC.md#ev-pool">Pooling rule</a>
+  <a href="reference.py">Python verifier</a>
+</footer>
+</main>
+<script id="model">
+// Compact view of three pinned fixtures. Each row lists simulated joules
+// followed by replies for consecutive inputs starting at zero.
+// All replies meet both limits. The tests check this premise against the files.
+const records = {
+  "weighted": {"pin": "690b0ab542fbd0d23fb51c48fb7a18427990a44dbab20053d13dfe86648c888c", "rows": [[30, 1, 2, 3], [20, 1, 1, 2]]},
+  "keep-zero": {"pin": "3fcbf7f55872d8d3f6a8e0443d98eb0dd727015804943b39354ca9b47fbf82c2", "rows": [[30, 1, 2, 3], [20, 1, 1, 2], [10, 0, 1, 2]]},
+  "all-zero": {"pin": "67bf258dd2943f5c55e96c7347be7e3cc488734abff6eb01310d887ea8dca7dd", "rows": [[1, 0], [1, 0]]}
+};
+function score(record) {
+  const windows = record.rows.map(([joules, ...answers], index) => {
+    const marks = answers.map((value, i) => value === i + 1);
+    const q = marks.filter(Boolean).length;
+    return {start:10*index, joules, answers, marks, q, service:q===marks.length?'PASS':'FAIL'};
+  });
+  const gross = windows.reduce((total,w) => total + w.joules, 0);
+  const marks = windows.flatMap(w => w.marks);
+  const q = marks.filter(Boolean).length;
+  return {windows, gross, marks, q, jqa:q ? gross/q : null};
+}
+function chart({windows, gross, marks, q, jqa}) {
+  const total = marks.length;
+  const ink = '#102a38', dim = '#aec9d3', mint = '#6de1bd', amber = '#ffb580';
+  const label = (x,y,value,size=19,fill='white',weight=500,anchor='start') =>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${value}</text>`;
+  const result = q ? `${jqa} J` : 'Undefined';
+  const summary = windows.map(w => `${w.start}–${w.start+10} ms, ${w.joules} J, ${w.q} of ${w.marks.length} qualify.`).join(' ');
+  const max = 30; // Keep the same 30 J scale across examples.
+  const boxes = windows.map((w,i) => {
+    const y = 158 + i*64 + (3-windows.length)*27;
+    const width = Math.round(188*w.joules/max);
+    const icons = w.marks.map((pass,j) => {
+      const color = pass ? mint : amber;
+      return `<g transform="translate(${465+j*45} ${y})">
+<circle r="16" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-width="1.5"/>
+<path d="${pass ? 'M-7 0 -2 5 7 -5' : 'M-5 -5 5 5 M-5 5 5 -5'}" fill="none" stroke="${color}" stroke-linecap="round" stroke-width="3"/></g>`;
+    }).join('');
+    return `<g>
+${label(34,y+7,w.start+'–'+(w.start+10)+' ms',20)}
+<rect x="202" y="${y-11}" width="188" height="22" rx="4" fill="#284654"/>
+<rect x="202" y="${y-11}" width="${width}" height="22" rx="4" fill="url(#energy)"/>
+${label(189,y+7,w.joules+' J',20,'#a4dbff',650,'end')}
+${icons}
+${label(619,y+7,w.q+'/'+w.marks.length,20,'white',650,'end')}
+</g>`;
+  }).join('\n');
+  const arc = (angle) => [792+104*Math.sin(angle),181-104*Math.cos(angle)].map(v=>v.toFixed(2)).join(' ');
+  const ring = marks.map((pass,i) => {
+    const step = 2*Math.PI/total;
+    const path = `M ${arc(step*i+.045)} A 104 104 0 0 1 ${arc(step*(i+1)-.045)}`;
+    return `<path d="${path}" stroke="${pass?mint:amber}" stroke-width="${pass?18:8}" fill="none"/>`;
+  }).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic service · ${q} of ${total} replies qualify</title>
+<desc id="desc">${summary} Gross energy is ${gross} simulated joules. The cost per qualified answer is ${result}.</desc>
+<defs><linearGradient id="energy"><stop stop-color="#6c9af0"/><stop offset="1" stop-color="#97dcff"/></linearGradient></defs>
+<rect width="960" height="354" rx="16" fill="${ink}"/>
+<g font-family="Arial, Helvetica, sans-serif">
+${label(34,40,'ENERGYEVAL   /   SYNTHETIC WINDOWS',15,dim,700)}
+${label(34,84,total+' on time. '+q+' correct.',36,'white',700)}
+${label(34,122,'Window',16,dim)}
+${label(202,122,'Gross energy',16,dim)}
+${label(447,122,'Correct?',16,dim)}
+${label(619,122,'Qualified',16,dim,500,'end')}
+${boxes}
+<path d="M34 319H619 M643 34V319" stroke="#43616f"/>
+${ring}
+${label(792,180,result,q?49:30,'white',700,'middle')}
+${label(792,207,q?'per qualified':'No answers',17,dim,500,'middle')}
+${label(792,228,q?'answer':'qualify',17,dim,500,'middle')}
+${label(792,326,q?gross+' J ÷ '+q+' answers':gross+' J · zero qualified',21,'white',650,'middle')}
+</g></svg>\n`;
+}
+</script>
+<script>
+const element = id => document.getElementById(id);
+const lessons = {
+  'weighted':'The two window scores are 10 J and 20 J. Their simple average, 15 J, gives both windows equal weight. Pool the joules and qualified answers separately to give each qualifying answer equal weight.',
+  'keep-zero':'The last three replies are all wrong. Their window still adds 10 J, raising the pooled cost from 12.5 to 15 J per qualified answer. Choose Two windows for a separate example with the same first two totals.',
+  'all-zero':'Both windows have complete energy records. Neither reply qualifies, so the denominator is zero. The verifier returns null with reason ZERO.'
+};
+function render() {
+  const name = document.querySelector('input:checked').value;
+  const record = records[name], view = score(record);
+  const {windows, gross, q, jqa} = view;
+  element('chart').innerHTML = chart(view);
+  element('mini').innerHTML = view.marks.map(pass =>
+    pass ? '<span class="yes">✓</span>' : '<span>×</span>'
+  ).join('');
+  element('score').textContent = q ? `${gross} simulated J ÷ ${q} qualified answers = ${jqa} J per answer` : `${gross} simulated J · No qualified answers · JQA undefined`;
+  element('lesson').textContent = lessons[name];
+  const inputs = windows[0].answers.map((_,i) => i);
+  element('caption').textContent = `Inputs [${inputs.join(', ')}] require [${inputs.map(i=>i+1).join(', ')}] in each window. All replies are on time.`;
+  element('rows').innerHTML = windows.map(w =>
+    `<tr><th scope="row">${w.start}–${w.start+10} ms</th><td>${w.joules} J</td><td>${w.answers.join(', ')}</td><td>${w.q} / ${w.marks.length}</td><td class="${w.service.toLowerCase()}">${w.service}</td></tr>`
+  ).join('');
+  element('source').href = 'cases/'+name+'.json';
+  element('command').textContent = `python -I verification/reference.py verification/cases/${name}.json --pin ${record.pin}`;
+}
+document.querySelector('fieldset').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
