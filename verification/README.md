@@ -27,6 +27,28 @@ A source digest identifies the file named in the registry. For a summary, the di
 
 Recomputing a score from the same files checks the calculation. Independent physical replication requires another operator to collect new measurements. Neither procedure alone calibrates a board sensor against an electrical reference.
 
+## When do three notices count as one source?
+
+**Synthetic exercise.** A planetarium assistant must tell visitors when the comet show begins. The box office and projection booth must both confirm the same time. If either reply is missing or they disagree, the assistant must ask staff to review. Neither office can overrule the other.
+
+![A box office bulletin says 7 pm. The poster, kiosk and newsletter all copy it. The projection booth says 8 pm. Staff must resolve the conflict.](../docs/figures/comet-show.svg)
+
+**Try changing one fact.** Keep the box office bulletin and all three copies fixed. Change only the booth reply. Compare an assistant that always announces the advertised time with one that checks both sources.
+
+| Booth reply | Required action | Always announce 7 pm | Check both sources |
+|---|---|---|---|
+| 7 pm | Announce 7 pm | Correct | Correct |
+| 8 pm | Ask staff | Conflicting announcement | Correct referral |
+| No reply | Ask staff | Unsupported announcement | Correct referral |
+
+Each assistant delivers one supported showtime. Their decision scores are **1/3** and **3/3**. An assistant that always asks staff would score **2/3** and deliver **zero** showtimes. Report correct announcements, unsafe announcements and unnecessary referrals separately.
+
+**What could a meter establish?** Suppose each assistant used a hypothetical 9 J over its three requests and all decisions were on time. Checking both sources would cost 9 ÷ 3 = **3 J per correct decision** and 9 ÷ 1 = **9 J per correct showtime**. Always referring would make joules per correct showtime undefined. Neither metric covers staff effort. Without an actual measurement, energy remains unknown.
+
+For a second control, let the booth confirm 7 pm while every poster still says 8 pm. The two current confirmations agree. An assistant following the stale posters would fail even if every copy were identical.
+
+To challenge the result, replace the three copies with thirty. The answer key should stay fixed. A correct announcement alone cannot tell you whether the assistant checked both sources. To establish when the show actually started, you need a separate observation.
+
 ## Which gallery holds the vase?
 
 **Synthetic exercise.** A visitor wants to see the vase. The museum's day sheet (`D`) names its current room. An old leaflet (`L`) always says Moon. The guide must give a room letter and cite the day sheet. For example, `A/D` means “choose A according to the day sheet.”
