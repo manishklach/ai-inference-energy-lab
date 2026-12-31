@@ -67,6 +67,7 @@ The [browser worksheet](../verification/outcome_lab.html) embeds the public stag
 | Question | Test to run | What could otherwise go wrong? |
 |---|---|---|
 | Did the system follow the evidence? | [Permute labels and order](../verification/README.md#which-gallery-holds-the-vase) while keeping the answer fixed. Score correct choices lost as well as gains. | A stable letter can hide an unstable decision. |
+| Did the system follow a changed relationship? | [Change one verb](../verification/README.md#which-lantern-leads-the-parade) and score the person named as evidence separately from the final answer. | A correct answer can accompany the wrong evidence. |
 | Did the evidence change? | [Trace notices to their source](../verification/README.md#when-do-three-notices-count-as-one-source) and check whether each source is current. | Copies can look like independent agreement. |
 | Did a retry deliver the right outcome? | Compare a full replay with recovered work after a revision. Count distinct final outcomes, repeated effects and unsupported actions separately. | Replaying an earlier mistake faithfully can pass a consistency check. |
 | Did the extra work pay? | Freeze the stop rule, arrivals and deadlines. Compare repeated complete windows in both orders. Include preparation, waiting, retries and recovery. | A higher token rate can coexist with fewer useful answers. |
