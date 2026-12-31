@@ -35,11 +35,13 @@ Open [service_window.html](service_window.html) from the checkout. Select a minu
 
 ## Check the evidence coverage
 
-Start with the [public claim ledger](../docs/research-progress.md#public-claim-ledger). Each row describes what a reader can inspect. From a Git checkout, run the following commands at the repository root. Use a fresh output path for the JSON file.
+**8 of 56 claims have runnable checks across 7 distinct commands.** These cover synthetic inputs and simulations. The remaining rows in the [public claim ledger](../docs/research-progress.md#public-claim-ledger) describe published summaries, charts or protocols. No row offers a physical capture for independent replay.
+
+Run these commands from the root of a Git checkout. The first validates the source pins, recounts the registry and lists the commands by claim ID. It does not run the listed tests. The second prints the full JSON registry to standard output.
 
 ~~~sh
-python -I tools/check_docs.py --registry > review-claims.json
-python -c "import json; rows=json.load(open('review-claims.json'))['entries']; print('Rows with checks:',sum(bool(r['replay']) for r in rows.values()),'of',len(rows)); print(*[k for k,r in rows.items() if r['replay']],sep=', ')"
+python -I tools/check_docs.py --coverage
+python -I tools/check_docs.py --registry
 ~~~
 
 At the [23 December review snapshot](https://github.com/manishklach/ai-inference-energy-lab/tree/1a55e5dd950a426aa4a094b9589a43ed6c951199), 8 of 24 rows had runnable checks. All eight concern simulated or synthetic examples. The count is by claim. Some claims share a test command.
@@ -511,7 +513,13 @@ Reference exit 0 means a readable audit, including failed service or a withheld 
 
 ## Pencil check for pooling
 
+Open [pool.html](pool.html) from the checkout. Select **Two windows**, **Three windows** or **No correct answers**. Each selection loads a compact view of a different public test case. The first two cases have matching window totals for the first 20 ms, but some wrong answers differ. The last case has a smaller roster.
+
+Each reply should equal the input plus one. The first token and the end arrive exactly 2 ms and 4 ms after the due time, so both inclusive limits pass. A wrong value still fails the request. The second and third windows of the three-window case fail the all-replies service rule. The [pooling rule](SPEC.md#ev-pool) retains their energy because the observations are complete.
+
 [Two windows](cases/weighted.json) give 30 J / 3 and 20 J / 1. Their ratios average to 15 but the right pooled result is 50 / 4 = **12.5 JQA**. [A third window](cases/keep-zero.json) contributes 10 J and zero qualified, giving 60 / 4 = **15 JQA**. [All zero-qualified](cases/all-zero.json) gives null. Inspect [pooling tests](../tests/test_open_profile.py) for permutation and meter-loss checks.
+
+Expand **Trace the calculation in Python** to get the command and expected file digest for the selected case. The [reference reader](reference.py) checks each original file against its pin. The chart alone cannot validate the evidence. Run `python -m unittest discover -s tests -p test_pool_view.py` with Node.js installed to compare all three views with the pinned reports and verify the README figure.
 
 ## Which verifier applies?
 

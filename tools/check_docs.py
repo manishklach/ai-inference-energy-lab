@@ -179,7 +179,12 @@ for name, data in runpy.run_path("tools/draw_evidence.py")["figures"]():
             "Regenerate teaching diagrams with python -I tools/draw_evidence.py")
 for generator in ("tools/draw_v16_v18.py", "tools/draw_v19_v30.py", "tools/draw_v31_v34.py", "tools/draw_v35_v38.py", "tools/draw_cpu_pilot.py", "tools/draw_sustained.py", "tools/draw_sustained_memory.py"):
     subprocess.run([sys.executable, "-X", "utf8", "-I", generator, "--check"], check=True)
-subprocess.run([sys.executable,"-I","tools/service_window.py","--check"],check=True)
+# Reserve stdout for the registry or coverage report.
+subprocess.run(
+    [sys.executable, "-X", "utf8", "-I", "tools/service_window.py", "--check"],
+    check=True,
+    stdout=sys.stderr,
+)
 r = registry()
 out = json.dumps(r, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()
 lock = Path("verification/claims.sha256")
@@ -189,3 +194,18 @@ if sys.argv[1:] == ["--refresh"]:
 enforce(lock.read_text().strip() == digest, "review ledger/source drift before refresh")
 if sys.argv[1:] == ["--registry"]:
     print(out.decode())
+
+commands = {}
+for key, row in sorted(r["entries"].items()):
+    if row["replay"]:
+        commands.setdefault(row["replay"], []).append(key)
+coverage = (
+    f'{sum(map(len, commands.values()))} of {len(r["entries"])} claims have runnable checks '
+    f'across {len(commands)} distinct commands.'
+)
+for page in ("README.md", "verification/README.md"):
+    enforce(coverage in docs[page], f"Update {page}: {coverage}")
+if sys.argv[1:] == ["--coverage"]:
+    print(coverage)
+    for command, claims in sorted(commands.items()):
+        print(f'{command}  # {", ".join(claims)}')

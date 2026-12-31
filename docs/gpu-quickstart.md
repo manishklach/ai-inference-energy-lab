@@ -13,6 +13,18 @@ python harness.py --model-size 0.6B --capacity 4 --max-tokens 64 --board-energy 
 
 The FlashAttention wheel targets CPython 3.12 and PyTorch 2.8 with the C++11 ABI. The optional 8B checkpoint requires more GPU memory. Reduce capacity or shorten prompts if KV allocation exceeds available memory.
 
+## Compatibility and disclosure
+
+The released [command](../harness.py) and the installed `qwen-burst` entry point both use `harness.main`. They read one nonempty prompt per line. The [package manifest](../pyproject.toml) ships all three modules below. The [synthetic verification kit](../verification/README.md) runs without them.
+
+| Published module | Role in the command above | What a reader can check |
+|---|---|---|
+| [qwen_compact.py](../qwen_compact.py) | The harness builds `CompactQwen` for the selected checkpoint. | Inspect how the engine returns token events. Model weights are a separate download. |
+| [qwen_kernels.py](../qwen_kernels.py) | The harness selects the fused path, which imports these Triton kernels. | Inspect the source. CPU replay cannot establish numerical parity, throughput or energy on a GPU. |
+| [prefix_cache.py](../prefix_cache.py) | Caching is off by default. A positive `--prefix-length` opts in and `--prefix-capacity` sets the entry limit. | The [CPU tests](../tests/test_traffic.py) exercise cache behavior. A hit count alone cannot establish a board energy saving. |
+
+Run `python harness.py --help` from the checkout or `qwen-burst --help` after installation to inspect the interface without loading weights. The public command exposes timing and optional telemetry. It supplies neither the original prompts nor physical captures for the historical studies.
+
 ## Read the output
 
 The harness prints aggregate JSON to stdout. Elapsed time starts at burst admission after tokenization and model initialization and ends when the worker returns the last event. First-token and inter-token timings use the local engine caller's clock. EOS ends a request and is excluded from emitted-token counts. The p99 gap uses nearest rank across within-request gaps. Single-token streams contribute no gaps.

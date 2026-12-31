@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic service · 4 of 9 replies qualify</title>
+<desc id="desc">0–10 ms, 30 J, 3 of 3 qualify. 10–20 ms, 20 J, 1 of 3 qualify. 20–30 ms, 10 J, 0 of 3 qualify. Gross energy is 60 simulated joules. The cost per qualified answer is 15 J.</desc>
+<defs><linearGradient id="energy"><stop stop-color="#6c9af0"/><stop offset="1" stop-color="#97dcff"/></linearGradient></defs>
+<rect width="960" height="354" rx="16" fill="#102a38"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="40" font-size="15" fill="#aec9d3" font-weight="700" text-anchor="start">ENERGYEVAL   /   SYNTHETIC WINDOWS</text>
+<text x="34" y="84" font-size="36" fill="white" font-weight="700" text-anchor="start">9 on time. 4 correct.</text>
+<text x="34" y="122" font-size="16" fill="#aec9d3" font-weight="500" text-anchor="start">Window</text>
+<text x="202" y="122" font-size="16" fill="#aec9d3" font-weight="500" text-anchor="start">Gross energy</text>
+<text x="447" y="122" font-size="16" fill="#aec9d3" font-weight="500" text-anchor="start">Correct?</text>
+<text x="619" y="122" font-size="16" fill="#aec9d3" font-weight="500" text-anchor="end">Qualified</text>
+<g>
+<text x="34" y="165" font-size="20" fill="white" font-weight="500" text-anchor="start">0–10 ms</text>
+<rect x="202" y="147" width="188" height="22" rx="4" fill="#284654"/>
+<rect x="202" y="147" width="188" height="22" rx="4" fill="url(#energy)"/>
+<text x="189" y="165" font-size="20" fill="#a4dbff" font-weight="650" text-anchor="end">30 J</text>
+<g transform="translate(465 158)">
+<circle r="16" fill="#6de1bd" fill-opacity=".14" stroke="#6de1bd" stroke-width="1.5"/>
+<path d="M-7 0 -2 5 7 -5" fill="none" stroke="#6de1bd" stroke-linecap="round" stroke-width="3"/></g><g transform="translate(510 158)">
+<circle r="16" fill="#6de1bd" fill-opacity=".14" stroke="#6de1bd" stroke-width="1.5"/>
+<path d="M-7 0 -2 5 7 -5" fill="none" stroke="#6de1bd" stroke-linecap="round" stroke-width="3"/></g><g transform="translate(555 158)">
+<circle r="16" fill="#6de1bd" fill-opacity=".14" stroke="#6de1bd" stroke-width="1.5"/>
+<path d="M-7 0 -2 5 7 -5" fill="none" stroke="#6de1bd" stroke-linecap="round" stroke-width="3"/></g>
+<text x="619" y="165" font-size="20" fill="white" font-weight="650" text-anchor="end">3/3</text>
+</g>
+<g>
+<text x="34" y="229" font-size="20" fill="white" font-weight="500" text-anchor="start">10–20 ms</text>
+<rect x="202" y="211" width="188" height="22" rx="4" fill="#284654"/>
+<rect x="202" y="211" width="125" height="22" rx="4" fill="url(#energy)"/>
+<text x="189" y="229" font-size="20" fill="#a4dbff" font-weight="650" text-anchor="end">20 J</text>
+<g transform="translate(465 222)">
+<circle r="16" fill="#6de1bd" fill-opacity=".14" stroke="#6de1bd" stroke-width="1.5"/>
+<path d="M-7 0 -2 5 7 -5" fill="none" stroke="#6de1bd" stroke-linecap="round" stroke-width="3"/></g><g transform="translate(510 222)">
+<circle r="16" fill="#ffb580" fill-opacity=".14" stroke="#ffb580" stroke-width="1.5"/>
+<path d="M-5 -5 5 5 M-5 5 5 -5" fill="none" stroke="#ffb580" stroke-linecap="round" stroke-width="3"/></g><g transform="translate(555 222)">
+<circle r="16" fill="#ffb580" fill-opacity=".14" stroke="#ffb580" stroke-width="1.5"/>
+<path d="M-5 -5 5 5 M-5 5 5 -5" fill="none" stroke="#ffb580" stroke-linecap="round" stroke-width="3"/></g>
+<text x="619" y="229" font-size="20" fill="white" font-weight="650" text-anchor="end">1/3</text>
+</g>
+<g>
+<text x="34" y="293" font-size="20" fill="white" font-weight="500" text-anchor="start">20–30 ms</text>
+<rect x="202" y="275" width="188" height="22" rx="4" fill="#284654"/>
+<rect x="202" y="275" width="63" height="22" rx="4" fill="url(#energy)"/>
+<text x="189" y="293" font-size="20" fill="#a4dbff" font-weight="650" text-anchor="end">10 J</text>
+<g transform="translate(465 286)">
+<circle r="16" fill="#ffb580" fill-opacity=".14" stroke="#ffb580" stroke-width="1.5"/>
+<path d="M-5 -5 5 5 M-5 5 5 -5" fill="none" stroke="#ffb580" stroke-linecap="round" stroke-width="3"/></g><g transform="translate(510 286)">
+<circle r="16" fill="#ffb580" fill-opacity=".14" stroke="#ffb580" stroke-width="1.5"/>
+<path d="M-5 -5 5 5 M-5 5 5 -5" fill="none" stroke="#ffb580" stroke-linecap="round" stroke-width="3"/></g><g transform="translate(555 286)">
+<circle r="16" fill="#ffb580" fill-opacity=".14" stroke="#ffb580" stroke-width="1.5"/>
+<path d="M-5 -5 5 5 M-5 5 5 -5" fill="none" stroke="#ffb580" stroke-linecap="round" stroke-width="3"/></g>
+<text x="619" y="293" font-size="20" fill="white" font-weight="650" text-anchor="end">0/3</text>
+</g>
+<path d="M34 319H619 M643 34V319" stroke="#43616f"/>
+<path d="M 796.68 77.11 A 104 104 0 0 1 855.20 98.40" stroke="#6de1bd" stroke-width="18" fill="none"/>
+<path d="M 862.37 104.42 A 104 104 0 0 1 893.50 158.35" stroke="#6de1bd" stroke-width="18" fill="none"/>
+<path d="M 895.13 167.57 A 104 104 0 0 1 884.31 228.90" stroke="#6de1bd" stroke-width="18" fill="none"/>
+<path d="M 879.64 237.00 A 104 104 0 0 1 831.93 277.03" stroke="#6de1bd" stroke-width="18" fill="none"/>
+<path d="M 823.14 280.23 A 104 104 0 0 1 760.86 280.23" stroke="#ffb580" stroke-width="8" fill="none"/>
+<path d="M 752.07 277.03 A 104 104 0 0 1 704.36 237.00" stroke="#ffb580" stroke-width="8" fill="none"/>
+<path d="M 699.69 228.90 A 104 104 0 0 1 688.87 167.57" stroke="#ffb580" stroke-width="8" fill="none"/>
+<path d="M 690.50 158.35 A 104 104 0 0 1 721.63 104.42" stroke="#ffb580" stroke-width="8" fill="none"/>
+<path d="M 728.80 98.40 A 104 104 0 0 1 787.32 77.11" stroke="#ffb580" stroke-width="8" fill="none"/>
+<text x="792" y="180" font-size="49" fill="white" font-weight="700" text-anchor="middle">15 J</text>
+<text x="792" y="207" font-size="17" fill="#aec9d3" font-weight="500" text-anchor="middle">per qualified</text>
+<text x="792" y="228" font-size="17" fill="#aec9d3" font-weight="500" text-anchor="middle">answer</text>
+<text x="792" y="326" font-size="21" fill="white" font-weight="650" text-anchor="middle">60 J ÷ 4 answers</text>
+</g></svg>
