@@ -1,6 +1,14 @@
 # Research findings gallery
 
 **AI Inference Power & Energy Lab**
+**Featured · [Did an extra round change the outcome?](evaluation-methodology.md#outcome-lab)**
+
+[![At a hypothetical 5% increase in energy, the review to decision comparison would cost 3.43% more per exact vote and 5% more per correct team winner.](figures/outcome-energy.svg)](evaluation-methodology.md#outcome-lab)
+
+[Explore six paired comparisons offline](../verification/outcome_lab.html) · [Inspect the published counts](figures/sustained.json) · [Reproduce the ratios](evaluation-methodology.md#reproduce-with-plain-c)
+
+## How to read the gallery
+
 The figures use public summaries and synthetic examples. [Rebuild the CPU charts](../tools/draw_evidence.py) from the tables in [Research progress](research-progress.md). The numbered gallery draws on [`../tools/viz/public_evidence.json`](../tools/viz/public_evidence.json) and [`../tools/viz/generate_graphs.py`](../tools/viz/generate_graphs.py).
 
 Each finding answers four questions:

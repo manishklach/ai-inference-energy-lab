@@ -2,6 +2,78 @@
 
 After installation run `python -I tools/step_demo.py steps.json` and `python -I tools/audit_step.py steps.json`. Follow [scheduled stepping](traffic.md#scheduled-stepping) for schema, controls and the separate task-level boundary.
 
+## Outcome Lab
+
+**When does an extra round earn its energy?**
+
+A team of agents can change its mind dozens of times without changing the answer it sends to a user. The unit you count decides whether the extra work looks worthwhile.
+
+**Try it locally.** Open [Outcome Lab](../verification/outcome_lab.html) from a downloaded checkout. It works offline in a browser. Switch from **Role votes** to **Team winners**, keeping **Review → Decide** selected. Try the energy slider, then select **Show break-even**. GitHub's file view displays the HTML source. The two charts below work directly on GitHub.
+
+![Of 34 changed votes, nine became exact, eight lost correctness and seventeen stayed wrong. No winning plan changed.](figures/decision-shift.svg)
+
+### Follow a decision across rounds
+
+The [20-minute Graviton4 study](research-progress.md#can-a-team-reject-a-plan-that-fails-a-check) gave 16 teams two completed updates each. Each team had eight roles. Each role proposed a response to a simulated service disruption, reviewed evidence and cast a final vote. The team used the most popular plan, breaking ties by the earliest letter. **Exact** means the cheapest plan that satisfied every constraint. A more expensive feasible option is a separate outcome from an infeasible option.
+
+The [public data](figures/sustained.json) let us reconstruct how many choices crossed the correctness boundary. Take the 256 role votes between review and decision.
+
+| Matched outcome | Calculation | Count |
+|---|---|---:|
+| Stayed exact | 66 initially exact − 8 lost | 58 |
+| Became exact | Published corrections | 9 |
+| Lost a correct answer | Published regressions | 8 |
+| Stayed incorrect | 256 − 58 − 9 − 8 | 181 |
+
+A different question is how often an agent **changed its choice**. Of the 181 that stayed incorrect, 17 switched between wrong answers. That gives 9 + 8 + 17 = 34 changed choices, but only 9 − 8 = **one additional exact vote**. The number of exact votes rose from 66 to 67. The number of exact team winners stayed at nine. All 12 infeasible review leaders still won.
+
+Do not add the transitions into infeasibility to the 34 changes. A lost correct choice can also become infeasible. The published margins do not identify every fine-grained transition. The ribbons show the two-way split that the data support.
+
+### Convert an improvement into an energy limit
+
+![Six hypothetical changes in energy per exact outcome with a five percent increase in gross energy.](figures/outcome-energy.svg)
+
+Consider two hypothetical runs with identical offered work and fixed scoring. Let **Q₀** and **Q₁** count exact outcomes under the same unit, and let **E₀** and **E₁** be gross joules over matching boundaries. For positive counts and energy, define **r = E₁ / E₀ − 1**, the fractional change in energy.
+
+- Energy per exact outcome is **E / Q**, in joules per exact outcome.
+- Its percentage change is **100 × ((1 + r) × Q₀ / Q₁ − 1)**.
+- The break-even increase in gross energy is **100 × (Q₁ / Q₀ − 1)%**. At equality the ratio is unchanged. If either count is zero the comparison is undefined.
+
+**Worked example.** Assume 100 J for the earlier run and 105 J for the longer run. Switching from 66 to 67 exact votes changes 100 / 66 ≈ 1.515 J per exact vote to 105 / 67 ≈ 1.567. That is **3.43% more energy per exact vote**. The break-even increase is only 1 / 66 ≈ 1.515%. Switching to team winners gives 100 / 9 versus 105 / 9, a 5% increase. The break-even margin is zero.
+
+These are hypothetical energy budgets. The counts are from different stages of one observed run. The study neither measured separate round costs nor compared two independent stopping policies. There is no evidence here that omitting a round would preserve decisions. A role vote is an internal event. For a customer-facing service, count correct, timely, authorized outcomes at the delivery boundary.
+
+#### Reproduce with plain C
+
+From the repository root, with a C11 compiler, supply the two exact counts and an extra gross energy allowance in basis points. One basis point is 0.01%. The [reference calculator](../verification/outcome.c) uses integer cross-products for the comparison and rounds only the displayed percentages.
+
+~~~sh
+cc -std=c11 -O2 -Wall -Wextra -Werror verification/outcome.c -o outcome
+./outcome 66 67 500
+./outcome 9 9 500
+./outcome 8 9 1250
+~~~
+
+~~~text
+HIGHER break_even_pct=1.515152 energy_per_exact_change_pct=3.432836
+HIGHER break_even_pct=0.000000 energy_per_exact_change_pct=5.000000
+TIE break_even_pct=12.500000 energy_per_exact_change_pct=0.000000
+~~~
+
+The [browser worksheet](../verification/outcome_lab.html) embeds the public stage totals and transitions. The [regression checks](../tests/test_outcome_lab.py) compare both displays, the calculator and all six comparisons with the same source. Results from these six views overlap. They are not six independent experiments.
+
+### What an operator should test next
+
+| Question | Test to run | What could otherwise go wrong? |
+|---|---|---|
+| Did the system follow the evidence? | [Permute labels and order](../verification/README.md#which-gallery-holds-the-vase) while keeping the answer fixed. Score correct choices lost as well as gains. | A stable letter can hide an unstable decision. |
+| Did the evidence change? | [Trace notices to their source](../verification/README.md#when-do-three-notices-count-as-one-source) and check whether each source is current. | Copies can look like independent agreement. |
+| Did a retry deliver the right outcome? | Compare a full replay with recovered work after a revision. Count distinct final outcomes, repeated effects and unsupported actions separately. | Replaying an earlier mistake faithfully can pass a consistency check. |
+| Did the extra work pay? | Freeze the stop rule, arrivals and deadlines. Compare repeated complete windows in both orders. Include preparation, waiting, retries and recovery. | A higher token rate can coexist with fewer useful answers. |
+| Can the meters support that claim? | Match units, physical scope and timestamps. Keep gaps visible and [check instrument disagreement](#when-meters-disagree). | A counter and its derived power series can agree by construction. |
+
+For the time dimension, inspect the [service timeline](../verification/service_window.html). Use the [public claim ledger](research-progress.md#public-claim-ledger) to check which questions can be replayed from public inputs.
+
 ## Should we spend longer on one answer?
 
 **Synthetic case v1 · Withhold.** One serial queue, one synthetic board meter and nine identical offers per arm. There is no hardware, model runtime, statistical sample or bill. All timestamps use one millisecond clock. Keep the existing policy and test extra work in isolation before spending a neighbor's remaining time.
