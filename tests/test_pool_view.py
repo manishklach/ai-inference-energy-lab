@@ -42,6 +42,13 @@ class PoolView(unittest.TestCase):
                         self.assertEqual((3, 5), (reply["first"], reply["end"]))
                         self.assertEqual(line[j + 1], reply["answer"])
 
+    def test_readme_example(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf8")
+        case = "verification/cases/keep-zero.json --pin " + RECORDS["keep-zero"]["pin"]
+        self.assertIn(case, readme)
+        self.assertIn(FIGURE.relative_to(ROOT).as_posix(), readme)
+        self.assertIn(f"all {len(EXPECTED)} synthetic cases", readme)
+
     def test_accessible_figure(self):
         svg = ET.parse(FIGURE).getroot()
         self.assertEqual(svg.get("role"), "img")

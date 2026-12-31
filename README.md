@@ -1,5 +1,39 @@
 # AI Inference Power & Energy Lab
 
+EnergyEval checks **how much energy a service uses per correct, on-time answer**. In this synthetic example, all nine replies arrive on time. Five give the wrong number.
+
+[![Three simulated windows use 30, 20 and 10 joules. Three, one and zero replies qualify. All 60 joules count, so each of the four qualified answers costs 15 joules on average.](docs/figures/pooled-answers.svg)](verification/README.md#pencil-check-for-pooling)
+
+**The last window adds 10 joules and no correct answers.** Counting it raises the cost from 12.5 to 15 joules per qualified answer (JQA). Sum the energy across complete, nonoverlapping windows with the same contract and configuration, then divide by the total number of correct, timely answers. With zero qualified answers, JQA is undefined. Missing energy or an incomplete trace withholds the pooled score.
+
+## Verify the score
+
+From a checkout with Python 3.10+, run the commands below. They need no installation, network, model or GPU.
+
+~~~sh
+python -I verification/reference.py verification/cases/keep-zero.json --pin 3fcbf7f55872d8d3f6a8e0443d98eb0dd727015804943b39354ca9b47fbf82c2
+python -I verification/conformance.py
+~~~
+
+Expect `POOLED`, 60,000 mJ, 4 qualified answers and `"jqa": [15, 1]`. The audit succeeds even though two windows fail the requirement that every reply qualify. The second command checks all 21 synthetic cases.
+
+**Try it offline.** Open [verification/pool.html](verification/pool.html) from your checkout. Switch between two windows, three windows and no correct replies. Each view includes the [original record](verification/cases), answer key and a command to verify it.
+
+| Inspect | Start here |
+|---|---|
+| What counts | [Correctness and deadlines](verification/SPEC.md#ev-qual) · [Gross energy](verification/SPEC.md#ev-energy) · [Pooling](verification/SPEC.md#ev-pool) |
+| How to reproduce it | [Input schema](verification/input.schema.json) · [Output schema](verification/output.schema.json) · [Python verifier](verification/reference.py) · [C++ reader](verification/cpp/README.md) |
+| What the evidence supports | [Claim ledger](docs/research-progress.md#public-claim-ledger) · [Recount the checks](verification/README.md#check-the-evidence-coverage) · [Physical review](docs/physical-review.md) |
+
+**8 of 56 claims have runnable checks across 7 distinct commands.** They cover simulations and synthetic records. The public hardware summaries do not include raw captures for independent physical replay.
+
+[CPU benchmark](#run-the-cpu-benchmark) · [Qwen burst command](docs/gpu-quickstart.md) · [Compatibility](docs/gpu-quickstart.md#compatibility-and-disclosure) · [Findings gallery](docs/findings-gallery.md) · [Contribute](CONTRIBUTING.md)
+
+## Research archive
+
+<details>
+<summary><strong>Agent and CPU studies · Decisions, timing and the request inspector</strong></summary>
+
 **How much energy does it take to deliver a correct AI answer on time?**
 
 EnergyEval is an open benchmark for tracing inference requests, checking deadlines and measuring energy per useful answer. Try the examples on a CPU, then explore what the hardware studies found.
@@ -262,6 +296,11 @@ python -I tools/useful_work_demo.py
 
 **Try a different deadline.** [Rescore at 550 ms](verification/README.md#challenge-a-claim). One more reply qualifies. B now uses 9.60 J per qualified answer, beating A on energy while still missing two deadlines.
 
+</details>
+
+<details>
+<summary><strong>Hardware findings · GPU studies, replication and limits</strong></summary>
+
 ## Explore the evidence
 
 ![Include idle time and retries in board energy, then divide by correct answers delivered on time.](docs/visuals/hero-more-intelligence-per-watt.svg)
@@ -402,6 +441,11 @@ On [one RTX 3090](#rtx-3090--what-does-idle-time-cost), spacing out the same req
 
 [Explore the proposed tests for phones, laptops and shared GPUs](docs/research-roadmap.md#inference-under-resource-constraints)
 
+</details>
+
+<details>
+<summary><strong>Roadmap, visual library and collaboration</strong></summary>
+
 ## Research roadmap
 
 EnergyPilot is our research program for improving useful work per joule. The public tools support offline investigation. They do not control production GPUs.
@@ -447,6 +491,8 @@ We welcome independent replication, compute grants and access to [measurement fa
 ### Contribute
 
 [Contributing guide](CONTRIBUTING.md) · [Challenge a score](CONTRIBUTING.md#challenge-the-score) · [MIT license](LICENSE)
+
+</details>
 
 ## Technical reference
 

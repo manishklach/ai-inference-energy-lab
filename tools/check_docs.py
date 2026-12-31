@@ -203,7 +203,8 @@ coverage = (
     f'{sum(map(len, commands.values()))} of {len(r["entries"])} claims have runnable checks '
     f'across {len(commands)} distinct commands.'
 )
-enforce(coverage in docs["verification/README.md"], f"Update verification guide: {coverage}")
+for page in ("README.md", "verification/README.md"):
+    enforce(coverage in docs[page], f"Update {page}: {coverage}")
 if sys.argv[1:] == ["--coverage"]:
     print(coverage)
     for command, claims in sorted(commands.items()):
