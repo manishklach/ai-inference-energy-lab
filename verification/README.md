@@ -1,5 +1,30 @@
 # EnergyEval verification kit
 
+## Which replies count?
+
+[![Four simulated replies. A lands exactly on both limits, B starts late, C ends late and D gives the wrong answer.](../docs/figures/streaming-deadlines.svg)](deadlines.html)
+
+Open [deadlines.html](deadlines.html) locally. Each request asks for the next integer. The dots mark the first visible token and the diamonds mark delivery of the complete answer. Measure both from the scheduled due time. B is due at 17 ms and starts at 48 ms, so it misses the 30 ms limit by one millisecond.
+
+Select **Try 31 / 91 ms**. Both B and C now qualify. D still returns 14 for input 12. The service fails [EV-QUAL](SPEC.md#ev-qual) under both contracts because every offered reply must qualify.
+
+| First / finish limits | Qualified | Simulated energy per qualified reply |
+|---|---|---|
+| 30 / 90 ms | A | 7.2 J ÷ 1 = 7.20 J |
+| 31 / 91 ms | A, B, C | 7.2 J ÷ 3 = 2.40 J |
+| 0 / 60 ms | None | Undefined |
+
+The same 210 ms window costs 7.2 simulated joules in all three cases. Changing a scoring rule cannot show a speedup or a hardware saving. This example checks first and final delivery only. It places no limit on gaps between tokens.
+
+Choose **Save current JSON** at each of the first two settings. From the checkout root, use Python 3.10+ and adjust only the paths to your saved files. These pins cover the exact preset bytes. Other settings produce different inputs.
+
+~~~sh
+python -I verification/reference.py replies-30-90.json --pin b4e0a8579109243ea8538d3860d3d604dad4e622655d8dbffeefc36e46108e47
+python -I verification/reference.py replies-31-91.json --pin 0099ef9b6da80b1748618770e70ac6466eed842251165c30a9054eb3bde6d914
+~~~
+
+Expect `service=FAIL` in each report and the exact JQA fractions `[36,5]` and `[12,5]`. The [C++17 reader](cpp/README.md) accepts the same files and pins. With Node.js installed, run `python -m unittest discover -s tests -p test_deadlines.py` to check the chart, both downloads and all 3,721 limit pairs against the [Python reference](reference.py).
+
 ## Follow changed decisions
 
 Open [Outcome Lab](outcome_lab.html) locally. Start with **Review → Decide**. Change the unit from votes to winners. The same completed updates show one additional exact vote and zero additional correct team plans. Use **Show break-even** for the exact threshold, then adjust the hypothetical extra energy with the arrow keys. [See both charts and verify the C calculator](../docs/evaluation-methodology.md#outcome-lab). Energy is a scenario assumption. No further hardware runs are included.
