@@ -45,6 +45,8 @@ Each assistant delivers one supported showtime. Their decision scores are **1/3*
 
 **What could a meter establish?** Suppose each assistant used a hypothetical 9 J over its three requests and all decisions were on time. Checking both sources would cost 9 ÷ 3 = **3 J per correct decision** and 9 ÷ 1 = **9 J per correct showtime**. Always referring would make joules per correct showtime undefined. Neither metric covers staff effort. Without an actual measurement, energy remains unknown.
 
+For a second control, let the booth confirm 7 pm while every poster still says 8 pm. The two current confirmations agree. An assistant following the stale posters would fail even if every copy were identical.
+
 To challenge the result, replace the three copies with thirty. The answer key should stay fixed. A correct announcement alone cannot tell you whether the assistant checked both sources. To establish when the show actually started, you need a separate observation.
 
 ## Which gallery holds the vase?
