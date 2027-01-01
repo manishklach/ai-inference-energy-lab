@@ -10,7 +10,7 @@ EnergyEval checks **how much energy a service uses per correct, on-time answer**
 
 [![Synthetic restart timeline. Preparing once takes 12 seconds. At three restarts the two paths tie. At four, preparation saves four seconds.](docs/figures/restart-payback.svg)](verification/restarts.html)
 
-**Time and energy can give different answers.** At four restarts this example saves 4 seconds but uses 50 extra joules for the same 40 qualified answers. Energy rises from 10 to 11.25 J per qualified answer. [Open the interactive comparison](verification/restarts.html) locally to change the number of restarts and inspect both calculations. All values are illustrative.
+**Time and energy can give different answers.** At four restarts this example saves 4 seconds but uses 50 extra joules for the same 40 qualified answers. Energy rises from 10 to 11.25 J per qualified answer. [Open the interactive comparison](verification/restarts.html) locally to vary restart counts and cold fallbacks. Count only successful reuses toward payback. All values are illustrative.
 
 ## Verify the score
 

@@ -4,32 +4,45 @@
 <style>
 *{box-sizing:border-box}body{background:#edf3f7;color:#152942;font:17px/1.55 system-ui;margin:4vw auto;padding:0 16px;max-width:980px}h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.04em;margin:.35em 0}small{color:#075e53;font-weight:700;letter-spacing:.09em}
 main{background:white;border-radius:16px;padding:4%;margin:24px auto}input{width:100%;accent-color:#106859}label,output{font-weight:700}output{display:block;font-size:1.4em;margin:12px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}h2{font-size:19px}b{display:block;font-size:15px;margin:9px 0}i{display:inline-block;height:15px;background:#345fa4}div{font-size:15px}p{max-width:78ch}a{color:#174e88}
+#track{display:flex;gap:4px;margin:12px 0}#track span{flex:1;text-align:center;font-weight:700;color:white;background:#087467;border-radius:4px;padding:6px 0}#track .miss{background:#963f2b}#threshold{color:#334d66}label span{float:right;font-variant-numeric:tabular-nums}i{vertical-align:middle}
 </style>
 <small>ENERGYEVAL / SYNTHETIC EXAMPLE</small><h1>Should we prepare before serving?</h1>
 <p>Each restart serves the same ten correct, on-time answers. Compare elapsed time and board energy independently. Move the slider to see when each decision changes.</p>
-<main><label for="n">Number of restarts</label><input type="range" min="1" max="12" value="4" id="n">
+<main><label for="n">Number of restarts <span id="total"></span></label><input type="range" min="1" max="12" value="4" id="n">
+<label for="m">Restarts that fell back to cold execution <span id="misses"></span></label>
+<input type="range" id="m" min="0" max="4" value="0">
+<div id="track" aria-hidden="true"></div>
+<div id="threshold"></div>
 <output id="verdict" for="n" aria-live="polite"></output>
 <section id="view"></section>
-<p>Blue shows cold execution. The gold segment pays for preparation once. Green counts the prepared processes.</p></main>
+<p>Blue shows cold execution. The gold segment pays for preparation once. Green counts successful reuse (R). Rust counts cold fallbacks (F). The strip groups restarts by outcome. Order has no effect in this example.</p></main>
 <h2>Reproduce the calculation</h2>
-<p>For n restarts, cold time is 10n seconds and prepared time is 12 + 6n seconds. Cold energy is 100n joules and prepared energy is 150 + 75n joules. Each process includes startup, service, idle and recovery. Divide total joules by 10n qualified answers.</p>
-<p>Strict improvement requires n greater than preparation divided by the per-restart saving. At three restarts time ties. At six energy ties. If the saving is zero or negative, no number of restarts recovers a positive preparation cost.</p>
+<p>For n restarts with m fallbacks, cold time is 10n seconds and prepared time is 12 + 6(n − m) + 10m seconds. Cold energy is 100n joules and prepared energy is 150 + 75(n − m) + 100m joules. Each fallback costs exactly one cold run here. Include any detection and retry costs when measuring a real service. Each process includes startup, service, idle and recovery. Divide total joules by 10n qualified answers.</p>
+<p>Each successful reuse saves 4 seconds and 25 joules before setup. Three successes tie on time and six tie on energy. Count only verified reuses toward payback. If the saving is zero or negative, no number of restarts recovers a positive preparation cost.</p>
 <p>For a real comparison, pair identical inputs, check output quality and deadlines, include failures, and withhold the energy conclusion if either meter window is incomplete. Elapsed seconds alone cannot establish energy savings.</p>
 <a href="README.md">Verification guide</a>
 <script>
 const slider=document.querySelector('#n');
+const misses=document.querySelector('#m');
 function render(){
  const n=Number(slider.value), view=document.querySelector('#view');
+ misses.max=n;
+ const m=Number(misses.value), hits=n-m;
+ document.querySelector('#total').textContent=n;
+ document.querySelector('#misses').textContent=m;
+ document.querySelector('#track').innerHTML='<span>R</span>'.repeat(hits)+'<span class="miss">F</span>'.repeat(m);
+ document.querySelector('#threshold').textContent=hits+' successful reuses · 4 needed to save time · 7 needed to save energy';
  view.replaceChildren();
  const words=[];
  for(const [title,unit,base,build,each] of [['Elapsed time','s',10,12,6],['Board energy','J',100,150,75]]){
-  const a=n*base,b=build+n*each,scale=100/Math.max(a,b),box=document.createElement('div');
+  const a=n*base,b=build+hits*each+m*base,scale=100/Math.max(a,b),box=document.createElement('div');
   const bar=(v,c)=>'<i style="background:'+c+';width:'+v*scale+'%"></i>';
-  box.innerHTML='<h2>'+title+'</h2><b>Cold · '+a+' '+unit+'</b>'+bar(a,'#345fa4')+'<b>Prepared · '+b+' '+unit+'</b>'+bar(build,'#ebac44')+bar(n*each,'#078671')+(unit==='J'?'<p>J per qualified answer<br>Cold '+a/(10*n)+' · Prepared '+(b/(10*n)).toFixed(2)+'</p>':'');
+  box.innerHTML='<h2>'+title+'</h2><b>Cold · '+a+' '+unit+'</b>'+bar(a,'#345fa4')+'<b>Prepared · '+b+' '+unit+'</b>'+bar(build,'#ebac44')+bar(hits*each,'#078671')+bar(m*base,'#963f2b')+(unit==='J'?'<p>J per qualified answer<br>Cold '+a/(10*n)+' · Prepared '+(b/(10*n)).toFixed(2)+'</p>':'');
   view.append(box);
   words.push(a===b?title.toLowerCase()+' ties':Math.abs(a-b)+' '+unit+(b<a?' saved':' extra'));
  }
  document.querySelector('#verdict').textContent=n+' restart'+(n===1?'':'s')+' · '+words.join(' · ');
 }
+misses.addEventListener('input',render);
 slider.addEventListener('input',render);render();
 </script></html>
