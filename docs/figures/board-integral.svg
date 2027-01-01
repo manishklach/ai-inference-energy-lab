@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440" role="img" aria-labelledby="title desc">
+<title id="title">Four seconds of synthetic board power</title>
+<desc id="desc">The five readings are 60, 300, 320, 280 and 60 watts. The area under the line is 180 plus 310 plus 300 plus 170 joules, totaling 960 joules.</desc>
+<rect width="1120" height="440" rx="22" fill="#0e1c30"/>
+<g font-family="Arial, sans-serif" fill="#f5f8ff">
+  <text x="44" y="45" fill="#82e6ce" font-size="16" letter-spacing="2.3" font-weight="bold">BOARD POWER   /   SYNTHETIC EXAMPLE</text>
+  <text x="44" y="94" font-size="35" font-weight="bold">Each shaded second contributes to the 960 J total</text>
+  <!-- 240 px/s, 0.625 px/W, zero at y=370 -->
+  <path fill="#63dfc3" d="M80 370V332.5L320 182.5V370Z M560 370V170L800 195V370Z"/>
+  <path fill="#92b4fa" d="M320 370V182.5L560 170V370Z M800 370V195L1040 332.5V370Z"/>
+  <path stroke="#0e1c30" stroke-width="3" d="M320 182.5V370 M560 170V370 M800 195V370"/>
+  <path stroke="#f5f8ff" stroke-width="3" fill="none" d="M80 332.5L320 182.5L560 170L800 195L1040 332.5"/>
+  <g stroke="#0e1c30" stroke-width="3">
+    <circle cx="80" cy="332.5" r="8"/><circle cx="320" cy="182.5" r="8"/>
+    <circle cx="560" cy="170" r="8"/><circle cx="800" cy="195" r="8"/><circle cx="1040" cy="332.5" r="8"/>
+  </g>
+  <g font-size="23" text-anchor="middle">
+    <text x="80" y="303">60 W</text><text x="320" y="158">300 W</text>
+    <text x="560" y="145">320 W</text><text x="800" y="170">280 W</text><text x="1040" y="303">60 W</text>
+    <g fill="#0e1c30" font-weight="bold" font-size="28">
+      <text x="200" y="337">180 J</text><text x="440" y="337">310 J</text>
+      <text x="680" y="337">300 J</text><text x="920" y="337">170 J</text>
+    </g>
+    <text x="80" y="407">0 s</text><text x="320" y="407">1 s</text><text x="560" y="407">2 s</text>
+    <text x="800" y="407">3 s</text><text x="1040" y="407">4 s</text>
+  </g>
+</g>
+</svg>

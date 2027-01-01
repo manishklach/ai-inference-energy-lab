@@ -18,16 +18,11 @@ A real saving should survive external integration. A gain error should appear un
 
 This pencil check uses [guide page 10](GPU-Board-Power-Measurement-Guide-Revised.pdf#page=10). It is separate from the 18-second software demonstration below. All values are synthetic.
 
-At each timestamp, sum the power on the two slot rails and both auxiliary feeds. Here the five totals are 60, 300, 320, 280 and 60 W, one second apart. For point samples with linear interpolation, multiply each adjacent pair’s mean by its elapsed time.
+![Five power readings form four trapezoids of 180, 310, 300 and 170 joules.](figures/board-integral.svg)
 
-| Interval | Mean power | Energy |
-|---|---:|---:|
-| 0–1 s | (60 + 300) / 2 = 180 W | 180 J |
-| 1–2 s | (300 + 320) / 2 = 310 W | 310 J |
-| 2–3 s | (320 + 280) / 2 = 300 W | 300 J |
-| 3–4 s | (280 + 60) / 2 = 170 W | 170 J |
+Sum the two slot rails and both auxiliary feeds at each timestamp. For point samples with linear interpolation, multiply each adjacent pair's mean power by its elapsed time. The first interval contributes (60 + 300) / 2 W × 1 s = 180 J.
 
-The sum is **960 J**, or **240 W** on average. The device counter moves from 2,000,000 to 2,912,000 mJ, a gain of 912 J. Relative to the rail integral, the discrepancy is (912 − 960) / 960 = **−5%**. The guide supplies 936 J as a separate illustrative sampled-power integral. It cannot be derived from the five external readings.
+The sum is **960 J**, or **240 W** on average. The device counter moves from 2,000,000 to 2,912,000 mJ, a gain of 912 J. Relative to the rail integral, the discrepancy is (912 − 960) / 960 = **−5%**. The guide supplies 936 J as a separate illustrative sampled-power integral. That estimate is 2.5% below the rail integral. It cannot be derived from the five external readings.
 
 For a real comparison, use actual timestamps, document the voltage sense points and distinguish interval averages from point samples. Preserve gaps and rejected windows. A counter and a sampled field may share a sensor. With no external measurements on the same rig, report device telemetry and leave the external comparison open.
 
@@ -36,6 +31,13 @@ For a real comparison, use actual timestamps, document the voltage sense points 
 ![Two hypothetical settings. A spends 1,260 J on 18 qualified answers. B uses 120 J less for service, but spends 1,340 J overall on 17 qualified answers.](figures/board-lifecycle.svg)
 
 In [the guide’s second example](GPU-Board-Power-Measurement-Guide-Revised.pdf#page=13), B spends 180 J on preparation and 20 J more on idle and recovery. Its service saving of 120 J leaves an **80 J increase** over the complete run. One fewer answer qualifies, so the cost per qualified answer rises from 70.00 to 78.82 J. Keep the same workload, scoring rule and nonoverlapping phase boundaries for both settings.
+
+Replay both examples offline from the repository root with a C11 compiler. The [standalone program](../examples/board_guide.c) uses only the guide's synthetic inputs, including the supplied qualification counts.
+
+~~~sh
+cc -std=c11 -Wall -Wextra -pedantic examples/board_guide.c -o board_guide
+./board_guide
+~~~
 
 Use the [wiring card](RTX-3090-Wiring-Field-Card.pdf) to identify the inputs and the [blank bench record](RTX-3090-Bench-Record.pdf) to document each window. Store completed forms outside the checkout. Review identifiers and trace references before sharing.
 
