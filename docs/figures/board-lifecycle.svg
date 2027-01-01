@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="434" viewBox="0 0 1120 434" role="img" aria-labelledby="title desc">
+<title id="title">A service saving reverses over the full lifecycle</title>
+<desc id="desc">Illustrative settings A and B. Service drops by 120 J. Preparation and recovery add 200 J. A costs 70 joules per qualified answer, B costs 78.82.</desc>
+<rect width="1120" height="434" rx="22" fill="#0e1c30"/>
+<g font-family="Arial, sans-serif" fill="#f5f8ff">
+<text x="44" y="45" fill="#82e6ce" font-size="16" letter-spacing="2.3" font-weight="bold">LIFECYCLE   /   SYNTHETIC EXAMPLE</text>
+<text x="44" y="94" font-size="35" font-weight="bold">Less service energy, more joules per qualified answer</text>
+<rect x="46" y="128" width="16" height="16" rx="4" fill="#92b4fa"/><text x="72" y="143" font-size="19">Load</text>
+<rect x="175" y="128" width="16" height="16" rx="4" fill="#ffc17a"/><text x="201" y="143" font-size="19">Preparation</text>
+<rect x="382" y="128" width="16" height="16" rx="4" fill="#63dfc3"/><text x="408" y="143" font-size="19">Service</text>
+<rect x="540" y="128" width="16" height="16" rx="4" fill="#c6adfa"/><text x="566" y="143" font-size="19">Idle + recovery</text>
+<text x="1073" y="144" font-size="18" text-anchor="end" fill="#c0d2eb">J per qualified answer</text>
+<g transform="translate(0,175)"><text x="45" y="35" font-weight="bold" font-size="26">A</text>
+<rect x="90" y="0" width="104" height="51" fill="#92b4fa"/><text x="142" y="33" fill="#102138" font-size="18" font-weight="bold" text-anchor="middle">200</text>
+
+<rect x="194" y="0" width="499.20000000000005" height="51" fill="#63dfc3"/><text x="443.6" y="33" fill="#102138" font-size="18" font-weight="bold" text-anchor="middle">960</text>
+<rect x="693.2" y="0" width="52" height="51" fill="#c6adfa"/><text x="719.2" y="33" fill="#102138" font-size="18" font-weight="bold" text-anchor="middle">100</text>
+<text x="90" y="81" font-size="19" fill="#c1d2e9">1,260 J total    /    18 of 20 qualified</text>
+<text x="1073" y="42" font-weight="bold" text-anchor="end" font-size="46" fill="#65e7ce">70.00</text></g>
+<g transform="translate(0,286)"><text x="45" y="35" font-weight="bold" font-size="26">B</text>
+<rect x="90" y="0" width="104" height="51" fill="#92b4fa"/><text x="142" y="33" fill="#102138" font-size="18" font-weight="bold" text-anchor="middle">200</text>
+<rect x="194" y="0" width="93.60000000000001" height="51" fill="#ffc17a"/><text x="240.8" y="33" fill="#102138" font-size="18" font-weight="bold" text-anchor="middle">180</text>
+<rect x="287.6" y="0" width="436.8" height="51" fill="#63dfc3"/><text x="506" y="33" fill="#102138" font-size="18" font-weight="bold" text-anchor="middle">840</text>
+<rect x="724.4" y="0" width="62.400000000000006" height="51" fill="#c6adfa"/><text x="755.6" y="33" fill="#102138" font-size="18" font-weight="bold" text-anchor="middle">120</text>
+<text x="90" y="81" font-size="19" fill="#c1d2e9">1,340 J total    /    17 of 20 qualified</text>
+<text x="1073" y="42" font-weight="bold" text-anchor="end" font-size="46" fill="#ffca85">78.82</text></g>
+<text x="45" y="411" fill="#c0d2eb" font-size="17">Segments show joules. Include preparation and recovery even when an answer misses its deadline.</text>
+</g></svg>

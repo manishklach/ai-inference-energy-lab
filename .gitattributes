@@ -2,3 +2,5 @@ examples/failure.json -text
 verification/owned.json -text
 # Generated figures are checked byte for byte on every platform.
 docs/figures/*.svg text eol=lf
+# Preserve PDF byte offsets and interactive form objects across platforms.
+docs/*.pdf binary

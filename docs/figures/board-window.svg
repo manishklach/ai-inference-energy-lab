@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="472" viewBox="0 0 1120 472" role="img" aria-labelledby="title desc">
+<title id="title">How much energy entered the board in four seconds?</title>
+<desc id="desc">Synthetic example. The area under the sum of four input power traces is 960 joules. The device energy counter reports 912 joules, five percent lower. Neither this synthetic difference nor the sampled power estimate calibrates a card.</desc>
+<defs>
+ <linearGradient id="area" x2="0" y2="1"><stop stop-color="#44ddc0" stop-opacity=".42"/><stop offset="1" stop-color="#44ddc0" stop-opacity=".03"/></linearGradient>
+</defs>
+<rect width="1120" height="472" rx="22" fill="#0e1c30"/>
+<g font-family="Arial, sans-serif" fill="#f5f8ff">
+ <text x="44" y="45" fill="#82e6ce" font-size="16" letter-spacing="2.3" font-weight="bold">BOARD POWER   /   SYNTHETIC EXAMPLE</text>
+ <text x="44" y="94" font-weight="bold" font-size="36">One window, three energy readings</text>
+ <path d="M677 130V425" stroke="#344762"/>
+ <text x="45" y="152" fill="#d7e4f5" font-size="20">Slot 12 V + slot 3.3 V + two auxiliary leads</text>
+ <g stroke="#344762" fill="none">
+  <path d="M98 220H610M98 270H610M98 320H610M98 370H610"/>
+  <path stroke-dasharray="3 5" d="M98 195V370M226 195V370M354 195V370M482 195V370M610 195V370"/>
+ </g>
+ <g fill="#bfcee4" font-size="17" text-anchor="end"><text x="85" y="226">300 W</text><text x="85" y="276">200</text><text x="85" y="326">100</text><text x="85" y="376">0</text></g>
+ <path d="M98 370V340L226 220 354 210 482 230 610 340V370Z" fill="url(#area)"/>
+ <path d="M98 340L226 220 354 210 482 230 610 340" stroke="#65e7ce" stroke-width="4" fill="none"/>
+ <g fill="#a0fce7"><circle cx="98" cy="340" r="5"/><circle cx="226" cy="220" r="5"/><circle cx="354" cy="210" r="5"/><circle cx="482" cy="230" r="5"/><circle cx="610" cy="340" r="5"/></g>
+ <g text-anchor="middle" font-size="17" fill="#bfcee4"><text x="98" y="398">0 s</text><text x="226" y="398">1 s</text><text x="354" y="398">2 s</text><text x="482" y="398">3 s</text><text x="610" y="398">4 s</text></g>
+ <text x="354" y="310" font-size="30" font-weight="bold" text-anchor="middle">960 J</text>
+ <text x="354" y="340" fill="#c2f6ec" font-size="18" text-anchor="middle">area under the curve</text>
+ <g font-size="20" fill="#d7e4f5"><text x="714" y="153">External rail integral</text><text x="714" y="223">Sampled device power</text><text x="714" y="293">Device counter delta</text></g>
+ <g text-anchor="end" font-size="24" font-weight="bold"><text x="1070" y="153" fill="#65e7ce">960 J</text><text x="1070" y="223" fill="#adbcff">936 J</text><text x="1070" y="293" fill="#ffca85">912 J</text></g>
+ <g stroke-width="9"><path d="M714 174h356M714 244h356M714 314h356" stroke="#36455d"/><path d="M714 174h356" stroke="#65e7ce"/><path d="M714 244h347.1" stroke="#adbcff"/><path d="M714 314h338.2" stroke="#ffca85"/></g>
+ <text x="714" y="364" font-size="20" font-weight="bold" fill="#ffca85">Counter reads 5% lower</text>
+ <text x="714" y="395" font-size="18" fill="#d7e4f5">Check timing, rail coverage and uncertainty</text>
+ <text x="714" y="420" font-size="18" fill="#d7e4f5">before applying a correction.</text>
+ <text x="45" y="444" font-size="16" fill="#afc0da">Five illustrative samples. No hardware calibration claimed.</text>
+</g></svg>
