@@ -20,6 +20,15 @@ EnergyEval checks **how much energy a service uses per correct, on-time answer**
 
 [Check the arithmetic by hand](docs/board-power-validation.md#check-the-four-second-example) · [See why a service saving can disappear](docs/board-power-validation.md#count-the-whole-lifecycle) · [Replay the synthetic benchmark](docs/board-power-validation.md#synthetic-demonstration)
 
+<details>
+<summary><strong>Can a meter miss a spike even when the sampling interval passes?</strong></summary>
+
+[![Synthetic conformance test. A single new power reading changes a four-joule agreement into a 12.5% disagreement.](docs/figures/board-midpoint.svg)](verification/BOARD.md#what-can-happen-between-samples)
+
+[Replay the midpoint test](verification/BOARD.md#what-can-happen-between-samples) with the Python and C++ readers. Both input series satisfy the cadence rule. Only one passes the agreement check.
+
+</details>
+
 ## What counts as a correct answer?
 
 EnergyPilot is building tools to trace an AI answer back to its evidence, check its deadline and account for the energy used to serve it. EnergyEval is the public verification kit.
