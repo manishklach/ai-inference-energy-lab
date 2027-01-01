@@ -1,4 +1,5 @@
 """One invented timeline, two public readers and independent fixture pins."""
+from fractions import Fraction
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ SERVICE = runpy.run_path(str(KIT / "reference.py"))["audit"]
 BOARD = runpy.run_path(str(KIT / "board.py"))["audit"]
 PINS = {
     "on_time": "42cad44fe0f9a65a852c5bd123095d76b10d45a3acd5d6078e7ca7d0da1d8fac",
+    "unknown": "aabb35e0258bbc7a1c4f9981cf72d8003fc67369b67f7b6abfc2c78fe3300fb9",
     "late": "2330e4d49ccc3c45db4104b90383dc3fb9a428564162a2e44c4a4f0ed5e82333",
     "complete": "bbc9d9152fdcc8da5252f978eb7124069d10b51e44fa7bebd1225d4f554d947b",
     "gap": "b04bb6851747df5976c109d4cc679d59886c1b0aa7ef3b32eee4c4b8dd5b8e80",
@@ -91,6 +93,9 @@ class TraceBoundaries(unittest.TestCase):
     def test_plotted_observations(self):
         chart = KIT.parent / "docs/figures/trace-boundaries.svg"
         root = ET.parse(chart).getroot()
+        for mark, ms in [("byte", 300), ("headers", 360), ("token", 400)]:
+            point = root.find(f".//{{*}}circle[@id='{mark}']")
+            self.assertEqual(int(point.get("cx")), 90 + ms * 3 // 5)
         for lane, omit, baseline in [("complete", None, 311), ("gap", 1250, 409)]:
             points = root.findall(f".//{{*}}g[@id='{lane}']/{{*}}circle")
             plotted = [(int(x.get("cx")), int(x.get("cy"))) for x in points]
@@ -107,3 +112,52 @@ class TraceBoundaries(unittest.TestCase):
         result = self.check(BOARD, power(omit=1250), "complete")
         self.assertEqual((result["integrity"], result["error"]), ("FAIL", "PIN"))
         self.assertNotIn("status", result)
+
+    def test_reportable_metrics(self):
+        # Extra synthetic observations, outside both wire profiles. The client
+        # sends at the scheduled due time and finishes parsing headers at 360 ms.
+        guide = (KIT / "README.md").read_text(encoding="utf8")
+        for label, byte, first, tokens, drop in [
+            ("Complete", 300, 400, 2, False),
+            ("No first-byte timestamp", None, 400, 2, False),
+            ("No first-token timestamp", 300, None, 2, False),
+            ("No output count", 300, 400, None, False),
+            ("Recovery gap", 300, 400, 2, True),
+            ("First token late", 300, 401, 2, False),
+        ]:
+            with self.subTest(label=label):
+                raw = reply(first)
+                window, = json.loads(raw)["windows"]
+                contract = window["contract"]
+                due = contract["roster"][0]["due"]
+                self.assertEqual(due, 0)
+                key = {400: "on_time", 401: "late", None: "unknown"}[first]
+                service = self.check(SERVICE, raw, key)
+                if first is None:
+                    self.assertEqual(service["error"], "FORMAT")
+                    self.assertNotIn("windows", service)
+                    q = ttft = None
+                else:
+                    q = service["windows"][0]["qualified"]
+                    ttft = first - due
+
+                data = power(1250 if drop else None)
+                fixture = json.loads(data)
+                origin = fixture["origin_ns"]
+                duration = contract["horizon"]
+                self.assertEqual(fixture["stop_ns"] - origin, duration * 10**6)
+                self.assertEqual(fixture["tail_ns"] - origin, window["rows"][0]["end"] * 10**6)
+                self.assertEqual(fixture["device"], window["config"])
+                meter = self.check(BOARD, data, "gap" if drop else "complete")
+                mj = meter["gross_mj"]
+                mean = per_token = per_answer = None
+                if mj is not None:
+                    mean = f"{float(Fraction(mj, duration)):.2f}"
+                    if tokens:
+                        per_token = f"{float(Fraction(mj, 1000 * tokens)):.2f}"
+                    if q is not None:
+                        per_answer = f"{float(Fraction(mj, 1000 * q)):.2f}" if q else "undefined"
+                ttfb = None if byte is None else byte - due
+                fields = (label, ttfb, ttft, mean, per_token, per_answer)
+                row = " | ".join("\u2014" if v is None else str(v) for v in fields)
+                self.assertIn("| " + row + " |", [line for line in guide.splitlines() if line.startswith("| ")])

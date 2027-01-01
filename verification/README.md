@@ -27,9 +27,9 @@ Expect `service=FAIL` in each report and the exact JQA fractions `[36,5]` and `[
 
 ## When can a correct reply lose its energy score?
 
-![A simulated reply begins at 400 ms and ends at 750 ms. Removing one recovery sample opens a 500 ms gap in the power record.](../docs/figures/trace-boundaries.svg)
+![In this simulation the first response byte arrives at 300 ms, headers finish parsing at 360 ms, the first token appears at 400 ms and the reply ends at 750 ms. Removing one recovery sample opens a 500 ms gap in the power record.](../docs/figures/trace-boundaries.svg)
 
-Replay the [five checks](../tests/test_trace_boundaries.py) from the repository root with Python 3.10+.
+Replay the [six checks](../tests/test_trace_boundaries.py) from the repository root with Python 3.10+.
 
 ~~~sh
 python -B -m unittest discover -s tests -p test_trace_boundaries.py -v
@@ -40,6 +40,21 @@ python -B -m unittest discover -s tests -p test_trace_boundaries.py -v
 3. **Integrity.** Omit the 1,250 ms sample. With its own trusted digest the record passes byte verification, then fails `CADENCE` because 500 ms exceeds the 250 ms limit. Send those same bytes with the complete record’s digest and the reader rejects `PIN` before examining timestamps.
 
 The two readers issue separate verdicts. The service record leaves energy unset and the missing sample leaves board energy unresolved. No physical score is produced.
+
+### Which metrics survive missing evidence?
+
+The client sends at 0 ms and sees the first response byte at 300 ms (TTFB). Headers finish parsing at 360 ms. That timestamp alone gives only an upper bound on TTFB. The application sees its first token at 400 ms (TTFT). A separate output counter records two generated tokens, including the end marker.
+
+| Observation | TTFB ms | TTFT ms | Mean W | J/output token | J/qualified answer |
+|---|---:|---:|---:|---:|---:|
+| Complete | 300 | 400 | 6.33 | 4.75 | 9.50 |
+| No first-byte timestamp | — | 400 | 6.33 | 4.75 | 9.50 |
+| No first-token timestamp | 300 | — | 6.33 | 4.75 | — |
+| No output count | 300 | 400 | 6.33 | — | 9.50 |
+| Recovery gap | 300 | 400 | — | — | — |
+| First token late | 300 | 401 | 6.33 | 4.75 | undefined |
+
+A dash means missing evidence. Zero qualified answers make the ratio undefined. Divide the same 9.5 J by 1.5 seconds for mean power, two output tokens for J/token or one qualified answer for J/answer. The extra timing and token observations are synthetic and outside both wire profiles. The service reader rejects a returned row that lacks a first-token timestamp.
 
 ## Follow changed decisions
 
