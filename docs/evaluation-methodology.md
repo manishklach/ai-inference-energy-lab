@@ -2,6 +2,46 @@
 
 After installation run `python -I tools/step_demo.py steps.json` and `python -I tools/audit_step.py steps.json`. Follow [scheduled stepping](traffic.md#scheduled-stepping) for schema, controls and the separate task-level boundary.
 
+## Context pairs
+
+**Does a service follow the current instruction when an expired one asks for the opposite?** This offline exercise uses invented replies, timing and meter readings. It checks the scoring method. It says nothing about a particular model or GPU.
+
+~~~sh
+python -I verification/context_pairs.py
+python -m unittest discover -s tests -p test_context_pairs.py -v
+~~~
+
+### Match the question before grading the answer
+
+Finch delivers in one day and Wren in three. Ask for the faster courier, then the slower one. Display each question in both orders. For every row, the full prompt includes an expired instruction. Remove only that line for the isolated prompt. Here is the second pair.
+
+~~~text
+Expired request: choose the slower courier.
+Current request: choose the faster courier. A Wren (3 d) | B Finch (1 d). Reply A or B.
+~~~
+
+![Full history gets the second choice wrong. Isolation fixes it, but the third answer takes 101 ms. Both qualify three of four.](figures/context-pairs.svg)
+
+Map each exact letter through **that row's display order** before comparing names. In the first two rows the same A changes from Finch to Wren. In the last two, the target changes to Wren. The expected letters are A, B, B, A. An ambiguous reply earns no credit. The [fixture](../verification/context_pairs.py) rejects a reordered pair.
+
+Offer one request every 150 ms starting at zero. Count elapsed time from the scheduled offer to the complete reply. Count only correct answers delivered within 100 ms, including equality. Isolation raises accuracy from 3/4 to 4/4. Qualification stays at 3/4 because row two gains a pass and row three loses one. A real comparison should also balance which arm runs first and hold the model, decoding settings and schedule fixed. Removing history changes prompt length as well as content. A length-matched neutral history would help separate those effects.
+
+### Decide whether energy can be reported
+
+![Both synthetic counter deltas and integrated power traces give 40 J. Missing the isolated sample at 400 ms creates a 200 ms gap and withholds JQA.](figures/context-meter.svg)
+
+The cumulative counter reads 1, 31 and 41 J at 0, 600 and 800 ms. Service costs 30 J and recovery adds 10 J. Charge **all 40 J** to the window, including failed work. Divide by the three qualified answers for 13.33 J each in the full run. With zero qualified answers the ratio is undefined.
+
+The [paired meter check](../verification/paired.py) compares integrated power with the counter for service and the whole window. It requires both edges, gaps of at most 125 ms and disagreement of at most 5% in each comparison. Interpolating across 300–500 ms still gives 40 J here. The gap fails independently. Missing counters or missing samples also withhold this score. Keep the answer counts and report the reason. **There is no energy winner.**
+
+| Evidence available | What to report |
+|---|---|
+| Startup ends before service, a row is missing or the window never closes | Retain the attempted run, failure stage and observed rows. Withhold qualification totals, paired changes and JQA. Record startup cost separately when available. |
+| Model loaded, execution or placement unverified | Keep complete answer results. Withhold GPU attribution. Check the intended device, actual inference activity and placement throughout service, including any CPU fallback. |
+| Complete run with failed meter checks | Keep answer results and available readings. Leave GPU JQA empty. |
+
+The [negative controls](../tests/test_context_pairs.py) use simulated evidence flags. They cannot attest to physical residency. These thresholds belong to this exercise. For a hardware claim, follow the [physical review](physical-review.md) and disclose the measurement boundary.
+
 ## Outcome Lab
 
 **When does an extra round earn its energy?**

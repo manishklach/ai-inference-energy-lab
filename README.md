@@ -6,6 +6,12 @@ EnergyEval checks **how much energy a service uses per correct, on-time answer**
 
 **The last window adds 10 joules and no correct answers.** Counting it raises the cost from 12.5 to 15 joules per qualified answer (JQA). Sum the energy across complete, nonoverlapping windows with the same contract and configuration, then divide by the total number of correct, timely answers. With zero qualified answers, JQA is undefined. Missing energy or an incomplete trace withholds the pooled score.
 
+## Does removing history help?
+
+[![A synthetic courier task. Removing an expired instruction fixes one choice but another correct answer arrives a millisecond late. Both runs qualify three of four replies.](docs/figures/context-pairs.svg)](docs/evaluation-methodology.md#context-pairs)
+
+**The same total can hide a different failure.** [Replay the four pairs](docs/evaluation-methodology.md#context-pairs) and see why a missing power sample prevents an energy comparison even when both meters agree.
+
 ## When does preparation pay off?
 
 [![Synthetic restart timeline. Preparing once takes 12 seconds. At three restarts the two paths tie. At four, preparation saves four seconds.](docs/figures/restart-payback.svg)](verification/restarts.html)
