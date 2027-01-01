@@ -25,6 +25,22 @@ python -I verification/reference.py replies-31-91.json --pin 0099ef9b6da80b17486
 
 Expect `service=FAIL` in each report and the exact JQA fractions `[36,5]` and `[12,5]`. The [C++17 reader](cpp/README.md) accepts the same files and pins. With Node.js installed, run `python -m unittest discover -s tests -p test_deadlines.py` to check the chart, both downloads and all 3,721 limit pairs against the [Python reference](reference.py).
 
+## When can a correct reply lose its energy score?
+
+![A simulated reply begins at 400 ms and ends at 750 ms. Removing one recovery sample opens a 500 ms gap in the power record.](../docs/figures/trace-boundaries.svg)
+
+Replay the [five checks](../tests/test_trace_boundaries.py) from the repository root with Python 3.10+.
+
+~~~sh
+python -B -m unittest discover -s tests -p test_trace_boundaries.py -v
+~~~
+
+1. **Service.** The [service reader](SPEC.md#ev-time) measures time to first token (TTFT) from the scheduled arrival. A 250 ms wait plus 150 ms after dispatch meets the 400 ms limit exactly. A first token at 401 ms loses qualification even though the correct answer still arrives at 750 ms.
+2. **Energy.** The [board reader](BOARD.md) integrates 6 J through delivery, 1.5 J as power falls from 8 to 4 W and 2 J at 4 W. All 3.5 J after delivery belong in the 9.5 J total. The example makes no calibration claim.
+3. **Integrity.** Omit the 1,250 ms sample. With its own trusted digest the record passes byte verification, then fails `CADENCE` because 500 ms exceeds the 250 ms limit. Send those same bytes with the complete record’s digest and the reader rejects `PIN` before examining timestamps.
+
+The two readers issue separate verdicts. The service record leaves energy unset and the missing sample leaves board energy unresolved. No physical score is produced.
+
 ## Follow changed decisions
 
 Open [Outcome Lab](outcome_lab.html) locally. Start with **Review → Decide**. Change the unit from votes to winners. The same completed updates show one additional exact vote and zero additional correct team plans. Use **Show break-even** for the exact threshold, then adjust the hypothetical extra energy with the arrow keys. [See both charts and verify the C calculator](../docs/evaluation-methodology.md#outcome-lab). Energy is a scenario assumption. No further hardware runs are included.

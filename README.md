@@ -22,6 +22,7 @@ Expect `POOLED`, 60,000 mJ, 4 qualified answers and `"jqa": [15, 1]`. The audit 
 | Inspect | Start here |
 |---|---|
 | What counts | [Correctness and deadlines](verification/SPEC.md#ev-qual) · [Gross energy](verification/SPEC.md#ev-energy) · [Pooling](verification/SPEC.md#ev-pool) |
+| How a timely reply can lose its energy score | [First-token timing and a missing recovery sample](verification/README.md#when-can-a-correct-reply-lose-its-energy-score) |
 | How to reproduce it | [Input schema](verification/input.schema.json) · [Output schema](verification/output.schema.json) · [Python verifier](verification/reference.py) · [C++ reader](verification/cpp/README.md) |
 | What the evidence supports | [Claim ledger](docs/research-progress.md#public-claim-ledger) · [Recount the checks](verification/README.md#check-the-evidence-coverage) · [Physical review](docs/physical-review.md) |
 
