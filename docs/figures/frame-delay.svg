@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 338" width="980" height="338" role="img" aria-labelledby="title desc">
+  <title id="title">Two correct answers. One deadline miss.</title>
+  <desc id="desc">Illustrative delivery trace. Both clients see a response byte at 300 ms. One receives a complete first token at the 400 ms limit. The other waits one millisecond longer for its final byte. Both finish at 750 ms.</desc>
+  <style>
+    text { font: 16px 'Segoe UI', Arial, sans-serif; fill:#e1ecf7 }
+    .tag { font-weight:600; font-size:13px; letter-spacing:2px; fill:#9db8d2 }
+    .head { font-size:26px; font-weight:600; fill:#fff }
+    .axis { font-size:14px; fill:#b3cade }
+    .good { fill:#6becbf; font-weight:600 }
+    .bad { fill:#ffb088; font-weight:600 }
+  </style>
+  <rect width="980" height="338" rx="18" fill="#0c1c30"/>
+  <text class="tag" x="32" y="34">SIMULATED CLIENT TRACE   /   FIRST TOKEN</text>
+  <text class="head" x="32" y="71">A byte can arrive on time while the token is late.</text>
+  <g transform="translate(32,102)">
+    <text class="axis" x="0" y="13">Both replies</text>
+    <text x="0" y="47">300 ms</text>
+    <text class="axis" x="0" y="67">First byte</text>
+    <path d="M95 42 H123" stroke="#71baff" stroke-width="2"/>
+    <text x="137" y="47">360 ms</text>
+    <text class="axis" x="137" y="67">Headers parsed</text>
+    <path d="M0 92H230" stroke="#365069"/>
+    <text x="0" y="129">750 ms</text>
+    <text class="axis" x="0" y="149">Correct answer delivered</text>
+  </g>
+  <path d="M295 96 V262" stroke="#3b566d"/>
+  <g transform="translate(329,102)">
+    <text class="axis" x="0" y="13">First token, magnified  /  398–402 ms</text>
+    <path d="M252 22V132" stroke="#b5cce2" stroke-dasharray="4 4"/>
+    <path d="M0 59H504 M0 112H504" stroke="#293f57" stroke-width="12" stroke-linecap="round"/>
+    <path d="M0 59H252" stroke="#6becbf" stroke-width="7" stroke-linecap="round"/>
+    <path d="M0 112H378" stroke="#ffb088" stroke-width="7" stroke-linecap="round"/>
+    <circle id="on_time" cx="252" cy="59" r="8" fill="#6becbf" stroke="#0c1c30" stroke-width="3"/>
+    <circle id="late" cx="378" cy="112" r="8" fill="#ffb088" stroke="#0c1c30" stroke-width="3"/>
+    <text class="good" x="530" y="64">ON TIME</text>
+    <text class="bad" x="530" y="117">+1 ms</text>
+    <g class="axis" text-anchor="middle">
+      <text x="0" y="151">398</text><text x="126" y="151">399</text>
+      <text x="252" y="151">400 limit</text><text x="378" y="151">401</text><text x="504" y="151">402</text>
+    </g>
+  </g>
+  <rect x="25" y="278" width="930" height="43" rx="8" fill="#152d48"/>
+  <text x="46" y="305">Read the clock at the first complete application token. A partial frame provides no answer yet.</text>
+</svg>
