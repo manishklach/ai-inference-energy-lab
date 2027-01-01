@@ -6,6 +6,20 @@ EnergyEval checks **how much energy a service uses per correct, on-time answer**
 
 **The last window adds 10 joules and no correct answers.** Counting it raises the cost from 12.5 to 15 joules per qualified answer (JQA). Sum the energy across complete, nonoverlapping windows with the same contract and configuration, then divide by the total number of correct, timely answers. With zero qualified answers, JQA is undefined. Missing energy or an incomplete trace withholds the pooled score.
 
+## Can you trust the board joules?
+
+[![Four synthetic seconds of board power. The rail integral is 960 J, the sampled device estimate is 936 J and the device counter reports 912 J.](docs/figures/board-window.svg)](docs/board-power-validation.md#check-the-four-second-example)
+
+**Why does the counter read 5% lower?** In this worked example, the gap is 48 J. Before attributing it to the device, check whether both clocks cover the same interval, every powered input is measured and the gap exceeds the uncertainty. The example uses invented readings. No board has been calibrated by this exercise.
+
+| RTX 3090 bench kit | What to do with it |
+|---|---|
+| [Measurement guide · 14 pages](docs/GPU-Board-Power-Measurement-Guide-Revised.pdf) | Choose instruments, align rail samples with NVML and calculate uncertainty. |
+| [Wiring field card · 2 pages](docs/RTX-3090-Wiring-Field-Card.pdf) | Match the exact board layout to the slot and auxiliary inputs before setup. |
+| [Fillable bench record · 1 page](docs/RTX-3090-Bench-Record.pdf) | Download the blank PDF, record one window locally and keep completed copies out of Git. |
+
+[Check the arithmetic by hand](docs/board-power-validation.md#check-the-four-second-example) · [See why a service saving can disappear](docs/board-power-validation.md#count-the-whole-lifecycle) · [Replay the synthetic benchmark](docs/board-power-validation.md#synthetic-demonstration)
+
 ## What counts as a correct answer?
 
 EnergyPilot is building tools to trace an AI answer back to its evidence, check its deadline and account for the energy used to serve it. EnergyEval is the public verification kit.
