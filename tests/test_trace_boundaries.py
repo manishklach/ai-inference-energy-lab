@@ -75,6 +75,25 @@ class TraceBoundaries(unittest.TestCase):
                 self.assertEqual((window["correct"], window["qualified"]), (1, q))
                 self.assertIsNone(window["jqa"])
 
+    def test_frame_completion_controls_first_token(self):
+        graphic = KIT.parent / "docs" / "figures" / "frame-delay.svg"
+        svg = ET.parse(graphic)
+        for case, end, qualified in [("on_time", 400, 1), ("late", 401, 0)]:
+            with self.subTest(case=case):
+                # Only complete newline-delimited application frames are visible.
+                for pieces in [[(398, b"8"), (end, b"\n")], [(end, b"8\n")]]:
+                    reads = [(300, b"H"), (360, b"\n\n"), *pieces, (750, b"END\n")]
+                    received = b""
+                    for t, chunk in reads:
+                        received += chunk
+                        if b"\n" in received.partition(b"\n\n")[2]:
+                            break
+                    self.assertEqual((reads[0][0], t, reads[-1][0]), (300, end, 750))
+                    window, = self.check(SERVICE, reply(t), case)["windows"]
+                    self.assertEqual(window["qualified"], qualified)
+                    mark = svg.find(f".//*[@id='{case}']")
+                    self.assertEqual(int(mark.attrib["cx"]), (t - 398) * 126)
+
     def test_tail_inside_gross(self):
         result = self.check(BOARD, power(), "complete")
         self.assertEqual(result["status"], "CONSISTENT")

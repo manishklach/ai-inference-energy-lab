@@ -29,7 +29,7 @@ Expect `service=FAIL` in each report and the exact JQA fractions `[36,5]` and `[
 
 ![In this simulation the first response byte arrives at 300 ms, headers finish parsing at 360 ms, the first token appears at 400 ms and the reply ends at 750 ms. Removing one recovery sample opens a 500 ms gap in the power record.](../docs/figures/trace-boundaries.svg)
 
-Replay the [six checks](../tests/test_trace_boundaries.py) from the repository root with Python 3.10+.
+Replay the [seven checks](../tests/test_trace_boundaries.py) from the repository root with Python 3.10+.
 
 ~~~sh
 python -B -m unittest discover -s tests -p test_trace_boundaries.py -v
@@ -40,6 +40,12 @@ python -B -m unittest discover -s tests -p test_trace_boundaries.py -v
 3. **Integrity.** Omit the 1,250 ms sample. With its own trusted digest the record passes byte verification, then fails `CADENCE` because 500 ms exceeds the 250 ms limit. Send those same bytes with the complete record’s digest and the reader rejects `PIN` before examining timestamps.
 
 The two readers issue separate verdicts. The service record leaves energy unset and the missing sample leaves board energy unresolved. No physical score is produced.
+
+### What happens when the last byte waits?
+
+![Two simulated responses with identical first-byte and finish times. A complete token at 400 ms qualifies. Moving its final byte to 401 ms misses the deadline.](../docs/figures/frame-delay.svg)
+
+Suppose both clients receive the response header at 300–360 ms and the start of a token frame at 398 ms. In this toy protocol the application can read a token only after a newline. Move that newline from 400 ms to 401 ms. First-byte latency and final correctness stay fixed, but the second reply misses the token deadline. The frame check in [the test file](../tests/test_trace_boundaries.py) constructs both arrivals before submitting the two pinned records to the reader. Real transports can split a token across reads or deliver several tokens together.
 
 ### Which metrics survive missing evidence?
 
