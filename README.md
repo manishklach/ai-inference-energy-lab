@@ -6,6 +6,16 @@ EnergyEval checks **how much energy a service uses per correct, on-time answer**
 
 **The last window adds 10 joules and no correct answers.** Counting it raises the cost from 12.5 to 15 joules per qualified answer (JQA). Sum the energy across complete, nonoverlapping windows with the same contract and configuration, then divide by the total number of correct, timely answers. With zero qualified answers, JQA is undefined. Missing energy or an incomplete trace withholds the pooled score.
 
+## What counts as a correct answer?
+
+EnergyPilot is building tools to trace an AI answer back to its evidence, check its deadline and account for the energy used to serve it. EnergyEval is the public verification kit.
+
+![Fictional rail journey. A timetable feeds two displays showing 08:10. A separate track sensor records departure at 08:17.](docs/figures/departure-evidence.svg)
+
+Suppose a model answers **08:10** twice. Both replies are fast. Both answer the wrong question. The timetable establishes intent. The sensor records what happened. In this example, the grader uses the recorded departure, so neither reply qualifies and both still cost energy. Without a trustworthy departure record, leave correctness unresolved.
+
+[Check the scoring rules](verification/SPEC.md) · [Run the examples](#verify-the-score)
+
 ## Does removing history help?
 
 [![A synthetic courier task. Removing an expired instruction fixes one choice but another correct answer arrives a millisecond late. Both runs qualify three of four replies.](docs/figures/context-pairs.svg)](docs/evaluation-methodology.md#context-pairs)
