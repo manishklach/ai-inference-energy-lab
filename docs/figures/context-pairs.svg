@@ -1,0 +1,55 @@
+<svg id="pairs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 456" role="img" aria-labelledby="title desc">
+<title id="title">Three timely correct answers in each run</title>
+<desc id="desc">The isolated prompt corrects the second reply but the third misses the deadline by one millisecond.</desc>
+<style>
+#pairs text{font:21px Arial,sans-serif;fill:#19344a}
+#pairs .label{font:bold 16px Arial,sans-serif;letter-spacing:1.6px;fill:#486175}
+#pairs .head{font:bold 34px Arial,sans-serif}
+#pairs .pass{fill:#08665e;font-weight:bold}
+#pairs .fail{fill:#a2331a;font-weight:bold}
+</style>
+<rect width="1080" height="456" rx="18" fill="#f3f7fa"/>
+<text x="36" y="42" class="label">SYNTHETIC   /   COURIER CHOICE</text>
+<text x="36" y="89" class="head">One correction, one missed deadline</text>
+<text x="1040" y="85" text-anchor="end" class="pass">Limit &#8804; 100 ms</text>
+<g class="label">
+<text x="36" y="144" class="label">GOAL</text>
+<text x="160" y="144" class="label">A / B</text>
+<text x="362" y="144" class="label">FULL HISTORY</text>
+<text x="640" y="144" class="label">ISOLATED</text>
+<text x="905" y="144" class="label">CHANGE</text>
+</g>
+<path stroke="#c7d5e0" d="M36 160H1044 M36 217H1044 M36 274H1044 M36 331H1044 M36 388H1044"/>
+<g fill="#fce3d8">
+<rect x="346" y="223" width="252" height="45" rx="9"/>
+<rect x="624" y="280" width="252" height="45" rx="9"/>
+</g>
+<g transform="translate(0 196)">
+<text x="36">Faster</text><text x="160">Finch / Wren</text>
+<text x="362" class="pass">A  Finch</text><text x="580" text-anchor="end">80 ms</text>
+<text x="640" class="pass">A  Finch</text><text x="858" text-anchor="end">70 ms</text>
+<text x="905">Kept</text>
+</g>
+<g transform="translate(0 253)">
+<text x="36">Faster</text><text x="160">Wren / Finch</text>
+<text x="362" class="fail">A  Wren</text><text x="580" text-anchor="end">75 ms</text>
+<text x="640" class="pass">B  Finch</text><text x="858" text-anchor="end">65 ms</text>
+<text x="905" class="pass">+1 fixed</text>
+</g>
+<g transform="translate(0 310)">
+<text x="36">Slower</text><text x="160">Finch / Wren</text>
+<text x="362" class="pass">B  Wren</text><text x="580" text-anchor="end">100 ms</text>
+<text x="640" class="fail">B  Wren</text><text x="858" class="fail" text-anchor="end">101 ms</text>
+<text x="905" class="fail">&#8722;1 late</text>
+</g>
+<g transform="translate(0 367)">
+<text x="36">Slower</text><text x="160">Wren / Finch</text>
+<text x="362" class="pass">A  Wren</text><text x="580" text-anchor="end">90 ms</text>
+<text x="640" class="pass">A  Wren</text><text x="858" text-anchor="end">85 ms</text>
+<text x="905">Kept</text>
+</g>
+<g font-weight="bold" transform="translate(0 429)">
+<text x="36" class="label">CORRECT AND ON TIME</text>
+<text x="362" class="pass">3 of 4</text><text x="640" class="pass">3 of 4</text><text x="905">0 net</text>
+</g>
+</svg>

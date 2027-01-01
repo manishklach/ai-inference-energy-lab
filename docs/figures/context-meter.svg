@@ -1,0 +1,35 @@
+<svg id="meter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
+<title id="title">Equal energy estimates with different sampling coverage</title>
+<desc id="desc">Two synthetic meters agree at 40 joules. The second series has a 200 millisecond gap, beyond the allowed 125.</desc>
+<style>
+#meter text{font:20px Arial,sans-serif;fill:#f4f8fc}
+#meter .label{font:bold 16px Arial,sans-serif;letter-spacing:1.5px;fill:#acc6de}
+#meter .head{font:bold 34px Arial,sans-serif}
+#meter .good{fill:#65e4c7;font-weight:bold}
+#meter .bad{fill:#ffb08e;font-weight:bold}
+</style>
+<rect width="1080" height="420" rx="18" fill="#102a40"/>
+<text x="36" y="42" class="label">SYNTHETIC   /   BOARD POWER AT 50 W</text>
+<text x="36" y="89" class="head">Both meters say 40 J. Only one run qualifies for JQA.</text>
+<rect x="660" y="120" width="160" height="206" rx="8" fill="#203e58"/>
+<text x="420" y="149" class="label" text-anchor="middle">SERVICE</text>
+<text x="740" y="149" class="label" text-anchor="middle">RECOVERY</text>
+<text x="864" y="149" class="label">GPU JQA</text>
+<g stroke="#7694ac" stroke-dasharray="3 6"><path d="M180 165V332M660 165V332M820 165V332"/></g>
+<g stroke="#65e4c7" fill="#65e4c7">
+<path d="M180 192H820M180 290H420M580 290H820" stroke-width="3"/>
+<g id="samples">
+<circle cx="180" cy="192" r="7"/><circle cx="260" cy="192" r="7"/><circle cx="340" cy="192" r="7"/><circle cx="420" cy="192" r="7"/>
+<circle cx="580" cy="192" r="7"/><circle cx="660" cy="192" r="7"/><circle cx="740" cy="192" r="7"/><circle cx="820" cy="192" r="7"/>
+</g>
+<circle cx="500" cy="192" r="7"/>
+<use href="#samples" y="98"/>
+</g>
+<path d="M430 290H570" stroke="#ffb08e" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M493 283L507 297M507 283L493 297" stroke="#ffb08e" stroke-width="4"/>
+<text x="36" y="199">Full</text><text x="36" y="297">Isolated</text>
+<text x="500" y="263" class="bad" text-anchor="middle">200 ms gap</text>
+<text x="864" y="199" class="good">13.33 J</text><text x="864" y="297" class="bad">Withheld</text>
+<g text-anchor="middle"><text x="180" y="353">0 ms</text><text x="660" y="353">600 ms</text><text x="820" y="353">800 ms</text></g>
+<text x="36" y="395" class="label">SAMPLE EVERY 100 MS   /   MAXIMUM ALLOWED GAP 125 MS   /   3 QUALIFIED REPLIES PER RUN</text>
+</svg>
