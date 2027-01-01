@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restart payback | EnergyEval</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f7;color:#152942;font:17px/1.55 system-ui;margin:4vw auto;padding:0 16px;max-width:980px}h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.04em;margin:.35em 0}small{color:#075e53;font-weight:700;letter-spacing:.09em}
+main{background:white;border-radius:16px;padding:4%;margin:24px auto}input{width:100%;accent-color:#106859}label,output{font-weight:700}output{display:block;font-size:1.4em;margin:12px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}h2{font-size:19px}b{display:block;font-size:15px;margin:9px 0}i{display:inline-block;height:15px;background:#345fa4}div{font-size:15px}p{max-width:78ch}a{color:#174e88}
+</style>
+<small>ENERGYEVAL / SYNTHETIC EXAMPLE</small><h1>Should we prepare before serving?</h1>
+<p>Each restart serves the same ten correct, on-time answers. Compare elapsed time and board energy independently. Move the slider to see when each decision changes.</p>
+<main><label for="n">Number of restarts</label><input type="range" min="1" max="12" value="4" id="n">
+<output id="verdict" for="n" aria-live="polite"></output>
+<section id="view"></section>
+<p>Blue shows cold execution. The gold segment pays for preparation once. Green counts the prepared processes.</p></main>
+<h2>Reproduce the calculation</h2>
+<p>For n restarts, cold time is 10n seconds and prepared time is 12 + 6n seconds. Cold energy is 100n joules and prepared energy is 150 + 75n joules. Each process includes startup, service, idle and recovery. Divide total joules by 10n qualified answers.</p>
+<p>Strict improvement requires n greater than preparation divided by the per-restart saving. At three restarts time ties. At six energy ties. If the saving is zero or negative, no number of restarts recovers a positive preparation cost.</p>
+<p>For a real comparison, pair identical inputs, check output quality and deadlines, include failures, and withhold the energy conclusion if either meter window is incomplete. Elapsed seconds alone cannot establish energy savings.</p>
+<a href="README.md">Verification guide</a>
+<script>
+const slider=document.querySelector('#n');
+function render(){
+ const n=Number(slider.value), view=document.querySelector('#view');
+ view.replaceChildren();
+ const words=[];
+ for(const [title,unit,base,build,each] of [['Elapsed time','s',10,12,6],['Board energy','J',100,150,75]]){
+  const a=n*base,b=build+n*each,scale=100/Math.max(a,b),box=document.createElement('div');
+  const bar=(v,c)=>'<i style="background:'+c+';width:'+v*scale+'%"></i>';
+  box.innerHTML='<h2>'+title+'</h2><b>Cold · '+a+' '+unit+'</b>'+bar(a,'#345fa4')+'<b>Prepared · '+b+' '+unit+'</b>'+bar(build,'#ebac44')+bar(n*each,'#078671')+(unit==='J'?'<p>J per qualified answer<br>Cold '+a/(10*n)+' · Prepared '+(b/(10*n)).toFixed(2)+'</p>':'');
+  view.append(box);
+  words.push(a===b?title.toLowerCase()+' ties':Math.abs(a-b)+' '+unit+(b<a?' saved':' extra'));
+ }
+ document.querySelector('#verdict').textContent=n+' restart'+(n===1?'':'s')+' · '+words.join(' · ');
+}
+slider.addEventListener('input',render);render();
+</script></html>
