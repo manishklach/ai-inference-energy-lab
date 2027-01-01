@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 508" width="1080" height="508" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 544" width="1080" height="544" role="img" aria-labelledby="title desc">
   <title id="title">A timely answer can have an incomplete energy record</title>
-  <desc id="desc">Synthetic example. Dispatch at 250 milliseconds and 150 milliseconds to the first token give a total wait of 400 milliseconds. Delivery ends at 750 milliseconds. The complete power trace includes 3.5 joules after delivery in 9.5 joules total. Removing the sample at 1,250 milliseconds opens a 500 millisecond gap. With matching pins, the service passes and the energy reader withholds its score.</desc>
+  <desc id="desc">Synthetic example. The client sends at 0 ms and observes a first byte at 300 ms. Headers finish parsing at 360 ms. Dispatch at 250 milliseconds and 150 milliseconds to the first token give a total wait of 400 milliseconds. Delivery ends at 750 milliseconds. The complete power trace includes 3.5 joules after delivery in 9.5 joules total. Removing the sample at 1,250 milliseconds opens a 500 millisecond gap. With matching pins, the service passes and the energy reader withholds its score.</desc>
   <defs>
     <pattern id="gap" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
       <path d="M0 0V10" stroke="#f1c2a0" stroke-width="4"/>
@@ -16,16 +16,16 @@
       .amber{fill:#963810}
     </style>
   </defs>
-  <rect x="1" y="1" width="1078" height="506" rx="19" fill="#f6f9fd" stroke="#d1dce6"/>
+  <rect x="1" y="1" width="1078" height="542" rx="19" fill="#f6f9fd" stroke="#d1dce6"/>
   <text class="title" x="40" y="49">A timely answer can have an incomplete energy record</text>
   <rect x="891" y="22" width="149" height="35" rx="17" fill="#e1e9f9"/>
   <text x="966" y="45" class="tag blue" text-anchor="middle">SYNTHETIC</text>
-  <rect x="32" y="80" width="1016" height="366" rx="14" fill="#fff" stroke="#dce6ef"/>
-  <path fill="#e9f6f2" d="M540 146H990V395H540Z"/>
-  <path d="M90 146V395M240 146V395M390 201V395M540 146V395M690 201V395M840 201V395M990 146V395"
+  <rect x="32" y="80" width="1016" height="402" rx="14" fill="#fff" stroke="#dce6ef"/>
+  <path fill="#e9f6f2" d="M540 146H990V431H540Z"/>
+  <path d="M90 146V431M240 237V431M390 237V431M540 146V431M690 237V431M840 237V431M990 146V431"
         fill="none" stroke="#c7d6e2" stroke-width="1.5" stroke-dasharray="4 4"/>
   <g text-anchor="middle">
-    <text x="90" y="114" class="bold">Due</text>
+    <text x="90" y="114" class="bold">Due / sent</text>
     <text x="240" y="114" text-anchor="end">Dispatch</text>
     <text x="330" y="114" class="bold blue">First token</text>
     <text x="540" y="114" class="bold">Reply ends</text>
@@ -35,11 +35,19 @@
     <path d="M330 146H540" stroke="#99b6f2" stroke-width="12"/>
     <path d="M540 146H990" stroke="#419a8e" stroke-width="3"/>
     <path d="M90 133V158M240 133V158M990 133V158" stroke="#314c65" stroke-width="3"/>
-    <circle cx="330" cy="146" r="10" fill="#325bcc" stroke="#fff" stroke-width="3"/>
+    <circle id="token" cx="330" cy="146" r="10" fill="#325bcc" stroke="#fff" stroke-width="3"/>
     <path d="M540 134L552 146L540 158L528 146Z" fill="#006763" stroke="#fff" stroke-width="2"/>
-    <text x="210" y="186" class="blue bold">TTFT  250 + 150 = 400 ms</text>
-    <text x="765" y="186" class="green bold">Recovery  ·  750 ms</text>
+    <path d="M270 150V174H256M306 150V174H320" fill="none" stroke="#425b71" stroke-width="1.5"/>
+    <g fill="#fff" stroke="#172d46" stroke-width="2">
+      <circle id="byte" cx="270" cy="146" r="4"/>
+      <circle id="headers" cx="306" cy="146" r="4"/>
+    </g>
+    <text x="248" y="180" text-anchor="end" class="tick">First byte · 300 ms</text>
+    <text x="328" y="180" text-anchor="start" class="tick">Headers parsed · 360 ms</text>
+    <text x="210" y="222" class="blue bold">TTFT  250 + 150 = 400 ms</text>
+    <text x="765" y="222" class="green bold">Recovery  ·  750 ms</text>
   </g>
+  <g transform="translate(0 36)">
   <text x="90" y="235" class="tag green">COMPLETE</text>
   <text x="690" y="235" class="green bold">3.5 J of the 9.5 J total</text>
   <path d="M90 255H540L690 283H990" fill="none" stroke="#048177" stroke-width="4"/>
@@ -69,4 +77,5 @@
   </g>
   <text x="41" y="482" class="bold">A matching file digest confirms the bytes.</text>
   <text x="418" y="482">The sample timestamps decide whether coverage passes.</text>
+  </g>
 </svg>
