@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 350" role="img" aria-labelledby="title desc">
+<title id="title">When does preparation pay for itself?</title>
+<desc id="desc">Synthetic example. Cold costs ten seconds per restart. Prepared costs six per restart plus twelve upfront. Three restarts tie at thirty seconds. Four save four seconds.</desc>
+<rect width="950" height="350" fill="#101f32" rx="18"/>
+<g font-family="system-ui,sans-serif" fill="#f6fbff">
+<text x="38" y="50" font-size="29" font-weight="700">A faster restart can still cost more time</text>
+<text x="39" y="84" fill="#b4c8dd" font-size="18">SYNTHETIC   /   12 s to prepare once   ·   10 s cold   ·   6 s prepared</text>
+<g transform="translate(38 130)"><text font-size="19" font-weight="600">1 restart</text>
+<rect y="18" width="50" height="22" fill="#8cb7ff" rx="3"/>
+<rect y="53" width="60" height="22" fill="#ffc168" rx="3"/>
+<rect x="60" y="53" width="30" height="22" fill="#5de2c0" rx="3"/>
+<g font-size="17"><text x="59" y="35">10 s</text><text x="99" y="70">18 s</text></g>
+<text y="112" fill="#ffc168" font-size="21" font-weight="600">8 s slower</text></g>
+<g transform="translate(346 130)"><text font-size="19" font-weight="600">3 restarts</text>
+<rect y="18" width="150" height="22" fill="#8cb7ff" rx="3"/>
+<rect y="53" width="60" height="22" fill="#ffc168" rx="3"/>
+<rect x="60" y="53" width="90" height="22" fill="#5de2c0" rx="3"/>
+<g font-size="17"><text x="159" y="35">30 s</text><text x="159" y="70">30 s</text></g>
+<text y="112" fill="#cee1ff" font-size="21" font-weight="600">Exact tie</text></g>
+<g transform="translate(654 130)"><text font-size="19" font-weight="600">4 restarts</text>
+<rect y="18" width="200" height="22" fill="#8cb7ff" rx="3"/>
+<rect y="53" width="60" height="22" fill="#ffc168" rx="3"/>
+<rect x="60" y="53" width="120" height="22" fill="#5de2c0" rx="3"/>
+<g font-size="17"><text x="209" y="35">40 s</text><text x="189" y="70">36 s</text></g>
+<text y="112" fill="#5de2c0" font-size="21" font-weight="600">4 s faster</text></g>
+<path d="M38 270H910" stroke="#435570"/>
+<rect x="40" y="300" width="16" height="16" rx="3" fill="#8cb7ff"/><text x="66" y="315" font-size="18">Cold processes</text>
+<rect x="330" y="300" width="16" height="16" rx="3" fill="#ffc168"/><text x="356" y="315" font-size="18">One-time preparation</text>
+<rect x="620" y="300" width="16" height="16" rx="3" fill="#5de2c0"/><text x="646" y="315" font-size="18">Prepared processes</text>
+</g></svg>

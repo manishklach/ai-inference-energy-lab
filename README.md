@@ -6,6 +6,12 @@ EnergyEval checks **how much energy a service uses per correct, on-time answer**
 
 **The last window adds 10 joules and no correct answers.** Counting it raises the cost from 12.5 to 15 joules per qualified answer (JQA). Sum the energy across complete, nonoverlapping windows with the same contract and configuration, then divide by the total number of correct, timely answers. With zero qualified answers, JQA is undefined. Missing energy or an incomplete trace withholds the pooled score.
 
+## When does preparation pay off?
+
+[![Synthetic restart timeline. Preparing once takes 12 seconds. At three restarts the two paths tie. At four, preparation saves four seconds.](docs/figures/restart-payback.svg)](verification/restarts.html)
+
+**Time and energy can give different answers.** At four restarts this example saves 4 seconds but uses 50 extra joules for the same 40 qualified answers. Energy rises from 10 to 11.25 J per qualified answer. [Open the interactive comparison](verification/restarts.html) locally to change the number of restarts and inspect both calculations. All values are illustrative.
+
 ## Verify the score
 
 From a checkout with Python 3.10+, run the commands below. They need no installation, network, model or GPU.
