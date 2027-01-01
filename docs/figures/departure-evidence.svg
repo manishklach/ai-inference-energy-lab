@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+<title id="title">Two displays, one timetable</title>
+<desc id="desc">A synthetic train service. Two displays repeat the scheduled departure of 08:10. A track sensor records actual departure at 08:17. Only the observed departure answers the question.</desc>
+<defs>
+ <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#29394f"/></pattern>
+ <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#ffbf75"/></marker>
+</defs>
+<rect width="1100" height="470" rx="24" fill="#0c1729"/><rect width="1100" height="470" rx="24" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" fill="#f6f8ff">
+<text x="46" y="48" fill="#adc6eb" font-size="16" letter-spacing="3">ENERGYPILOT   /   SYNTHETIC CASE</text>
+<text x="46" y="98" font-size="37" font-weight="700">When did the train actually leave?</text>
+<g fill="#172943" stroke="#405675" stroke-width="1.5">
+<rect x="46" y="151" width="229" height="103" rx="12"/>
+<rect x="390" y="126" width="306" height="68" rx="12"/>
+<rect x="390" y="210" width="306" height="68" rx="12"/>
+<rect x="46" y="326" width="650" height="95" rx="12" fill="#0e3038" stroke="#337775"/>
+</g>
+<path d="M275 203H331V160H377" stroke="#ffbf75" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<path d="M331 203V244H377" stroke="#ffbf75" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<circle cx="331" cy="203" r="6" fill="#ffbf75"/>
+<path d="M710 160h16v84h-16m16-42h36" stroke="#ffbf75" stroke-width="2" fill="none"/>
+<path d="M696 374h66" stroke="#63e4cd" stroke-width="3"/>
+<g font-size="22"><text x="66" y="184">Timetable</text><text x="414" y="168">Station board</text><text x="414" y="252">Travel app</text>
+<text x="145" y="368">Track sensor</text><text x="145" y="397" fill="#add5dc" font-size="18">Recorded departure</text></g>
+<g font-family="monospace" font-size="31" font-weight="700" fill="#ffcc90"><text x="66" y="231">08:10</text><text x="575" y="171">08:10</text><text x="575" y="255">08:10</text><text x="575" y="385" fill="#68edd2">08:17</text></g>
+<path d="M67 376h12l8-18 10 35 10-48 8 31h13" stroke="#68edd2" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<g font-size="23" font-weight="bold"><text x="786" y="191" fill="#ffcc90">One scheduled time</text><text x="786" y="363" fill="#68edd2">Observed departure</text></g>
+<g font-size="19" fill="#c6d4e7"><text x="786" y="222">Both displays repeat it.</text><text x="786" y="394">Seven minutes later.</text></g>
+</g></svg>
