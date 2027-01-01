@@ -81,6 +81,27 @@ class Board(unittest.TestCase):
             point["power_mw"] = 20000 - point["power_mw"]
         self.assertEqual(self.verify("OK")["tail_j"], ["17", "20"])
 
+    def test_between_samples(self):
+        """Retain the original endpoints, tail and counter. Change one midpoint."""
+        self.assertEqual(self.verify("OK")["sampled_j"], ["4", "1"])
+        t = self.record["origin_ns"] + 200_000_000
+        self.points.insert(2, dict(entry_ns=t - 1, monotonic_ns=t, exit_ns=t + 2, status=0))
+        for power_mw, reason in [
+            (10_000, "OK"),
+            (14_000, "OK"),
+            (14_001, "DISAGREEMENT"),
+            (15_000, "DISAGREEMENT"),
+        ]:
+            with self.subTest(power_mw=power_mw):
+                self.points[2]["power_mw"] = power_mw
+                result = self.verify(reason)
+                # Extra triangle = (0.2 s / 2) * (midpoint W - 10 W).
+                extra = Fraction(power_mw - 10_000, 10_000)
+                self.assertEqual(Fraction(*map(int, result["sampled_j"])), 4 + extra)
+                self.assertEqual(Fraction(*map(int, result["absolute_relative_error"])), extra / 4)
+                self.assertEqual(result["tail_j"], ["23", "20"])
+                self.assertEqual(result["counter_mj"], 4000)
+
     def test_inclusive_agreement(self):
         for mw, reason in [
             (9000, "OK"),
