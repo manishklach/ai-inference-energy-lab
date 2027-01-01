@@ -26,6 +26,14 @@ The last command exercises both languages and the installed or checkout [traffic
 
 Never add the tail or sample integral to the counter. The tail is the interval after the recorded final request, without an assumption of electrical idle.
 
+## What can happen between samples?
+
+![Synthetic board test. A 15 W sample between 9 and 11 W raises the integral from 4 to 4.5 J. The counter stays at 4 J.](../docs/figures/board-midpoint.svg)
+
+In the [original example](board-example.json), the line from 9 W at 100 ms to 11 W at 300 ms passes through 10 W at 200 ms. Insert one synthetic sample of 15 W there. The area added is a triangle, ½ × 0.2 s × 5 W = 0.5 J. The unchanged 4 J counter and 4.5 J integral now disagree by 12.5%. Both series respect the 250 ms cadence limit. A passing cadence check alone cannot rule out a missed transient.
+
+The [paired conformance test](../tests/test_board_profile.py) also tries 14 W (exactly 10%, eligible for consistency) and 14.001 W (10.0025%, ineligible). Reproduce it with the commands above. Only the midpoint changes. The tail stays at 1.15 J. The test asks what a reader can establish from its inputs, without assuming either channel is a calibrated reference.
+
 ## Use existing serial evidence
 
 For an authorized local [traffic bundle](../docs/traffic.md), install the public package first. Use its independently retained manifest pin. The following shell variables denote your own paths and values. The extraction contains device identity and telemetry. Keep it under the same access controls as its source.

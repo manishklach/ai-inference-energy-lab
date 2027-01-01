@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="506" viewBox="0 0 1120 506" role="img" aria-labelledby="title desc">
+  <title id="title">One more power reading changes the verdict</title>
+  <desc id="desc">Synthetic test. Between 100 and 300 milliseconds the original line rises from 9 to 11 watts. A new sample at 200 milliseconds reads 15 watts instead of the interpolated 10 watts. This adds half a joule. The four-joule counter stays fixed. The difference becomes 12.5 percent, above the ten percent consistency limit.</desc>
+  <defs>
+    <linearGradient id="pulse" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f5a03e" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#f5a03e" stop-opacity=".09"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="506" rx="22" fill="#0e1c30"/>
+  <g font-family="Arial, sans-serif" fill="#f5f8ff">
+    <text x="44" y="45" fill="#82e6ce" font-size="16" letter-spacing="2.3" font-weight="bold">EV-BOARD/1   /   SYNTHETIC CONTROL</text>
+    <text x="44" y="94" font-size="36" font-weight="bold">One more reading changes the verdict</text>
+    <g font-size="17" fill="#c8d6e6">
+      <path d="M48 136h35" stroke="#76e2ce" stroke-width="4"/>
+      <text x="96" y="142">Original estimate</text>
+      <path d="M269 136h35" stroke="#ffb968" stroke-width="4"/>
+      <text x="317" y="142">With midpoint</text>
+      <circle cx="482" cy="136" r="6" stroke="#8db1da" fill="#0e1c30" stroke-width="2"/>
+      <text x="496" y="142">Interpolated boundary</text>
+    </g>
+    <g stroke="#344762">
+      <path d="M100 195H680M100 245H680M100 295H680M100 345H680M100 395H680M100 420H680"/>
+      <path d="M100 180V420M245 180V420M390 180V420M535 180V420M680 180V420" stroke-dasharray="4 6"/>
+      <path d="M728 126V464"/>
+    </g>
+    <g font-size="16" fill="#b9cce2" text-anchor="end">
+      <text x="84" y="201">16 W</text><text x="84" y="251">14 W</text>
+      <text x="84" y="301">12 W</text><text x="84" y="351">10 W</text><text x="84" y="401">8 W</text>
+    </g>
+    <path d="M245 370L390 220L535 320Z" fill="url(#pulse)"/>
+    <path d="M100 395L680 295" stroke="#76e2ce" stroke-width="4"/>
+    <path d="M245 370L390 220L535 320" stroke="#ffb968" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <g stroke="#0e1c30" stroke-width="3" fill="#76e2ce">
+      <circle cx="245" cy="370" r="8"/><circle cx="535" cy="320" r="8"/>
+      <circle cx="390" cy="220" r="9" fill="#ffb968"/>
+    </g>
+    <g fill="#0e1c30" stroke="#8db1da" stroke-width="3">
+      <circle cx="100" cy="395" r="6"/><circle cx="680" cy="295" r="6"/>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="407" y="213" fill="#ffd199">15 W</text>
+      <text x="390" y="313" text-anchor="middle" fill="#ffddad">+0.5 J</text>
+      <text x="379" y="373" fill="#94f0dc">10 W</text>
+      <text x="196" y="355">9 W</text><text x="552" y="341">11 W</text>
+    </g>
+    <g font-size="16" text-anchor="middle" fill="#b9cce2">
+      <text x="100" y="448">0</text><text x="245" y="448">100</text><text x="390" y="448">200</text>
+      <text x="535" y="448">300</text><text x="680" y="448">400</text>
+      <text x="390" y="479">Elapsed time (ms)</text>
+    </g>
+    <g transform="translate(768 0)">
+      <text y="147" fill="#b9cce2" font-size="17">Fixed counter · 4.0 J</text>
+      <text y="199" font-size="29" font-weight="bold">4.0 J</text>
+      <text x="100" y="198" font-size="17" fill="#82e6ce">CONSISTENT</text>
+      <text y="229" font-size="17" fill="#c8d6e6">0% difference</text>
+      <path d="M0 256h302" stroke="#344762"/>
+      <text y="304" font-size="29" font-weight="bold">4.5 J</text>
+      <text x="100" y="303" font-size="17" fill="#ffb968">INELIGIBLE</text>
+      <text y="334" font-size="17" fill="#c8d6e6">12.5% difference</text>
+      <path d="M0 359h302" stroke="#344762"/>
+      <text y="397" font-size="17" font-weight="bold">Limit for this check · 10%</text>
+      <text y="428" font-size="17" fill="#c8d6e6">Both series meet the cadence</text>
+      <text y="452" font-size="17" fill="#c8d6e6">rule. Neither proves accuracy.</text>
+    </g>
+  </g>
+</svg>
