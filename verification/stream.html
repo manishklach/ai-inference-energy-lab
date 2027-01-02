@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Stream inspector · EnergyEval</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1524;color:#f1f5fa;font:16px/1.5 system-ui,sans-serif;--muted:#b1c3d9;--sea:#67e2c9;--blue:#8abfff;--edge:#33445b;--warn:#ffba8d}
+main{width:min(1100px,94%);margin:auto;padding:32px 0}header,.head,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{letter-spacing:2px;font-size:13px;color:var(--sea);font-weight:700}header span{color:var(--muted);font-weight:400}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1.1px;line-height:1.14;margin:30px 0 10px}
+p{color:var(--muted);margin:6px 0 15px}button,input{font:inherit;cursor:pointer;accent-color:var(--sea)}
+button{background:#19283d;border:1px solid #435a77;color:inherit;border-radius:7px;padding:7px 12px}
+button:hover{border-color:var(--blue)}:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section,.tools{background:#101f32;border:1px solid var(--edge);border-radius:14px;padding:20px}
+.tools{display:grid;grid-template-columns:1fr 1fr auto auto;gap:24px;align-items:center;margin:22px 0 18px}
+label{font-size:14px}output{color:var(--sea);font:600 15px monospace}input[type=range]{width:100%;margin:8px 0 0}
+h2{margin:0;font-weight:600;font-size:18px}strong{font-weight:600}b,code,.tick,.price{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.card{--accent:var(--sea)}.card:nth-child(2){--accent:var(--blue)}.price{font-weight:700;color:var(--accent);font-size:28px}
+.tick{position:relative}.tick span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}.axis,.row{display:grid;grid-template-columns:66px 1fr 88px;gap:9px;align-items:center}
+.row{width:100%;text-align:left;padding:12px 6px;margin:5px 0;background:transparent;border:1px solid transparent;font-size:14px}
+.row[aria-pressed=true]{border-color:var(--accent);background:#1b3049}
+.tick{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.axis{padding:0 7px;margin-top:22px}
+.track{position:relative;background:repeating-linear-gradient(90deg,#33465e 0 1px,transparent 1px 25%);height:30px}
+.bar{position:absolute;top:10px;height:10px;border-radius:4px;background:var(--accent)}
+.fail{background:repeating-linear-gradient(120deg,#f6b48d 0 3px,#754d3e 3px 6px)}
+.limit{position:absolute;top:0;height:30px;border-left:1px dashed white}
+.status{color:var(--accent);text-align:right}.bad{color:var(--warn)}
+#detail{margin-top:18px}.data{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}.data span{font-size:14px;color:var(--muted);display:block}
+.data b{display:block;margin-top:4px}.caption,footer{font-size:14px;color:var(--muted)}footer{margin:20px 0}a{color:var(--blue)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.tools,.data{grid-template-columns:1fr 1fr}.tools{gap:12px}section,.tools{padding:14px}}
+@media(max-width:440px){.row,.axis{grid-template-columns:49px 1fr 76px;gap:6px}.price{font-size:23px}.tools{grid-template-columns:1fr}main{padding-top:16px}.line{gap:3px}.tick{font-size:11px}}
+</style></head>
+<body><main><header>ENERGYEVAL / STREAM INSPECTOR <span>OFFLINE · SYNTHETIC DATA</span></header>
+<h1>Which service delivers more value per joule?</h1>
+<p>Read the parcel count for each depot. A reply must name the requested depot, return its count and meet both deadlines. North and South each have 28 parcels.</p>
+<div class="tools">
+<label><span class="line">First token by <output id="firstVal" for="first"></output></span><input id="first" type="range" min="10" max="40" step="5" value="30"></label>
+<label><span class="line">Finish by <output id="endVal" for="end"></output></span><input id="end" type="range" min="40" max="100" step="5" value="100"></label>
+<label><input type="checkbox" id="repair"> Correct B’s depot</label><button id="reset">Reset</button></div>
+<div id="cards" class="grid"></div>
+<section id="detail" aria-live="polite"></section>
+<footer><span>Fixed 100 ms windows · gross board joules · no hardware claim</span><a href="stream_check.c">Independent C calculation</a></footer>
+<noscript>Enable JavaScript locally to explore the example. No network access is required.</noscript>
+</main>
+<script id="model">
+const keys=[['East',15],['West',42],['North',28]];
+const services=[
+ {name:'A',j:12,replies:[['East',15,20,60],['West',42,25,75],['North',28,30,90]]},
+ {name:'B',j:10,replies:[['East',15,15,50],['West',42,20,60],['South',28,25,70]]}
+];
+function evaluate(first,end,repair){
+ return services.map((s,k)=>{
+  const rows=s.replies.map(([field,value,start,finish],i)=>{
+   if(k===1&&repair&&i===2)field='North';
+   const problems=[];
+   if(field!==keys[i][0])problems.push('Wrong depot');
+   if(value!==keys[i][1])problems.push('Wrong count');
+   if(start>first)problems.push('Late start');
+   if(finish>end)problems.push('Late finish');
+   return {field,value,start,finish,problems};
+  });
+  const n=rows.filter(x=>!x.problems.length).length;
+  return {name:s.name,j:s.j,n,price:n?s.j/n:null,rows};
+ });
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let selected=5;
+function render(){
+ const first=+el('first').value,end=+el('end').value;
+ el('firstVal').value=first+' ms';el('endVal').value=end+' ms';
+ const results=evaluate(first,end,el('repair').checked);
+ el('cards').innerHTML=results.map((s,k)=>`<section class="card"><div class="head"><h2>Service ${s.name}</h2><span class="price">${s.price===null?'Undefined':s.price.toFixed(2)+' JQA'}</span></div>
+ <div class="caption">${s.j} J total · ${s.n} of 3 qualified</div>
+ <div class="axis"><span></span><div class="tick"><span>0</span><span>50</span><span>100 ms</span></div></div>
+ ${s.rows.map((r,i)=>`<button class="row" data-index="${3*k+i}" aria-pressed="${selected===3*k+i}" aria-label="Service ${s.name}, ${keys[i][0]}, ${r.start} to ${r.finish} ms, ${r.problems.join(', ')||'qualified'}"><span>${keys[i][0]}</span>
+ <span class="track"><span class="bar ${r.problems.length?'fail':''}" style="left:${r.start}%;width:${r.finish-r.start}%"></span><span class="limit" style="left:${first}%"></span><span class="limit" style="left:${end}%"></span></span>
+ <span class="status ${r.problems.length?'bad':''}">${r.problems[0]||'Pass'}</span></button>`).join('')}
+ <div class="caption">Select a bar to inspect it. Dashed lines mark the two deadlines.</div></section>`).join('');
+ const s=results[Math.floor(selected/3)],i=selected%3,r=s.rows[i];
+ const notes=r.problems.length?r.problems.join(' · '):'Qualified';
+ const miss=r.field!==keys[i][0]?'The number matches, but the depot is wrong. A number-only check would miss the error. ':'';
+ el('detail').innerHTML=`<div class="head"><h2>${s.name} / ${keys[i][0]} depot</h2><strong class="${r.problems.length?'bad':''}">${notes}</strong></div>
+ <div class="data">${[['Expected',keys[i].join(' · ')],['Returned',r.field+' · '+r.value],['First token',r.start+' ms'],['Completion',r.finish+' ms']].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+ <p>${miss}${s.n?`The window spent ${s.j} J for ${s.n} qualified replies, or ${s.price.toFixed(2)} J per qualified answer.`:'No replies qualify. The window still consumed '+s.j+' J, and the ratio is undefined.'}</p>
+ <div class="caption">This replay changes the grading limits or one reply. It holds timestamps and energy fixed. A real repair would require a new measurement.</div>`;
+}
+el('cards').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ selected=+b.dataset.index;render();document.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+});
+for(const id of ['first','end','repair'])el(id).addEventListener('input',render);
+el('reset').onclick=()=>{el('first').value=30;el('end').value=100;el('repair').checked=false;selected=5;render()};
+render();
+</script></body></html>

@@ -1,6 +1,20 @@
 # AI Inference Power & Energy Lab
 
-EnergyEval checks **how much energy a service uses per correct, on-time answer**. In this synthetic example, all nine replies arrive on time. Five give the wrong number.
+EnergyEval checks **how much energy a service uses per correct, on-time answer**. Inspect token delivery, verify which evidence a reply used and count the energy spent on failures.
+
+[Stream inspector](verification/README.md#inspect-a-stream) · [Verification kit](#verify-the-score) · [Board measurement](#can-you-trust-the-board-joules) · [Claim ledger](docs/research-progress.md#public-claim-ledger)
+
+## What if the number is right but the answer is wrong?
+
+[![Synthetic comparison. Service B finishes sooner and uses 10 J instead of 12 J. Returning a matching count for the wrong depot raises its energy per qualified answer from the reference’s 4 J to 5 J.](docs/figures/qualified-stream.svg)](verification/README.md#inspect-a-stream)
+
+North and South each have 28 parcels. Service B reports South when asked about North. Checking the number alone would credit the wrong depot and reverse the ranking.
+
+**[Open the offline inspector](verification/stream.html)** from a local checkout. Select a request, change the first-token and completion limits, or correct the depot. [Reproduce all 182 settings in C](verification/README.md#inspect-a-stream). The timestamps and energy are invented.
+
+## What happens when a whole window fails?
+
+In this synthetic example, all nine replies arrive on time. Five give the wrong number.
 
 [![Three simulated windows use 30, 20 and 10 joules. Three, one and zero replies qualify. All 60 joules count, so each of the four qualified answers costs 15 joules on average.](docs/figures/pooled-answers.svg)](verification/README.md#pencil-check-for-pooling)
 
