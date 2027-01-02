@@ -12,7 +12,7 @@ EnergyEval measures **joules per qualified answer (JQA)**. A reply qualifies whe
 
 Pool complete, nonoverlapping windows under the same contract and configuration. Divide their gross energy by their combined qualified count. A zero denominator leaves JQA undefined. Withhold the score if energy or required evidence is missing.
 
-[How should retries count?](verification/retry-accounting.md) Follow a lost acknowledgement through a synthetic request and check how a late answer changes the pooled score.
+[How should retries count?](verification/README.md#when-one-answer-takes-several-attempts) Follow a lost acknowledgement through a synthetic request and check how a late answer changes the pooled score.
 
 ## Verify the score
 
