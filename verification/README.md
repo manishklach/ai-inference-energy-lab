@@ -607,3 +607,31 @@ Expand **Trace the calculation in Python** to get the command and expected file 
 | [ev-open/1](reference.py) | [Core obligations and tests](MODEL.md), explicit partial records, contract agreement, disjoint pools | Toy integer answers, synthetic interval sums only. No attempt ledger, sensor screening, signatures or physical claim |
 
 The legacy [aggregate helper](../energybench/traffic.py) accepts declared domains and totals. It cannot establish disjointness or contractual equivalence on its own. These examples test different definitions. Never rank their scores against one another.
+
+## From labels to source citations
+
+[Interactive walkthrough](fireworks.html) · [Fireworks active checkpoint documentation](https://docs.fireworks.ai/fine-tuning/training-api/free-training)
+
+These are the fictional user messages and reference answers we prepared for the Fireworks integration. Each JSON line has two fields. Use both for supervised training on the training split. Send **only input** when evaluating. The reference is the author's key, never a generated answer. All records are now public practice material. Use fresh, sealed cases for future blind evaluation.
+
+|Task|Training rows|Evaluation inputs|What changes|
+|---|---:|---:|---|
+|[Routing](fw-routing-train.jsonl)|32|[32](fw-routing-eval.jsonl)|Choose calculation, interpretation or review|
+|Contrasts|Reuse routing|[64](fw-contrasts-eval.jsonl)|Change a signature, scope or instruction|
+|[Archive](fw-archive-train.jsonl)|32|[64](fw-archive-eval.jsonl)|Pick sources among irrelevant records in both orders|
+|[Inventory](fw-inventory-train.jsonl)|32|[96](fw-inventory-eval.jsonl)|Interpret unfamiliar language and reversed source letters|
+
+### Evaluation input count · each square represents eight prompts
+
+```text
+Routing      ■■■■           32
+Contrasts    ■■■■■■■■       64
+Archive      ■■■■■■■■       64
+Inventory    ■■■■■■■■■■■■   96
+```
+
+We used Inkling 2 Small for these tasks and GLM 5.3 Flash for the routing contrasts. The adapter used rank 16, one pass of four eight-example updates and a learning rate of 0.0001. The checkpoint proposed a label or a pair of sources. Local code checked whether those sources support the decision. No service speed, energy or provider comparison follows from this data.
+
+**Why two orders matter.** In a four-source record, reversing the lines moves A to D and B to C. An answer A+B must become D+C. The quantity can match by accident even if both sources are wrong. A review decision must survive either order. The 96 inventory inputs represent 24 situations, each with two fact patterns and two presentations. A separate agent wrote this set without seeing the implementation. Human agreement has not been established.
+
+Run `python -I fireworks_data.py` here to validate splits, labels and reversal pairs locally. No account, external calls or inference needed. The bundle excludes generated responses, session logs, weights, private code and customer records.
