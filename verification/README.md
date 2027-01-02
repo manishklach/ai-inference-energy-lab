@@ -1,5 +1,28 @@
 # EnergyEval verification kit
 
+## Inspect a stream
+
+Open [stream.html](stream.html) locally. No model, installation or network connection is needed. This separate teaching fixture adds a field identity check to the numeric comparison. It does not change the [published contract](SPEC.md) or its pinned cases.
+
+Each of two 100 ms windows serves the same three requests. All start at time zero. A bar begins at the first complete token and ends at the final token. A reply qualifies only if both times meet their inclusive limits **and** both depot and count match. The denominator counts replies. The numerator includes all board joules in the window.
+
+| Change one condition from reset | A | B |
+|---|---:|---:|
+| First token by 30 ms, finish by 100 ms | 12 J / 3 = 4.00 | 10 J / 2 = 5.00 |
+| Correct B’s depot, keep the clocks fixed | 4.00 | 10 J / 3 ≈ 3.33 |
+| Require completion by 80 ms | 12 J / 2 = 6.00 | 5.00 |
+| Require the first token by 10 ms | Undefined | Undefined |
+
+Use the [standalone C reader](stream_check.c) to enumerate both services for seven first-token limits, thirteen finish limits and two answer variants. Each pair of rows shares a contract. The first column is 1 when the depot is corrected. Divide joules by qualified replies only for positive counts.
+
+~~~sh
+cc -std=c11 -Wall -Wextra -Werror verification/stream_check.c -o /tmp/stream-check
+/tmp/stream-check
+python -m unittest discover -s tests -p test_stream_inspector.py
+~~~
+
+The exercise holds work and energy fixed while changing an answer or deadline. It measures neither repair cost nor hardware performance. For a complementary example, [inspect first-token delivery](#which-replies-count).
+
 ## Which replies count?
 
 [![Four simulated replies. A lands exactly on both limits, B starts late, C ends late and D gives the wrong answer.](../docs/figures/streaming-deadlines.svg)](deadlines.html)
