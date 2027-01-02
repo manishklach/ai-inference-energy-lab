@@ -46,3 +46,11 @@ tools/gpu-dvfs-observatory/*.egg-info/
 /private/
 /artifacts/
 /checkpoints/
+
+!verification/fw-archive-eval.jsonl
+!verification/fw-archive-train.jsonl
+!verification/fw-contrasts-eval.jsonl
+!verification/fw-inventory-eval.jsonl
+!verification/fw-inventory-train.jsonl
+!verification/fw-routing-eval.jsonl
+!verification/fw-routing-train.jsonl

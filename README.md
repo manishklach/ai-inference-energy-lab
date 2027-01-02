@@ -47,6 +47,8 @@ All three inspect synthetic inputs. In the stream example, both depots have 28 p
 
 ## How does Fireworks fit into answer review?
 
+[Explore 96 synthetic training examples and 256 evaluation prompts](verification/README.md#from-labels-to-source-citations) across routing, revisions, archive search and inventory reconciliation.
+
 [![Fireworks design. Labeled examples lead to a selected checkpoint and a proposed answer. An independent local verifier checks the original evidence before release.](docs/figures/fireworks-review.svg)](verification/fireworks.html)
 
 Open [the offline walkthrough](verification/fireworks.html) from a local checkout. Two bins each contain 17 parcels. The proposal cites the wrong bin, so a number check accepts three of four answers while local review releases only two. Change the citation to A, then change the checkpoint or move the reply one millisecond past the deadline.
