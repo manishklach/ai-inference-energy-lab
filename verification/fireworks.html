@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Who releases the answer? · Fireworks integration design</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ed;color:#12283c;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1100px,92%);margin:32px auto 60px}
+header,article{border-radius:18px;padding:clamp(18px,3vw,36px)}
+header{background:#102339;color:#f5fcff}
+small{display:block;font:700 13px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#006653}
+header small{color:#8be2cb}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,60px);line-height:1.1;letter-spacing:-.045em;margin:14px 0}
+h2{font-size:24px;letter-spacing:-.03em}
+ol,section{display:grid;gap:18px;padding:0;margin:22px 0 0}
+ol{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));list-style:none}
+li{border-top:1px solid #527185;padding-top:12px;font-size:15px;color:#ceddeb}
+li b{display:block;color:#8be2cb;margin-bottom:4px}
+li:last-child b{color:#ffc78c}
+section{grid-template-columns:1fr 1.2fr}
+article{background:white;border:1px solid #d6dfdc;min-width:0}
+label{display:block;font-weight:650;margin:14px 0 6px}
+select{width:100%;font:inherit;border-radius:8px;padding:10px;background:white;color:inherit;border:1px solid #889fa7}
+:focus-visible{outline:3px solid #176dc3;outline-offset:3px}
+figure{margin:18px 0}
+figcaption{display:flex;justify-content:space-between;gap:8px}
+.track{background:#edf0ee;border-radius:5px;margin:6px 0;height:16px}
+.track div{height:100%;border-radius:5px;background:#147565}
+#match{background:#637a95}
+output{display:block;border-left:4px solid #bd591d;background:#fff2e6;padding:14px;margin-top:20px}
+output.pass{border-color:#147565;background:#e2f6f1}
+output b{display:block;font-size:20px}
+footer{font-size:15px;margin:22px auto;max-width:90ch}
+@media(max-width:800px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<header>
+<small>Fireworks integration design · Offline simulation</small>
+<h1>Who releases the answer?</h1>
+<p>The model suggests a parcel count. The local verifier decides whether the evidence supports it.</p>
+<ol>
+<li><b>01 · Teach</b>Supervised fine-tuning (SFT) uses labeled examples to teach an answer format. Reserve separate cases for review.</li>
+<li><b>02 · Select</b>Choose a saved snapshot. The active checkpoint is the version used for this evaluation. Record its identity outside the reply.</li>
+<li><b>03 · Propose</b>Ask for a count and its source bin. A plausible answer can still cite the wrong bin.</li>
+<li><b>04 · Check locally</b>Compare the proposal with the original inventory, the expected checkpoint and the deadline. Hold any failure.</li>
+</ol>
+</header>
+<noscript>Enable JavaScript for the interactive example.</noscript>
+<section>
+<article>
+<small>01 / Inspect one reply</small>
+<h2>How many parcels in bin A?</h2>
+<p>Inventory shows <b>A = 17</b> and <b>B = 17</b>. The review plan requires checkpoint C2 and completion within 400 ms.</p>
+<label for="version">Recorded active checkpoint</label>
+<select id="version"><option>C2 · Expected</option><option>C1 · Older snapshot</option><option>Unknown</option></select>
+<label for="proposal">Proposed answer</label>
+<select id="proposal"><option>17 from B</option><option>17 from A</option><option>19 from A</option><option>Abstain</option></select>
+<label for="clock">Completion time</label>
+<select id="clock"><option>400 ms</option><option>401 ms</option><option>Missing</option></select>
+</article>
+<article aria-live="polite">
+<small>02 / Compare the rules</small>
+<h2>Would a number check suffice?</h2>
+<output id="result"></output>
+<figure>
+<figcaption>Matching counts <b id="count"></b></figcaption>
+<div class="track"><div id="match"></div></div>
+<figcaption>Local releases <b id="total"></b></figcaption>
+<div class="track"><div id="release"></div></div>
+</figure>
+<p>Both bars include the selected reply plus three fixed replies. All three fixed replies use C2 and finish on time. Two cite the right bin and count. One gives a wrong count.</p>
+</article>
+</section>
+<footer><b>Synthetic exercise.</b> All four replies, version labels and times are invented. Controls change just the first reply. No training, inference, network access or external action takes place. This exercise measures neither service performance nor energy.</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const versions = ['C2', 'C1', null];
+const times = [400, 401, null];
+const replies = [[17,'B'], [17,'A'], [19,'A'], [null,null]];
+const fixed = [
+  {expected:11, bin:'D', reply:[11,'D']},
+  {expected:23, bin:'E', reply:[23,'E']},
+  {expected:12, bin:'F', reply:[13,'F']}
+].map(row => ({...row, version:'C2', time:300}));
+
+function review({expected, bin, reply:[count, cite], version, time}) {
+  const issues = [];
+  if (version !== 'C2') issues.push('Checkpoint C2 is unconfirmed.');
+  if (count === null) issues.push('The model abstained.');
+  else {
+    if (count !== expected) issues.push('Wrong count.');
+    if (cite !== bin) issues.push('The number matches, but the citation points to bin B.');
+  }
+  if (!Number.isFinite(time)) issues.push('Missing time.');
+  else if (time > 400) issues.push('Missed the deadline.');
+  return {matches:count === expected, allowed:!issues.length, issues};
+}
+
+function draw() {
+  const rows = [{
+    expected:17, bin:'A', reply:replies[byId('proposal').selectedIndex],
+    version:versions[byId('version').selectedIndex], time:times[byId('clock').selectedIndex]
+  }, ...fixed].map(review);
+  const [first] = rows;
+  const result = byId('result');
+  result.className = first.allowed ? 'pass' : '';
+  result.innerHTML = first.allowed ? '<b>Release</b>All four checks pass.' :
+    '<b>Hold</b>' + first.issues.join(' ');
+  for (const [key, value, bar] of [['matches','count','match'],['allowed','total','release']]) {
+    const n = rows.filter(row => row[key]).length;
+    byId(value).textContent = n + ' / ' + rows.length;
+    byId(bar).style.width = (100*n/rows.length) + '%';
+  }
+}
+for (const id of ['version','proposal','clock']) byId(id).onchange = draw;
+draw();
+</script>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 276" role="img" aria-labelledby="title desc">
+<title id="title">How a proposal reaches local review</title>
+<desc id="desc">Supervised examples inform a checkpoint on Fireworks. A proposal from the selected snapshot meets a separate local source record and deadline at the verifier. Only local checks authorize release.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="#8be2cb"/></marker>
+</defs>
+<rect width="960" height="276" rx="16" fill="#102339"/>
+<g font-family="Arial, sans-serif" fill="#f1f8fa">
+ <g font-size="14" font-weight="bold" letter-spacing="2">
+  <text x="30" y="36" fill="#8be2cb">FIREWORKS  /  PROPOSE</text>
+  <text x="663" y="36" fill="#ffc78c">LOCAL  /  DECIDE</text>
+ </g>
+ <path d="M635 21V255" stroke="#7792a5" stroke-dasharray="4 6"/>
+ <g fill="#1a3751" stroke="#3e617a">
+  <rect x="30" y="62" width="158" height="90" rx="10"/>
+  <rect x="220" y="62" width="183" height="90" rx="10"/>
+  <rect x="435" y="62" width="169" height="90" rx="10"/>
+  <rect x="663" y="62" width="267" height="90" rx="10" fill="#463937" stroke="#cb9869"/>
+ </g>
+ <g fill="none" stroke="#8be2cb" stroke-width="2" marker-end="url(#arrow)">
+  <path d="M188 107H214"/><path d="M403 107H429"/><path d="M604 107H657"/>
+  <path d="M438 232H706V159"/><path d="M868 152V193"/>
+ </g>
+ <g text-anchor="middle" font-weight="bold" font-size="21">
+  <text x="109" y="99">SFT</text><text x="312" y="99">Checkpoint</text>
+  <text x="520" y="99">Proposal</text><text x="796" y="99">Verifier</text>
+ </g>
+ <g font-size="17" fill="#d1e2ef" text-anchor="middle">
+  <text x="109" y="128">Labeled pairs</text><text x="312" y="128">Select snapshot</text>
+  <text x="520" y="128">Answer + cite</text><text x="796" y="128">Identity, facts, timing</text>
+ </g>
+ <text x="30" y="211" font-size="16" fill="#8be2cb">Independent input</text>
+ <text x="30" y="238" font-size="18">Original record, expected checkpoint and deadline</text>
+ <text x="868" y="223" text-anchor="middle" font-weight="bold" font-size="19" fill="#ffc78c">Release or hold</text>
+</g>
+</svg>

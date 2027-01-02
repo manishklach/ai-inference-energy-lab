@@ -45,6 +45,16 @@ Expect `POOLED`, 60,000 mJ, 4 qualified answers and `"jqa": [15, 1]`. The audit 
 
 All three inspect synthetic inputs. In the stream example, both depots have 28 parcels. Checking the number alone credits the wrong depot and reverses the ranking.
 
+## How does Fireworks fit into answer review?
+
+[![Fireworks design. Labeled examples lead to a selected checkpoint and a proposed answer. An independent local verifier checks the original evidence before release.](docs/figures/fireworks-review.svg)](verification/fireworks.html)
+
+Open [the offline walkthrough](verification/fireworks.html) from a local checkout. Two bins each contain 17 parcels. The proposal cites the wrong bin, so a number check accepts three of four answers while local review releases only two. Change the citation to A, then change the checkpoint or move the reply one millisecond past the deadline.
+
+In this design, **supervised fine-tuning (SFT)** teaches the response format using labeled examples. For evaluation, select a saved snapshot and record which checkpoint the sampler actually used. Keep held-out inventory records and timing evidence with the local verifier. A model can propose an answer or abstain. Only the verifier decides whether to release the answer.
+
+The examples are invented. The page makes no API calls and measures no service performance or energy. Run `node tests/fireworks.cjs` for all 36 combinations. See the [Fireworks Training API overview](https://docs.fireworks.ai/fine-tuning/training-api/introduction) for snapshot sampling and the [historical pilot](docs/research-progress.md#what-did-the-fireworks-pilot-learn) for the limits of scoring supplied answers.
+
 ## Can you trust the board joules?
 
 [![Four synthetic seconds of board power. The rail integral is 960 J, the sampled device estimate is 936 J and the device counter reports 912 J.](docs/figures/board-window.svg)](docs/board-power-validation.md#check-the-four-second-example)
