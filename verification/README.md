@@ -23,6 +23,21 @@ python -m unittest discover -s tests -p test_stream_inspector.py
 
 The exercise holds work and energy fixed while changing an answer or deadline. It measures neither repair cost nor hardware performance. For a complementary example, [inspect first-token delivery](#which-replies-count).
 
+## Does the reply follow the record?
+
+![The first record gets four of six counts right and two of six sources right.](../docs/figures/source-order.svg)
+
+A reader that always returns the first record seems right in four orders. Two of those successes came from South. Requiring the requested depot *and* the number leaves two successes. Looking up North by name passes all six. These are six views of **one** invented question. They test order dependence and cannot establish accuracy on other questions.
+
+[Recreate the table in C](source_order.c) with the following commands.
+
+~~~sh
+cc -std=c11 -Wall -Wextra -Werror verification/source_order.c -o /tmp/source-order
+/tmp/source-order
+~~~
+
+For an energy comparison, credit only correct, on-time replies under the agreed contract. Keep the cost of wrong replies in the numerator. This example supplies no timing or meter readings.
+
 ## Which replies count?
 
 [![Four simulated replies. A lands exactly on both limits, B starts late, C ends late and D gives the wrong answer.](../docs/figures/streaming-deadlines.svg)](deadlines.html)

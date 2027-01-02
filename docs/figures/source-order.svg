@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 382" role="img" aria-labelledby="title desc">
+<title id="title">Which depot has 28 parcels?</title><desc id="desc">Returning the first record passes four numeric checks and only two North depot checks across six orders.</desc>
+<rect width="880" height="382" rx="16" fill="#0c1b2d"/>
+<g font-family="system-ui,sans-serif" fill="#edf6ff">
+<text x="30" y="43" font-size="23" font-weight="700">How many parcels are at North?</text>
+<text x="30" y="72" font-size="15" fill="#aac4da">One invented request · six orders · always return the first record</text>
+<g font-size="13" font-weight="600" fill="#9ab4ca"><text x="30" y="110">A  /  SELECTED</text><text x="195" y="110">B</text><text x="360" y="110">C</text><text x="525" y="110">NUMBER</text><text x="690" y="110">SOURCE + NUMBER</text></g><rect x="30" y="123" width="147" height="34" rx="5" fill="#274461"/><text x="41" y="146" font-size="16" fill="#68e4ca">North · 28</text>
+<rect x="195" y="123" width="147" height="34" rx="5" fill="#152c42"/><text x="206" y="146" font-size="16" fill="#d4e2ef">South · 28</text>
+<rect x="360" y="123" width="147" height="34" rx="5" fill="#152c42"/><text x="371" y="146" font-size="16" fill="#d4e2ef">West · 9</text>
+<rect x="525" y="123" width="147" height="34" rx="5" fill="#152c42"/><text x="536" y="146" font-size="16" fill="#68e4ca">✓ Pass</text>
+<rect x="690" y="123" width="147" height="34" rx="5" fill="#152c42"/><text x="701" y="146" font-size="16" fill="#68e4ca">✓ Pass</text>
+<rect x="30" y="164" width="147" height="34" rx="5" fill="#274461"/><text x="41" y="187" font-size="16" fill="#68e4ca">North · 28</text>
+<rect x="195" y="164" width="147" height="34" rx="5" fill="#152c42"/><text x="206" y="187" font-size="16" fill="#d4e2ef">West · 9</text>
+<rect x="360" y="164" width="147" height="34" rx="5" fill="#152c42"/><text x="371" y="187" font-size="16" fill="#d4e2ef">South · 28</text>
+<rect x="525" y="164" width="147" height="34" rx="5" fill="#152c42"/><text x="536" y="187" font-size="16" fill="#68e4ca">✓ Pass</text>
+<rect x="690" y="164" width="147" height="34" rx="5" fill="#152c42"/><text x="701" y="187" font-size="16" fill="#68e4ca">✓ Pass</text>
+<rect x="30" y="205" width="147" height="34" rx="5" fill="#274461"/><text x="41" y="228" font-size="16" fill="#d4e2ef">South · 28</text>
+<rect x="195" y="205" width="147" height="34" rx="5" fill="#152c42"/><text x="206" y="228" font-size="16" fill="#68e4ca">North · 28</text>
+<rect x="360" y="205" width="147" height="34" rx="5" fill="#152c42"/><text x="371" y="228" font-size="16" fill="#d4e2ef">West · 9</text>
+<rect x="525" y="205" width="147" height="34" rx="5" fill="#152c42"/><text x="536" y="228" font-size="16" fill="#68e4ca">✓ Pass</text>
+<rect x="690" y="205" width="147" height="34" rx="5" fill="#152c42"/><text x="701" y="228" font-size="16" fill="#ffb29f">× Fail</text>
+<rect x="30" y="246" width="147" height="34" rx="5" fill="#274461"/><text x="41" y="269" font-size="16" fill="#d4e2ef">South · 28</text>
+<rect x="195" y="246" width="147" height="34" rx="5" fill="#152c42"/><text x="206" y="269" font-size="16" fill="#d4e2ef">West · 9</text>
+<rect x="360" y="246" width="147" height="34" rx="5" fill="#152c42"/><text x="371" y="269" font-size="16" fill="#68e4ca">North · 28</text>
+<rect x="525" y="246" width="147" height="34" rx="5" fill="#152c42"/><text x="536" y="269" font-size="16" fill="#68e4ca">✓ Pass</text>
+<rect x="690" y="246" width="147" height="34" rx="5" fill="#152c42"/><text x="701" y="269" font-size="16" fill="#ffb29f">× Fail</text>
+<rect x="30" y="287" width="147" height="34" rx="5" fill="#274461"/><text x="41" y="310" font-size="16" fill="#d4e2ef">West · 9</text>
+<rect x="195" y="287" width="147" height="34" rx="5" fill="#152c42"/><text x="206" y="310" font-size="16" fill="#68e4ca">North · 28</text>
+<rect x="360" y="287" width="147" height="34" rx="5" fill="#152c42"/><text x="371" y="310" font-size="16" fill="#d4e2ef">South · 28</text>
+<rect x="525" y="287" width="147" height="34" rx="5" fill="#152c42"/><text x="536" y="310" font-size="16" fill="#ffb29f">× Fail</text>
+<rect x="690" y="287" width="147" height="34" rx="5" fill="#152c42"/><text x="701" y="310" font-size="16" fill="#ffb29f">× Fail</text>
+<rect x="30" y="328" width="147" height="34" rx="5" fill="#274461"/><text x="41" y="351" font-size="16" fill="#d4e2ef">West · 9</text>
+<rect x="195" y="328" width="147" height="34" rx="5" fill="#152c42"/><text x="206" y="351" font-size="16" fill="#d4e2ef">South · 28</text>
+<rect x="360" y="328" width="147" height="34" rx="5" fill="#152c42"/><text x="371" y="351" font-size="16" fill="#68e4ca">North · 28</text>
+<rect x="525" y="328" width="147" height="34" rx="5" fill="#152c42"/><text x="536" y="351" font-size="16" fill="#ffb29f">× Fail</text>
+<rect x="690" y="328" width="147" height="34" rx="5" fill="#152c42"/><text x="701" y="351" font-size="16" fill="#ffb29f">× Fail</text>
+</g></svg>
