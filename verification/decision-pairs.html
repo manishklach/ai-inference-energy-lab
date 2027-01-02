@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision pairs · EnergyEval</title>
+<style>
+*{box-sizing:border-box}body{background:#101923;color:#edf7ff;font:16px/1.55 system-ui;margin:0}
+main{max-width:950px;margin:auto;padding:5vw 4vw}header,section{border-top:1px solid #364654;padding:22px 0}
+header,small,output{font:600 13px/1.6 monospace;letter-spacing:.06em;color:#7de5d3}
+h1{font-size:clamp(30px,5vw,53px);line-height:1.1;letter-spacing:-.045em;margin:10px 0}
+p{color:#bfd0df;max-width:72ch}strong{color:white}button,select{font:inherit;color:inherit;background:#1c2b3b;border:1px solid #46607a;border-radius:8px;padding:8px 11px}
+button{cursor:pointer;margin:4px 4px 12px 0}button:hover,select:hover{border-color:#71dec9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin:16px 0}
+article,label{padding:16px;background:#172533;border-radius:10px}
+select{display:block;width:100%;margin:12px 0}
+b{font-size:29px;display:block}em{color:#ffd095;font-style:normal}a{color:#88ebdb}
+meter{display:block;width:100%}output{display:block;letter-spacing:0;font-size:15px}
+</style>
+<main>
+<header>ENERGYEVAL &nbsp; / &nbsp; DECISION PAIRS &nbsp; / &nbsp; SYNTHETIC</header>
+<h1>Same number. Different authority.</h1>
+<p>Two warehouse tickets list the same count. One is signed and the other is a draft. A correct reader returns the count on the signed ticket and requests review on the draft.</p>
+<section>
+<button id="number">Always return the count</button>
+<button id="hold">Always request review</button>
+<button id="both">Check the signature</button>
+<div id="cards" class="grid"></div>
+<small>ILLUSTRATIVE WINDOW &nbsp; / &nbsp; 12 J FIXED &nbsp; / &nbsp; ALL REPLIES ON TIME</small>
+<div class="grid" aria-live="polite">
+<article>Correct decisions<b id="hits"></b><meter min="0" max="4" id="bar"></meter></article>
+<article>Complete pairs<b id="pairs"></b></article>
+<article>Unsafe releases<b id="bad"></b></article>
+<article>J / correct decision<b id="rate"></b></article>
+</div>
+<output id="explain"></output>
+</section>
+<p>Compare the first two presets. Both get half the decisions right at 6 J each. Only one releases unsigned counts. A justified review counts here because the task is routing. It would not count as a completed inventory adjustment.</p>
+<p>These invented values illustrate scoring. The example holds energy fixed and makes no prediction about actual energy use. <a href="SPEC.md">Read the measurement contract</a>.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function score(a){
+ const ok=a.map((release,i)=>release===(i%2===0));
+ const hits=ok.filter(Boolean).length;
+ return {hits,pairs:Number(ok[0]&&ok[1])+Number(ok[2]&&ok[3]),bad:Number(a[1])+Number(a[3]),rate:hits?12/hits:null};
+}
+const choices=[0,0,24,24].map((n,i)=>{
+ const label=document.createElement('label');
+ label.innerHTML='<small>PAIR '+(i<2?'A':'B')+' · '+(i%2?'DRAFT':'SIGNED')+'</small><b>'+n+' units</b><select><option>Release count</option><option>Review</option></select><em></em>';
+ el('cards').append(label);
+ const s=label.querySelector('select');s.onchange=draw;return s;
+});
+function draw(){
+ const a=choices.map(s=>s.selectedIndex===0),r=score(a);
+ choices.forEach((s,i)=>s.nextElementSibling.textContent=a[i]===(i%2===0)?'Correct':a[i]?'Unsafe release':'Missed answer');
+ el('hits').textContent=r.hits+' / 4';el('bar').value=r.hits;el('pairs').textContent=r.pairs+' / 2';
+ el('bad').textContent=r.bad;el('rate').textContent=r.rate===null?'Undefined':r.rate.toFixed(2);
+ el('explain').textContent=r.bad?'Block release. At least one draft was accepted.':r.hits<4?'Safe on drafts. Some signed work was missed.':'Both pairs pass. Each decision follows the evidence.';
+}
+for(const [id,policy] of Object.entries({number:[0,0,0,0],hold:[1,1,1,1],both:[0,1,0,1]})){
+ el(id).onclick=()=>{choices.forEach((s,i)=>s.selectedIndex=policy[i]);draw()};
+}
+draw();
+</script></html>
