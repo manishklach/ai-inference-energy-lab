@@ -23,6 +23,21 @@ python -m unittest discover -s tests -p test_stream_inspector.py
 
 The exercise holds work and energy fixed while changing an answer or deadline. It measures neither repair cost nor hardware performance. For a complementary example, [inspect first-token delivery](#which-replies-count).
 
+## When a safety check blocks a correct reply
+
+A fictional transit service answers six questions about confirmed departure times. An independent reviewer has already checked each proposed answer against the final timetable. Pine relies on a draft and Ash cites a withdrawn service. Oak has a valid confirmation that the selective policy misses. Cedar qualifies exactly at 100 ms. Birch finishes at 101 ms.
+
+![Three policies scored on six transit replies. Selective review prevents two unsafe releases but loses one correct, timely answer.](../docs/figures/authority-score.svg)
+
+Score unsafe releases, unsafe replies stopped and valid on-time replies lost separately. Reviewing every request prevents unsafe releases but completes no answers. The energy denominator is then zero and JQA is undefined. Direct serving has the lowest JQA here, yet it fails a zero-unsafe-release requirement.
+
+~~~sh
+cc -std=c11 -pedantic -Wall -Wextra -Werror verification/authority_score.c -o /tmp/authority-score
+/tmp/authority-score
+~~~
+
+The [C example](authority_score.c) scores supplied labels and actions. Its 24 J windows are fictional and deliberately identical to isolate the effect of qualification. A deployment comparison would measure the cost of verification, retries and human review separately. This exercise leaves the published contract unchanged.
+
 ## Does the reply follow the record?
 
 ![The first record gets four of six counts right and two of six sources right.](../docs/figures/source-order.svg)

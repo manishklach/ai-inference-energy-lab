@@ -18,6 +18,7 @@ Pool complete, nonoverlapping windows under the same contract and configuration.
 |---|---|---|
 | Evaluation | Did the answer use the right evidence, even when the number looks correct? | [Inspect a stream](verification/README.md#inspect-a-stream) |
 | Verifier | Can a second implementation reproduce which replies qualified? | [Implement a compatible reader](verification/README.md#implement-a-compatible-reader) |
+| Safety | Which unsafe replies did the check prevent, and which valid answers did it block? | [Score six transit replies in C](verification/README.md#when-a-safety-check-blocks-a-correct-reply) |
 | Benchmark | Did both policies face the same arrivals, deadlines and accounting window? | [Replay a release decision](verification/README.md#trace-to-decision) |
 | Recovery | Did a retry deliver the original request on time, and did every attempt count toward cost? | [Follow a lost acknowledgement](verification/README.md#when-one-answer-takes-several-attempts) |
 
