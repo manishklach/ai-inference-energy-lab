@@ -12,7 +12,16 @@ EnergyEval measures **joules per qualified answer (JQA)**. A reply qualifies whe
 
 Pool complete, nonoverlapping windows under the same contract and configuration. Divide their gross energy by their combined qualified count. A zero denominator leaves JQA undefined. Withhold the score if energy or required evidence is missing.
 
-[How should retries count?](verification/README.md#when-one-answer-takes-several-attempts) Follow a lost acknowledgement through a synthetic request and check how a late answer changes the pooled score.
+## How an evaluation becomes a benchmark
+
+| Step | Question | Try it locally |
+|---|---|---|
+| Evaluation | Did the answer use the right evidence, even when the number looks correct? | [Inspect a stream](verification/README.md#inspect-a-stream) |
+| Verifier | Can a second implementation reproduce which replies qualified? | [Implement a compatible reader](verification/README.md#implement-a-compatible-reader) |
+| Benchmark | Did both policies face the same arrivals, deadlines and accounting window? | [Replay a release decision](verification/README.md#trace-to-decision) |
+| Recovery | Did a retry deliver the original request on time, and did every attempt count toward cost? | [Follow a lost acknowledgement](verification/README.md#when-one-answer-takes-several-attempts) |
+
+A valid quality score can survive a missing power sample. An energy comparison needs its own evidence. [Check which metrics survive](verification/README.md#which-metrics-survive-missing-evidence).
 
 ## Verify the score
 
