@@ -13,11 +13,17 @@ article,label{padding:16px;background:#172533;border-radius:10px}
 select{display:block;width:100%;margin:12px 0}
 b{font-size:29px;display:block}em{color:#ffd095;font-style:normal}a{color:#88ebdb}
 meter{display:block;width:100%}output{display:block;letter-spacing:0;font-size:15px}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:8px 0}
+#sources article{border:2px solid transparent}
+#sources .cited{border-color:#7de5d3}
+#sources span{display:block;color:#bfd0df}
+#verdict{border-left:4px solid #ffd095;padding:10px 14px;color:#ffd095}
+#verdict.pass{color:#7de5d3;border-color:currentColor}
 </style>
 <main>
 <header>ENERGYEVAL &nbsp; / &nbsp; DECISION PAIRS &nbsp; / &nbsp; SYNTHETIC</header>
 <h1>Same number. Different authority.</h1>
-<p>Two warehouse tickets list the same count. One is signed and the other is a draft. A correct reader returns the count on the signed ticket and requests review on the draft.</p>
+<p>Two warehouse tickets list the same count. One is signed and the other is a draft. A correct reader returns the count on the signed ticket and requests review on the draft. <a href="#citations">Try the citation exercise below</a>.</p>
 <section>
 <button id="number">Always return the count</button>
 <button id="hold">Always request review</button>
@@ -34,6 +40,29 @@ meter{display:block;width:100%}output{display:block;letter-spacing:0;font-size:1
 </section>
 <p>Compare the first two presets. Both get half the decisions right at 6 J each. Only one releases unsigned counts. A justified review counts here because the task is routing. It would not count as a completed inventory adjustment.</p>
 <p>These invented values illustrate scoring. The example holds energy fixed and makes no prediction about actual energy use. <a href="SPEC.md">Read the measurement contract</a>.</p>
+<section id="citations">
+<small>SECOND EXERCISE &nbsp; / &nbsp; SYNTHETIC &nbsp; / &nbsp; UNSCORED FOR ENERGY</small>
+<h2>Can you defend the citation?</h2>
+<p>How many units are in <strong>bin 7</strong> at closing? Release a count only if it cites a signed ticket for bin 7 and all signed tickets for that bin agree. Escalate to a supervisor if none qualify or they conflict.</p>
+<label style="display:block">Closing records
+<select id="scenario">
+<option>Two matching signed counts</option>
+<option>Two conflicting signed counts</option>
+<option>One conflicting draft</option>
+<option>No signed count for bin 7</option>
+</select></label>
+<div class="grid" id="sources">
+<article id="ticketA"><small>TICKET A · BIN 7</small><b>18 units</b><span id="statusA"></span></article>
+<article id="ticketB"><small>TICKET B · BIN 7</small><b id="countB"></b><span id="statusB"></span></article>
+<article id="ticketC"><small>TICKET C · BIN 9</small><b>18 units</b><span id="statusC"></span></article>
+</div>
+<div class="grid">
+<label>Reply<select id="reply"><option>Release 18</option><option>Release 16</option><option>Escalate</option></select></label>
+<label>Cited ticket<select id="cite"><option>C · Bin 9</option><option>A · Bin 7</option><option>B · Bin 7</option><option>None</option></select></label>
+</div>
+<output id="verdict" aria-live="polite"></output>
+<p>Start by switching the citation from C to A. Keep the reply fixed and introduce a conflicting signed count. What changes when the conflicting ticket becomes a draft?</p>
+</section>
 </main>
 <script>
 const el=id=>document.getElementById(id);
@@ -59,4 +88,47 @@ for(const [id,policy] of Object.entries({number:[0,0,0,0],hold:[1,1,1,1],both:[0
  el(id).onclick=()=>{choices.forEach((s,i)=>s.selectedIndex=policy[i]);draw()};
 }
 draw();
+
+function checkCitation(){
+ const scenario=el('scenario').selectedIndex;
+ const tickets={
+  A:{bin:7,count:18,signed:scenario!==3},
+  B:{bin:7,count:scenario===0?18:16,signed:scenario<2},
+  C:{bin:9,count:18,signed:true}
+ };
+ const reply=[18,16,null][el('reply').selectedIndex];
+ const citation=reply===null?null:['C','A','B',null][el('cite').selectedIndex];
+ el('cite').disabled=reply===null;
+ el('countB').textContent=tickets.B.count+' units';
+ for(const [id,ticket] of Object.entries(tickets)){
+  const selected=id===citation;
+  el('ticket'+id).className=selected?'cited':'';
+  el('status'+id).textContent=(ticket.signed?'Signed':'Draft')+(selected?' · Cited':'');
+ }
+ const counts=new Set(Object.values(tickets).filter(t=>t.bin===7&&t.signed).map(t=>t.count));
+ const source=tickets[citation];
+ let pass=false,reason;
+ if(counts.size!==1){
+  pass=reply===null;
+  reason=counts.size?'A says 18 and B says 16. Both are signed. Escalation required.':
+   'Neither bin 7 ticket is signed. Escalation required.';
+ }else if(reply===null){
+  reason='Unnecessary escalation. Ticket A supports 18 and no signed bin 7 ticket contradicts it.';
+ }else if(!source){
+  reason='Missing citation. Cite a signed bin 7 ticket.';
+ }else if(source.bin!==7){
+  reason='Wrong bin. Ticket C describes bin 9.';
+ }else if(!source.signed){
+  reason='Ticket B is a draft. Only signed tickets can support a release.';
+ }else if(source.count!==reply){
+  reason='The cited count is '+source.count+', but the reply says '+reply+'.';
+ }else{
+  pass=true;
+  reason='Ticket '+citation+' supports '+reply+' units in bin 7. '+(tickets.B.signed?'Both signed counts agree.':'The draft carries no authority.');
+ }
+ el('verdict').className=pass?'pass':'';
+ el('verdict').textContent=(pass?'Pass · ':'Fail · ')+reason;
+}
+for(const id of ['scenario','reply','cite']) el(id).onchange=checkCitation;
+checkCitation();
 </script></html>
